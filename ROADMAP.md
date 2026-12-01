@@ -129,8 +129,10 @@ laboratory dependencies separate.
 - [x] Both hosted scenarios passed.
 - [x] Multi-report Studio dashboard, aggregate counts, per-run navigation
       and desktop/mobile headless Chrome smoke checks passed.
-- [ ] Add scenario catalog and unified execution/report UX; manually review
-      dashboard visuals and compare further simulation engines.
+- [x] Fixed scenario catalog and unified Studio execution/report command,
+      both scenarios and generated dashboard verified locally.
+- [ ] Verify hosted Studio execution; manually review dashboard visuals
+      and compare further simulation engines.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose
       only what improves a demonstrated workflow.

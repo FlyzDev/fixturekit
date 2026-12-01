@@ -10,6 +10,11 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from .catalog import CATALOG, public_catalog
+else:
+    from catalog import CATALOG, public_catalog
+
 HERE = Path(__file__).resolve().parent
 UPSTREAM = "https://github.com/stacknoise/hass-test-data-creator.git"
 REVISION = "a1576e495be9c84446c1b5864ce95d893f897c9e"
@@ -23,10 +28,7 @@ VERSIONS = {
     "orderly-set": "5.5.0",
 }
 MAX_REPORT = 1024 * 1024
-SCENARIOS = {
-    "climate-recovery": ("test_contract.py", "test_shared_climate_recovery"),
-    "climate-frozen": ("test_frozen_contract.py", "test_shared_climate_frozen"),
-}
+
 
 
 def run_command(args, cwd, timeout, env=None):
@@ -75,9 +77,9 @@ def run_tests(cwd, target, report_path, expected, *, contract=False):
 
 
 def execute(scenario="climate-recovery"):
-    if scenario not in SCENARIOS:
+    if scenario not in CATALOG:
         raise ValueError("unsupported scenario")
-    contract_test, combined_test = SCENARIOS[scenario]
+    entry = CATALOG[scenario]
     result = {"schema_version": 1, "scenario": scenario, "status": "error",
               "stages": []}
     stages = result["stages"]
@@ -95,7 +97,7 @@ def execute(scenario="climate-recovery"):
         with tempfile.TemporaryDirectory(prefix="fixturekit-lab-") as directory:
             root = Path(directory)
             active = "contract"
-            checked = run_tests(HERE, contract_test, root / "contract.xml", 5, contract=True)
+            checked = run_tests(HERE, entry.contract_test, root / "contract.xml", entry.contract_count, contract=True)
             stage(active, **checked)
             if checked["status"] != "pass":
                 result["status"] = checked["status"]
@@ -117,8 +119,8 @@ def execute(scenario="climate-recovery"):
             for name in ("scenario_contract.py", scenario + ".json",
                          "test_combined_scenario.py"):
                 shutil.copyfile(HERE / name, target / name)
-            checked = run_tests(upstream, "tests/fixturekit_scenario/test_combined_scenario.py::" + combined_test,
-                                root / "integration.xml", 1)
+            checked = run_tests(upstream, "tests/fixturekit_scenario/test_combined_scenario.py::" + entry.combined_test,
+                                root / "integration.xml", entry.integration_count)
             stage(active, **checked)
             result["status"] = checked["status"]
     except (OSError, ValueError, subprocess.SubprocessError, ImportError):
@@ -129,8 +131,12 @@ def execute(scenario="climate-recovery"):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenario", choices=SCENARIOS, default="climate-recovery")
+    parser.add_argument("--scenario", choices=CATALOG, default="climate-recovery")
+    parser.add_argument("--list", action="store_true", help="List bundled scenarios without running tests")
     args = parser.parse_args(argv)
+    if args.list:
+        print(json.dumps(public_catalog(), indent=2))
+        return 0
     result = execute(args.scenario)
     print(json.dumps(result, indent=2))
     return {"pass": 0, "fail": 1, "error": 2}[result["status"]]

@@ -4,6 +4,31 @@ The first Studio component renders the bundled Lab v1 JSON report as a
 standalone HTML dashboard. It requires Python's standard library only.
 There is no server, JavaScript, remote asset, or connection to Home Assistant.
 
+## Run Studio
+
+List the reviewed bundled scenarios (no Lab dependencies required):
+
+    python3 -m examples.studio.run_studio --list
+
+Run both scenarios and generate a dashboard in one command from the
+repository root (Git and uv required):
+
+    uv run --no-project --python 3.14 --with-requirements examples/scenario/requirements-lab.txt python -m examples.studio.run_studio --output-dir studio-run-01
+
+Open `studio-run-01/dashboard.html` in your browser. Each scenario's JSON
+report is saved alongside it. Add `--scenario climate-frozen` to run just
+the frozen sensor case. The output directory must not exist; previous
+reports are never overwritten by the runner. Valid failing/error reports
+are retained and other selected scenarios still run. Exit codes: 0 all
+passed, 1 test failure, 2 execution/report error. Unexpected output
+errors may leave a partial directory. Setup needs internet access;
+scenario replay and HTML rendering do not.
+
+This is a command-line execution entry point, not a browser control
+service. Only the fixed bundled scenario catalog is executable.
+
+## Render existing reports
+
 From the repository root, run the [Lab](../scenario/README.md) and save its
 JSON output to a new file:
 

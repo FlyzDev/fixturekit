@@ -4,11 +4,13 @@ on:
     paths:
       - 'examples/studio/**'
       - 'examples/scenario/run_lab.py'
+      - 'examples/scenario/catalog.py'
       - '.github/workflows/studio-report.yml'
   pull_request:
     paths:
       - 'examples/studio/**'
       - 'examples/scenario/run_lab.py'
+      - 'examples/scenario/catalog.py'
       - '.github/workflows/studio-report.yml'
   workflow_dispatch:
 permissions:

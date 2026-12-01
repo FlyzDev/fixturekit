@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - 'examples/scenario/**'
+      - 'examples/studio/**'
       - '.github/workflows/shared-scenario.yml'
   pull_request:
     paths:
       - 'examples/scenario/**'
+      - 'examples/studio/**'
       - '.github/workflows/shared-scenario.yml'
   workflow_dispatch:
 permissions:
@@ -28,5 +30,4 @@ jobs:
         run: python -m unittest discover -s examples/scenario -p test_run_lab.py -v
       - name: Run isolated lab scenarios
         run: |
-          python examples/scenario/run_lab.py --scenario climate-recovery
-          python examples/scenario/run_lab.py --scenario climate-frozen
+          python -m examples.studio.run_studio --output-dir "$RUNNER_TEMP/fixturekit-studio-results"

@@ -27,6 +27,10 @@ FixtureKit repository root:
 
     uv run --no-project --python 3.14 --with-requirements examples/scenario/requirements-lab.txt python examples/scenario/run_lab.py
 
+List bundled scenarios with `python3 examples/scenario/run_lab.py --list`.
+To run both and save their combined dashboard, use the
+[Studio execution entry point](../studio/README.md#run-studio).
+
 Select the frozen sensor scenario by appending `--scenario climate-frozen`
 to the command above. The default remains climate-recovery.
 

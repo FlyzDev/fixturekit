@@ -177,6 +177,11 @@ A generated synthetic fixture was successfully loaded by the pinned upstream
 Tuya Device Handlers test helper using the published alpha. See
 [the reproducible pilot](examples/pilot/TUYA.md) for the exact scope and checks.
 
+## Overkiz post-obfuscation pilot
+
+The published alpha was tested as an additional non-mutating check after
+the pinned pyoverkiz obfuscator. See [the pilot and its known gap](examples/pilot/OVERKIZ.md).
+
 ## Synthetic consumer pilot
 
 The examples/pilot directory illustrates a fixture convention used by a

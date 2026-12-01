@@ -1,0 +1,23 @@
+{
+  "gatewayId": "1234-5678-9999",
+  "label": "Synthetic room",
+  "devices": [
+    {
+      "deviceURL": "io://1234-5678-9999/42",
+      "states": [
+        {
+          "name": "core:NetworkMacState",
+          "value": "02:00:00:00:00:42"
+        },
+        {
+          "name": "core:NameState",
+          "value": "Synthetic shade"
+        },
+        {
+          "name": "core:OpenClosedState",
+          "value": "closed"
+        }
+      ]
+    }
+  ]
+}

@@ -110,10 +110,12 @@ laboratory dependencies separate.
 - [ ] Extend replay to a second consumer and define a reusable adapter contract.
 - [ ] Evaluate HAR Capture on synthetic HAR inputs before adding an adapter.
 - [x] Evaluate DeepDiff on synthetic fixtures: 11 local tests passed
-      ([example](examples/diff/README.md)); hosted verification pending.
+      ([example](examples/diff/README.md)); hosted verification passed.
 - [ ] Decide bounded comparison adapter and validate actual consumer value.
-- [ ] Evaluate Home Assistant test-data generators and standalone simulators
-      in disposable environments.
+- [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
+      and two FixtureKit bridge tests passed locally in a disposable HA fixture
+      ([example](examples/ha-lab/README.md)); hosted verification pending.
+- [ ] Compare standalone simulator and define a reusable lab scenario contract.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose
       only what improves a demonstrated workflow.
 

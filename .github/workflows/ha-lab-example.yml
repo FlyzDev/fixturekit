@@ -1,0 +1,35 @@
+name: Disposable HA virtual-device lab
+on:
+  push:
+    paths:
+      - 'examples/ha-lab/**'
+      - '.github/workflows/ha-lab-example.yml'
+  pull_request:
+    paths:
+      - 'examples/ha-lab/**'
+      - '.github/workflows/ha-lab-example.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Fetch pinned upstream release
+        run: |
+          git clone --branch v1.2.1 --depth 1 https://github.com/stacknoise/hass-test-data-creator.git "${RUNNER_TEMP}/ha-lab-upstream"
+          test "$(git -C "${RUNNER_TEMP}/ha-lab-upstream" rev-parse HEAD)" = a1576e495be9c84446c1b5864ce95d893f897c9e
+      - name: Install isolated test dependencies
+        run: python -m pip install -r "${RUNNER_TEMP}/ha-lab-upstream/requirements_test.txt" iot-fixturekit==0.1.0a6
+      - name: Run upstream and FixtureKit bridge tests
+        run: |
+          cp examples/ha-lab/test_fixturekit_lab.py "${RUNNER_TEMP}/ha-lab-upstream/tests/"
+          cd "${RUNNER_TEMP}/ha-lab-upstream"
+          python -m pytest tests/engine/test_signals.py tests/devices/test_lifecycle.py tests/faults/test_faults.py tests/test_fixturekit_lab.py -q

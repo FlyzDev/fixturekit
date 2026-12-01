@@ -6,6 +6,8 @@ from pathlib import Path
 
 from .core import FixtureError, build_fixture
 
+MAX_OUTPUT_BYTES = 8 * 1024 * 1024
+
 
 def _reject_constant(_):
     raise FixtureError("non-finite JSON value")
@@ -36,6 +38,21 @@ def read_json(path):
                       object_pairs_hook=_unique_object)
 
 
+def serialize_fixture(fixture):
+    """Bound ASCII JSON output (including its logical final newline) before writing."""
+    encoder = json.JSONEncoder(sort_keys=True, indent=2, allow_nan=False,
+                               ensure_ascii=True)
+    chunks = []
+    remaining = MAX_OUTPUT_BYTES - 1
+    for chunk in encoder.iterencode(fixture):
+        # With ensure_ascii=True each character occupies exactly one byte.
+        remaining -= len(chunk)
+        if remaining < 0:
+            raise FixtureError("serialized fixture exceeds size limit")
+        chunks.append(chunk)
+    return "".join(chunks)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Project diagnostic JSON into a fixture")
     parser.add_argument("input")
@@ -44,7 +61,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         fixture = build_fixture(read_json(args.input), read_json(args.policy), profile=args.profile)
-        output = json.dumps(fixture, sort_keys=True, indent=2, allow_nan=False)
+        output = serialize_fixture(fixture)
     except (OSError, ValueError, RecursionError, TypeError):
         # Do not expose raw values, file paths, or malformed policy details.
         print("fixture rejected; inspect input and policy locally", file=sys.stderr)

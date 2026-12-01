@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0a3 (unreleased candidate)
+
+- Bound projections to 200,000 emitted JSON values across all containers.
+- Bound CLI serialized ASCII JSON output to 8 MiB including the logical newline; reject before writing.
+- Add thirteen regression tests covering both limits.
+
+These are defensive bounds, not complete memory or time isolation.
+
 ## 0.1.0a2 (2026-12-01)
 
 - Add an opt-in Overkiz audit profile for selected serial, network and HomeKit setup states.

@@ -46,6 +46,9 @@ Development source additionally limits a projection to 200,000 emitted JSON
 values across all containers, including repeated input references. This is
 a node-count limit, not a byte-size or execution-time guarantee; the
 limit is not included in the published 0.1.0a2 package.
+The development CLI also limits serialized ASCII JSON to 8 MiB, including
+the logical final newline. It rejects oversized output before writing. These
+defensive limits are not a complete memory or time isolation guarantee.
 The output is versioned and deterministic.
 
 ## Important security boundary

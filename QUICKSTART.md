@@ -34,6 +34,27 @@ Install the released package instead if you do not need a source checkout.
 
 Exit 0 means no findings under these limited rules, not that data is safe to share.
 
+## Choose a profile
+
+| Workflow | Profile | Input | Synthetic pilot |
+| --- | --- | --- | --- |
+| General heuristic checks | generic | JSON, HAR, UTF-8 text | examples/synthetic-tuya-fixture.json |
+| Tuya device handlers | tuya | JSON | [Tuya](examples/pilot/TUYA.md) |
+| Somfy Overkiz | overkiz | JSON | [Overkiz](examples/pilot/OVERKIZ.md) |
+| Kasa/Tapo pairing fields | kasa | JSON | [Kasa](examples/pilot/KASA.md) |
+| PyISYox SSL response | pyisyox | JSON | [PyISYox](examples/pilot/PYISYOX.md) |
+| Plugwise placeholders | plugwise | XML | [Plugwise](examples/pilot/PLUGWISE.md) |
+
+Try the new profiles with the checked-in synthetic samples:
+
+    iot-fixture-audit --profile kasa examples/pilot/kasa-style-fixture.json
+    iot-fixture-audit --profile pyisyox examples/pilot/pyisyox-style-response.json
+    iot-fixture-audit --profile plugwise examples/pilot/plugwise-style-domain.xml
+
+Use a separate invocation for each profile. Exit 1 indicates findings;
+exit 2 means an unreadable/invalid input or policy. These profiles complement
+existing redactors, not replace them. Plugwise is XML-only.
+
 ## Convert a synthetic diagnostic
 
     mkdir -p raw/review
@@ -52,9 +73,14 @@ def test_device_fixture(iot_fixture_check):
     iot_fixture_check("tests/fixtures/device.json", profile="tuya")
 ```
 
-Use the generic profile for non-Tuya data. An explicit JSON policy can permit
+Select the profile for your fixture workflow; use generic for unsupported formats. An explicit JSON policy can permit
 a known synthetic MAC placeholder at one specific field (see examples/pilot).
 Do not copy real identifiers into policies.
+
+## Add a CI check
+
+Copy the [hash-pinned GitHub Actions template](examples/ci/README.md) to your
+repository. Audit locally before committing; CI cannot undo a disclosure.
 
 ## Tell us whether it helped
 

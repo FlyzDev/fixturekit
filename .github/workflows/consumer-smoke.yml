@@ -16,8 +16,8 @@ jobs:
           python-version: '3.12'
       - name: Install pinned alpha
         run: |
-          printf '%s\n' 'iot-fixturekit @ https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2/iot_fixturekit-0.1.0a2-py3-none-any.whl --hash=sha256:ab5811fa7ed02590eac193f1fbd36b0ee553531826b28faa3acb30a365893029' > "$RUNNER_TEMP/fixturekit-requirements.txt"
-          python -m pip install --no-deps --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
+          printf '%s\n' 'iot-fixturekit==0.1.0a4 --hash=sha256:bbdbc060a0060e5e8d4fb89ffc18e9924cc69ee790d0b69d0306ffd4d87d0e8c' > "$RUNNER_TEMP/fixturekit-requirements.txt"
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
       - name: Audit reviewed JSON fixtures
         shell: bash
         run: |
@@ -35,3 +35,9 @@ jobs:
           test "$code" -eq 1
           grep -q sensitive-field "$RUNNER_TEMP/negative-result.json"
           if grep -q SYNTHETIC_CI_ONLY "$RUNNER_TEMP/negative-result.json"; then exit 1; fi
+      - name: Check newly released profiles
+        shell: bash
+        run: |
+          iot-fixture-audit --profile kasa examples/pilot/kasa-style-fixture.json
+          iot-fixture-audit --profile pyisyox examples/pilot/pyisyox-style-response.json
+          iot-fixture-audit --profile plugwise examples/pilot/plugwise-style-domain.xml

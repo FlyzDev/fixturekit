@@ -1,0 +1,179 @@
+# IoT FixtureKit
+
+**Experimental local-first tooling for converting IoT diagnostics into
+reproducible test fixtures.** No network access, no telemetry, no automatic uploads.
+
+Home Assistant integration authors frequently need real device behavior to
+write regression tests. Different projects maintain their own diagnostic-to-fixture
+workflows. This experiment tests whether an explicit projection engine can reduce
+that maintenance without replacing their existing protocol libraries or tests.
+
+**Alpha preview (0.1.0a1).** Independent security review is pending.
+No privacy certification or upstream endorsement is claimed.
+
+## Start here
+
+See [QUICKSTART.md](QUICKSTART.md) for installation and the five-minute local
+consumer demo; see [CONTRIBUTING.md](CONTRIBUTING.md) for pilot feedback.
+
+## Run the synthetic demo
+
+Python 3.9+; no runtime dependencies.
+
+    PYTHONPATH=src python3 -m iot_fixturekit.cli examples/synthetic-diagnostics.json --policy examples/synthetic-policy.json --profile demo
+
+    PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+Unknown object fields are excluded. Selected strings must match declared enum
+values. Numbers require explicit bounds. Invalid input is rejected.
+The complete projection policy is validated before use, even for empty arrays.
+Policies are limited to 64 nested levels and 10,000 rules.
+The output is versioned and deterministic.
+
+## Important security boundary
+
+This is NOT a complete anonymizer, secret scanner, or privacy guarantee.
+A poorly designed policy can retain sensitive values, keys or measurements.
+Review policy semantics and output locally before sharing. Do not commit raw
+diagnostics, credentials, real device identifiers or customer data. No live
+device adapters are implemented yet. All examples are synthetic.
+
+## Pilot validation
+
+Start with maintainer-approved, narrowly scoped adapters for existing fixture
+workflows. Do not request upstream adoption until compatibility and maintenance
+benefit have been demonstrated. Research notes are maintained separately in the repository.
+
+## Fixture audit (experimental)
+
+Run on an already-reviewed candidate fixture, not as a replacement for redaction:
+
+    PYTHONPATH=src python3 -m iot_fixturekit.audit --profile tuya examples/synthetic-tuya-fixture.json
+
+Generic mode checks JSON/HAR structures and plain-text patterns (including XML).
+Tuya mode additionally checks selected requirements documented by Tuya Device
+Handlers. Reports contain file ordinals, rule IDs and line numbers (0 for JSON
+structural checks), not paths or matched values. Exit 0 means no findings, 1
+means findings, 2 means an input error. A clean result does NOT certify privacy.
+Unknown secrets, encoded strings, device identifiers and context-specific
+sensitive measurements may remain. Generic mode does not parse XML or JSONL
+structurally. No upstream adoption is claimed.
+
+## Tuya diagnostics adapter (experimental)
+
+Create a **local review candidate**, not a publication-ready fixture:
+
+    mkdir -p raw/review
+    PYTHONPATH=src python3 -m iot_fixturekit.tuya examples/synthetic-tuya-diagnostics.json --output-dir raw/review
+
+The adapter follows the documented Tuya Device Handlers extraction convention:
+it selects the diagnostics data object, drops account-specific root keys,
+blanks device_info, preserves functional datapoints and preserves the case of
+the product ID. Filename components are restricted to safe alphanumeric forms.
+The candidate is audited before writing, created with exclusive access (no
+overwrite) and restrictive POSIX permissions. Review every field manually
+before sharing; unknown datapoints, device names, timestamps and encoded values
+may still contain personal data. The CLI never prints candidate values.
+Exit 1 indicates audit findings; exit 2 indicates invalid input or write failure.
+The ignored raw/ folder is recommended for private local work.
+
+## Pytest integration
+
+Install the package with its optional pytest extra. The pytest entry point
+automatically registers the callable fixture:
+
+```python
+def test_device_fixture(iot_fixture_check):
+    iot_fixture_check("tests/fixtures/device.json", profile="tuya")
+```
+
+Use the default generic profile for other devices. Explicitly parametrize the
+files you want checked; there is no automatic repository-wide scanning.
+The plugin uses the same file audit as the CLI and reports only rule IDs.
+Avoid pytest options or custom plugins that dump sensitive local variables.
+
+## Pre-commit integration
+
+For a local checkout of the package, use a local hook after installing it in
+the environment running pre-commit:
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: iot-fixture-audit
+        name: Audit IoT test fixtures
+        entry: iot-fixture-audit
+        language: system
+        types: [text]
+        files: '(^|/)(fixtures|golden)/.*\.(json|har|xml|jsonl|log|txt)$'
+```
+
+Once a public repository and release exist, consumers can instead use the
+provided `.pre-commit-hooks.yaml` with a pinned revision. Restrict the file
+pattern to reviewed fixture directories; use separate hooks with
+`args: [--profile, tuya]` where appropriate. No findings is not a privacy
+guarantee, and a hook is not a substitute for human review.
+
+## Project-specific placeholder policies (experimental)
+
+Some libraries intentionally preserve synthetic MAC addresses in test fixtures.
+Use an explicitly reviewed JSON policy, such as
+`examples/synthetic-placeholder-policy.json`, with the audit CLI:
+
+    iot-fixture-audit --policy examples/synthetic-placeholder-policy.json tests/fixtures/device.json
+
+Pytest accepts the same file through `policy_path`; pre-commit can pass
+`args: [--policy, path/to/policy.json]` on a JSON-only hook.
+For Python callers, pass the parsed policy via the keyword-only `policy`
+argument to `audit_json` or `audit_file`.
+
+Version 1 supports exact typed JSON paths and exact full colon-delimited MAC
+placeholder values only. Integer path segments select array indexes; strings
+select object keys. No wildcard or regex exemptions, no credential-rule
+exemptions, and no exemption of object keys or Tuya structural checks.
+Policies are opt-in; the Tuya conversion CLI retains its original strict audit.
+Text formats do not accept policies. Keep policy files human-reviewed and use
+only known synthetic values, never actual device addresses. A policy is not
+evidence that a fixture is safe to publish.
+
+Audit inputs are limited to 8 MiB per file, 64 nested path segments and
+200,000 visited JSON nodes (including object keys). The JSON audit rejects
+non-finite numbers, unsupported Python values and unpaired Unicode surrogates.
+These are defensive limits, not a complete resource-isolation guarantee.
+
+Text audit additionally limits input to 8,388,608 characters and output to
+4,096 distinct line/rule findings per audit_text call. Exceeding a limit
+is an input error, never a clean scan. Email and JWT matching starts at
+token boundaries to avoid repeatedly scanning long runs of punctuation
+or token characters. These heuristics can miss unusual or embedded values.
+
+## License
+
+Apache License 2.0. See LICENSE.
+
+## Synthetic consumer pilot
+
+The examples/pilot directory illustrates a fixture convention used by a
+device library: a fixed synthetic Wi-Fi MAC placeholder at status.wifi.mac.
+The example is independently constructed, incomplete and not an upstream
+fixture or a compatibility guarantee.
+
+After installing the package in a separate project, a JSON-only pre-commit
+hook can pass the checked-in policy path as an argument:
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: fixturekit
+        name: FixtureKit audit
+        entry: iot-fixture-audit
+        language: system
+        args: [--policy, examples/pilot/shelly-style-policy.json]
+        files: '^tests/fixtures/.*\.json$'
+```
+
+Use the matching policy in pytest via policy_path. Keep policies under human
+review and do not apply the exception globally. This supplements, rather
+than replaces, device-library redactors. See the four pilot integration tests.

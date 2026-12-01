@@ -1,0 +1,56 @@
+"""Check expected distribution members without extracting or printing payloads."""
+import argparse
+import tarfile
+import zipfile
+from pathlib import Path
+
+REQUIRED_SOURCE = {
+    "README.md", "pyproject.toml", "SECURITY.md", "LICENSE", "QUICKSTART.md", "CONTRIBUTING.md", ".pre-commit-hooks.yaml",
+    "examples/synthetic-tuya-diagnostics.json", "tests/golden/cz_DemoPlug01.json",
+    "scripts/survey_core.py", "scripts/map_dependencies.py", "scripts/check_distribution.py",
+    "integration_tests/test_pytest_plugin.py",
+}
+REQUIRED_WHEEL = {
+    "iot_fixturekit/__init__.py", "iot_fixturekit/audit.py",
+    "iot_fixturekit/cli.py", "iot_fixturekit/core.py",
+    "iot_fixturekit/policy.py", "iot_fixturekit/pytest_plugin.py",
+    "iot_fixturekit/tuya.py",
+}
+
+
+def validate(directory):
+    wheels = list(directory.glob("*.whl"))
+    sources = list(directory.glob("*.tar.gz"))
+    if len(wheels) != 1 or len(sources) != 1:
+        raise ValueError("expected exactly one wheel and one source archive")
+    with zipfile.ZipFile(wheels[0]) as archive:
+        names = set(archive.namelist())
+        if not any(n.endswith(".dist-info/licenses/LICENSE") for n in names):
+            raise ValueError("missing wheel license")
+        if not REQUIRED_WHEEL <= names:
+            raise ValueError("missing wheel members")
+        if any(not (name.startswith("iot_fixturekit/") or
+                    name.split("/")[0].endswith(".dist-info")) for name in names):
+            raise ValueError("unexpected wheel member")
+    with tarfile.open(sources[0], "r:gz") as archive:
+        names = set()
+        for member in archive.getmembers():
+            parts = member.name.split("/")
+            if member.name.startswith("/") or ".." in parts or not (member.isfile() or member.isdir()):
+                raise ValueError("unsafe source archive member")
+            if len(parts) > 1:
+                names.add("/".join(parts[1:]))
+        if not REQUIRED_SOURCE <= names:
+            raise ValueError("missing source archive members")
+        if any(name.split("/")[0] in {"docs", "research", "raw"} or
+               "raw" in name.split("/") or name.endswith(".private.json") for name in names):
+            raise ValueError("private source archive member")
+    return len(REQUIRED_WHEEL), len(REQUIRED_SOURCE)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    wheel, source = validate(args.directory)
+    print(f"Distribution check PASS: {wheel} required wheel and {source} required source members")

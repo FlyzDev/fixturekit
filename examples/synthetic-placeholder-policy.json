@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "placeholders": [
+    {
+      "path": ["status", "wifi", "mac"],
+      "rule": "mac",
+      "value": "02:00:00:00:00:01"
+    }
+  ]
+}

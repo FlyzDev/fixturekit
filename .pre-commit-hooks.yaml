@@ -1,0 +1,8 @@
+- id: iot-fixture-audit
+  name: Audit IoT test fixtures
+  description: Local heuristic audit; reports rule IDs without matching values.
+  entry: iot-fixture-audit
+  language: python
+  types: [text]
+  files: '(^|/)(fixtures|golden)/.*\.(json|har|xml|jsonl|log|txt)$'
+  require_serial: true

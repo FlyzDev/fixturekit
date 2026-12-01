@@ -1,0 +1,1 @@
+{"data":{"device":{"model":"demo-plug","status":{"on":true,"power_w":42.5,"mode":"normal","token":"NOT_A_REAL_SECRET"},"serial":"DEMO-SERIAL","ip":"192.0.2.1"}},"account":"demo@example.invalid"}

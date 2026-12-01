@@ -1,0 +1,48 @@
+"""Executed against the installed package, not PYTHONPATH."""
+import pytest
+
+
+def test_auto_loaded_fixture(iot_fixture_check, tmp_path):
+    candidate = tmp_path / "device.json"
+    candidate.write_text('{"category":"cz","product_id":"demo","status":{}}')
+    iot_fixture_check(candidate, profile="tuya")
+
+
+def test_rejection_has_no_secret(iot_fixture_check, tmp_path):
+    candidate = tmp_path / "device.json"
+    candidate.write_text('{"password":"SYNTHETIC_SECRET_VALUE"}')
+    with pytest.raises(pytest.fail.Exception) as error:
+        iot_fixture_check(candidate)
+    assert "sensitive-field" in str(error.value)
+    assert "SYNTHETIC_SECRET_VALUE" not in str(error.value)
+
+
+def test_invalid_input_is_rejected(iot_fixture_check, tmp_path):
+    with pytest.raises(pytest.fail.Exception, match="unreadable or invalid"):
+        iot_fixture_check(tmp_path / "missing.json")
+
+
+def test_text_format(iot_fixture_check, tmp_path):
+    candidate = tmp_path / "device.xml"
+    candidate.write_text("<email>demo@example.invalid</email>")
+    iot_fixture_check(candidate)
+
+
+def test_tuya_profile_rejection(iot_fixture_check, tmp_path):
+    candidate = tmp_path / "device.json"
+    candidate.write_text('{"category":"cz","product_id":"demo","id":"DEMO"}')
+    with pytest.raises(pytest.fail.Exception, match="tuya-forbidden-root"):
+        iot_fixture_check(candidate, profile="tuya")
+
+
+def test_explicit_placeholder_policy(iot_fixture_check, tmp_path):
+    import json
+    candidate = tmp_path / "device.json"
+    config = tmp_path / "policy.json"
+    value = "02:00:00:00:00:01"
+    candidate.write_text(json.dumps({"wifi": {"mac": value}}))
+    config.write_text(json.dumps({"version": 1, "placeholders": [
+        {"path": ["wifi", "mac"], "rule": "mac", "value": value}]}))
+    iot_fixture_check(candidate, policy_path=config)
+    with pytest.raises(pytest.fail.Exception, match="mac"):
+        iot_fixture_check(candidate)

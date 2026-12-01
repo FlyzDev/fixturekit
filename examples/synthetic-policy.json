@@ -1,0 +1,1 @@
+{"type":"object","fields":{"data":{"type":"object","fields":{"device":{"type":"object","fields":{"model":{"type":"enum","values":["demo-plug"]},"status":{"type":"object","fields":{"on":{"type":"boolean"},"power_w":{"type":"number","min":0,"max":5000},"mode":{"type":"enum","values":["normal","eco"]}}}}}}}}}

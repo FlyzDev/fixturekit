@@ -1,0 +1,22 @@
+{
+  "category": "cz",
+  "product_id": "DemoPlug01",
+  "online": true,
+  "function": {
+    "switch_1": {
+      "type": "Boolean",
+      "value": "{}"
+    }
+  },
+  "status_range": {
+    "switch_1": {
+      "type": "Boolean",
+      "value": "{}"
+    }
+  },
+  "status": {
+    "switch_1": true,
+    "device_info": ""
+  },
+  "local_strategy": {}
+}

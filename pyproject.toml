@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iot-fixturekit"
+version = "0.1.0a1"
+description = "Local-first, schema-driven IoT diagnostic fixture tooling"
+requires-python = ">=3.9"
+dependencies = []
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://github.com/FlyzDev/fixturekit"
+Issues = "https://github.com/FlyzDev/fixturekit/issues"
+
+[project.optional-dependencies]
+pytest = ["pytest>=7"]
+
+[project.entry-points.pytest11]
+iot_fixturekit = "iot_fixturekit.pytest_plugin"
+
+[project.scripts]
+iot-fixturekit = "iot_fixturekit.cli:main"
+iot-fixture-audit = "iot_fixturekit.audit:main"
+iot-fixture-tuya = "iot_fixturekit.tuya:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

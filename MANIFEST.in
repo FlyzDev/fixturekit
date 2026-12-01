@@ -1,0 +1,18 @@
+include README.md
+include .pre-commit-hooks.yaml
+recursive-include examples *.json
+recursive-include tests *.py *.json
+recursive-include integration_tests *.py
+include SECURITY.md
+prune raw
+global-exclude *.py[cod]
+global-exclude *.private.json
+include scripts/survey_core.py
+include scripts/map_dependencies.py
+prune docs
+prune research
+include scripts/check_distribution.py
+
+include LICENSE
+
+include QUICKSTART.md CONTRIBUTING.md

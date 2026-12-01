@@ -1,0 +1,167 @@
+"""Conservative fixture linting. Findings never contain matched values."""
+import argparse
+import json
+import math
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from .cli import read_json
+from .policy import compile_policy
+
+LIMIT = 8 * 1024 * 1024
+MAX_DEPTH = 64
+MAX_NODES = 200_000
+MAX_TEXT_CHARS = LIMIT
+MAX_FINDINGS = 4096
+PATTERNS = {
+    "email": re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
+    "mac": re.compile(r"(?<![0-9A-Fa-f])(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f])"),
+    "jwt": re.compile(r"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}(?![A-Za-z0-9_-])"),
+    "private-key": re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
+}
+SAFE_EMAIL = re.compile(r"[^@]+@(?:[A-Za-z0-9-]+\.)*example\.invalid$", re.I)
+SENSITIVE = frozenset({
+    "password", "passwd", "accesstoken", "refreshtoken", "clienttoken",
+    "authorization", "cookie", "setcookie", "privatekey", "apikey", "token",
+})
+PLACEHOLDERS = ("", "<redacted>", "**REDACTED**", "__REDACTED__")
+
+
+@dataclass(frozen=True)
+class Finding:
+    rule: str
+    line: int
+
+
+def _safe_match(rule, value):
+    if rule == "email":
+        return SAFE_EMAIL.fullmatch(value) is not None
+    if rule == "mac":
+        return value == "00:00:00:00:00:00"
+    return False
+
+
+def audit_text(text):
+    """Return rule IDs and line numbers, never source fragments."""
+    if not isinstance(text, str) or len(text) > MAX_TEXT_CHARS:
+        raise ValueError("text audit size limit")
+    results = set()
+    for line, value in enumerate(text.splitlines(), 1):
+        for rule, pattern in PATTERNS.items():
+            if any(not _safe_match(rule, m.group()) for m in pattern.finditer(value)):
+                results.add(Finding(rule, line))
+                if len(results) > MAX_FINDINGS:
+                    raise ValueError("text audit finding limit")
+    return sorted(results, key=lambda f: (f.line, f.rule))
+
+
+def _key(value):
+    return re.sub(r"[^a-z0-9]", "", value.lower())
+
+
+def audit_json(data, profile="generic", *, policy=None):
+    """Check parsed values, including escaped JSON strings.
+
+    Line 0 denotes a structural finding, not a precise source location.
+    This is a heuristic, not a privacy guarantee.
+    """
+    if profile not in ("generic", "tuya"):
+        raise ValueError("unknown profile")
+    findings = set()
+    exceptions = compile_policy(policy) if policy is not None else frozenset()
+    stack = [((), data, False)]
+    visited = 0
+    while stack:
+        path, node, is_key = stack.pop()
+        visited += 1
+        if visited > MAX_NODES or len(path) > MAX_DEPTH:
+            raise ValueError("JSON audit complexity limit")
+        if len(stack) > MAX_NODES:
+            raise ValueError("JSON audit complexity limit")
+        if isinstance(node, dict):
+            if len(node) > (MAX_NODES - visited - len(stack)) // 2:
+                raise ValueError("JSON audit complexity limit")
+            for key, value in node.items():
+                if not isinstance(key, str):
+                    raise ValueError("non-string JSON object key")
+                if _key(key) in SENSITIVE and value is not None and value not in PLACEHOLDERS:
+                    findings.add(Finding("sensitive-field", 0))
+                stack.append((path + (key,), key, True))
+                stack.append((path + (key,), value, False))
+        elif isinstance(node, list):
+            if len(node) > MAX_NODES - visited - len(stack):
+                raise ValueError("JSON audit complexity limit")
+            stack.extend((path + (index,), item, False) for index, item in enumerate(node))
+        elif isinstance(node, str):
+            # Reject lone surrogates rather than treating an unencodable file as clean.
+            node.encode("utf-8")
+            findings.update(
+                Finding(f.rule, 0) for f in audit_text(node)
+                if is_key or (path, f.rule, node) not in exceptions
+            )
+        elif type(node) is float and not math.isfinite(node):
+            raise ValueError("non-finite JSON value")
+        elif node is not None and type(node) not in (bool, int, float):
+            raise ValueError("unsupported JSON value")
+    if profile == "tuya":
+        if not isinstance(data, dict):
+            findings.add(Finding("tuya-shape", 0))
+        else:
+            if any(k in data for k in ("id", "terminal_id", "home_assistant")):
+                findings.add(Finding("tuya-forbidden-root", 0))
+            if not all(isinstance(data.get(k), str) and data[k] for k in ("category", "product_id")):
+                findings.add(Finding("tuya-shape", 0))
+            status = data.get("status", {})
+            if not isinstance(status, dict):
+                findings.add(Finding("tuya-status-shape", 0))
+            elif status.get("device_info") not in (None, ""):
+                findings.add(Finding("tuya-device-info", 0))
+    return sorted(findings, key=lambda f: f.rule)
+
+
+def audit_file(path, profile="generic", *, policy=None):
+    """Audit a bounded local file with the same rules for CLI and integrations."""
+    path = Path(path)
+    if path.suffix.lower() in (".json", ".har"):
+        return audit_json(read_json(path), profile, policy=policy)
+    if profile != "generic" or policy is not None:
+        raise ValueError("profile or policy requires JSON")
+    with path.open("rb") as handle:
+        raw = handle.read(LIMIT + 1)
+    if len(raw) > LIMIT:
+        raise ValueError("size limit")
+    return audit_text(raw.decode("utf-8"))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Local fixture lint; no matched values in output")
+    parser.add_argument("files", nargs="+")
+    parser.add_argument("--profile", choices=("generic", "tuya"), default="generic")
+    parser.add_argument("--policy", help="explicit JSON placeholder policy")
+    args = parser.parse_args(argv)
+    try:
+        policy = read_json(args.policy) if args.policy is not None else None
+        if args.policy is not None:
+            compile_policy(policy)
+    except (OSError, ValueError, TypeError, RecursionError):
+        print('{"error":"invalid-placeholder-policy"}')
+        return 2
+    result = 0
+    for index, name in enumerate(args.files, 1):
+        try:
+            findings = audit_file(name, args.profile, policy=policy)
+            print(json.dumps({"file_index": index, "findings": [
+                {"rule": f.rule, "line": f.line} for f in findings
+            ]}, sort_keys=True))
+            if findings:
+                result = max(result, 1)
+        except (OSError, ValueError, TypeError, RecursionError):
+            print(json.dumps({"file_index": index, "error": "unreadable-or-invalid"}))
+            result = 2
+    return result
+
+
+if __name__ == "__main__":
+    sys.exit(main())

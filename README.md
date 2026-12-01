@@ -33,6 +33,8 @@ See the [public roadmap](ROADMAP.md) for current priorities and release criteria
 Try the optional [offline HTTP replay example](examples/replay/README.md) with VCR.py.
 See also the optional [DeepDiff comparison example](examples/diff/README.md)
 and [disposable Home Assistant virtual-device lab](examples/ha-lab/README.md).
+The [shared climate-recovery scenario](examples/scenario/README.md) combines
+these engines in one experimental workflow.
 
 ## Run the synthetic demo
 

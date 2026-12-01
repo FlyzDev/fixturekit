@@ -114,8 +114,11 @@ laboratory dependencies separate.
 - [ ] Decide bounded comparison adapter and validate actual consumer value.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
-      ([example](examples/ha-lab/README.md)); hosted verification pending.
-- [ ] Compare standalone simulator and define a reusable lab scenario contract.
+      ([example](examples/ha-lab/README.md)); hosted verification passed.
+- [x] First shared climate-recovery scenario contract: five validation tests
+      and one combined HA/FixtureKit/VCR.py/DeepDiff test passed locally
+      ([example](examples/scenario/README.md)); hosted verification pending.
+- [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose
       only what improves a demonstrated workflow.
 

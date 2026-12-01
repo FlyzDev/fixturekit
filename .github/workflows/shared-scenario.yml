@@ -1,0 +1,40 @@
+name: Shared climate recovery scenario
+on:
+  push:
+    paths:
+      - 'examples/scenario/**'
+      - '.github/workflows/shared-scenario.yml'
+  pull_request:
+    paths:
+      - 'examples/scenario/**'
+      - '.github/workflows/shared-scenario.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scenario:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Fetch pinned HA lab
+        run: |
+          git clone --branch v1.2.1 --depth 1 https://github.com/stacknoise/hass-test-data-creator.git "${RUNNER_TEMP}/ha-lab-upstream"
+          test "$(git -C "${RUNNER_TEMP}/ha-lab-upstream" rev-parse HEAD)" = a1576e495be9c84446c1b5864ce95d893f897c9e
+      - name: Install optional test dependencies
+        run: python -m pip install -r "${RUNNER_TEMP}/ha-lab-upstream/requirements_test.txt" iot-fixturekit==0.1.0a6 vcrpy==9.4.2 deepdiff==9.2.1 cachebox==6.2.11 orderly-set==5.5.0
+      - name: Validate scenario contract
+        run: python -m unittest discover -s examples/scenario -p test_contract.py -v
+      - name: Run combined scenario
+        run: |
+          target="${RUNNER_TEMP}/ha-lab-upstream/tests/fixturekit_scenario"
+          mkdir -p "$target"
+          touch "$target/__init__.py"
+          cp examples/scenario/scenario_contract.py examples/scenario/climate-recovery.json examples/scenario/test_combined_scenario.py "$target/"
+          cd "${RUNNER_TEMP}/ha-lab-upstream"
+          python -m pytest tests/fixturekit_scenario -q

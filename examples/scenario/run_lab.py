@@ -1,0 +1,128 @@
+"""One-command runner for the known synthetic climate recovery scenario."""
+from importlib.metadata import version
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+HERE = Path(__file__).resolve().parent
+UPSTREAM = "https://github.com/stacknoise/hass-test-data-creator.git"
+REVISION = "a1576e495be9c84446c1b5864ce95d893f897c9e"
+VERSIONS = {
+    "homeassistant": "2026.9.0",
+    "pytest-homeassistant-custom-component": "0.13.363",
+    "iot-fixturekit": "0.1.0a6",
+    "vcrpy": "9.4.2",
+    "deepdiff": "9.2.1",
+    "cachebox": "6.2.11",
+    "orderly-set": "5.5.0",
+}
+MAX_REPORT = 1024 * 1024
+
+
+def run_command(args, cwd, timeout, env=None):
+    return subprocess.run(
+        args, cwd=cwd, timeout=timeout, env=env,
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL, check=False,
+    ).returncode
+
+
+def test_result(path, returncode, expected):
+    """Accept only complete JUnit reports with the exact expected case count."""
+    if returncode not in (0, 1):
+        return {"status": "error", "reason": "test-runner-error"}
+    try:
+        with path.open("rb") as handle:
+            raw = handle.read(MAX_REPORT + 1)
+        if len(raw) > MAX_REPORT or b"<!DOCTYPE" in raw.upper():
+            raise ValueError
+        root = ET.fromstring(raw)
+        cases = root.findall(".//testcase")
+        if root.tag not in ("testsuite", "testsuites") or len(cases) != expected:
+            raise ValueError
+        failed = sum(case.find("failure") is not None or case.find("error") is not None
+                     for case in cases)
+        skipped = sum(case.find("skipped") is not None for case in cases)
+        passed = expected - failed - skipped
+        if passed < 0:
+            raise ValueError
+    except (OSError, ValueError, ET.ParseError):
+        return {"status": "error", "reason": "invalid-or-incomplete-report"}
+    ok = returncode == 0 and passed == expected
+    return {"status": "pass" if ok else "fail", "tests": expected,
+            "passed": passed, "failed": failed, "skipped": skipped}
+
+
+def run_tests(cwd, target, report_path, expected, *, contract=False):
+    env = os.environ.copy()
+    if contract:
+        env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    code = run_command(
+        [sys.executable, "-m", "pytest", target, "-q", "--junitxml", str(report_path)],
+        cwd, 90, env,
+    )
+    return test_result(report_path, code, expected)
+
+
+def execute():
+    result = {"schema_version": 1, "scenario": "climate-recovery", "status": "error",
+              "stages": []}
+    stages = result["stages"]
+
+    def stage(name, **data):
+        stages.append({"name": name, **data})
+
+    active = "environment"
+    try:
+        if sys.version_info < (3, 14, 2) or sys.version_info[:2] != (3, 14):
+            raise ValueError
+        if any(version(name) != pin for name, pin in VERSIONS.items()):
+            raise ValueError
+        stage(active, status="pass")
+        with tempfile.TemporaryDirectory(prefix="fixturekit-lab-") as directory:
+            root = Path(directory)
+            active = "contract"
+            checked = run_tests(HERE, "test_contract.py", root / "contract.xml", 5, contract=True)
+            stage(active, **checked)
+            if checked["status"] != "pass":
+                result["status"] = checked["status"]
+                return result
+            active = "upstream"
+            upstream = root / "upstream"
+            if run_command(["git", "clone", "--depth", "1", "--branch", "v1.2.1",
+                            UPSTREAM, str(upstream)], root, 120):
+                raise ValueError
+            rev = subprocess.run(["git", "rev-parse", "HEAD"], cwd=upstream,
+                                 capture_output=True, text=True, timeout=10, check=True)
+            if rev.stdout.strip() != REVISION:
+                raise ValueError
+            stage(active, status="pass")
+            active = "integration"
+            target = upstream / "tests" / "fixturekit_scenario"
+            target.mkdir()
+            (target / "__init__.py").touch()
+            for name in ("scenario_contract.py", "climate-recovery.json",
+                         "test_combined_scenario.py"):
+                shutil.copyfile(HERE / name, target / name)
+            checked = run_tests(upstream, "tests/fixturekit_scenario", root / "integration.xml", 1)
+            stage(active, **checked)
+            result["status"] = checked["status"]
+    except (OSError, ValueError, subprocess.SubprocessError, ImportError):
+        result["status"] = "error"
+        stage(active, status="error", reason="stage-execution-failed")
+    return result
+
+
+def main():
+    result = execute()
+    print(json.dumps(result, indent=2))
+    return {"pass": 0, "fail": 1, "error": 2}[result["status"]]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

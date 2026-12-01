@@ -15,7 +15,29 @@ are rejected. Manifest loading in the combined test uses FixtureKit's
 bounded JSON reader. The clock duration applies to the HA lab; replay is
 sequential rather than a real-time network simulation.
 
-## Reproduce
+## Run the lab in one command
+
+With Git and [uv](https://docs.astral.sh/uv/) installed, run this from the
+FixtureKit repository root:
+
+    uv run --no-project --python 3.14 --with-requirements examples/scenario/requirements-lab.txt python examples/scenario/run_lab.py
+
+The runner checks the expected Python and dependency versions, validates the
+contract, clones and verifies the exact upstream revision in a temporary
+directory, runs the combined scenario, and prints a versioned JSON summary.
+Temporary source and JUnit files are removed when the run finishes. The first
+run needs internet access for dependency installation and upstream checkout;
+the replay itself is offline. No existing Home Assistant installation is used.
+
+Exit codes: 0 passed, 1 test failure/skip, 2 execution or report error.
+Reports include fixed stage names and test counts, not raw captures, paths
+or exception output. A missing, truncated or skipped test result does not
+count as a pass. To investigate a failure, use the manual steps below.
+The direct dependencies are pinned; the full transitive environment is
+not yet locked across platforms. This runs the bundled synthetic scenario
+only, not arbitrary user-provided scenario commands.
+
+## Manual reproduction
 
 Use Python 3.14.2+ and a disposable checkout, following the
 [HA lab instructions](../ha-lab/README.md). Verify upstream revision

@@ -1,0 +1,59 @@
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import run_lab
+
+
+class ReportTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.report = Path(self.temp.name) / "report.xml"
+
+    def result(self, content, code=0, expected=1):
+        self.report.write_text(content)
+        return run_lab.test_result(self.report, code, expected)
+
+    def test_pass(self):
+        self.assertEqual(self.result("<testsuites><testsuite><testcase/></testsuite></testsuites>"),
+                         {"status": "pass", "tests": 1, "passed": 1, "failed": 0, "skipped": 0})
+
+    def test_failure(self):
+        result = self.result("<testsuite><testcase><failure/></testcase></testsuite>", 1)
+        self.assertEqual((result["status"], result["failed"]), ("fail", 1))
+
+    def test_skip_is_not_success(self):
+        result = self.result("<testsuite><testcase><skipped/></testcase></testsuite>")
+        self.assertEqual((result["status"], result["skipped"]), ("fail", 1))
+
+    def test_wrong_count_rejected(self):
+        self.assertEqual(self.result("<testsuite/>")["status"], "error")
+
+    def test_bad_xml_and_doctype_rejected(self):
+        for xml in ("<broken", "<!DOCTYPE x><testsuite><testcase/></testsuite>"):
+            with self.subTest(xml=xml):
+                self.assertEqual(self.result(xml)["status"], "error")
+
+    def test_nonzero_runner_status_not_success(self):
+        xml = "<testsuite><testcase/></testsuite>"
+        self.assertEqual(self.result(xml, 1)["status"], "fail")
+        self.assertEqual(self.result(xml, 2)["status"], "error")
+
+    def test_missing_or_oversized_report(self):
+        self.assertEqual(run_lab.test_result(self.report, 0, 1)["status"], "error")
+        with patch.object(run_lab, "MAX_REPORT", 16):
+            self.assertEqual(self.result("<testsuite><testcase/></testsuite>")["status"], "error")
+
+    def test_environment_mismatch_fails_before_clone(self):
+        with patch.object(run_lab, "version", return_value="unexpected"), \
+             patch.object(run_lab, "run_command") as command:
+            result = run_lab.execute()
+        self.assertEqual(result["status"], "error")
+        self.assertEqual(result["stages"][0]["name"], "environment")
+        command.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

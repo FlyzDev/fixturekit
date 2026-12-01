@@ -35,6 +35,7 @@ See also the optional [DeepDiff comparison example](examples/diff/README.md)
 and [disposable Home Assistant virtual-device lab](examples/ha-lab/README.md).
 The [shared climate-recovery scenario](examples/scenario/README.md) combines
 these engines in one experimental workflow.
+Run the bundled lab with [one command](examples/scenario/README.md#run-the-lab-in-one-command) and get a structured JSON report.
 
 ## Run the synthetic demo
 

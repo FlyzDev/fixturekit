@@ -117,7 +117,11 @@ laboratory dependencies separate.
       ([example](examples/ha-lab/README.md)); hosted verification passed.
 - [x] First shared climate-recovery scenario contract: five validation tests
       and one combined HA/FixtureKit/VCR.py/DeepDiff test passed locally
-      ([example](examples/scenario/README.md)); hosted verification pending.
+      ([example](examples/scenario/README.md)); hosted verification passed.
+- [x] One-command synthetic lab runner with version checks, temporary
+      upstream checkout, bounded JUnit report handling and JSON results.
+- [ ] Validate hosted runner and add a second useful scenario and
+      report viewer before expanding to more engines.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose
       only what improves a demonstrated workflow.

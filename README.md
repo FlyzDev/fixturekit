@@ -8,23 +8,21 @@ write regression tests. Different projects maintain their own diagnostic-to-fixt
 workflows. This experiment tests whether an explicit projection engine can reduce
 that maintenance without replacing their existing protocol libraries or tests.
 
-**Alpha preview (0.1.0a4).** Independent security review is pending.
+**Alpha preview (0.1.0a5).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
-
-Development source includes the unreleased 0.1.0a5 candidate.
 
 ## Install the published alpha
 
 In a virtual environment (Python 3.9+):
 
-    python -m pip install iot-fixturekit==0.1.0a4
+    python -m pip install iot-fixturekit==0.1.0a5
 
 For optional pytest integration:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a4"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a5"
 
-[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a4/) ·
-[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a4).
+[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a5/) ·
+[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a5).
 Both distribution hashes match the published GitHub release.
 
 ## Start here
@@ -141,7 +139,7 @@ Consumers can also use the public hook pinned to the alpha release:
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a4
+    rev: v0.1.0a5
     hooks:
       - id: iot-fixture-audit
 ``` Restrict the file
@@ -257,7 +255,7 @@ The opt-in `plugwise` profile checks documented XML placeholder values
 using bounded XML parsing. See the [synthetic pilot](examples/pilot/PLUGWISE.md).
 Keep upstream checks and manual review.
 
-## Optional projection fields (alpha 5 candidate)
+## Optional projection fields (alpha 5)
 
 Object rules retain required keys listed in `fields` and may additionally
 declare `optional_fields`. Missing optional values are omitted; present
@@ -267,5 +265,4 @@ No implicit conversion or default is applied.
 
     iot-fixturekit examples/pilot/mixed-events.json --policy examples/pilot/mixed-events-policy.json --profile events
 
-See [mixed-event example](examples/pilot/MIXED_EVENTS.md). This extension
-is not available in the published alpha 4.
+See [mixed-event example](examples/pilot/MIXED_EVENTS.md). This extension is available in alpha 5.

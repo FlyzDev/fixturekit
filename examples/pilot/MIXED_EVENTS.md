@@ -1,4 +1,4 @@
-# Mixed-event projection (alpha 5 candidate)
+# Mixed-event projection (alpha 5)
 
 A single bounded array policy now handles synthetic click, rotation and
 unknown event records with optional params and rotate_deg fields.
@@ -10,4 +10,4 @@ a string and will be rejected by an integer rule.
 The motivating internal Tapo consumer parser was tested against integer
 rotation values, not a live device. Real timestamp and identity semantics
 need separate review. This is not a complete Tapo schema or independent
-adoption. Published alpha 4 does not support optional_fields.
+adoption. Published alpha 5 supports optional_fields.

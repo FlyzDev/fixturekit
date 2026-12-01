@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0a5 (unreleased candidate)
+## 0.1.0a5 (2026-12-01)
 
 - Recognize normalized authToken keys in generic structural auditing.
 - Add explicit optional_fields to object projection policies: absent fields are omitted, present fields must validate.

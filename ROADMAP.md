@@ -126,7 +126,11 @@ laboratory dependencies separate.
 - [x] Hosted Studio viewer passed.
 - [x] Second bundled scenario: frozen sensor and recovery, selectable runner
       and backward-compatible Studio reports; both local workflows passed.
-- [ ] Verify both hosted scenarios and improve report navigation/visual QA.
+- [x] Both hosted scenarios passed.
+- [x] Multi-report Studio dashboard, aggregate counts, per-run navigation
+      and desktop/mobile headless Chrome smoke checks passed.
+- [ ] Add scenario catalog and unified execution/report UX; manually review
+      dashboard visuals and compare further simulation engines.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose
       only what improves a demonstrated workflow.

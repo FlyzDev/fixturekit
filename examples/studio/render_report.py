@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 MAX_BYTES = 65536
+MAX_REPORTS = 32
 ORDER = ("environment", "contract", "upstream", "integration")
 COUNTS = {"contract": 5, "integration": 1}
 SCENARIOS = {"climate-recovery": "Climate recovery", "climate-frozen": "Frozen sensor recovery"}
@@ -73,7 +74,7 @@ def read_report(path):
     return validate(json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs))
 
 
-def render(report):
+def report_section(report, index=1):
     validate(report)
     by_name = {stage["name"]: stage for stage in report["stages"]}
     counts = {k: sum(s.get(k, 0) for s in report["stages"])
@@ -94,8 +95,43 @@ def render(report):
         rows.append(f'<tr><th scope="row">{LABELS[name]}</th><td><span class="state {status}">{status.upper()}</span></td><td>{html.escape(detail)}</td></tr>')
     overall = report["status"]
     scenario_label = SCENARIOS[report["scenario"]]
-    metrics = "".join(f'<div class="metric"><strong>{counts[k]}</strong><span>{k.title()}</span></div>'
-                      for k in ("tests", "passed", "failed", "skipped"))
+    return f"""<section id="run-{index}" class="report-section">
+<div class="hero"><h2>Run {index} · {scenario_label}</h2><span class="state {overall}">{overall.upper()}</span></div>
+<div class="metrics">{metric_cards(counts)}</div>
+<table><thead><tr><th>Stage</th><th>Result</th><th>Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+</section>"""
+
+
+def metric_cards(counts):
+    return "".join(f'<div class="metric"><strong>{value}</strong><span>{html.escape(label.title())}</span></div>'
+                   for label, value in counts.items())
+
+
+def render_many(reports):
+    if type(reports) is not list or not 1 <= len(reports) <= MAX_REPORTS:
+        raise ValueError("invalid report collection size")
+    for report in reports:
+        validate(report)
+    counts = {key: sum(stage.get(key, 0) for report in reports for stage in report["stages"])
+              for key in ("tests", "passed", "failed", "skipped")}
+    statuses = [report["status"] for report in reports]
+    overall = "error" if "error" in statuses else "fail" if "fail" in statuses else "pass"
+    sections = "".join(report_section(report, index) for index, report in enumerate(reports, 1))
+    metrics = metric_cards(counts)
+    if len(reports) == 1:
+        title = SCENARIOS[reports[0]["scenario"]]
+        intro = "Report schema v1 · synthetic scenario · no live devices"
+        navigation = ""
+        sections = sections.replace(f"Run 1 · {title}", "Execution stages", 1)
+        # Single-report metrics appear only once.
+        sections = sections.replace(f'<div class="metrics">{metrics}</div>', "", 1)
+    else:
+        title = "Scenario reports"
+        intro = f'{len(reports)} supplied reports · {statuses.count("pass")} passed · {statuses.count("fail")} failed · {statuses.count("error")} errors'
+        navigation = '<nav aria-label="Report navigation"><h2>Runs</h2><ol>' + "".join(
+            f'<li><a href="#run-{index}">Run {index} · {SCENARIOS[report["scenario"]]}</a> <span class="state {report["status"]}">{report["status"].upper()}</span></li>'
+            for index, report in enumerate(reports, 1)
+        ) + '</ol><p>Runs follow input order, not verified chronological order. Repeated reports count separately.</p></nav>'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -111,22 +147,28 @@ p{{color:#adbac8}}.hero{{display:flex;align-items:center;justify-content:space-b
 table{{width:100%;border-collapse:collapse;text-align:left;background:#17202a}}th,td{{padding:14px;border-bottom:1px solid #33404d}}
 thead th{{font-size:12px;color:#adbac8;text-transform:uppercase;letter-spacing:1px}}tbody th{{font-weight:600}}
 .state{{font-weight:700;font-size:12px;letter-spacing:.8px;white-space:nowrap}}.pass{{color:#86dfb0}}.fail,.error{{color:#ffb1a8}}.not-run{{color:#adbac8}}
+nav ol{{padding-left:24px}}nav li{{margin:8px 0}}a{{color:#a9cef9}}a:focus-visible{{outline:2px solid #a9cef9;outline-offset:3px}}.report-section{{margin-top:32px;scroll-margin-top:12px}}.report-section h2{{margin:0 0 12px}}
 footer{{margin-top:32px;color:#adbac8;font-size:13px}}@media(max-width:600px){{main{{padding:24px 12px}}.metrics{{grid-template-columns:repeat(2,1fr)}}th,td{{padding:8px}}h1{{font-size:28px}}}}
 </style></head><body><main><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
-<div class="hero"><h1>{scenario_label}</h1><span class="state {overall}">{overall.upper()}</span></div>
-<p>Report schema v1 · synthetic scenario · no live devices</p></header>
-<div class="metrics">{metrics}</div><h2>Execution stages</h2>
-<table><thead><tr><th>Stage</th><th>Result</th><th>Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<div class="hero"><h1>{title}</h1><span class="state {overall}">{overall.upper()}</span></div>
+<p>{intro}</p></header>
+<div class="metrics">{metrics}</div>{navigation}{sections}
 <footer>Local rendering of supplied report data. This viewer does not run tests, verify report provenance, or contact a server.</footer>
 </main></body></html>"""
 
 
+def render(report):
+    return render_many([report])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("report", type=Path)
+    parser.add_argument("report", type=Path, nargs="+")
     args = parser.parse_args(argv)
     try:
-        print(render(read_report(args.report)))
+        if len(args.report) > MAX_REPORTS:
+            raise ValueError("too many reports")
+        print(render_many([read_report(path) for path in args.report]))
     except (OSError, ValueError, TypeError, RecursionError):
         print("Invalid or unsupported Lab report.", file=sys.stderr)
         return 2

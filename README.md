@@ -36,7 +36,7 @@ and [disposable Home Assistant virtual-device lab](examples/ha-lab/README.md).
 The [shared climate scenarios](examples/scenario/README.md) combines
 these engines in two experimental workflows: unavailable/recovery and frozen sensor/recovery.
 Run the bundled lab with [one command](examples/scenario/README.md#run-the-lab-in-one-command) and get a structured JSON report.
-Open the report locally with the [Studio HTML viewer](examples/studio/README.md).
+Open individual or multiple reports locally with the [Studio HTML dashboard](examples/studio/README.md).
 
 ## Run the synthetic demo
 

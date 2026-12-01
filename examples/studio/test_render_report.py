@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from render_report import validate, render, read_report, MAX_BYTES
+from render_report import validate, render, render_many, read_report, MAX_BYTES, MAX_REPORTS
 
 
 def report():
@@ -37,6 +37,41 @@ class StudioTests(unittest.TestCase):
     def test_unknown_scenario_rejected(self):
         with self.assertRaises(ValueError):
             validate({**report(), "scenario": "unknown"})
+
+    def test_multi_report_totals_and_navigation(self):
+        frozen = {**report(), "scenario": "climate-frozen"}
+        output = render_many([report(), frozen])
+        self.assertIn("<h1>Scenario reports</h1>", output)
+        self.assertIn("12</strong><span>Passed", output)
+        self.assertIn('href="#run-1"', output)
+        self.assertIn('href="#run-2"', output)
+        self.assertIn('id="run-1"', output)
+        self.assertIn('id="run-2"', output)
+        self.assertIn("2 supplied reports · 2 passed", output)
+
+    def test_mixed_outcomes(self):
+        failed = report()
+        failed["status"] = "fail"
+        failed["stages"][-1].update(status="fail", passed=0, failed=1)
+        errored = {**report(), "status": "error", "stages": [
+            {"name": "environment", "status": "error", "reason": "stage-execution-failed"}]}
+        output = render_many([report(), failed, errored])
+        self.assertIn('<h1>Scenario reports</h1><span class="state error">ERROR', output)
+        self.assertIn("3 supplied reports · 1 passed · 1 failed · 1 errors", output)
+        self.assertIn("11</strong><span>Passed", output)
+        self.assertIn("1</strong><span>Failed", output)
+        self.assertIn('<h1>Scenario reports</h1><span class="state fail">FAIL',
+                      render_many([report(), failed]))
+
+    def test_repeated_runs_count_separately(self):
+        output = render_many([report(), report()])
+        self.assertIn("12</strong><span>Passed", output)
+        self.assertIn("Run 2 · Climate recovery", output)
+
+    def test_collection_bounds_and_invalid_member(self):
+        for reports in ([], [report()] * (MAX_REPORTS + 1), [report(), {}]):
+            with self.subTest(size=len(reports)), self.assertRaises(ValueError):
+                render_many(reports)
 
     def test_failure_and_not_run(self):
         data = report()

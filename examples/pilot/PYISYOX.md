@@ -1,4 +1,4 @@
-# PyISYox post-redaction pilot (development source)
+# PyISYox post-redaction pilot
 
 The opt-in `pyisyox` profile checks the exact JSON key `ssl` throughout
 a parsed response. The upstream log redactor treats this whole field as
@@ -12,8 +12,7 @@ Install the development source in a disposable virtual environment:
     python -m pip install .
     iot-fixture-audit --profile pyisyox examples/pilot/pyisyox-style-response.json
 
-The sample is synthetic and not a real device capture. This profile is
-not in the published alpha 3.
+The sample is synthetic and not a real device capture. This profile is available in published alpha 4.
 
 ## First-party compatibility evidence
 

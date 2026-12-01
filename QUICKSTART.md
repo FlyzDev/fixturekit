@@ -8,11 +8,11 @@ a local review candidate. No account, cloud service or device access required.
 
 In a virtual environment:
 
-    python -m pip install iot-fixturekit==0.1.0a3
+    python -m pip install iot-fixturekit==0.1.0a4
 
 To follow the synthetic examples, clone the public source at the release tag:
 
-    git clone --branch v0.1.0a3 https://github.com/FlyzDev/fixturekit.git
+    git clone --branch v0.1.0a4 https://github.com/FlyzDev/fixturekit.git
     cd fixturekit
 
 The release page includes SHA256 checksums. The alpha is now available on PyPI.

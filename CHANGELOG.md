@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0a4 (unreleased candidate)
+## 0.1.0a4 (2026-12-01)
 
 - Add opt-in Kasa/Tapo pairing-field auditing for six exact JSON keys.
 - Add opt-in PyISYox auditing of the exact SSL response field.

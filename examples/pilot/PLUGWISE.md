@@ -1,4 +1,4 @@
-# Plugwise XML fixture pilot (development source)
+# Plugwise XML fixture pilot
 
 The opt-in `plugwise` profile checks nine documented XML fields against
 explicit placeholder values. It parses the XML rather than accepting a
@@ -32,4 +32,4 @@ line-oriented substring check but was rejected by the new structural check.
 This is one narrow example, not a comparative scanner benchmark or a
 complete compatibility claim. Keep upstream checks and manual review.
 No upstream endorsement, independent QA or real device testing is claimed.
-Not included in published alpha 3.
+Available in published alpha 4.

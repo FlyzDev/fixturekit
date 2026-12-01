@@ -8,22 +8,21 @@ write regression tests. Different projects maintain their own diagnostic-to-fixt
 workflows. This experiment tests whether an explicit projection engine can reduce
 that maintenance without replacing their existing protocol libraries or tests.
 
-**Published alpha preview (0.1.0a3).** Development source is the unreleased
-0.1.0a4 candidate. Independent security review is pending.
+**Alpha preview (0.1.0a4).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
 ## Install the published alpha
 
 In a virtual environment (Python 3.9+):
 
-    python -m pip install iot-fixturekit==0.1.0a3
+    python -m pip install iot-fixturekit==0.1.0a4
 
 For optional pytest integration:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a3"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a4"
 
-[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a3/) ·
-[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a3).
+[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a4/) ·
+[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a4).
 Both distribution hashes match the published GitHub release.
 
 ## Start here
@@ -140,7 +139,7 @@ Consumers can also use the public hook pinned to the alpha release:
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a3
+    rev: v0.1.0a4
     hooks:
       - id: iot-fixture-audit
 ``` Restrict the file
@@ -236,22 +235,22 @@ Use the matching policy in pytest via policy_path. Keep policies under human
 review and do not apply the exception globally. This supplements, rather
 than replaces, device-library redactors. See the four pilot integration tests.
 
-### Kasa/Tapo pairing-field pilot (development source)
+### Kasa/Tapo pairing-field pilot
 
 The opt-in `kasa` profile checks selected pairing-related fields after upstream
 masking. See the [synthetic pilot and compatibility evidence](examples/pilot/KASA.md).
-Not yet included in published alpha 3. No comprehensive device schema or privacy
+No comprehensive device schema or privacy
 guarantee is claimed.
 
-### PyISYox response pilot (development source)
+### PyISYox response pilot
 
 The opt-in `pyisyox` profile checks whether the upstream-sensitive
 `ssl` JSON field has been masked. See the [synthetic pilot](examples/pilot/PYISYOX.md).
-Not included in published alpha 3. Generic checks and manual review
+Generic checks and manual review
 remain necessary.
 
-### Plugwise XML pilot (development source)
+### Plugwise XML pilot
 
 The opt-in `plugwise` profile checks documented XML placeholder values
 using bounded XML parsing. See the [synthetic pilot](examples/pilot/PLUGWISE.md).
-Not included in published alpha 3. Keep upstream checks and manual review.
+Keep upstream checks and manual review.

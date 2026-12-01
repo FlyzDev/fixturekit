@@ -1,4 +1,4 @@
-# Kasa/Tapo post-masking pilot (development source)
+# Kasa/Tapo post-masking pilot
 
 The optional `kasa` profile checks six exact pairing-related JSON keys:
 `setup_code`, `setup_payload`, `mfi_setup_code`, `mfi_setup_id`,
@@ -13,7 +13,7 @@ Install the development source in a disposable virtual environment, then:
     python -m pip install .
     iot-fixture-audit --profile kasa examples/pilot/kasa-style-fixture.json
 
-This profile is not in the published alpha 3. The sample is synthetic, not
+Available in published alpha 4. The sample is synthetic, not
 a complete protocol fixture. Do not use it to connect to a device.
 
 ## First-party compatibility evidence

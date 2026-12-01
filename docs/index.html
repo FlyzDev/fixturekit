@@ -24,16 +24,16 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
 <div class="kicker">Open source · Apache 2.0 · Experimental alpha</div>
 <h1>Make IoT fixtures easier to review.</h1>
 <p>IoT FixtureKit helps integration developers turn Tuya diagnostics into local fixture candidates and add heuristic checks to existing test workflows. It runs locally, without device credentials, a cloud account or telemetry.</p>
-<div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a3">Download alpha 3</a><a href="https://pypi.org/project/iot-fixturekit/0.1.0a3/">PyPI package</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/issues/1">Volunteer for a pilot</a></div>
+<div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a4">Download alpha 4</a><a href="https://pypi.org/project/iot-fixturekit/0.1.0a4/">PyPI package</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/issues/1">Volunteer for a pilot</a></div>
 </header>
 <section><h2>Install the published package</h2>
 <p>Python 3.9+. Use a virtual environment. Available on PyPI.</p>
-<pre>python -m pip install iot-fixturekit==0.1.0a3</pre>
-<p><a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a3/QUICKSTART.md">Five-minute quickstart and synthetic examples</a></p></section>
+<pre>python -m pip install iot-fixturekit==0.1.0a4</pre>
+<p><a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a4/QUICKSTART.md">Five-minute quickstart and synthetic examples</a></p></section>
 <section><h2>Use in a test workflow</h2>
 <pre>iot-fixture-audit --profile tuya tests/fixtures/device.json</pre>
-<p>Use generic checks, a Tuya profile, or the opt-in Overkiz semantic state profile. Add <a href="https://github.com/FlyzDev/fixturekit#pytest-integration">pytest</a> or <a href="https://github.com/FlyzDev/fixturekit#pre-commit-integration">pre-commit</a> to check reviewed local files.</p>
-<p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a3/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a3/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input, not upstream adoption.</p></section>
+<p>Use generic checks, a Tuya profile, or opt-in Overkiz, Kasa/Tapo, PyISYox and Plugwise profiles. Add <a href="https://github.com/FlyzDev/fixturekit#pytest-integration">pytest</a> or <a href="https://github.com/FlyzDev/fixturekit#pre-commit-integration">pre-commit</a> to check reviewed local files.</p>
+<p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a4/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a4/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input, not upstream adoption.</p></section>
 <section><h2>Help shape a useful tool</h2>
 <p>If you already maintain IoT test fixtures, try a synthetic example and share what worked or failed: setup time, steps saved, false positives, or missing checks.</p>
 <p><a href="https://github.com/FlyzDev/fixturekit/issues/1">Pilot feedback</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/CONTRIBUTING.md">Contributing</a></p></section>

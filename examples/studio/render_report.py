@@ -1,0 +1,135 @@
+"""Offline HTML viewer for the bundled Lab v1 report. No network or scripts."""
+import argparse
+import html
+import json
+from pathlib import Path
+import sys
+
+MAX_BYTES = 65536
+ORDER = ("environment", "contract", "upstream", "integration")
+COUNTS = {"contract": 5, "integration": 1}
+LABELS = {"environment": "Environment", "contract": "Scenario contract",
+          "upstream": "Pinned upstream", "integration": "Combined engine test"}
+REASONS = {"test-runner-error", "invalid-or-incomplete-report", "stage-execution-failed"}
+
+
+def unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate field")
+        result[key] = value
+    return result
+
+
+def validate(report):
+    if type(report) is not dict or set(report) != {"schema_version", "scenario", "status", "stages"}:
+        raise ValueError("invalid report")
+    if type(report["schema_version"]) is not int or report["schema_version"] != 1:
+        raise ValueError("unsupported version")
+    if report["scenario"] != "climate-recovery" or report["status"] not in ("pass", "fail", "error"):
+        raise ValueError("invalid scenario or status")
+    stages = report["stages"]
+    if type(stages) is not list or not 1 <= len(stages) <= len(ORDER):
+        raise ValueError("invalid stage count")
+    for index, stage in enumerate(stages):
+        if type(stage) is not dict or stage.get("name") != ORDER[index]:
+            raise ValueError("invalid stage order")
+        name = stage["name"]
+        status = stage.get("status")
+        if status not in ("pass", "fail", "error"):
+            raise ValueError("invalid stage status")
+        if index < len(stages) - 1 and status != "pass":
+            raise ValueError("stage after failure")
+        if status == "error":
+            if set(stage) != {"name", "status", "reason"} or stage["reason"] not in REASONS:
+                raise ValueError("invalid error reason")
+        elif name in COUNTS:
+            if set(stage) != {"name", "status", "tests", "passed", "failed", "skipped"}:
+                raise ValueError("invalid counts")
+            values = [stage[k] for k in ("tests", "passed", "failed", "skipped")]
+            if any(type(n) is not int or n < 0 or n > COUNTS[name] for n in values):
+                raise ValueError("invalid count value")
+            if values[0] != COUNTS[name] or sum(values[1:]) != values[0]:
+                raise ValueError("inconsistent counts")
+            if status == "pass" and values[1] != values[0]:
+                raise ValueError("inconsistent pass")
+            # A nonzero runner exit may fail even when all testcase records pass.
+        elif status != "pass" or set(stage) != {"name", "status"}:
+            raise ValueError("invalid setup stage")
+    if report["status"] != stages[-1]["status"]:
+        raise ValueError("inconsistent overall status")
+    if report["status"] == "pass" and len(stages) != len(ORDER):
+        raise ValueError("incomplete pass")
+    return report
+
+
+def read_report(path):
+    with Path(path).open("rb") as handle:
+        raw = handle.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES:
+        raise ValueError("report too large")
+    return validate(json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs))
+
+
+def render(report):
+    validate(report)
+    by_name = {stage["name"]: stage for stage in report["stages"]}
+    counts = {k: sum(s.get(k, 0) for s in report["stages"])
+              for k in ("tests", "passed", "failed", "skipped")}
+    rows = []
+    for name in ORDER:
+        stage = by_name.get(name, {"status": "not-run"})
+        status = stage["status"]
+        detail = ""
+        if "tests" in stage:
+            detail = f'{stage["passed"]}/{stage["tests"]} passed · {stage["failed"]} failed · {stage["skipped"]} skipped'
+        elif "reason" in stage:
+            detail = stage["reason"].replace("-", " ")
+        elif status == "pass":
+            detail = "Verified"
+        else:
+            detail = "Not executed"
+        rows.append(f'<tr><th scope="row">{LABELS[name]}</th><td><span class="state {status}">{status.upper()}</span></td><td>{html.escape(detail)}</td></tr>')
+    overall = report["status"]
+    metrics = "".join(f'<div class="metric"><strong>{counts[k]}</strong><span>{k.title()}</span></div>'
+                      for k in ("tests", "passed", "failed", "skipped"))
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FixtureKit Studio · Lab report</title>
+<style>
+*{{box-sizing:border-box}}body{{margin:0;background:#10151b;color:#e8edf2;font:15px system-ui,sans-serif;line-height:1.5}}
+main{{max-width:960px;margin:auto;padding:48px 24px}}header{{border-bottom:1px solid #33404d;padding-bottom:24px}}
+.eyebrow{{color:#94a5b6;font-size:12px;letter-spacing:2px;text-transform:uppercase}}h1{{font-size:36px;margin:8px 0;line-height:1.2}}h2{{font-size:18px;margin-top:32px}}
+p{{color:#adbac8}}.hero{{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}}
+.metrics{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}}
+.metric{{border:1px solid #33404d;background:#17202a;padding:18px;border-radius:10px;display:grid;gap:4px}}
+.metric strong{{font-size:30px;font-variant-numeric:tabular-nums}}.metric span{{color:#adbac8}}
+table{{width:100%;border-collapse:collapse;text-align:left;background:#17202a}}th,td{{padding:14px;border-bottom:1px solid #33404d}}
+thead th{{font-size:12px;color:#adbac8;text-transform:uppercase;letter-spacing:1px}}tbody th{{font-weight:600}}
+.state{{font-weight:700;font-size:12px;letter-spacing:.8px;white-space:nowrap}}.pass{{color:#86dfb0}}.fail,.error{{color:#ffb1a8}}.not-run{{color:#adbac8}}
+footer{{margin-top:32px;color:#adbac8;font-size:13px}}@media(max-width:600px){{main{{padding:24px 12px}}.metrics{{grid-template-columns:repeat(2,1fr)}}th,td{{padding:8px}}h1{{font-size:28px}}}}
+</style></head><body><main><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
+<div class="hero"><h1>Climate recovery</h1><span class="state {overall}">{overall.upper()}</span></div>
+<p>Report schema v1 · synthetic scenario · no live devices</p></header>
+<div class="metrics">{metrics}</div><h2>Execution stages</h2>
+<table><thead><tr><th>Stage</th><th>Result</th><th>Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<footer>Local rendering of supplied report data. This viewer does not run tests, verify report provenance, or contact a server.</footer>
+</main></body></html>"""
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("report", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        print(render(read_report(args.report)))
+    except (OSError, ValueError, TypeError, RecursionError):
+        print("Invalid or unsupported Lab report.", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

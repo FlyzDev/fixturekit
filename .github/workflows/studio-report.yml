@@ -1,0 +1,27 @@
+name: Local Studio report viewer
+on:
+  push:
+    paths:
+      - 'examples/studio/**'
+      - 'examples/scenario/run_lab.py'
+      - '.github/workflows/studio-report.yml'
+  pull_request:
+    paths:
+      - 'examples/studio/**'
+      - 'examples/scenario/run_lab.py'
+      - '.github/workflows/studio-report.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s examples/studio -v

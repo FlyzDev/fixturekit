@@ -48,6 +48,14 @@ class PlugwiseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check("<x>" * 65 + "</x>" * 65)
 
+    def test_element_count_limit(self):
+        with self.assertRaisesRegex(ValueError, "XML complexity limit"):
+            self.check("<root>" + "<x/>" * 200000 + "</root>")
+
+    def test_input_size_limit(self):
+        with self.assertRaisesRegex(ValueError, "size limit"):
+            self.check("<root>" + " " * (8 * 1024 * 1024) + "</root>")
+
     def test_json_and_policy_rejected(self):
         with self.assertRaises(ValueError):
             self.check("{}", suffix=".json")

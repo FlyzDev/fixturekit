@@ -26,3 +26,5 @@ include CHANGELOG.md
 include examples/ci/fixture-audit.yml examples/ci/README.md
 
 include CODE_OF_CONDUCT.md
+
+include examples/pilot/KASA.md examples/pilot/PYISYOX.md examples/pilot/PLUGWISE.md

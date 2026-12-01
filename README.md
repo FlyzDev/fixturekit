@@ -8,7 +8,8 @@ write regression tests. Different projects maintain their own diagnostic-to-fixt
 workflows. This experiment tests whether an explicit projection engine can reduce
 that maintenance without replacing their existing protocol libraries or tests.
 
-**Alpha preview (0.1.0a3).** Independent security review is pending.
+**Published alpha preview (0.1.0a3).** Development source is the unreleased
+0.1.0a4 candidate. Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
 ## Install the published alpha

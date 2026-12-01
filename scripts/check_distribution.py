@@ -10,6 +10,8 @@ REQUIRED_SOURCE = {
     "scripts/survey_core.py", "scripts/map_dependencies.py", "scripts/check_distribution.py",
     "integration_tests/test_pytest_plugin.py",
     "examples/pilot/plugwise-style-domain.xml",
+    "examples/pilot/KASA.md", "examples/pilot/PYISYOX.md", "examples/pilot/PLUGWISE.md",
+    "examples/pilot/kasa-style-fixture.json", "examples/pilot/pyisyox-style-response.json",
 }
 REQUIRED_WHEEL = {
     "iot_fixturekit/__init__.py", "iot_fixturekit/audit.py",

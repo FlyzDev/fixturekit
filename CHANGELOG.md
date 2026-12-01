@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0a4 (unreleased candidate)
+
+- Add opt-in Kasa/Tapo pairing-field auditing for six exact JSON keys.
+- Add opt-in PyISYox auditing of the exact SSL response field.
+- Add bounded Plugwise XML auditing of nine documented placeholder fields.
+- Include synthetic pilot examples and guides in source distributions.
+- Retain generic checks, manual privacy review and upstream redactors.
+
+New profiles are intentionally narrow; independent review is pending.
+
 ## 0.1.0a3 (2026-12-01)
 
 - Bound projections to 200,000 emitted JSON values across all containers.

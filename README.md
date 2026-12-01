@@ -31,6 +31,7 @@ See [QUICKSTART.md](QUICKSTART.md) for installation and the five-minute local
 consumer demo; see [CONTRIBUTING.md](CONTRIBUTING.md) for pilot feedback.
 See the [public roadmap](ROADMAP.md) for current priorities and release criteria.
 Try the optional [offline HTTP replay example](examples/replay/README.md) with VCR.py.
+See also the optional [DeepDiff comparison example](examples/diff/README.md).
 
 ## Run the synthetic demo
 

@@ -42,6 +42,10 @@ Unknown object fields are excluded. Selected strings must match declared enum
 values. Numbers require explicit bounds. Invalid input is rejected.
 The complete projection policy is validated before use, even for empty arrays.
 Policies are limited to 64 nested levels and 10,000 rules.
+Development source additionally limits a projection to 200,000 emitted JSON
+values across all containers, including repeated input references. This is
+a node-count limit, not a byte-size or execution-time guarantee; the
+limit is not included in the published 0.1.0a2 package.
 The output is versioned and deterministic.
 
 ## Important security boundary

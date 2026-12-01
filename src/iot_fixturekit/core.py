@@ -7,6 +7,9 @@ class FixtureError(ValueError):
     """Input or policy violates the declared fixture contract."""
 
 
+MAX_PROJECT_NODES = 200_000
+
+
 _RULE_KEYS = {
     "object": {"type", "fields"},
     "array": {"type", "items", "max_items"},
@@ -62,10 +65,15 @@ def project(value, rule):
     must assess the field semantics before selecting a policy.
     """
     _validate_rule(rule)
-    return _project(value, rule)
+    return _project(value, rule, [MAX_PROJECT_NODES])
 
 
-def _project(value, rule):
+def _project(value, rule, remaining):
+    # Count every emitted value, even when the same Python object appears
+    # at multiple input positions. Do not return a partially projected tree.
+    if remaining[0] <= 0:
+        raise FixtureError("projection complexity limit")
+    remaining[0] -= 1
     kind = rule["type"]
     if kind == "object":
         fields = rule.get("fields")
@@ -74,14 +82,18 @@ def _project(value, rule):
         # Every selected field is required; never silently drop malformed data.
         if not all(isinstance(k, str) and k in value for k in fields):
             raise FixtureError("missing selected field")
-        return {k: _project(value[k], child) for k, child in fields.items()}
+        if len(fields) > remaining[0]:
+            raise FixtureError("projection complexity limit")
+        return {k: _project(value[k], child, remaining) for k, child in fields.items()}
     if kind == "array":
         limit = rule.get("max_items", 1000)
         if type(limit) is not int or not 0 <= limit <= 10000:
             raise FixtureError("invalid array limit")
         if not isinstance(value, list) or len(value) > limit or "items" not in rule:
             raise FixtureError("invalid array")
-        return [_project(item, rule["items"]) for item in value]
+        if len(value) > remaining[0]:
+            raise FixtureError("projection complexity limit")
+        return [_project(item, rule["items"], remaining) for item in value]
     if kind == "enum":
         options = rule.get("values")
         if not isinstance(options, list) or not options or not all(

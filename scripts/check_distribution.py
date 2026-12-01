@@ -12,6 +12,8 @@ REQUIRED_SOURCE = {
     "examples/pilot/plugwise-style-domain.xml",
     "examples/pilot/KASA.md", "examples/pilot/PYISYOX.md", "examples/pilot/PLUGWISE.md",
     "examples/pilot/kasa-style-fixture.json", "examples/pilot/pyisyox-style-response.json",
+    "examples/pilot/MIXED_EVENTS.md", "examples/pilot/mixed-events.json",
+    "examples/pilot/mixed-events-policy.json", "tests/test_uri_credentials.py",
 }
 REQUIRED_WHEEL = {
     "iot_fixturekit/__init__.py", "iot_fixturekit/audit.py",

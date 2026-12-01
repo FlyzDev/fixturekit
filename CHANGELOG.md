@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0a6 (candidate)
+
+- Detect nonempty username/password authorities in selected network and IoT URIs.
+- Add installed pytest regression and verify mixed-event examples in the source distribution.
+- This is a bounded heuristic, not a complete credential scanner.
+
 ## 0.1.0a5 (2026-12-01)
 
 - Recognize normalized authToken keys in generic structural auditing.

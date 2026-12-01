@@ -109,3 +109,14 @@ def test_optional_projection_fixture(iot_fixture_check, tmp_path):
     path.write_text(json.dumps(fixture))
     iot_fixture_check(path)
     assert fixture["data"] == {"ok": True, "value": 2}
+
+
+def test_embedded_uri_credentials(iot_fixture_check, tmp_path):
+    path = tmp_path / "fixture.json"
+    path.write_text('{"streams":{"demo":["tapo://admin:SYNTHETIC_ONLY@192.0.2.10/"]}}')
+    with pytest.raises(pytest.fail.Exception, match="uri-credentials") as err:
+        iot_fixture_check(path)
+    assert "SYNTHETIC_ONLY" not in str(err.value)
+    assert "192.0.2.10" not in str(err.value)
+    path.write_text('{"streams":{"demo":["tapo://192.0.2.10/"]}}')
+    iot_fixture_check(path)

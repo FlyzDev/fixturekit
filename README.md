@@ -171,6 +171,12 @@ or token characters. These heuristics can miss unusual or embedded values.
 
 Apache License 2.0. See LICENSE.
 
+## Tuya loader compatibility pilot
+
+A generated synthetic fixture was successfully loaded by the pinned upstream
+Tuya Device Handlers test helper using the published alpha. See
+[the reproducible pilot](examples/pilot/TUYA.md) for the exact scope and checks.
+
 ## Synthetic consumer pilot
 
 The examples/pilot directory illustrates a fixture convention used by a

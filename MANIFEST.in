@@ -16,3 +16,5 @@ include scripts/check_distribution.py
 include LICENSE
 
 include QUICKSTART.md CONTRIBUTING.md
+
+include examples/pilot/TUYA.md

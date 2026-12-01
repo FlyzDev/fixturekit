@@ -95,3 +95,23 @@ feedback in [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1),
 or participate in [independent review #2](https://github.com/FlyzDev/fixturekit/issues/2).
 For suspected vulnerabilities, follow [SECURITY.md](SECURITY.md). Never post
 real credentials, raw diagnostics or personal identifiers.
+
+## Upstream reuse experiments
+
+Prefer established open-source engines and small documented adapters over
+reimplementing mature tools. Keep the core dependency-free and optional
+laboratory dependencies separate.
+
+- [x] Local synthetic projection and offline replay using VCR.py and aiohttp
+      ([example](examples/replay/README.md)); hosted verification pending.
+- [ ] Validate replay through real consumer API seams and error paths.
+- [ ] Evaluate HAR Capture on synthetic HAR inputs before adding an adapter.
+- [ ] Compare structural diff engines, including DeepDiff.
+- [ ] Evaluate Home Assistant test-data generators and standalone simulators
+      in disposable environments.
+- [ ] Compare external HTTP mock engines and network-fault tools; choose
+      only what improves a demonstrated workflow.
+
+Review exact licenses, notices, supported versions and security boundaries
+before bundling or redistribution. This list is a plan, not a claim that
+these projects are already integrated or endorse FixtureKit.

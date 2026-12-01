@@ -1,0 +1,22 @@
+name: Offline replay example
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install example dependencies
+        run: python -m pip install -r examples/replay/requirements.txt
+      - name: Test synthetic replay
+        run: python -m unittest discover -s examples/replay -v

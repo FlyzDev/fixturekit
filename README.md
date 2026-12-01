@@ -8,21 +8,21 @@ write regression tests. Different projects maintain their own diagnostic-to-fixt
 workflows. This experiment tests whether an explicit projection engine can reduce
 that maintenance without replacing their existing protocol libraries or tests.
 
-**Alpha preview (0.1.0a5).** Independent security review is pending.
+**Alpha preview (0.1.0a6).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
 ## Install the published alpha
 
 In a virtual environment (Python 3.9+):
 
-    python -m pip install iot-fixturekit==0.1.0a5
+    python -m pip install iot-fixturekit==0.1.0a6
 
 For optional pytest integration:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a5"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a6"
 
-[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a5/) ·
-[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a5).
+[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a6/) ·
+[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a6).
 Both distribution hashes match the published GitHub release.
 
 ## Start here
@@ -140,7 +140,7 @@ Consumers can also use the public hook pinned to the alpha release:
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a5
+    rev: v0.1.0a6
     hooks:
       - id: iot-fixture-audit
 ``` Restrict the file
@@ -268,14 +268,14 @@ No implicit conversion or default is applied.
 
 See [mixed-event example](examples/pilot/MIXED_EVENTS.md). This extension is available in alpha 5.
 
-### Embedded URI credentials (development source)
+### Embedded URI credentials (alpha 6)
 
 A narrow additional rule detects nonempty username/password authorities in
 HTTP(S), RTSP(S), MQTT(S), Tapo, FTP(S) and SFTP URLs. Findings report only
 the rule identifier and location; no matched URI or credential is printed.
 This is a bounded heuristic, not a URL parser or complete secret scanner.
 It does not cover arbitrary schemes, query-string credentials, username-only
-authorities or every unusual encoding. This rule is not in released alpha 5.
+authorities or every unusual encoding. Available in released alpha 6.
 
 ## Documentation index
 

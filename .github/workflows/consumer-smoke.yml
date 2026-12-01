@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - name: Install pinned alpha
         run: |
-          printf '%s\n' 'iot-fixturekit==0.1.0a5 --hash=sha256:3977d030baa63348b2d8b0f384c6434eec2346a3d8991db4b84b15c2f3657778' > "$RUNNER_TEMP/fixturekit-requirements.txt"
+          printf '%s\n' 'iot-fixturekit==0.1.0a6 --hash=sha256:023b04dd4d43969011e48129bc7fc74983a7919d1027d93a9ffca4b6992e69ce' > "$RUNNER_TEMP/fixturekit-requirements.txt"
           python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
       - name: Audit reviewed JSON fixtures
         shell: bash
@@ -41,7 +41,7 @@ jobs:
           iot-fixture-audit --profile kasa examples/pilot/kasa-style-fixture.json
           iot-fixture-audit --profile pyisyox examples/pilot/pyisyox-style-response.json
           iot-fixture-audit --profile plugwise examples/pilot/plugwise-style-domain.xml
-      - name: Verify alpha 5 mixed-event projection
+      - name: Verify alpha 6 mixed-event projection
         run: |
           iot-fixturekit examples/pilot/mixed-events.json --policy examples/pilot/mixed-events-policy.json --profile events > "$RUNNER_TEMP/events.json"
           iot-fixture-audit "$RUNNER_TEMP/events.json"
@@ -51,3 +51,11 @@ jobs:
           test "$code" -eq 1
           grep -q sensitive-field "$RUNNER_TEMP/auth-result.json"
           if grep -q SYNTHETIC_CI_ONLY "$RUNNER_TEMP/auth-result.json"; then exit 1; fi
+      - name: Verify released URI credential rule
+        run: |
+          printf '%s\n' '{"uri":"tapo://demo:SYNTHETIC_CI_ONLY@192.0.2.10/"}' > "$RUNNER_TEMP/uri.json"
+          code=0
+          iot-fixture-audit "$RUNNER_TEMP/uri.json" > "$RUNNER_TEMP/uri-result.json" || code=$?
+          test "$code" -eq 1
+          grep -q uri-credentials "$RUNNER_TEMP/uri-result.json"
+          if grep -q SYNTHETIC_CI_ONLY "$RUNNER_TEMP/uri-result.json"; then exit 1; fi

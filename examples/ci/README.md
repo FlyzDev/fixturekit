@@ -1,7 +1,7 @@
 # Add FixtureKit to an existing GitHub Actions project
 
 Copy fixture-audit.yml into your own repository's .github/workflows directory.
-It uses a hosted Ubuntu runner, read-only permissions, and the published PyPI alpha 5
+It uses a hosted Ubuntu runner, read-only permissions, and the published PyPI alpha 6
 wheel pinned by SHA256. No secrets or device access are needed. Adjust the
 directory to a small, reviewed fixture tree and update the path filter.
 The example fails if no matching files exist. It audits JSON files only,

@@ -10,7 +10,7 @@ secret scanner, an anonymizer, or a privacy guarantee.
 - [x] Verify source, installed-package and hosted release tests.
 - [x] Publish the verified Alpha 6 GitHub prerelease and artifact checksums.
 - [x] Complete the PyPI publication workflow.
-- [ ] Verify public PyPI artifacts, clean installation and current documentation.
+- [x] Verify public PyPI artifacts, clean installation and current documentation.
 - [ ] Upgrade existing first-party consumer tests and evaluate another
       meaningful offline configuration-testing workflow.
 
@@ -31,7 +31,30 @@ No production device or cloud access is needed.
 **Exit criteria:** known high-severity reproducible findings addressed or
 documented with mitigations; resource measurements and supported CI checks pass.
 
-## 3. Real integration workflows
+## 3. Hardware-independent IoT testing toolkit
+
+The proposed modules extend the existing Core and Audit, rather than
+replacing integration-specific protocol libraries or test frameworks.
+
+- [ ] **Diff:** deterministic JSON structural and type drift reports for two
+      reviewed snapshots; optional local paths, no raw values in reports.
+- [ ] **Replay:** offline response/event sequences injected through existing
+      consumer test boundaries. Evaluate VCR.py and existing mocks before
+      designing protocol adapters; no live network or credential replay.
+- [ ] **Scenarios:** deterministic timeouts, disconnects, stale data, malformed
+      responses and reorder/duplicate events; virtual time where appropriate.
+- [ ] **Collect:** explicit user-initiated local import of supported captures.
+      No passive monitoring, automatic uploads or device control.
+- [ ] **Registry:** small versioned synthetic fixture corpus with provenance
+      and compatibility metadata; no real private diagnostics.
+- [ ] **Studio:** consider a local visual editor only after the CLI workflows
+      prove useful. No GUI or universal simulator promised.
+
+**Exit criteria:** Diff and Replay prototypes demonstrate real consumer test
+value beyond existing tools. Compare behavior, maintenance cost and safety;
+defer modules without evidence of need.
+
+## 4. Real integration workflows
 
 - [ ] Improve Cosa thermostat parser tests for missing and stale values.
 - [ ] Improve Tapo event tests for order, deduplication and optional parameters.
@@ -42,7 +65,7 @@ documented with mitigations; resource measurements and supported CI checks pass.
 First-party use is not independent adoption. No dependencies added solely
 to increase usage metrics.
 
-## 4. Beta readiness
+## 5. Beta readiness
 
 - [ ] Validate newcomer setup using the public documentation and released wheels.
 - [ ] Document schema compatibility, error codes and migration policy.
@@ -50,11 +73,11 @@ to increase usage metrics.
 - [ ] Improve actionable errors without disclosing input contents.
 - [ ] Invite independent technical and security review.
 
-**Exit criteria:** stages 1–3 complete, repeatable setup, clear limitations,
+**Exit criteria:** stages 1–4 complete, repeatable setup, clear limitations,
 no known unresolved critical/high-severity findings and a defined independent
 review path. Beta remains prerelease software.
 
-## 5. Stable 1.0 and adoption
+## 6. Stable 1.0 and adoption
 
 - [ ] Collect genuine independent pilot feedback.
 - [ ] Aim for three independent pilots, two independent repository evaluations

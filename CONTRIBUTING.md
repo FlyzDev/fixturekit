@@ -24,3 +24,7 @@ or accompanied by explicit permission and a documented privacy review.
 
 See SECURITY.md for suspected vulnerabilities. Contributions do not imply
 that any fixture is certified safe to share.
+
+See [community conduct](CODE_OF_CONDUCT.md). Independent reviewers are welcome;
+review synthetic examples, report specific reproducible findings, and use private
+vulnerability reporting for security issues.

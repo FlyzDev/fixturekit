@@ -24,3 +24,5 @@ include examples/pilot/OVERKIZ.md
 include CHANGELOG.md
 
 include examples/ci/fixture-audit.yml examples/ci/README.md
+
+include CODE_OF_CONDUCT.md

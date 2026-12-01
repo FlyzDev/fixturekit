@@ -266,3 +266,12 @@ No implicit conversion or default is applied.
     iot-fixturekit examples/pilot/mixed-events.json --policy examples/pilot/mixed-events-policy.json --profile events
 
 See [mixed-event example](examples/pilot/MIXED_EVENTS.md). This extension is available in alpha 5.
+
+### Embedded URI credentials (development source)
+
+A narrow additional rule detects nonempty username/password authorities in
+HTTP(S), RTSP(S), MQTT(S), Tapo, FTP(S) and SFTP URLs. Findings report only
+the rule identifier and location; no matched URI or credential is printed.
+This is a bounded heuristic, not a URL parser or complete secret scanner.
+It does not cover arbitrary schemes, query-string credentials, username-only
+authorities or every unusual encoding. This rule is not in released alpha 5.

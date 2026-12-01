@@ -21,6 +21,13 @@ PATTERNS = {
     "mac": re.compile(r"(?<![0-9A-Fa-f])(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}(?![0-9A-Fa-f])"),
     "jwt": re.compile(r"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}(?![A-Za-z0-9_-])"),
     "private-key": re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"),
+    # Bounded user:password authority in common network and IoT URIs.
+    # Deliberately no username-only, query-string or arbitrary scheme detection.
+    "uri-credentials": re.compile(
+        r"(?<![A-Za-z0-9+.-])(?:https?|rtsps?|mqtts?|tapo|ftps?|sftp)://"
+        r"""[^\s/:@?#<>"']{1,256}:[^\s/@?#<>"']{1,4096}@[^\s/@?#<>"']""",
+        re.I,
+    ),
 }
 SAFE_EMAIL = re.compile(r"[^@]+@(?:[A-Za-z0-9-]+\.)*example\.invalid$", re.I)
 SENSITIVE = frozenset({

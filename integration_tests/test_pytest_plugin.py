@@ -46,3 +46,13 @@ def test_explicit_placeholder_policy(iot_fixture_check, tmp_path):
     iot_fixture_check(candidate, policy_path=config)
     with pytest.raises(pytest.fail.Exception, match="mac"):
         iot_fixture_check(candidate)
+
+
+def test_overkiz_profile(iot_fixture_check, tmp_path):
+    path = tmp_path / "fixture.json"
+    path.write_text('{"states":[{"name":"core:SerialNumber","value":"*"}]}')
+    iot_fixture_check(path, profile="overkiz")
+    path.write_text('{"states":[{"name":"core:SerialNumber","value":"SYNTHETIC_SERIAL"}]}')
+    with pytest.raises(pytest.fail.Exception, match="overkiz-unmasked-state") as err:
+        iot_fixture_check(path, profile="overkiz")
+    assert "SYNTHETIC_SERIAL" not in str(err.value)

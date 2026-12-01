@@ -177,6 +177,21 @@ A generated synthetic fixture was successfully loaded by the pinned upstream
 Tuya Device Handlers test helper using the published alpha. See
 [the reproducible pilot](examples/pilot/TUYA.md) for the exact scope and checks.
 
+## Overkiz profile (development)
+
+The opt-in JSON profile checks selected exact state names for unmasked
+values, including serial numbers, network identifiers and HomeKit setup
+states. It recognizes limited mask-only strings and explicit redaction
+placeholders; it does not validate all Overkiz fields or prove privacy.
+Use the upstream obfuscator first. Generic mode is unchanged.
+
+    iot-fixture-audit --profile overkiz tests/fixtures/setup/device.json
+
+Pytest accepts profile="overkiz", and JSON pre-commit hooks can pass
+args: [--profile, overkiz]. MAC placeholder exceptions do not suppress
+semantic state findings. This profile is in the development source,
+not the published 0.1.0a1 wheel.
+
 ## Overkiz post-obfuscation pilot
 
 The published alpha was tested as an additional non-mutating check after

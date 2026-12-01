@@ -27,6 +27,20 @@ SENSITIVE = frozenset({
     "authorization", "cookie", "setcookie", "privatekey", "apikey", "token",
 })
 PLACEHOLDERS = ("", "<redacted>", "**REDACTED**", "__REDACTED__")
+PROFILES = ("generic", "tuya", "overkiz")
+# Deliberately narrow initial profile: these exact state names were observed
+# in the upstream masking convention. This is not an exhaustive schema.
+OVERKIZ_SENSITIVE_STATES = frozenset({
+    "core:SerialNumber", "core:DeviceSerialNumberState",
+    "core:NetworkMacState", "core:MacAddress",
+    "core:SSIDState", "core:NameState",
+    "homekit:SetupCode", "homekit:SetupPayload",
+    "core:LocalIPv4AddressState", "core:IPAddress",
+    "core:IPAddressState",
+})
+# Upstream string obfuscation preserves punctuation and replaces word runs.
+# Allow only a restricted set of separators surrounding actual mask markers.
+OVERKIZ_MASK = re.compile(r"[ *:;,/()]+")
 
 
 @dataclass(frozen=True)
@@ -67,7 +81,7 @@ def audit_json(data, profile="generic", *, policy=None):
     Line 0 denotes a structural finding, not a precise source location.
     This is a heuristic, not a privacy guarantee.
     """
-    if profile not in ("generic", "tuya"):
+    if profile not in PROFILES:
         raise ValueError("unknown profile")
     findings = set()
     exceptions = compile_policy(policy) if policy is not None else frozenset()
@@ -83,6 +97,16 @@ def audit_json(data, profile="generic", *, policy=None):
         if isinstance(node, dict):
             if len(node) > (MAX_NODES - visited - len(stack)) // 2:
                 raise ValueError("JSON audit complexity limit")
+            if profile == "overkiz":
+                state = node.get("name")
+                if isinstance(state, str) and state in OVERKIZ_SENSITIVE_STATES:
+                    value = node.get("value")
+                    masked = isinstance(value, str) and (
+                        value in PLACEHOLDERS
+                        or ("*" in value and OVERKIZ_MASK.fullmatch(value) is not None)
+                    )
+                    if value is not None and not masked:
+                        findings.add(Finding("overkiz-unmasked-state", 0))
             for key, value in node.items():
                 if not isinstance(key, str):
                     raise ValueError("non-string JSON object key")
@@ -138,7 +162,7 @@ def audit_file(path, profile="generic", *, policy=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Local fixture lint; no matched values in output")
     parser.add_argument("files", nargs="+")
-    parser.add_argument("--profile", choices=("generic", "tuya"), default="generic")
+    parser.add_argument("--profile", choices=PROFILES, default="generic")
     parser.add_argument("--policy", help="explicit JSON placeholder policy")
     args = parser.parse_args(argv)
     try:

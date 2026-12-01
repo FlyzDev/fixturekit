@@ -89,6 +89,11 @@ may still contain personal data. The CLI never prints candidate values.
 Exit 1 indicates audit findings; exit 2 indicates invalid input or write failure.
 The ignored raw/ folder is recommended for private local work.
 
+## GitHub Actions consumer template
+
+Copy the [hash-pinned CI starter](examples/ci/fixture-audit.yml) into your
+project and adapt its reviewed fixture directory. See [setup notes](examples/ci/README.md).
+
 ## Pytest integration
 
 Install the package with its optional pytest extra. The pytest entry point

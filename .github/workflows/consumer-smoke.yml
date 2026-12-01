@@ -1,0 +1,37 @@
+name: Published consumer CI smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned alpha
+        run: |
+          printf '%s\n' 'iot-fixturekit @ https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2/iot_fixturekit-0.1.0a2-py3-none-any.whl --hash=sha256:ab5811fa7ed02590eac193f1fbd36b0ee553531826b28faa3acb30a365893029' > "$RUNNER_TEMP/fixturekit-requirements.txt"
+          python -m pip install --no-deps --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
+      - name: Audit reviewed JSON fixtures
+        shell: bash
+        run: |
+          mkdir -p tests/fixtures
+          cp examples/synthetic-tuya-fixture.json tests/fixtures/synthetic.json
+          find tests/fixtures -type f -name '*.json' -print0 > "$RUNNER_TEMP/fixturekit-files"
+          test -s "$RUNNER_TEMP/fixturekit-files"
+          xargs -0 -r iot-fixture-audit --profile generic < "$RUNNER_TEMP/fixturekit-files"
+      - name: Reject a synthetic credential without disclosing it
+        shell: bash
+        run: |
+          printf '%s\n' '{"password":"SYNTHETIC_CI_ONLY"}' > "$RUNNER_TEMP/negative.json"
+          code=0
+          iot-fixture-audit "$RUNNER_TEMP/negative.json" > "$RUNNER_TEMP/negative-result.json" || code=$?
+          test "$code" -eq 1
+          grep -q sensitive-field "$RUNNER_TEMP/negative-result.json"
+          if grep -q SYNTHETIC_CI_ONLY "$RUNNER_TEMP/negative-result.json"; then exit 1; fi

@@ -30,3 +30,11 @@ execution; dependency installation requires package access.
 The example uses the published packages via their public APIs; no upstream
 code is vendored. Exact direct versions are pinned for this experiment,
 not a fully locked transitive environment or a security certification.
+
+## First-party consumer example
+
+The [Cosa API client replay suite](https://github.com/FlyzDev/cosa-ha/tree/main/replay_tests)
+uses this approach through an actual integration's read-only client, including
+HTTP error mapping, malformed JSON, type changes, sequential failure/recovery,
+and request-body matching. Ten local consumer cases passed. This is
+first-party evidence, not independent adoption or full hardware emulation.

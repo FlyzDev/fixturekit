@@ -103,8 +103,11 @@ reimplementing mature tools. Keep the core dependency-free and optional
 laboratory dependencies separate.
 
 - [x] Local synthetic projection and offline replay using VCR.py and aiohttp
-      ([example](examples/replay/README.md)); hosted verification pending.
-- [ ] Validate replay through real consumer API seams and error paths.
+      ([example](examples/replay/README.md)); hosted verification passed.
+- [x] Validate through the real Cosa API client: ten synthetic success/error
+      replay cases passed locally; consumer hosted verification pending.
+      [Cosa replay tests](https://github.com/FlyzDev/cosa-ha/tree/main/replay_tests).
+- [ ] Extend replay to a second consumer and define a reusable adapter contract.
 - [ ] Evaluate HAR Capture on synthetic HAR inputs before adding an adapter.
 - [ ] Compare structural diff engines, including DeepDiff.
 - [ ] Evaluate Home Assistant test-data generators and standalone simulators

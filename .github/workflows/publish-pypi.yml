@@ -12,29 +12,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Download exact published alpha 2
+      - name: Download exact published alpha 3
         shell: bash
         run: |
           mkdir dist
-          base=https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2
-          curl -fsSL --max-time 60 "$base/iot_fixturekit-0.1.0a2-py3-none-any.whl" -o dist/iot_fixturekit-0.1.0a2-py3-none-any.whl
-          curl -fsSL --max-time 60 "$base/iot_fixturekit-0.1.0a2.tar.gz" -o dist/iot_fixturekit-0.1.0a2.tar.gz
+          base=https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a3
+          curl -fsSL --max-time 60 "$base/iot_fixturekit-0.1.0a3-py3-none-any.whl" -o dist/iot_fixturekit-0.1.0a3-py3-none-any.whl
+          curl -fsSL --max-time 60 "$base/iot_fixturekit-0.1.0a3.tar.gz" -o dist/iot_fixturekit-0.1.0a3.tar.gz
           cd dist
-          printf '%s\n' 'ab5811fa7ed02590eac193f1fbd36b0ee553531826b28faa3acb30a365893029  iot_fixturekit-0.1.0a2-py3-none-any.whl' '2cf5d149b08a7d6b0f6e209cede14592a9281044ce92788803d7ca3592000976  iot_fixturekit-0.1.0a2.tar.gz' | sha256sum -c -
+          printf '%s\n' 'd71bfb3c59a2c139bec7e9f760f144fe002e08a5b440d4e6396625785822cae6  iot_fixturekit-0.1.0a3-py3-none-any.whl' 'f7c110b653ba26862ae1b2feefff125c491b5799ebaa487a22a771cf1a69223d  iot_fixturekit-0.1.0a3.tar.gz' | sha256sum -c -
       - name: Verify distribution and source archive
         run: |
           python -m pip install twine
           python -m twine check --strict dist/*
           mkdir -p "$RUNNER_TEMP/source"
           tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/source"
-          python "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a2/scripts/check_distribution.py" dist
-          cd "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a2"
+          python "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a3/scripts/check_distribution.py" dist
+          cd "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a3"
           PYTHONPATH=src python -m unittest discover -s tests -q
       - name: Verify installed wheel
         run: |
           python -m venv "$RUNNER_TEMP/fixturekit-venv"
           "$RUNNER_TEMP/fixturekit-venv/bin/python" -m pip install dist/*.whl pytest
-          cd "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a2"
+          cd "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a3"
           "$RUNNER_TEMP/fixturekit-venv/bin/python" -m pytest integration_tests -q
       - uses: actions/upload-artifact@v4
         with:
@@ -55,5 +55,5 @@ jobs:
       - name: Verify exact release bytes before publishing
         run: |
           cd dist
-          printf '%s\n' 'ab5811fa7ed02590eac193f1fbd36b0ee553531826b28faa3acb30a365893029  iot_fixturekit-0.1.0a2-py3-none-any.whl' '2cf5d149b08a7d6b0f6e209cede14592a9281044ce92788803d7ca3592000976  iot_fixturekit-0.1.0a2.tar.gz' | sha256sum -c -
+          printf '%s\n' 'd71bfb3c59a2c139bec7e9f760f144fe002e08a5b440d4e6396625785822cae6  iot_fixturekit-0.1.0a3-py3-none-any.whl' 'f7c110b653ba26862ae1b2feefff125c491b5799ebaa487a22a771cf1a69223d  iot_fixturekit-0.1.0a3.tar.gz' | sha256sum -c -
       - uses: pypa/gh-action-pypi-publish@release/v1

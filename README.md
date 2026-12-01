@@ -44,8 +44,7 @@ The complete projection policy is validated before use, even for empty arrays.
 Policies are limited to 64 nested levels and 10,000 rules.
 The projection engine additionally limits a projection to 200,000 emitted JSON
 values across all containers, including repeated input references. This is
-a node-count limit, not a byte-size or execution-time guarantee; the
-limit is not included in the published 0.1.0a3 package.
+a node-count limit, not a byte-size or execution-time guarantee.
 The CLI also limits serialized ASCII JSON to 8 MiB, including
 the logical final newline. It rejects oversized output before writing. These
 defensive limits are not a complete memory or time isolation guarantee.

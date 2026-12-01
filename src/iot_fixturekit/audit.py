@@ -27,7 +27,7 @@ SENSITIVE = frozenset({
     "authorization", "cookie", "setcookie", "privatekey", "apikey", "token",
 })
 PLACEHOLDERS = ("", "<redacted>", "**REDACTED**", "__REDACTED__")
-PROFILES = ("generic", "tuya", "overkiz", "kasa")
+PROFILES = ("generic", "tuya", "overkiz", "kasa", "pyisyox")
 # Opt-in check for the zero-masked pairing fields used by python-kasa
 # SMART and legacy IOT redactors. Not an exhaustive fixture schema.
 KASA_PAIRING_FIELDS = frozenset({
@@ -117,6 +117,11 @@ def audit_json(data, profile="generic", *, policy=None):
             for key, value in node.items():
                 if not isinstance(key, str):
                     raise ValueError("non-string JSON object key")
+                # PyISYox treats the entire ssl response field as sensitive.
+                # Check its masking convention without inspecting its contents.
+                if profile == "pyisyox" and key == "ssl":
+                    if value is not None and value not in PLACEHOLDERS:
+                        findings.add(Finding("pyisyox-unmasked-ssl", 0))
                 if profile == "kasa" and key in KASA_PAIRING_FIELDS:
                     masked = isinstance(value, str) and (
                         value in PLACEHOLDERS

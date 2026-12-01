@@ -66,3 +66,13 @@ def test_kasa_profile(iot_fixture_check, tmp_path):
     with pytest.raises(pytest.fail.Exception, match="kasa-unmasked-pairing") as err:
         iot_fixture_check(path, profile="kasa")
     assert "SYNTHETIC" not in str(err.value)
+
+
+def test_pyisyox_profile(iot_fixture_check, tmp_path):
+    path = tmp_path / "fixture.json"
+    path.write_text('{"data":{"ssl":"<redacted>"}}')
+    iot_fixture_check(path, profile="pyisyox")
+    path.write_text('{"data":{"ssl":{"sample":"SYNTHETIC"}}}')
+    with pytest.raises(pytest.fail.Exception, match="pyisyox-unmasked-ssl") as err:
+        iot_fixture_check(path, profile="pyisyox")
+    assert "SYNTHETIC" not in str(err.value)

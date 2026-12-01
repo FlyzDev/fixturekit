@@ -241,3 +241,10 @@ The opt-in `kasa` profile checks selected pairing-related fields after upstream
 masking. See the [synthetic pilot and compatibility evidence](examples/pilot/KASA.md).
 Not yet included in published alpha 3. No comprehensive device schema or privacy
 guarantee is claimed.
+
+### PyISYox response pilot (development source)
+
+The opt-in `pyisyox` profile checks whether the upstream-sensitive
+`ssl` JSON field has been masked. See the [synthetic pilot](examples/pilot/PYISYOX.md).
+Not included in published alpha 3. Generic checks and manual review
+remain necessary.

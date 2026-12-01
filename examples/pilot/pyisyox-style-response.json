@@ -1,0 +1,8 @@
+{
+  "successful": true,
+  "data": {
+    "ssl": "<redacted>",
+    "accessToken": "<redacted>",
+    "state": 42
+  }
+}

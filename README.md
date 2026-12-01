@@ -11,6 +11,18 @@ that maintenance without replacing their existing protocol libraries or tests.
 **Alpha preview (0.1.0a1).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
+## Install the published alpha
+
+In a virtual environment (Python 3.9+):
+
+    python -m pip install "https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a1/iot_fixturekit-0.1.0a1-py3-none-any.whl"
+
+[Release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a1).
+PyPI publication is pending. The optional pytest integration can be installed
+with the corresponding direct reference:
+
+    python -m pip install "iot-fixturekit[pytest] @ https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a1/iot_fixturekit-0.1.0a1-py3-none-any.whl"
+
 ## Start here
 
 See [QUICKSTART.md](QUICKSTART.md) for installation and the five-minute local
@@ -109,8 +121,15 @@ repos:
         files: '(^|/)(fixtures|golden)/.*\.(json|har|xml|jsonl|log|txt)$'
 ```
 
-Once a public repository and release exist, consumers can instead use the
-provided `.pre-commit-hooks.yaml` with a pinned revision. Restrict the file
+Consumers can also use the public hook pinned to the alpha release:
+
+```yaml
+repos:
+  - repo: https://github.com/FlyzDev/fixturekit
+    rev: v0.1.0a1
+    hooks:
+      - id: iot-fixture-audit
+``` Restrict the file
 pattern to reviewed fixture directories; use separate hooks with
 `args: [--profile, tuya]` where appropriate. No findings is not a privacy
 guarantee, and a hook is not a substitute for human review.

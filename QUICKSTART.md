@@ -4,7 +4,20 @@ This is an experimental developer utility, not a Home Assistant integration.
 It checks local test fixtures and can convert a Tuya diagnostics download into
 a local review candidate. No account, cloud service or device access required.
 
-## Install the development candidate
+## Install the published alpha
+
+In a virtual environment:
+
+    python -m pip install "https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a1/iot_fixturekit-0.1.0a1-py3-none-any.whl"
+
+To follow the synthetic examples, clone the public source at the release tag:
+
+    git clone --branch v0.1.0a1 https://github.com/FlyzDev/fixturekit.git
+    cd fixturekit
+
+The release page includes SHA256 checksums. PyPI publication is pending.
+
+## Alternatively, install from source
 
 From a checkout of https://github.com/FlyzDev/fixturekit:
 

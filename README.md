@@ -8,21 +8,21 @@ write regression tests. Different projects maintain their own diagnostic-to-fixt
 workflows. This experiment tests whether an explicit projection engine can reduce
 that maintenance without replacing their existing protocol libraries or tests.
 
-**Alpha preview (0.1.0a2).** Independent security review is pending.
+**Alpha preview (0.1.0a3).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
 ## Install the published alpha
 
 In a virtual environment (Python 3.9+):
 
-    python -m pip install iot-fixturekit==0.1.0a2
+    python -m pip install iot-fixturekit==0.1.0a3
 
 For optional pytest integration:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a2"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a3"
 
-[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a2/) ·
-[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a2).
+[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a3/) ·
+[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a3).
 Both distribution hashes match the published GitHub release.
 
 ## Start here
@@ -42,11 +42,11 @@ Unknown object fields are excluded. Selected strings must match declared enum
 values. Numbers require explicit bounds. Invalid input is rejected.
 The complete projection policy is validated before use, even for empty arrays.
 Policies are limited to 64 nested levels and 10,000 rules.
-Development source additionally limits a projection to 200,000 emitted JSON
+The projection engine additionally limits a projection to 200,000 emitted JSON
 values across all containers, including repeated input references. This is
 a node-count limit, not a byte-size or execution-time guarantee; the
-limit is not included in the published 0.1.0a2 package.
-The development CLI also limits serialized ASCII JSON to 8 MiB, including
+limit is not included in the published 0.1.0a3 package.
+The CLI also limits serialized ASCII JSON to 8 MiB, including
 the logical final newline. It rejects oversized output before writing. These
 defensive limits are not a complete memory or time isolation guarantee.
 The output is versioned and deterministic.
@@ -140,7 +140,7 @@ Consumers can also use the public hook pinned to the alpha release:
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a2
+    rev: v0.1.0a3
     hooks:
       - id: iot-fixture-audit
 ``` Restrict the file
@@ -203,7 +203,7 @@ Use the upstream obfuscator first. Generic mode is unchanged.
 
 Pytest accepts profile="overkiz", and JSON pre-commit hooks can pass
 args: [--profile, overkiz]. MAC placeholder exceptions do not suppress
-semantic state findings. This profile is included in the 0.1.0a2 alpha.
+semantic state findings. This profile was introduced in alpha 2.
 
 ## Overkiz post-obfuscation pilot
 

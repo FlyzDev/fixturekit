@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0a3 (unreleased candidate)
+## 0.1.0a3 (2026-12-01)
 
 - Bound projections to 200,000 emitted JSON values across all containers.
 - Bound CLI serialized ASCII JSON output to 8 MiB including the logical newline; reject before writing.

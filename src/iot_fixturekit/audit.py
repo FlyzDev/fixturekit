@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .cli import read_json
 from .policy import compile_policy
+from .plugwise import has_unmasked_field
 
 LIMIT = 8 * 1024 * 1024
 MAX_DEPTH = 64
@@ -27,7 +28,7 @@ SENSITIVE = frozenset({
     "authorization", "cookie", "setcookie", "privatekey", "apikey", "token",
 })
 PLACEHOLDERS = ("", "<redacted>", "**REDACTED**", "__REDACTED__")
-PROFILES = ("generic", "tuya", "overkiz", "kasa", "pyisyox")
+PROFILES = ("generic", "tuya", "overkiz", "kasa", "pyisyox", "plugwise")
 # Opt-in check for the zero-masked pairing fields used by python-kasa
 # SMART and legacy IOT redactors. Not an exhaustive fixture schema.
 KASA_PAIRING_FIELDS = frozenset({
@@ -88,7 +89,7 @@ def audit_json(data, profile="generic", *, policy=None):
     Line 0 denotes a structural finding, not a precise source location.
     This is a heuristic, not a privacy guarantee.
     """
-    if profile not in PROFILES:
+    if profile not in PROFILES or profile == "plugwise":
         raise ValueError("unknown profile")
     findings = set()
     exceptions = compile_policy(policy) if policy is not None else frozenset()
@@ -167,6 +168,20 @@ def audit_json(data, profile="generic", *, policy=None):
 def audit_file(path, profile="generic", *, policy=None):
     """Audit a bounded local file with the same rules for CLI and integrations."""
     path = Path(path)
+    if profile == "plugwise":
+        if path.suffix.lower() != ".xml" or policy is not None:
+            raise ValueError("plugwise requires XML without JSON policy")
+        with path.open("rb") as handle:
+            raw = handle.read(LIMIT + 1)
+        if len(raw) > LIMIT:
+            raise ValueError("size limit")
+        text = raw.decode("utf-8")
+        # Validate XML before running generic checks.
+        unmasked = has_unmasked_field(text)
+        findings = set(audit_text(text))
+        if unmasked:
+            findings.add(Finding("plugwise-unmasked-field", 0))
+        return sorted(findings, key=lambda f: (f.line, f.rule))
     if path.suffix.lower() in (".json", ".har"):
         return audit_json(read_json(path), profile, policy=policy)
     if profile != "generic" or policy is not None:

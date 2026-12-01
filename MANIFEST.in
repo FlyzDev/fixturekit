@@ -1,6 +1,6 @@
 include README.md
 include .pre-commit-hooks.yaml
-recursive-include examples *.json
+recursive-include examples *.json *.xml
 recursive-include tests *.py *.json
 recursive-include integration_tests *.py
 include SECURITY.md

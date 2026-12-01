@@ -76,3 +76,13 @@ def test_pyisyox_profile(iot_fixture_check, tmp_path):
     with pytest.raises(pytest.fail.Exception, match="pyisyox-unmasked-ssl") as err:
         iot_fixture_check(path, profile="pyisyox")
     assert "SYNTHETIC" not in str(err.value)
+
+
+def test_plugwise_profile(iot_fixture_check, tmp_path):
+    path = tmp_path / "fixture.xml"
+    path.write_text("<root><short_id>abcdefgh</short_id></root>")
+    iot_fixture_check(path, profile="plugwise")
+    path.write_text("<root><short_id>SYNTHETIC</short_id></root>")
+    with pytest.raises(pytest.fail.Exception, match="plugwise-unmasked-field") as err:
+        iot_fixture_check(path, profile="plugwise")
+    assert "SYNTHETIC" not in str(err.value)

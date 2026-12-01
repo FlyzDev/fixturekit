@@ -9,12 +9,13 @@ REQUIRED_SOURCE = {
     "examples/synthetic-tuya-diagnostics.json", "tests/golden/cz_DemoPlug01.json",
     "scripts/survey_core.py", "scripts/map_dependencies.py", "scripts/check_distribution.py",
     "integration_tests/test_pytest_plugin.py",
+    "examples/pilot/plugwise-style-domain.xml",
 }
 REQUIRED_WHEEL = {
     "iot_fixturekit/__init__.py", "iot_fixturekit/audit.py",
     "iot_fixturekit/cli.py", "iot_fixturekit/core.py",
     "iot_fixturekit/policy.py", "iot_fixturekit/pytest_plugin.py",
-    "iot_fixturekit/tuya.py",
+    "iot_fixturekit/tuya.py", "iot_fixturekit/plugwise.py",
 }
 
 

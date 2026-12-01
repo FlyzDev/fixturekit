@@ -248,3 +248,9 @@ The opt-in `pyisyox` profile checks whether the upstream-sensitive
 `ssl` JSON field has been masked. See the [synthetic pilot](examples/pilot/PYISYOX.md).
 Not included in published alpha 3. Generic checks and manual review
 remain necessary.
+
+### Plugwise XML pilot (development source)
+
+The opt-in `plugwise` profile checks documented XML placeholder values
+using bounded XML parsing. See the [synthetic pilot](examples/pilot/PLUGWISE.md).
+Not included in published alpha 3. Keep upstream checks and manual review.

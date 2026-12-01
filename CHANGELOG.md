@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0a5 (unreleased candidate)
+
+- Recognize normalized authToken keys in generic structural auditing.
+- Add explicit optional_fields to object projection policies: absent fields are omitted, present fields must validate.
+- Preserve required fields, strict typing and resource limits.
+- Add a synthetic heterogeneous event-list example.
+
 ## 0.1.0a4 (2026-12-01)
 
 - Add opt-in Kasa/Tapo pairing-field auditing for six exact JSON keys.

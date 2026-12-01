@@ -11,6 +11,8 @@ that maintenance without replacing their existing protocol libraries or tests.
 **Alpha preview (0.1.0a4).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
+Development source includes the unreleased 0.1.0a5 candidate.
+
 ## Install the published alpha
 
 In a virtual environment (Python 3.9+):
@@ -254,3 +256,16 @@ remain necessary.
 The opt-in `plugwise` profile checks documented XML placeholder values
 using bounded XML parsing. See the [synthetic pilot](examples/pilot/PLUGWISE.md).
 Keep upstream checks and manual review.
+
+## Optional projection fields (alpha 5 candidate)
+
+Object rules retain required keys listed in `fields` and may additionally
+declare `optional_fields`. Missing optional values are omitted; present
+values must satisfy the declared rule, including null or malformed inputs.
+Unknown keys are excluded. Required and optional names must not overlap.
+No implicit conversion or default is applied.
+
+    iot-fixturekit examples/pilot/mixed-events.json --policy examples/pilot/mixed-events-policy.json --profile events
+
+See [mixed-event example](examples/pilot/MIXED_EVENTS.md). This extension
+is not available in the published alpha 4.

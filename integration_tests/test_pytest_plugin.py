@@ -96,3 +96,16 @@ def test_vendor_auth_token(iot_fixture_check, tmp_path):
     assert "SYNTHETIC_NOT_A_CREDENTIAL" not in str(err.value)
     path.write_text('{"authToken":"<redacted>"}')
     iot_fixture_check(path)
+
+
+def test_optional_projection_fixture(iot_fixture_check, tmp_path):
+    import json
+    from iot_fixturekit import build_fixture
+    path = tmp_path / "fixture.json"
+    policy = {"type": "object", "fields": {"ok": {"type": "boolean"}},
+              "optional_fields": {"value": {"type": "integer", "min": 0, "max": 10}}}
+    fixture = build_fixture({"ok": True, "value": 2, "private": "SYNTHETIC"},
+                            policy, profile="events")
+    path.write_text(json.dumps(fixture))
+    iot_fixture_check(path)
+    assert fixture["data"] == {"ok": True, "value": 2}

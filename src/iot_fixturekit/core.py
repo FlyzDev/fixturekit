@@ -11,7 +11,7 @@ MAX_PROJECT_NODES = 200_000
 
 
 _RULE_KEYS = {
-    "object": {"type", "fields"},
+    "object": {"type", "fields", "optional_fields"},
     "array": {"type", "items", "max_items"},
     "enum": {"type", "values"},
     "boolean": {"type"},
@@ -38,9 +38,15 @@ def _validate_rule(rule):
             fields = current.get("fields")
             if not isinstance(fields, dict) or not all(isinstance(k, str) for k in fields):
                 raise FixtureError("invalid object policy")
-            if len(fields) + len(pending) + visited > 10000:
+            optional = current.get("optional_fields", {})
+            if not isinstance(optional, dict) or not all(isinstance(k, str) for k in optional):
+                raise FixtureError("invalid optional object policy")
+            if fields.keys() & optional.keys():
+                raise FixtureError("overlapping object fields")
+            if len(fields) + len(optional) + len(pending) + visited > 10000:
                 raise FixtureError("policy complexity limit")
             pending.extend((child, depth + 1) for child in fields.values())
+            pending.extend((child, depth + 1) for child in optional.values())
         elif kind == "array":
             limit = current.get("max_items", 1000)
             if type(limit) is not int or not 0 <= limit <= 10000 or "items" not in current:
@@ -60,7 +66,8 @@ def _validate_rule(rule):
 def project(value, rule):
     """Project JSON values using explicit object, list and scalar rules.
 
-    Unknown object keys are omitted. Strings are never retained unless they
+    Unknown object keys are omitted; selected optional fields are checked if present.
+    Strings are never retained unless they
     match an explicit enum. Numeric values can still be sensitive; reviewers
     must assess the field semantics before selecting a policy.
     """
@@ -79,12 +86,17 @@ def _project(value, rule, remaining):
         fields = rule.get("fields")
         if not isinstance(value, dict) or not isinstance(fields, dict):
             raise FixtureError("expected object")
-        # Every selected field is required; never silently drop malformed data.
+        # Required fields must exist; optional fields are validated if present.
+        # Unknown fields remain excluded, and no default or coercion is applied.
         if not all(isinstance(k, str) and k in value for k in fields):
             raise FixtureError("missing selected field")
-        if len(fields) > remaining[0]:
+        optional = rule.get("optional_fields", {})
+        present = {k: child for k, child in optional.items() if k in value}
+        if len(fields) + len(present) > remaining[0]:
             raise FixtureError("projection complexity limit")
-        return {k: _project(value[k], child, remaining) for k, child in fields.items()}
+        result = {k: _project(value[k], child, remaining) for k, child in fields.items()}
+        result.update((k, _project(value[k], child, remaining)) for k, child in present.items())
+        return result
     if kind == "array":
         limit = rule.get("max_items", 1000)
         if type(limit) is not int or not 0 <= limit <= 10000:

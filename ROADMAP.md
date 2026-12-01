@@ -131,8 +131,12 @@ laboratory dependencies separate.
       and desktop/mobile headless Chrome smoke checks passed.
 - [x] Fixed scenario catalog and unified Studio execution/report command,
       both scenarios and generated dashboard verified locally.
-- [ ] Verify hosted Studio execution; manually review dashboard visuals
-      and compare further simulation engines.
+- [x] Hosted unified Studio execution passed.
+- [x] Toxiproxy v2.13.0 loopback pilot: latency, timeout, disconnect and
+      recovery tests passed repeatedly on macOS ARM64.
+- [ ] Verify hosted network chaos pilot, integrate with actual consumer
+      client error handling, and evaluate Studio scenario support.
+- [ ] Manual Studio visual review.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose
       only what improves a demonstrated workflow.

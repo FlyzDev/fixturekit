@@ -37,6 +37,7 @@ The [shared climate scenarios](examples/scenario/README.md) combines
 these engines in two experimental workflows: unavailable/recovery and frozen sensor/recovery.
 Run the bundled lab with [one command](examples/scenario/README.md#run-the-lab-in-one-command) and get a structured JSON report.
 Run the fixed scenario catalog and generate a local dashboard in one command with [Studio](examples/studio/README.md#run-studio).
+For real loopback TCP faults, see the optional [Toxiproxy network chaos pilot](examples/network-chaos/README.md).
 
 ## Run the synthetic demo
 

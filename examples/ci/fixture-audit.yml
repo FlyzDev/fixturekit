@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
       - name: Install pinned alpha
         run: |
-          printf '%s\n' 'iot-fixturekit==0.1.0a4 --hash=sha256:bbdbc060a0060e5e8d4fb89ffc18e9924cc69ee790d0b69d0306ffd4d87d0e8c' > "$RUNNER_TEMP/fixturekit-requirements.txt"
+          printf '%s\n' 'iot-fixturekit==0.1.0a5 --hash=sha256:3977d030baa63348b2d8b0f384c6434eec2346a3d8991db4b84b15c2f3657778' > "$RUNNER_TEMP/fixturekit-requirements.txt"
           python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
       - name: Audit reviewed JSON fixtures
         shell: bash

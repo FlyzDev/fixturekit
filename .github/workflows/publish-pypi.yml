@@ -4,26 +4,45 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  verify-release:
     if: github.repository == 'FlyzDev/fixturekit' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install build twine
-      - run: python -m build && python -m twine check --strict dist/*
-      - run: python scripts/check_distribution.py dist
-      - run: PYTHONPATH=src python -m unittest discover -s tests -q
+      - name: Download exact published alpha 2
+        shell: bash
+        run: |
+          mkdir dist
+          base=https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2
+          curl -fsSL --max-time 60 "$base/iot_fixturekit-0.1.0a2-py3-none-any.whl" -o dist/iot_fixturekit-0.1.0a2-py3-none-any.whl
+          curl -fsSL --max-time 60 "$base/iot_fixturekit-0.1.0a2.tar.gz" -o dist/iot_fixturekit-0.1.0a2.tar.gz
+          cd dist
+          printf '%s\n' 'ab5811fa7ed02590eac193f1fbd36b0ee553531826b28faa3acb30a365893029  iot_fixturekit-0.1.0a2-py3-none-any.whl' '2cf5d149b08a7d6b0f6e209cede14592a9281044ce92788803d7ca3592000976  iot_fixturekit-0.1.0a2.tar.gz' | sha256sum -c -
+      - name: Verify distribution and source archive
+        run: |
+          python -m pip install twine
+          python -m twine check --strict dist/*
+          mkdir -p "$RUNNER_TEMP/source"
+          tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/source"
+          python "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a2/scripts/check_distribution.py" dist
+          cd "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a2"
+          PYTHONPATH=src python -m unittest discover -s tests -q
+      - name: Verify installed wheel
+        run: |
+          python -m venv "$RUNNER_TEMP/fixturekit-venv"
+          "$RUNNER_TEMP/fixturekit-venv/bin/python" -m pip install dist/*.whl pytest
+          cd "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a2"
+          "$RUNNER_TEMP/fixturekit-venv/bin/python" -m pytest integration_tests -q
       - uses: actions/upload-artifact@v4
         with:
           name: distributions
           path: dist/
+          if-no-files-found: error
   publish:
-    needs: build
+    needs: verify-release
     runs-on: ubuntu-24.04
     environment: pypi
     permissions:
@@ -33,4 +52,8 @@ jobs:
         with:
           name: distributions
           path: dist/
+      - name: Verify exact release bytes before publishing
+        run: |
+          cd dist
+          printf '%s\n' 'ab5811fa7ed02590eac193f1fbd36b0ee553531826b28faa3acb30a365893029  iot_fixturekit-0.1.0a2-py3-none-any.whl' '2cf5d149b08a7d6b0f6e209cede14592a9281044ce92788803d7ca3592000976  iot_fixturekit-0.1.0a2.tar.gz' | sha256sum -c -
       - uses: pypa/gh-action-pypi-publish@release/v1

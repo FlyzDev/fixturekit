@@ -234,3 +234,10 @@ repos:
 Use the matching policy in pytest via policy_path. Keep policies under human
 review and do not apply the exception globally. This supplements, rather
 than replaces, device-library redactors. See the four pilot integration tests.
+
+### Kasa/Tapo pairing-field pilot (development source)
+
+The opt-in `kasa` profile checks selected pairing-related fields after upstream
+masking. See the [synthetic pilot and compatibility evidence](examples/pilot/KASA.md).
+Not yet included in published alpha 3. No comprehensive device schema or privacy
+guarantee is claimed.

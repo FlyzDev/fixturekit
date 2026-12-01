@@ -27,7 +27,14 @@ SENSITIVE = frozenset({
     "authorization", "cookie", "setcookie", "privatekey", "apikey", "token",
 })
 PLACEHOLDERS = ("", "<redacted>", "**REDACTED**", "__REDACTED__")
-PROFILES = ("generic", "tuya", "overkiz")
+PROFILES = ("generic", "tuya", "overkiz", "kasa")
+# Opt-in check for the zero-masked pairing fields used by python-kasa
+# SMART and legacy IOT redactors. Not an exhaustive fixture schema.
+KASA_PAIRING_FIELDS = frozenset({
+    "setup_code", "setup_payload", "mfi_setup_code", "mfi_setup_id",
+    "mfi_token_token", "mfi_token_uuid",
+})
+KASA_ZERO_MASK = re.compile(r"[0 :;,/()+.=-]+")
 # Deliberately narrow initial profile: these exact state names were observed
 # in the upstream masking convention. This is not an exhaustive schema.
 OVERKIZ_SENSITIVE_STATES = frozenset({
@@ -110,6 +117,13 @@ def audit_json(data, profile="generic", *, policy=None):
             for key, value in node.items():
                 if not isinstance(key, str):
                     raise ValueError("non-string JSON object key")
+                if profile == "kasa" and key in KASA_PAIRING_FIELDS:
+                    masked = isinstance(value, str) and (
+                        value in PLACEHOLDERS
+                        or ("0" in value and KASA_ZERO_MASK.fullmatch(value) is not None)
+                    )
+                    if value is not None and not masked:
+                        findings.add(Finding("kasa-unmasked-pairing", 0))
                 if _key(key) in SENSITIVE and value is not None and value not in PLACEHOLDERS:
                     findings.add(Finding("sensitive-field", 0))
                 stack.append((path + (key,), key, True))

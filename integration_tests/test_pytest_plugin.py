@@ -56,3 +56,13 @@ def test_overkiz_profile(iot_fixture_check, tmp_path):
     with pytest.raises(pytest.fail.Exception, match="overkiz-unmasked-state") as err:
         iot_fixture_check(path, profile="overkiz")
     assert "SYNTHETIC_SERIAL" not in str(err.value)
+
+
+def test_kasa_profile(iot_fixture_check, tmp_path):
+    path = tmp_path / "fixture.json"
+    path.write_text('{"get_device_info":{"setup_code":"000-00-000"}}')
+    iot_fixture_check(path, profile="kasa")
+    path.write_text('{"get_device_info":{"setup_code":"SYNTHETIC"}}')
+    with pytest.raises(pytest.fail.Exception, match="kasa-unmasked-pairing") as err:
+        iot_fixture_check(path, profile="kasa")
+    assert "SYNTHETIC" not in str(err.value)

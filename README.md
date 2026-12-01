@@ -275,3 +275,7 @@ the rule identifier and location; no matched URI or credential is printed.
 This is a bounded heuristic, not a URL parser or complete secret scanner.
 It does not cover arbitrary schemes, query-string credentials, username-only
 authorities or every unusual encoding. This rule is not in released alpha 5.
+
+## Documentation index
+
+[Plain-text documentation index](llms.txt) with links to released features, examples and limitations.

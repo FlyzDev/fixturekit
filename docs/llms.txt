@@ -1,0 +1,17 @@
+# IoT FixtureKit
+
+> Local-first, open-source Python CLI and library for Home Assistant and IoT integration test fixtures. Published alpha 5, Python 3.9+, Apache-2.0.
+
+Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, heuristic sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Not an automatic anonymizer, comprehensive secret scanner or privacy guarantee. Review policies and use synthetic data. The embedded URI credential rule in current development source is not included in alpha 5.
+
+## Documentation
+
+- [Quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md)
+- [README and CLI usage](https://github.com/FlyzDev/fixturekit/blob/main/README.md)
+- [PyPI package](https://pypi.org/project/iot-fixturekit/0.1.0a5/)
+- [Versioned release](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a5)
+- [Mixed-event projection](https://github.com/FlyzDev/fixturekit/blob/main/examples/pilot/MIXED_EVENTS.md)
+- [Consumer CI template](https://github.com/FlyzDev/fixturekit/tree/main/examples/ci)
+- [Cosa first-party example](https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests)
+- [Tapo first-party example](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant#fixturekit-powered-event-regression-tests)
+- [Security reporting](https://github.com/FlyzDev/fixturekit/security/advisories/new)

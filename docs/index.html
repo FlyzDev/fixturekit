@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="FixtureKit is an experimental local-first Python utility for IoT fixture auditing, Tuya diagnostics conversion, pytest and pre-commit.">
-<title>IoT FixtureKit — test fixtures for IoT integration developers</title>
+<meta name="description" content="IoT FixtureKit is an open-source Python CLI for Home Assistant and IoT integration test fixtures: allowlist JSON projection, sensitive-data linting, Tuya diagnostics conversion, pytest and pre-commit.">
+<title>IoT FixtureKit | Home Assistant and IoT fixture testing</title>
+<link rel="canonical" href="https://flyzdev.github.io/fixturekit/">
+<link rel="describedby" href="llms.txt" type="text/plain">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IoT FixtureKit | Home Assistant and IoT fixture testing">
+<meta property="og:description" content="Local Python CLI for synthetic diagnostics fixtures, explicit JSON projection, sensitive-data linting and regression tests.">
+<meta property="og:url" content="https://flyzdev.github.io/fixturekit/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IoT FixtureKit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.1.0a5", "url": "https://flyzdev.github.io/fixturekit/", "downloadUrl": "https://pypi.org/project/iot-fixturekit/0.1.0a5/", "license": "https://www.apache.org/licenses/LICENSE-2.0", "description": "Local-first Python CLI for explicit fixture projection and heuristic IoT fixture audits."}</script>
 <style>
 :root{color-scheme:light dark;--accent:#16756b;--muted:#64748b;--line:#b8c4c4;--panel:#eef5f4}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#172c2c;background:#fafcfb}
@@ -29,11 +36,15 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
 <section><h2>Install the published package</h2>
 <p>Python 3.9+. Use a virtual environment. Available on PyPI.</p>
 <pre>python -m pip install iot-fixturekit==0.1.0a5</pre>
-<p><a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a5/QUICKSTART.md">Five-minute quickstart and synthetic examples</a></p></section>
+<p><a href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md">Five-minute quickstart and synthetic examples</a></p></section>
 <section><h2>Use in a test workflow</h2>
 <pre>iot-fixture-audit --profile tuya tests/fixtures/device.json</pre>
 <p>Use generic checks, a Tuya profile, or opt-in Overkiz, Kasa/Tapo, PyISYox and Plugwise profiles. Add <a href="https://github.com/FlyzDev/fixturekit#pytest-integration">pytest</a> or <a href="https://github.com/FlyzDev/fixturekit#pre-commit-integration">pre-commit</a> to check reviewed local files.</p>
 <p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a5/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a5/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input, not upstream adoption.</p></section>
+<section><h2>Real integration examples</h2>
+<p><a href="https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests">Cosa V2</a> uses FixtureKit to project synthetic thermostat API responses into regression fixtures.
+<a href="https://github.com/FlyzDev/tapo-s200b-h200-homeassistant#fixturekit-powered-event-regression-tests">Tapo S200B/S200D</a> uses a single explicit policy for click and rotation event fixtures. Both are first-party projects with a development-only dependency, not independent endorsements.</p>
+<p><a href="llms.txt">Plain-text documentation index</a> · <a href="https://github.com/FlyzDev/fixturekit/tree/main/examples/ci">CI template</a></p></section>
 <section><h2>Help shape a useful tool</h2>
 <p>If you already maintain IoT test fixtures, try a synthetic example and share what worked or failed: setup time, steps saved, false positives, or missing checks.</p>
 <p><a href="https://github.com/FlyzDev/fixturekit/issues/1">Pilot feedback</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/CONTRIBUTING.md">Contributing</a></p></section>

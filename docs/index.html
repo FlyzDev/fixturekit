@@ -24,11 +24,11 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
 <div class="kicker">Open source · Apache 2.0 · Experimental alpha</div>
 <h1>Make IoT fixtures easier to review.</h1>
 <p>IoT FixtureKit helps integration developers turn Tuya diagnostics into local fixture candidates and add heuristic checks to existing test workflows. It runs locally, without device credentials, a cloud account or telemetry.</p>
-<div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a2">Download alpha 2</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/issues/1">Volunteer for a pilot</a></div>
+<div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a2">Download alpha 2</a><a href="https://pypi.org/project/iot-fixturekit/0.1.0a2/">PyPI package</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/issues/1">Volunteer for a pilot</a></div>
 </header>
 <section><h2>Install the published package</h2>
-<p>Python 3.9+. Use a virtual environment. PyPI publication is pending.</p>
-<pre>python -m pip install "https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2/iot_fixturekit-0.1.0a2-py3-none-any.whl"</pre>
+<p>Python 3.9+. Use a virtual environment. Available on PyPI.</p>
+<pre>python -m pip install iot-fixturekit==0.1.0a2</pre>
 <p><a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a2/QUICKSTART.md">Five-minute quickstart and synthetic examples</a></p></section>
 <section><h2>Use in a test workflow</h2>
 <pre>iot-fixture-audit --profile tuya tests/fixtures/device.json</pre>

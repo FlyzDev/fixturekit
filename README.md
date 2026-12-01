@@ -15,13 +15,15 @@ No privacy certification or upstream endorsement is claimed.
 
 In a virtual environment (Python 3.9+):
 
-    python -m pip install "https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2/iot_fixturekit-0.1.0a2-py3-none-any.whl"
+    python -m pip install iot-fixturekit==0.1.0a2
 
-[Release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a2).
-PyPI publication is pending. The optional pytest integration can be installed
-with the corresponding direct reference:
+For optional pytest integration:
 
-    python -m pip install "iot-fixturekit[pytest] @ https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2/iot_fixturekit-0.1.0a2-py3-none-any.whl"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a2"
+
+[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a2/) ·
+[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a2).
+Both distribution hashes match the published GitHub release.
 
 ## Start here
 

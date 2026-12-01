@@ -8,14 +8,14 @@ a local review candidate. No account, cloud service or device access required.
 
 In a virtual environment:
 
-    python -m pip install "https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2/iot_fixturekit-0.1.0a2-py3-none-any.whl"
+    python -m pip install iot-fixturekit==0.1.0a2
 
 To follow the synthetic examples, clone the public source at the release tag:
 
     git clone --branch v0.1.0a2 https://github.com/FlyzDev/fixturekit.git
     cd fixturekit
 
-The release page includes SHA256 checksums. PyPI publication is pending.
+The release page includes SHA256 checksums. The alpha is now available on PyPI.
 
 ## Alternatively, install from source
 
@@ -26,7 +26,7 @@ From a checkout of https://github.com/FlyzDev/fixturekit:
     python -m pip install '.[pytest]'
 
 Windows: activate with the appropriate script under .venv/Scripts.
-A PyPI release is not yet available.
+Install the released package instead if you do not need a source checkout.
 
 ## First successful check
 

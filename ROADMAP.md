@@ -1,0 +1,74 @@
+# FixtureKit roadmap
+
+Our goal is a reliable, local-first test fixture toolkit for IoT and Home
+Assistant integration developers. Progress is evidence-driven, not tied to
+arbitrary release dates. FixtureKit is experimental; it is not a comprehensive
+secret scanner, an anonymizer, or a privacy guarantee.
+
+## 1. Alpha 6 and consumer baseline
+
+- [x] Verify source, installed-package and hosted release tests.
+- [x] Publish the verified Alpha 6 GitHub prerelease and artifact checksums.
+- [x] Complete the PyPI publication workflow.
+- [ ] Verify public PyPI artifacts, clean installation and current documentation.
+- [ ] Upgrade existing first-party consumer tests and evaluate another
+      meaningful offline configuration-testing workflow.
+
+**Exit criteria:** reproducible installation and passing consumer tests.
+No production device or cloud access is needed.
+
+## 2. Security and reliability
+
+- [ ] Document threat model, trust boundaries and known detection limitations.
+- [ ] Evaluate structured HAR header and cookie auditing using synthetic inputs.
+- [ ] Add seeded generative tests for strict projection, determinism and
+      nonmutation of input.
+- [ ] Expand malformed, oversized and deeply nested input regression tests.
+- [ ] Verify safe failure behavior across CLI, library, pytest and pre-commit.
+- [ ] Review distribution integrity, CI permissions and build reproducibility.
+- [ ] Measure time and memory consumption on representative fixtures.
+
+**Exit criteria:** known high-severity reproducible findings addressed or
+documented with mitigations; resource measurements and supported CI checks pass.
+
+## 3. Real integration workflows
+
+- [ ] Improve Cosa thermostat parser tests for missing and stale values.
+- [ ] Improve Tapo event tests for order, deduplication and optional parameters.
+- [ ] Evaluate additional offline report and configuration contracts.
+- [ ] Document reproducible examples and limitations for each useful workflow.
+
+**Exit criteria:** meaningful test improvements in actual consumer projects.
+First-party use is not independent adoption. No dependencies added solely
+to increase usage metrics.
+
+## 4. Beta readiness
+
+- [ ] Validate newcomer setup using the public documentation and released wheels.
+- [ ] Document schema compatibility, error codes and migration policy.
+- [ ] Test published examples across supported CI environments.
+- [ ] Improve actionable errors without disclosing input contents.
+- [ ] Invite independent technical and security review.
+
+**Exit criteria:** stages 1–3 complete, repeatable setup, clear limitations,
+no known unresolved critical/high-severity findings and a defined independent
+review path. Beta remains prerelease software.
+
+## 5. Stable 1.0 and adoption
+
+- [ ] Collect genuine independent pilot feedback.
+- [ ] Aim for three independent pilots, two independent repository evaluations
+      and one sustained external integration.
+- [ ] Complete independent security review and disposition of findings.
+- [ ] Confirm stable public contracts and compatibility before 1.0.
+
+These are goals, not achieved adoption metrics. No stable release is promised
+until the acceptance criteria are satisfied.
+
+## Contribute
+
+Try the [quickstart](QUICKSTART.md) with synthetic inputs, report workflow
+feedback in [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1),
+or participate in [independent review #2](https://github.com/FlyzDev/fixturekit/issues/2).
+For suspected vulnerabilities, follow [SECURITY.md](SECURITY.md). Never post
+real credentials, raw diagnostics or personal identifiers.

@@ -29,6 +29,7 @@ Both distribution hashes match the published GitHub release.
 
 See [QUICKSTART.md](QUICKSTART.md) for installation and the five-minute local
 consumer demo; see [CONTRIBUTING.md](CONTRIBUTING.md) for pilot feedback.
+See the [public roadmap](ROADMAP.md) for current priorities and release criteria.
 
 ## Run the synthetic demo
 

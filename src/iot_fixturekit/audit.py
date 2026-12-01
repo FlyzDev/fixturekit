@@ -24,7 +24,7 @@ PATTERNS = {
 }
 SAFE_EMAIL = re.compile(r"[^@]+@(?:[A-Za-z0-9-]+\.)*example\.invalid$", re.I)
 SENSITIVE = frozenset({
-    "password", "passwd", "accesstoken", "refreshtoken", "clienttoken",
+    "password", "passwd", "accesstoken", "refreshtoken", "clienttoken", "authtoken",
     "authorization", "cookie", "setcookie", "privatekey", "apikey", "token",
 })
 PLACEHOLDERS = ("", "<redacted>", "**REDACTED**", "__REDACTED__")

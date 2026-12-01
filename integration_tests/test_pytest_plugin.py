@@ -86,3 +86,13 @@ def test_plugwise_profile(iot_fixture_check, tmp_path):
     with pytest.raises(pytest.fail.Exception, match="plugwise-unmasked-field") as err:
         iot_fixture_check(path, profile="plugwise")
     assert "SYNTHETIC" not in str(err.value)
+
+
+def test_vendor_auth_token(iot_fixture_check, tmp_path):
+    path = tmp_path / "fixture.json"
+    path.write_text('{"authToken":"SYNTHETIC_NOT_A_CREDENTIAL"}')
+    with pytest.raises(pytest.fail.Exception, match="sensitive-field") as err:
+        iot_fixture_check(path)
+    assert "SYNTHETIC_NOT_A_CREDENTIAL" not in str(err.value)
+    path.write_text('{"authToken":"<redacted>"}')
+    iot_fixture_check(path)

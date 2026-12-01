@@ -20,3 +20,5 @@ include QUICKSTART.md CONTRIBUTING.md
 include examples/pilot/TUYA.md
 
 include examples/pilot/OVERKIZ.md
+
+include CHANGELOG.md

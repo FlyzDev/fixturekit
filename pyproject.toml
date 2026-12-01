@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "iot-fixturekit"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Local-first, schema-driven IoT diagnostic fixture tooling"
 requires-python = ">=3.9"
 dependencies = []

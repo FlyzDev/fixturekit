@@ -8,20 +8,20 @@ write regression tests. Different projects maintain their own diagnostic-to-fixt
 workflows. This experiment tests whether an explicit projection engine can reduce
 that maintenance without replacing their existing protocol libraries or tests.
 
-**Alpha preview (0.1.0a1).** Independent security review is pending.
+**Alpha preview (0.1.0a2).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
 ## Install the published alpha
 
 In a virtual environment (Python 3.9+):
 
-    python -m pip install "https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a1/iot_fixturekit-0.1.0a1-py3-none-any.whl"
+    python -m pip install "https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2/iot_fixturekit-0.1.0a2-py3-none-any.whl"
 
-[Release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a1).
+[Release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a2).
 PyPI publication is pending. The optional pytest integration can be installed
 with the corresponding direct reference:
 
-    python -m pip install "iot-fixturekit[pytest] @ https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a1/iot_fixturekit-0.1.0a1-py3-none-any.whl"
+    python -m pip install "iot-fixturekit[pytest] @ https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a2/iot_fixturekit-0.1.0a2-py3-none-any.whl"
 
 ## Start here
 
@@ -126,7 +126,7 @@ Consumers can also use the public hook pinned to the alpha release:
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a1
+    rev: v0.1.0a2
     hooks:
       - id: iot-fixture-audit
 ``` Restrict the file
@@ -177,7 +177,7 @@ A generated synthetic fixture was successfully loaded by the pinned upstream
 Tuya Device Handlers test helper using the published alpha. See
 [the reproducible pilot](examples/pilot/TUYA.md) for the exact scope and checks.
 
-## Overkiz profile (development)
+## Overkiz profile (experimental)
 
 The opt-in JSON profile checks selected exact state names for unmasked
 values, including serial numbers, network identifiers and HomeKit setup
@@ -189,8 +189,7 @@ Use the upstream obfuscator first. Generic mode is unchanged.
 
 Pytest accepts profile="overkiz", and JSON pre-commit hooks can pass
 args: [--profile, overkiz]. MAC placeholder exceptions do not suppress
-semantic state findings. This profile is in the development source,
-not the published 0.1.0a1 wheel.
+semantic state findings. This profile is included in the 0.1.0a2 alpha.
 
 ## Overkiz post-obfuscation pilot
 

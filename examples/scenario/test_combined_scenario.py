@@ -16,8 +16,8 @@ from .scenario_contract import load_scenario
 URL = "https://device.example.invalid/api/state"
 
 
-async def test_shared_climate_recovery(hass, entry, freezer, tmp_path):
-    scenario = load_scenario(read_json(Path(__file__).with_name("climate-recovery.json")))
+async def run_scenario(hass, entry, freezer, tmp_path, kind):
+    scenario = load_scenario(read_json(Path(__file__).with_name(kind + ".json")))
 
     def observed():
         state = state_of(hass, "Lab 01", "temperature")
@@ -26,7 +26,16 @@ async def test_shared_climate_recovery(hass, entry, freezer, tmp_path):
             return scenario.snapshot("unavailable")
         return scenario.snapshot("available", float(state.state))
 
-    await create_devices(hass, template="climate_sensor", count=1, name_pattern="Lab {nn}")
+    if kind == "climate-frozen":
+        await create_devices(
+            hass, template="custom", count=1, name_pattern="Lab {nn}",
+            entities=[{"key": "temperature", "platform": "sensor", "name": "Temperature",
+                       "signal": {"shape": "saw", "min": scenario.temperature_min,
+                                  "max": scenario.temperature_max,
+                                  "period_s": 2 * (scenario.duration_s + 1), "decimals": 2}}],
+        )
+    else:
+        await create_devices(hass, template="climate_sensor", count=1, name_pattern="Lab {nn}")
     assert len(our_devices(hass, entry)) == 1
     entity_id = state_of(hass, "Lab 01", "temperature").entity_id
     try:
@@ -34,12 +43,16 @@ async def test_shared_climate_recovery(hass, entry, freezer, tmp_path):
         await hass.services.async_call(
             DOMAIN, "fire_event",
             {"device": "Lab 01", "entity": "temperature",
-             "action": "fault_unavailable", "params": {"duration_s": scenario.duration_s}},
+             "action": "fault_frozen" if kind == "climate-frozen" else "fault_unavailable",
+             "params": {"duration_s": scenario.duration_s}},
             blocking=True,
         )
         await hass.async_block_till_done()
+        elapsed = scenario.duration_s // 2 if kind == "climate-frozen" else 0
+        if elapsed:
+            await advance(hass, freezer, elapsed)
         states.append(observed())
-        await advance(hass, freezer, scenario.duration_s + 1)
+        await advance(hass, freezer, scenario.duration_s + 1 - elapsed)
         states.append(observed())
         scenario.verify_timeline(states)
     finally:
@@ -78,6 +91,20 @@ async def test_shared_climate_recovery(hass, entry, freezer, tmp_path):
     scenario.verify_timeline(replayed)
     assert not DeepDiff(states, replayed, zip_ordered_iterables=True)
     changes = DeepDiff(states[0], states[1], threshold_to_diff_deeper=0)
-    assert set(changes) == {"dictionary_item_removed", "values_changed"}
-    assert len(changes["dictionary_item_removed"]) == 1
-    assert len(changes["values_changed"]) == 1
+    if kind == "climate-frozen":
+        assert not changes
+        recovered = DeepDiff(states[1], states[2], threshold_to_diff_deeper=0)
+        assert set(recovered) == {"values_changed"}
+        assert len(recovered["values_changed"]) == 1
+    else:
+        assert set(changes) == {"dictionary_item_removed", "values_changed"}
+        assert len(changes["dictionary_item_removed"]) == 1
+        assert len(changes["values_changed"]) == 1
+
+
+async def test_shared_climate_recovery(hass, entry, freezer, tmp_path):
+    await run_scenario(hass, entry, freezer, tmp_path, "climate-recovery")
+
+
+async def test_shared_climate_frozen(hass, entry, freezer, tmp_path):
+    await run_scenario(hass, entry, freezer, tmp_path, "climate-frozen")

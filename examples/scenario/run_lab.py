@@ -1,4 +1,5 @@
-"""One-command runner for the known synthetic climate recovery scenario."""
+"""One-command runner for bundled synthetic climate scenarios."""
+import argparse
 from importlib.metadata import version
 import json
 import os
@@ -22,6 +23,10 @@ VERSIONS = {
     "orderly-set": "5.5.0",
 }
 MAX_REPORT = 1024 * 1024
+SCENARIOS = {
+    "climate-recovery": ("test_contract.py", "test_shared_climate_recovery"),
+    "climate-frozen": ("test_frozen_contract.py", "test_shared_climate_frozen"),
+}
 
 
 def run_command(args, cwd, timeout, env=None):
@@ -69,8 +74,11 @@ def run_tests(cwd, target, report_path, expected, *, contract=False):
     return test_result(report_path, code, expected)
 
 
-def execute():
-    result = {"schema_version": 1, "scenario": "climate-recovery", "status": "error",
+def execute(scenario="climate-recovery"):
+    if scenario not in SCENARIOS:
+        raise ValueError("unsupported scenario")
+    contract_test, combined_test = SCENARIOS[scenario]
+    result = {"schema_version": 1, "scenario": scenario, "status": "error",
               "stages": []}
     stages = result["stages"]
 
@@ -87,7 +95,7 @@ def execute():
         with tempfile.TemporaryDirectory(prefix="fixturekit-lab-") as directory:
             root = Path(directory)
             active = "contract"
-            checked = run_tests(HERE, "test_contract.py", root / "contract.xml", 5, contract=True)
+            checked = run_tests(HERE, contract_test, root / "contract.xml", 5, contract=True)
             stage(active, **checked)
             if checked["status"] != "pass":
                 result["status"] = checked["status"]
@@ -106,10 +114,11 @@ def execute():
             target = upstream / "tests" / "fixturekit_scenario"
             target.mkdir()
             (target / "__init__.py").touch()
-            for name in ("scenario_contract.py", "climate-recovery.json",
+            for name in ("scenario_contract.py", scenario + ".json",
                          "test_combined_scenario.py"):
                 shutil.copyfile(HERE / name, target / name)
-            checked = run_tests(upstream, "tests/fixturekit_scenario", root / "integration.xml", 1)
+            checked = run_tests(upstream, "tests/fixturekit_scenario/test_combined_scenario.py::" + combined_test,
+                                root / "integration.xml", 1)
             stage(active, **checked)
             result["status"] = checked["status"]
     except (OSError, ValueError, subprocess.SubprocessError, ImportError):
@@ -118,8 +127,11 @@ def execute():
     return result
 
 
-def main():
-    result = execute()
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scenario", choices=SCENARIOS, default="climate-recovery")
+    args = parser.parse_args(argv)
+    result = execute(args.scenario)
     print(json.dumps(result, indent=2))
     return {"pass": 0, "fail": 1, "error": 2}[result["status"]]
 

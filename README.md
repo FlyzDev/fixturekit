@@ -33,8 +33,8 @@ See the [public roadmap](ROADMAP.md) for current priorities and release criteria
 Try the optional [offline HTTP replay example](examples/replay/README.md) with VCR.py.
 See also the optional [DeepDiff comparison example](examples/diff/README.md)
 and [disposable Home Assistant virtual-device lab](examples/ha-lab/README.md).
-The [shared climate-recovery scenario](examples/scenario/README.md) combines
-these engines in one experimental workflow.
+The [shared climate scenarios](examples/scenario/README.md) combines
+these engines in two experimental workflows: unavailable/recovery and frozen sensor/recovery.
 Run the bundled lab with [one command](examples/scenario/README.md#run-the-lab-in-one-command) and get a structured JSON report.
 Open the report locally with the [Studio HTML viewer](examples/studio/README.md).
 

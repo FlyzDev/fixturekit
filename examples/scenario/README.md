@@ -1,12 +1,11 @@
-# Shared climate recovery scenario (experimental v1)
+# Shared climate scenarios (experimental v1)
 
 A first end-to-end interoperability pilot. One declarative JSON scenario
 drives the disposable HASS Test Data Creator lab, FixtureKit projection,
 VCR.py replay and DeepDiff verification. It does not implement arbitrary
 commands, URLs, scripts, device adapters or a general scenario runner.
 
-The version-1 contract deliberately supports only the climate-recovery
-kind: one native virtual climate sensor, one unavailable fault lasting
+The version-1 contract supports two bundled scenario kinds. For climate-recovery, one native virtual climate sensor, one unavailable fault lasting
 1–120 seconds, and recovery after advancing the fixture's clock. The
 three states must be available, unavailable, available. Available states
 must include a bounded numeric temperature; unavailable states omit it.
@@ -15,12 +14,21 @@ are rejected. Manifest loading in the combined test uses FixtureKit's
 bounded JSON reader. The clock duration applies to the HA lab; replay is
 sequential rather than a real-time network simulation.
 
+The climate-frozen scenario uses a custom virtual sensor with a changing
+saw signal, a 60-second frozen-value fault, a midpoint observation, and
+recovery after the fault expires. All three states remain available;
+the first two readings must match and the third must change. The manifest
+requires a duration of 30–120 seconds and a temperature range of at least 2 degrees.
+
 ## Run the lab in one command
 
 With Git and [uv](https://docs.astral.sh/uv/) installed, run this from the
 FixtureKit repository root:
 
     uv run --no-project --python 3.14 --with-requirements examples/scenario/requirements-lab.txt python examples/scenario/run_lab.py
+
+Select the frozen sensor scenario by appending `--scenario climate-frozen`
+to the command above. The default remains climate-recovery.
 
 The runner checks the expected Python and dependency versions, validates the
 contract, clones and verifies the exact upstream revision in a temporary
@@ -34,8 +42,8 @@ Reports include fixed stage names and test counts, not raw captures, paths
 or exception output. A missing, truncated or skipped test result does not
 count as a pass. To investigate a failure, use the manual steps below.
 The direct dependencies are pinned; the full transitive environment is
-not yet locked across platforms. This runs the bundled synthetic scenario
-only, not arbitrary user-provided scenario commands.
+not yet locked across platforms. This runs only the two bundled synthetic scenarios, not arbitrary
+user-provided scenario commands.
 
 ## Manual reproduction
 
@@ -46,10 +54,10 @@ Use Python 3.14.2+ and a disposable checkout, following the
 From the FixtureKit repository root, with that virtual environment active:
 
     python -m pip install -r ha-lab-upstream/requirements_test.txt iot-fixturekit==0.1.0a6 vcrpy==9.4.2 deepdiff==9.2.1 cachebox==6.2.11 orderly-set==5.5.0
-    python -m unittest discover -s examples/scenario -p test_contract.py -v
+    python -m unittest discover -s examples/scenario -p 'test_*contract.py' -v
     mkdir -p ha-lab-upstream/tests/fixturekit_scenario
     touch ha-lab-upstream/tests/fixturekit_scenario/__init__.py
-    cp examples/scenario/scenario_contract.py examples/scenario/climate-recovery.json examples/scenario/test_combined_scenario.py ha-lab-upstream/tests/fixturekit_scenario/
+    cp examples/scenario/scenario_contract.py examples/scenario/climate-recovery.json examples/scenario/climate-frozen.json examples/scenario/test_combined_scenario.py ha-lab-upstream/tests/fixturekit_scenario/
     cd ha-lab-upstream
     python -m pytest tests/fixturekit_scenario -q
 
@@ -66,4 +74,4 @@ Upstream engines are used via their public APIs and test fixtures:
 [VCR.py](https://github.com/kevin1024/vcrpy) (MIT),
 [DeepDiff](https://github.com/qlustered/deepdiff) (MIT).
 No upstream source bundled; core runtime dependencies unchanged.
-Only the named synthetic scenario is validated, not a universal emulator.
+Only the two named synthetic scenarios are validated, not a universal emulator.

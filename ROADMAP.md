@@ -123,8 +123,10 @@ laboratory dependencies separate.
 - [x] Hosted one-command runner passed.
 - [x] Local Studio HTML report viewer, 11 local tests and actual Lab
       report rendering verified ([example](examples/studio/README.md)).
-- [ ] Verify hosted viewer and add a second useful scenario before
-      expanding to more engines.
+- [x] Hosted Studio viewer passed.
+- [x] Second bundled scenario: frozen sensor and recovery, selectable runner
+      and backward-compatible Studio reports; both local workflows passed.
+- [ ] Verify both hosted scenarios and improve report navigation/visual QA.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose
       only what improves a demonstrated workflow.

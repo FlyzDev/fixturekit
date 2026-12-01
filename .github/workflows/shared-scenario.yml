@@ -1,4 +1,4 @@
-name: Shared climate recovery scenario
+name: Shared climate scenarios
 on:
   push:
     paths:
@@ -26,5 +26,7 @@ jobs:
         run: python -m pip install -r examples/scenario/requirements-lab.txt
       - name: Test structured runner reporting
         run: python -m unittest discover -s examples/scenario -p test_run_lab.py -v
-      - name: Run isolated lab
-        run: python examples/scenario/run_lab.py
+      - name: Run isolated lab scenarios
+        run: |
+          python examples/scenario/run_lab.py --scenario climate-recovery
+          python examples/scenario/run_lab.py --scenario climate-frozen

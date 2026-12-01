@@ -30,6 +30,14 @@ class StudioTests(unittest.TestCase):
         self.assertNotIn("<script", output)
         self.assertNotIn("https://", output)
 
+    def test_frozen_report(self):
+        data = {**report(), "scenario": "climate-frozen"}
+        self.assertIn("<h1>Frozen sensor recovery</h1>", render(data))
+
+    def test_unknown_scenario_rejected(self):
+        with self.assertRaises(ValueError):
+            validate({**report(), "scenario": "unknown"})
+
     def test_failure_and_not_run(self):
         data = report()
         data["status"] = "fail"

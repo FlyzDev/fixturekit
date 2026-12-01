@@ -8,6 +8,7 @@ import sys
 MAX_BYTES = 65536
 ORDER = ("environment", "contract", "upstream", "integration")
 COUNTS = {"contract": 5, "integration": 1}
+SCENARIOS = {"climate-recovery": "Climate recovery", "climate-frozen": "Frozen sensor recovery"}
 LABELS = {"environment": "Environment", "contract": "Scenario contract",
           "upstream": "Pinned upstream", "integration": "Combined engine test"}
 REASONS = {"test-runner-error", "invalid-or-incomplete-report", "stage-execution-failed"}
@@ -27,7 +28,7 @@ def validate(report):
         raise ValueError("invalid report")
     if type(report["schema_version"]) is not int or report["schema_version"] != 1:
         raise ValueError("unsupported version")
-    if report["scenario"] != "climate-recovery" or report["status"] not in ("pass", "fail", "error"):
+    if type(report["scenario"]) is not str or report["scenario"] not in SCENARIOS or report["status"] not in ("pass", "fail", "error"):
         raise ValueError("invalid scenario or status")
     stages = report["stages"]
     if type(stages) is not list or not 1 <= len(stages) <= len(ORDER):
@@ -92,6 +93,7 @@ def render(report):
             detail = "Not executed"
         rows.append(f'<tr><th scope="row">{LABELS[name]}</th><td><span class="state {status}">{status.upper()}</span></td><td>{html.escape(detail)}</td></tr>')
     overall = report["status"]
+    scenario_label = SCENARIOS[report["scenario"]]
     metrics = "".join(f'<div class="metric"><strong>{counts[k]}</strong><span>{k.title()}</span></div>'
                       for k in ("tests", "passed", "failed", "skipped"))
     return f"""<!doctype html>
@@ -111,7 +113,7 @@ thead th{{font-size:12px;color:#adbac8;text-transform:uppercase;letter-spacing:1
 .state{{font-weight:700;font-size:12px;letter-spacing:.8px;white-space:nowrap}}.pass{{color:#86dfb0}}.fail,.error{{color:#ffb1a8}}.not-run{{color:#adbac8}}
 footer{{margin-top:32px;color:#adbac8;font-size:13px}}@media(max-width:600px){{main{{padding:24px 12px}}.metrics{{grid-template-columns:repeat(2,1fr)}}th,td{{padding:8px}}h1{{font-size:28px}}}}
 </style></head><body><main><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
-<div class="hero"><h1>Climate recovery</h1><span class="state {overall}">{overall.upper()}</span></div>
+<div class="hero"><h1>{scenario_label}</h1><span class="state {overall}">{overall.upper()}</span></div>
 <p>Report schema v1 · synthetic scenario · no live devices</p></header>
 <div class="metrics">{metrics}</div><h2>Execution stages</h2>
 <table><thead><tr><th>Stage</th><th>Result</th><th>Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table>

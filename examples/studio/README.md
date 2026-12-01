@@ -19,7 +19,7 @@ passed/failed/skipped counts, and the status of each expected stage,
 including stages that did not run. Use fresh output filenames to avoid
 overwriting previous reports.
 
-The viewer accepts only the current synthetic climate-recovery schema
+The viewer accepts only the current synthetic climate-recovery and climate-frozen schemas
 and checks version, exact fields, stage order, counts and consistency.
 Malformed, oversized, duplicate-key or incomplete success reports are
 rejected; the viewer returns exit code 2 and no HTML on invalid input.

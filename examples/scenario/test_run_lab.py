@@ -46,6 +46,15 @@ class ReportTests(unittest.TestCase):
         with patch.object(run_lab, "MAX_REPORT", 16):
             self.assertEqual(self.result("<testsuite><testcase/></testsuite>")["status"], "error")
 
+    def test_unknown_scenario_rejected(self):
+        with self.assertRaises(ValueError):
+            run_lab.execute("unknown")
+
+    def test_frozen_environment_error_preserves_scenario(self):
+        with patch.object(run_lab, "version", return_value="unexpected"):
+            result = run_lab.execute("climate-frozen")
+        self.assertEqual((result["scenario"], result["status"]), ("climate-frozen", "error"))
+
     def test_environment_mismatch_fails_before_clone(self):
         with patch.object(run_lab, "version", return_value="unexpected"), \
              patch.object(run_lab, "run_command") as command:

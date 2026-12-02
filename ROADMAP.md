@@ -218,4 +218,5 @@ these projects are already integrated or endorse FixtureKit.
 - [x] Verify hosted HA-network/Cosa upgrade; upgrade shared climate harness and reduce advisory findings to one dependency (Pillow).
 - [x] Standalone HA lab shared requirements upgrade (48 local tests); scan and rebuild Go proxy with 1.27.4, no known binary findings.
 - [ ] Resolve remaining Pillow constraint and verify hosted climate/lab/proxy upgrades.
-- [ ] Review transitive locks, package hashes and independent security feedback.
+- [x] Three hash-locked wheel-only Python environments, local clean scans and test acceptance; automated six-job audit matrix configured.
+- [ ] Verify hosted lock matrix, resolve HA wheel/build provenance, lock unified Studio execution and review independent security feedback.

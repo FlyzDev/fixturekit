@@ -185,3 +185,29 @@ does not establish absence of vulnerabilities or exploitability.
 
 Rebuilt Go 1.27.4 proxy passed the 10 network and report tests and
 three Home Assistant coordinator tests locally.
+
+## Hash-locked environment pilot
+
+Three universal, version- and SHA-256-pinned requirements exports were
+generated with uv 0.13.12 and accepted after fresh macOS ARM64 wheel-only
+installs. Replay (14 installed distributions), Kasa Energy (20) and Kasa
+Network (17) had no known advisories or skipped packages in the locked
+inventories. The Alpha 7 hashes match the immutable published wheel and
+sdist. Replay 2/2, Kasa Energy 18/18 and Network Chaos 10/10 tests passed
+in those environments.
+
+The new dependency-locks workflow checks locked installations and exact
+advisory coverage across six platform/environment jobs. Incomplete,
+skipped or mismatched inventories and reported advisories fail the audit.
+The existing standalone Replay, Kasa Energy and initial Network Chaos
+CI installs also select the corresponding hash-locked wheel sets.
+Reproduction and refresh instructions are in requirements/locks/README.md.
+
+HA Network and Cosa universal candidate locks initially needed a minimum
+Python of 3.14.2 rather than 3.14. Their wheel-only macOS installation
+then failed because habluetooth 7.2.2 had no usable wheel. These candidates
+were not committed or forced to build from source. Shared climate's
+Pillow finding, HA wheel/source-build provenance, audit tooling transitive
+locks, unified Studio locked execution and hosted lock acceptance remain
+open. The locked audit requires the advisory service; failure is not a
+clean result.

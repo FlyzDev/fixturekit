@@ -157,3 +157,10 @@ advisory findings; same pinned Toxiproxy source rebuilt with Go
 checks the rebuilt binary before tests. Standalone HA lab passed
 48 local tests using the upgraded shared climate dependencies.
 Pillow remains an open dependency gate; hosted changes remain open.
+
+Hash-lock pilot: three environments accepted locally with fresh
+hash-verified wheel-only installation, clean advisory coverage and
+30/30 combined tests. Six hosted lock audit jobs are configured.
+HA Network and Cosa wheel-only candidates remain blocked by habluetooth;
+no forced source build or claim of universal lock acceptance. Climate
+Pillow and independent security review remain open.

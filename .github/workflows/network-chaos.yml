@@ -3,12 +3,14 @@ on:
   push:
     paths:
       - 'examples/network-chaos/**'
+      - 'requirements/locks/kasa-network.txt'
       - 'examples/ha-network/**'
       - '.github/workflows/network-chaos.yml'
       - 'examples/studio/**'
   pull_request:
     paths:
       - 'examples/network-chaos/**'
+      - 'requirements/locks/kasa-network.txt'
       - 'examples/ha-network/**'
       - '.github/workflows/network-chaos.yml'
       - 'examples/studio/**'
@@ -41,7 +43,8 @@ jobs:
           GOBIN="$RUNNER_TEMP/go-audit-bin" go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
           "$RUNNER_TEMP/go-audit-bin/govulncheck" -mode=binary "$RUNNER_TEMP/toxiproxy-server"
       - name: Install released FixtureKit and pinned Kasa client
-        run: python -m pip install iot-fixturekit==0.1.0a7 python-kasa==0.13.0
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements/locks/kasa-network.txt
       - name: Test synthetic loopback faults
         run: FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server" python -m unittest discover -s examples/network-chaos -v
 

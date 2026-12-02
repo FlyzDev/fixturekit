@@ -2280,3 +2280,18 @@ three non-comparable stages, keyboard focus to detail and back,
 horizontal table scrolling where needed, no non-file requests.
 First-party browser evidence only, no screen-reader certification.
 No runtime or published Core changes. Beta HOLD.
+
+## Checkpoint 270: named local Studio history
+
+Confirmed main cf4acb9 push. Added explicit named snapshot import,
+listing and same-scope comparison. Imports reconstruct canonical
+bytes from verified observations, save only collection files, refuse
+duplicate names and write manifest last. Listing re-verifies each
+snapshot, exposes manifest digest, scope, counts and status. Five new
+regressions; 154/154 local Studio tests passed. Actual Linux CI
+collections from 46932673019 and 46934932079 imported into a separate
+local history; named comparison returned four unchanged reports.
+No automatic chronology or baseline promotion, concurrent writer
+coordination or sandbox guarantee. Interrupted imports can leave
+incomplete directories; listing fails closed. Hosted acceptance and
+independent workflow feedback pending. Beta HOLD.

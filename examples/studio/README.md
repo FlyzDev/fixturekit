@@ -511,3 +511,29 @@ counts, transitions and links to changed observations. It has no scripts
 or remote assets and retains the same comparison limitations. An authored
 comparison is available from the public failure demo landing page; it
 is a separate presentation, not part of the collection manifest.
+
+### Keep a local snapshot history
+
+Use a dedicated trusted directory outside the source checkout. Import
+completed collections using explicit names:
+
+    python -m examples.studio.history --history studio-history add baseline baseline-run/collection
+    python -m examples.studio.history --history studio-history add current current-run/collection
+    python -m examples.studio.history --history studio-history list
+    python -m examples.studio.history --history studio-history compare baseline current --format html --output history-comparison.html
+
+The first import creates the history directory if its parent exists.
+Names use lowercase ASCII letters, digits, hyphens and underscores
+(up to 48 characters; Windows reserved device names excluded).
+Only verified canonical collection bytes are saved, not execution
+logs or unrelated files. Each import uses a new directory and writes
+the manifest last. Duplicate names fail without overwriting.
+Listing re-verifies every snapshot and shows the collection status,
+counts, scope and manifest digest. Identical collections may have
+different explicit names. Names are sorted lexically, not by time.
+Select same-scope snapshots for comparison. No automatic baseline
+promotion, chronology, execution provenance or concurrent writer
+coordination is claimed. Use trusted local directories and a single
+writer; an interrupted import can leave an incomplete directory that
+must be inspected locally before reuse. The list fails closed if a
+snapshot is invalid. The history is limited to 128 snapshots.

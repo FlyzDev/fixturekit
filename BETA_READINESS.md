@@ -981,3 +981,23 @@ installation or scenario rerun. Both tool and runtime audit
 evidence are retained; hosted migration pending. Direct pin
 regressions 3/3, installer 2/2 and policy 15/15 passed.
 No publication or catalog changes. Beta HOLD.
+
+## Checkpoint 190: unified Studio tool bootstrap
+
+Standalone Shared Climate run 46899695915 at 192befa reached
+the runtime audit stage after passing separate locked tool setup;
+the final result remains pending. At 6a45d34 the dependency
+matrix and four other workflows passed; HA wheel provenance
+46899231804 remains pending. Stable HA 2026.12 and matching
+official harness remained unpublished at inspection.
+
+Migrated the last direct uv-only CI bootstrap, Unified Studio,
+to the existing audited hash-required tool installer. All three
+supported platform jobs retain tool inventory and advisory evidence
+separately from Studio results. Direct-pin regressions 3/3,
+installer regressions 2/2, workflow policy 15/15 passed.
+Local macOS consumer prerequisites passed using the previously
+audited Python 3.13 tool environment. This is preflight only,
+not a new full local catalog execution. No runtime lock, supported
+scope, Windows restriction or published package changed.
+Hosted matrix acceptance pending; beta HOLD.

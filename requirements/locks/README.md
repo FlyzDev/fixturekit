@@ -163,3 +163,9 @@ matched. Audit-tool migration passed the 8-job dependency matrix
 and 2-job TP-Link research matrix. The three tool locks now have
 an exact direct-input drift gate before environment setup; the
 lock contents remain unchanged.
+
+Checkpoint 190: the manual Unified Studio platform matrix also
+uses the common hash-locked audit-tool installer and retains its
+tool inventory separately. The catalog and runtime dependency
+policies are unchanged. Local preflight passed with audited
+Python 3.13 tooling; hosted acceptance pending.

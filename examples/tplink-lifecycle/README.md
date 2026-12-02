@@ -394,3 +394,17 @@ validated; trace SHA-256 identical to the historical synthetic trace
 This is a local scoped stable test, not a full integration or independent
 acceptance. The beta research runner was not modified. Stable reusable
 runner and hosted Linux/macOS validation remain open; no catalog promotion.
+
+## Checkpoint 313: explicit stable runner mode
+
+The existing runner accepts --stable to select the separate stable
+lock, exact stable versions, and schema 3 evidence. The default remains
+the historical beta mode; its schema 1/2 verification is preserved.
+Use the same trusted checkout and locked research tools as before:
+
+    python scripts/run_tplink_research.py --stable --output-dir stable-evidence
+    python scripts/verify_tplink_research.py stable-evidence --stable --revision FULL_GIT_SHA
+
+The separate manual read-only stable workflow is restricted to Linux
+and macOS on main. No default Studio catalog or published distribution
+changes. Stable hosted acceptance remains open.

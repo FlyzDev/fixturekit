@@ -25,6 +25,11 @@ LEGACY_SOURCE_FILES = (
     "scripts/verify_tplink_research.py",
 )
 SOURCE_FILES = LEGACY_SOURCE_FILES + ("scripts/tplink_trace.py",)
+STABLE_SOURCE_FILES = SOURCE_FILES + (
+    ".github/workflows/tplink-lifecycle-stable.yml",
+    "examples/tplink-lifecycle/requirements-stable.in",
+    "examples/tplink-lifecycle/requirements-stable.txt",
+)
 LEGACY_FILES = {"execution.json", "lifecycle.json", "inventory.txt", "advisories.json",
          "build-evidence.json", "ha-toolchain-evidence.json", "tplink.txt"}
 FILES = LEGACY_FILES | {"switch-trace.json"}
@@ -35,18 +40,19 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def snapshot():
+def snapshot(*, stable=False):
     revision = subprocess.check_output(
         ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
         env=child_environment(), timeout=15, text=True).strip()
     return {"revision": revision, "source_sha256": {
-        name: digest((ROOT / name).read_bytes()) for name in SOURCE_FILES}}
+        name: digest((ROOT / name).read_bytes()) for name in (STABLE_SOURCE_FILES if stable else SOURCE_FILES)}}
 
 
-def write_manifest(output, initial):
-    if snapshot() != initial:
+def write_manifest(output, initial, *, stable=False):
+    current = snapshot(stable=True) if stable else snapshot()
+    if current != initial:
         raise ValueError("research inputs changed during execution")
-    result = {"schema_version": 2, "status": "observed-not-attested",
+    result = {"schema_version": 3 if stable else 2, "status": "observed-not-attested",
               **initial, "evidence_sha256": {
                   name: digest((output / name).read_bytes()) for name in sorted(FILES)}}
     with (output / NAME).open("x", encoding="utf-8") as handle:

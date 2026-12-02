@@ -47,6 +47,16 @@ class PreparationTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             prepare(self.base, self.jpeg, self.output)
 
+    def test_stable_only_three_hashes_replaced(self):
+        prepare(self.base, self.jpeg, self.output, stable=True)
+        expected = LOCK.with_name("requirements-stable.txt").read_text()
+        for data in self.manifests.values():
+            expected = expected.replace("--hash=sha256:" + data["source_sha256"],
+                                        "--hash=sha256:" + data["wheel_sha256"])
+        self.assertEqual((self.output / "tplink.txt").read_text(), expected)
+        self.assertIn("homeassistant==2026.12.0 ", expected)
+        self.assertNotIn("2026.12.0b6", expected)
+
     def test_tampered_wheel_rejected(self):
         next(self.jpeg.glob("*.whl")).write_bytes(b"modified")
         with self.assertRaisesRegex(ValueError, "digest mismatch"):

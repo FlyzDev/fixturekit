@@ -76,9 +76,12 @@ class Server(socketserver.ThreadingTCPServer):
 
 @pytest.mark.asyncio
 async def test_lifecycle(hass, socket_enabled):
-    assert version("iot-fixturekit") == "0.1.0a8"
-    assert version("homeassistant") == "2026.12.0b6"
-    assert version("pytest-homeassistant") == "2026.12.0b6"
+    stable = os.environ.get("FIXTUREKIT_TPLINK_STABLE", "0")
+    assert stable in ("0", "1")
+    assert version("iot-fixturekit") == ("0.1.0a9" if stable == "1" else "0.1.0a8")
+    ha_version = "2026.12.0" if stable == "1" else "2026.12.0b6"
+    assert version("homeassistant") == ha_version
+    assert version("pytest-homeassistant") == ha_version
     assert version("python-kasa") == "0.13.0"
     assert version("av") == "19.0.2"
     assert version("Pillow") == "13.0.0"

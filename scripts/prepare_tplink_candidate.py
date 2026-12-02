@@ -19,15 +19,16 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "examples/tplink-lifecycle/requirements-beta.txt"
 
 
-def prepare(base, jpeg_build, output):
+def prepare(base, jpeg_build, output, *, stable=False):
     base, jpeg_build, output = map(Path, (base, jpeg_build, output))
     manifests = json.loads((base / "wheel-manifests.json").read_text())
     j = json.loads((jpeg_build / "build-manifest.json").read_text())
     if set(manifests) != {hab.SOURCE_NAME, pyric.SOURCE_NAME}:
         raise ValueError("unexpected HA source manifest")
     manifests[jpeg.SOURCE_NAME] = j
-    raw = LOCK.read_text()
-    original_digest = hashlib.sha256(LOCK.read_bytes()).hexdigest()
+    lock_source = LOCK.with_name("requirements-stable.txt") if stable else LOCK
+    raw = lock_source.read_text()
+    original_digest = hashlib.sha256(lock_source.read_bytes()).hexdigest()
     patched = patch_lock(raw, manifests)
     if (j["source_sha256"] != jpeg.SOURCE_SHA256
             or j["wheel"] != "pyturbojpeg-1.8.3-py3-none-any.whl"):
@@ -66,8 +67,9 @@ def main():
     parser.add_argument("--ha-probe", required=True, type=Path)
     parser.add_argument("--jpeg-build", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--stable", action="store_true")
     args = parser.parse_args()
-    prepare(args.ha_probe, args.jpeg_build, args.output_dir)
+    prepare(args.ha_probe, args.jpeg_build, args.output_dir, stable=args.stable)
 
 
 if __name__ == "__main__":

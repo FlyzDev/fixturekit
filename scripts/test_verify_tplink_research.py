@@ -80,6 +80,44 @@ class EvidenceTests(unittest.TestCase):
         self.manifest()
         self.assertEqual(self.verify(legacy=False)["files_checked"], 9)
 
+    def test_stable_rejects_legacy_and_beta_manifest(self):
+        with self.assertRaisesRegex(ValueError, "schema 3"):
+            verifier.verify(self.root, self.revision, legacy=True, stable=True)
+        self.manifest()
+        with self.assertRaisesRegex(ValueError, "manifest"):
+            verifier.verify(self.root, self.revision, stable=True)
+
+    def test_stable_schema_and_exact_version_guard(self):
+        stable_pins = {**verifier.STABLE_VERSIONS, "example": "1.0"}
+        extra = b"".join((name+"=="+version+" "+chr(92)+"\n").encode()
+                         for name, version in verifier.STABLE_VERSIONS.items())
+        self.source = extra + self.source
+        scratch = extra + (self.root / "tplink.txt").read_bytes()
+        (self.root / "tplink.txt").write_bytes(scratch)
+        build = json.loads((self.root / "build-evidence.json").read_text())
+        build["original_lock_sha256"] = verifier.digest(self.source)
+        build["scratch_lock_sha256"] = verifier.digest(scratch)
+        self.write("build-evidence.json", build)
+        (self.root / "inventory.txt").write_text("".join(k+"=="+v+"\n" for k,v in stable_pins.items()))
+        self.write("advisories.json", {"dependencies": [
+            {"name": k, "version": v, "vulns": []} for k,v in stable_pins.items()]})
+        self.write("execution.json", {"status": "pass", "scope": verifier.SCOPE,
+                   "stage": "lifecycle", "audit": {"packages": len(stable_pins), "affected": 0}})
+        self.trace()
+        initial = {"revision": self.revision, "source_sha256": {
+            n: verifier.digest(self.source if n == verifier.STABLE_LOCK else n.encode())
+            for n in manifest.STABLE_SOURCE_FILES}}
+        with patch.object(manifest, "snapshot", return_value=initial):
+            manifest.write_manifest(self.root, initial, stable=True)
+        with patch.object(verifier, "git_bytes", side_effect=lambda rev, name:
+                          self.source if name == verifier.STABLE_LOCK else name.encode()):
+            self.assertEqual(verifier.verify(self.root, self.revision, stable=True)["files_checked"], 9)
+            with self.assertRaisesRegex(ValueError, "manifest"):
+                verifier.verify(self.root, self.revision)
+            with patch.dict(verifier.STABLE_VERSIONS, {"homeassistant": "2026.12.0b6"}):
+                with self.assertRaisesRegex(ValueError, "stable version"):
+                    verifier.verify(self.root, self.revision, stable=True)
+
     def test_manifest_source_and_evidence_tampering(self):
         self.manifest()
         p = self.root / verifier.NAME

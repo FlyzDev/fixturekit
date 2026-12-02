@@ -15,7 +15,7 @@ from child_environment import child_environment
 from summarize_tplink_trial import summarize
 from tplink_research_manifest import snapshot, write_manifest
 from tplink_trace import NAME as TRACE_NAME, load as load_trace
-from verify_tplink_research import INPUTS, LOCK, git_bytes, locked_inventory
+from verify_tplink_research import INPUTS, LOCK, STABLE_LOCK, STABLE_VERSIONS, git_bytes, locked_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "examples/tplink-lifecycle"
@@ -59,7 +59,7 @@ def lifecycle_command(python, junit):
             "-q", PILOT / "test_tplink_lifecycle.py", "--junitxml", junit]
 
 
-def check_research_inputs(initial):
+def check_research_inputs(initial, *, stable=False):
     """Reject source drift and stale direct pins before native build work."""
     revision = initial["revision"]
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
@@ -70,8 +70,10 @@ def check_research_inputs(initial):
     for name in INPUTS:
         if (ROOT / name).read_bytes() != git_bytes(revision, name):
             raise ValueError("HA toolchain source differs from committed revision")
-    check_direct_inputs((PILOT / "requirements-beta.in").read_text(encoding="utf-8"),
-                        (ROOT / LOCK).read_bytes())
+    lock = (ROOT / (STABLE_LOCK if stable else LOCK)).read_bytes()
+    check_direct_inputs((PILOT / ("requirements-stable.in" if stable else "requirements-beta.in")).read_text(encoding="utf-8"), lock)
+    if stable and any(locked_inventory(lock, sys.platform).get(k) != v for k, v in STABLE_VERSIONS.items()):
+        raise ValueError("unexpected stable version lock")
 
 
 def check_direct_inputs(source, lock):
@@ -97,13 +99,16 @@ def check_installed_inventory(inventory, lock):
         raise ValueError("installed inventory differs from active lock")
 
 
-def run(output):
+def run(output, *, stable=False):
     preflight()
     output = Path(output).resolve()
     if output.exists():
         raise FileExistsError("output directory already exists")
-    initial = snapshot()
-    check_research_inputs(initial)
+    initial = snapshot(stable=True) if stable else snapshot()
+    if stable:
+        check_research_inputs(initial, stable=True)
+    else:
+        check_research_inputs(initial)
     output.mkdir(exist_ok=False)
     env = {k: v for k, v in child_environment().items()
            if not k.upper().startswith("PYTEST_")}
@@ -125,7 +130,8 @@ def run(output):
             command([sys.executable, ROOT / "scripts/build_pyturbojpeg_wheel.py",
                      "--download", "--output-dir", jpeg], 480)
             command([sys.executable, ROOT / "scripts/prepare_tplink_candidate.py",
-                     "--ha-probe", base, "--jpeg-build", jpeg, "--output-dir", prepared], 60)
+                     "--ha-probe", base, "--jpeg-build", jpeg, "--output-dir", prepared,
+                     *(["--stable"] if stable else [])], 60)
             for name in ("build-evidence.json", "tplink.txt"):
                 shutil.copyfile(prepared / name, output / name)
 
@@ -158,6 +164,8 @@ def run(output):
             trace = root / TRACE_NAME
             test_env = lifecycle_environment(env, home)
             test_env["FIXTUREKIT_TPLINK_TRACE"] = str(trace)
+            if stable:
+                test_env["FIXTUREKIT_TPLINK_STABLE"] = "1"
             try:
                 code = command(lifecycle_command(python, junit), 180,
                                cwd=PILOT, check=False,
@@ -180,7 +188,10 @@ def run(output):
         execution.write_text(json.dumps(result, indent=2) + "\n")
         if result["status"] == "pass":
             try:
-                write_manifest(output, initial)
+                if stable:
+                    write_manifest(output, initial, stable=True)
+                else:
+                    write_manifest(output, initial)
             except (OSError, ValueError, subprocess.SubprocessError):
                 result["status"] = "error"
                 result["stage"] = "manifest"
@@ -192,9 +203,10 @@ def run(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--stable", action="store_true")
     args = parser.parse_args()
     try:
-        return run(args.output_dir)
+        return run(args.output_dir, stable=args.stable)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         parser.exit(2, str(exc) + "\n")
 

@@ -1,0 +1,50 @@
+name: Stable TP-Link lifecycle research
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    if: github.repository == 'FlyzDev/fixturekit' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.14'
+      - run: python scripts/test_check_tool_lock_inputs.py
+      - run: python scripts/test_install_audit_tools.py
+      - name: Install and audit hash-locked audit tooling
+        run: python scripts/install_audit_tools.py --output-dir "${{ runner.temp }}/fixturekit-audit-tools" --github-path
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: audit-tools-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/fixturekit-audit-tools/inventory.txt
+            ${{ runner.temp }}/fixturekit-audit-tools/advisories.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Verify preparation regressions
+        run: python scripts/test_prepare_tplink_candidate.py
+      - name: Verify research runner regressions
+        run: python scripts/test_run_tplink_research.py
+      - run: python scripts/test_verify_tplink_research.py
+      - name: Run disposable locked lifecycle research
+        run: python scripts/run_tplink_research.py --stable --output-dir evidence
+      - name: Verify recorded pilot source and evidence
+        run: python scripts/verify_tplink_research.py evidence --stable --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: tplink-stable-evidence-${{ matrix.os }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 7

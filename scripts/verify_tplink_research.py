@@ -12,11 +12,15 @@ import subprocess
 
 from audit_dependency_lock import assess, canonical, inventory_entries
 from child_environment import child_environment
-from tplink_research_manifest import FILES, NAME, SOURCE_FILES, LEGACY_FILES, LEGACY_SOURCE_FILES
+from tplink_research_manifest import FILES, NAME, SOURCE_FILES, LEGACY_FILES, LEGACY_SOURCE_FILES, STABLE_SOURCE_FILES
 from tplink_trace import validate as validate_trace
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = "examples/tplink-lifecycle/requirements-beta.txt"
+STABLE_LOCK = "examples/tplink-lifecycle/requirements-stable.txt"
+STABLE_VERSIONS = {"homeassistant": "2026.12.0", "pytest-homeassistant": "2026.12.0",
+                   "iot-fixturekit": "0.1.0a9", "python-kasa": "0.13.0",
+                   "av": "19.0.2", "pillow": "13.0.0"}
 INPUTS = (
     "examples/scenario/requirements-lab.txt", "examples/diff/requirements.txt",
     "requirements/candidates/ha-network.txt", "requirements/candidates/cosa.txt",
@@ -132,12 +136,14 @@ def check_build_metadata(build, tools):
                 raise ValueError("recorded wheel build epoch mismatch")
 
 
-def verify(directory, revision, *, legacy=False, legacy_eight=False):
+def verify(directory, revision, *, legacy=False, legacy_eight=False, stable=False):
+    if stable and (legacy or legacy_eight):
+        raise ValueError("stable evidence requires schema 3")
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("expected full lowercase Git revision")
     directory = Path(directory)
     evidence_files = LEGACY_FILES if legacy or legacy_eight else FILES
-    source_files = LEGACY_SOURCE_FILES if legacy_eight else SOURCE_FILES
+    source_files = STABLE_SOURCE_FILES if stable else (LEGACY_SOURCE_FILES if legacy_eight else SOURCE_FILES)
     expected_files = evidence_files if legacy else evidence_files | {NAME}
     if directory.is_symlink() or not directory.is_dir() or {p.name for p in directory.iterdir()} != expected_files:
         raise ValueError("unexpected evidence directory inventory")
@@ -147,7 +153,7 @@ def verify(directory, revision, *, legacy=False, legacy_eight=False):
 
     if not legacy:
         manifest = data(NAME)
-        if (manifest["schema_version"] != (1 if legacy_eight else 2) or manifest["status"] != "observed-not-attested"
+        if (manifest["schema_version"] != (3 if stable else (1 if legacy_eight else 2)) or manifest["status"] != "observed-not-attested"
                 or manifest["revision"] != revision
                 or set(manifest["source_sha256"]) != set(source_files)
                 or manifest["evidence_sha256"] != {name: digest(files[name]) for name in evidence_files}):
@@ -155,7 +161,7 @@ def verify(directory, revision, *, legacy=False, legacy_eight=False):
         for name in source_files:
             if manifest["source_sha256"][name] != digest(git_bytes(revision, name)):
                 raise ValueError("pilot source digest mismatch")
-    source = git_bytes(revision, LOCK)
+    source = git_bytes(revision, STABLE_LOCK if stable else LOCK)
     scratch = files["tplink.txt"]
     build = data("build-evidence.json")
     if (build["original_lock_sha256"] != digest(source)
@@ -182,6 +188,8 @@ def verify(directory, revision, *, legacy=False, legacy_eight=False):
     inventory = files["inventory.txt"].decode("utf-8")
     if inventory_entries(inventory) != locked_inventory(scratch, tools["platform"]):
         raise ValueError("installed inventory differs from active lock")
+    if stable and any(inventory_entries(inventory).get(k) != v for k, v in STABLE_VERSIONS.items()):
+        raise ValueError("unexpected stable version inventory")
     audit = assess(inventory, data("advisories.json"))
     if audit["affected"] != 0:
         raise ValueError("known dependency findings")
@@ -209,9 +217,10 @@ def main():
     legacy = parser.add_mutually_exclusive_group()
     legacy.add_argument("--legacy-seven", action="store_true")
     legacy.add_argument("--legacy-eight", action="store_true")
+    legacy.add_argument("--stable", action="store_true")
     args = parser.parse_args()
     try:
-        print(json.dumps(verify(args.directory, args.revision, legacy=args.legacy_seven, legacy_eight=args.legacy_eight), indent=2))
+        print(json.dumps(verify(args.directory, args.revision, legacy=args.legacy_seven, legacy_eight=args.legacy_eight, stable=args.stable), indent=2))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         parser.exit(2, "TP-Link research evidence verification failed.\n")
 

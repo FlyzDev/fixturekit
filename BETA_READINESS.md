@@ -2827,3 +2827,13 @@ three version assertions. Actual scoped stable lifecycle 1/1 PASS
 byte-identical to historical trace. No old evidence, published artifact
 or default catalog changed. Stable reusable runner and hosted acceptance
 remain open. Beta HOLD.
+
+## Checkpoint 313: separate stable lifecycle runner
+
+Confirmed main 38f381e. Stable mode selects its own lock and exact
+version gates, restricted test subprocess flag and schema 3 evidence
+binding 19 pilot input files. Historical beta default and legacy
+verification remain. Separate read-only manual Linux/macOS workflow;
+no catalog promotion. Preparation/runner/verifier regressions and
+workflow policy checks passed locally. Fresh stable hosted acceptance
+pending. Beta HOLD.

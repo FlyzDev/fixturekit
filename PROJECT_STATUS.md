@@ -33,6 +33,10 @@ CI passed at the exact dependency-only commit. This is an existing
 development-only dependency migration, not independent adoption.
 No live service, production data or published FixtureKit bytes changed.
 
+## Scenario Preview P1
+
+A separate experimental [source bundle](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip) combines custom climate and switch manifests, deterministic virtual time and a structured Tk editor. The published Core stays at Alpha 10. Source archive identity was reproduced on macOS, Linux and Windows; native macOS and Windows Tk programmatic acceptance passed. Linux GUI, human usability/accessibility and independent review remain open. See [setup and limitations](examples/scenario/PORTABLE.md). This is not an installed Core command or a self-contained executable.
+
 ## Current CI starter onboarding
 
 CP348 corrected both copyable CI workflow templates to the published

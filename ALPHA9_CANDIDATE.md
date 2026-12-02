@@ -23,3 +23,19 @@ platform matrix, archive checks, real nested hook acceptance, verified
 downloaded artifact hashes and a separate publication decision. Do not
 move the Alpha 8 tag or replace any published files. Independent review
 is still open; beta HOLD.
+
+## Checkpoint 235: unpublished candidate audit boundary
+
+Release-check 46931234098 built Alpha 9 and passed archive, source,
+installed-wheel and real hook tests, but failed the complete advisory
+assessment because pip-audit explicitly reported that 0.1.0a9 was
+not found on PyPI. The downloaded raw report confirms pip 26.3 has
+no known findings; Alpha 9 was not audited by that index.
+The read-only candidate workflow now uses an exact Alpha 9 assessment:
+only the exact not-found entry for the first-party candidate is
+recognized as unpublished; all external inventory entries must have
+complete coverage and zero findings. Any other skip or mismatched
+inventory fails. The ordinary and publication assessments remain
+strict and unchanged. This is not a security clearance for the
+unpublished package. Four new regressions and five existing coverage
+tests passed. A fresh candidate check is required before release.

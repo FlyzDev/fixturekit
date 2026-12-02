@@ -60,7 +60,8 @@ jobs:
       - name: Audit actual nested hook environment
         run: |
           python -m pip_audit --disable-pip --no-deps -r "$RUNNER_TEMP/release-evidence/hook-inventory.txt" -f json -o "$RUNNER_TEMP/release-evidence/hook-audit.json" --timeout 15
-          python -c 'import sys,json; from pathlib import Path; from scripts.audit_dependency_lock import assess; p=Path(sys.argv[1]); r=assess((p/"hook-inventory.txt").read_text(),json.loads((p/"hook-audit.json").read_text())); assert r["affected"]==0; print(r)' "$RUNNER_TEMP/release-evidence"
+          python scripts/test_assess_candidate_hook.py
+          python scripts/assess_candidate_hook.py "$RUNNER_TEMP/release-evidence/hook-inventory.txt" "$RUNNER_TEMP/release-evidence/hook-audit.json"
       - name: Record checksums
         run: |
           (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS)

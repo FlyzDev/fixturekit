@@ -1789,3 +1789,18 @@ remain unchanged. Local source and workflow checks required before
 push; fresh exact-revision read-only release-check and platform
 matrix required before any Alpha 9 release. No tag or publication.
 Beta HOLD.
+
+## Checkpoint 235: candidate audit coverage correction
+
+Alpha 9 release-check 46931234098 failed solely at the nested hook
+advisory assessment; build, distribution, source, installed integration
+and hook contracts passed. Downloaded raw evidence 15633098135 confirms
+the exact unpublished 0.1.0a9 PyPI not-found skip and zero known pip
+26.3 findings. Added a narrow candidate-only assessor, not a change
+to the strict public dependency or publication assessment. It reports
+the unaudited first-party candidate explicitly, rejects all other
+skips and inventory mismatches, and fails on external advisories.
+Local four new tests, five existing audit tests, and 16 workflow
+policies passed. Hosted candidate artifact was not retained by the
+failed run. Technical release decision remains pending new exact
+revision acceptance. No publication or tag. Beta HOLD.

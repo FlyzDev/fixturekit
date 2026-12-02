@@ -37,6 +37,12 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-si
 <section><h2>Recorded evidence</h2>
 <p>Source revision <code>2f6b20f</code> · <a href="https://github.com/FlyzDev/fixturekit/actions/runs/46842599195">GitHub Actions run 46842599195</a> · <a href="manifest.json">Collection manifest and SHA-256 checksums</a>.</p>
 <p>The four schema-validated synthetic reports were re-collected locally and all six collection files matched the hosted collection byte-for-byte. This is a historical snapshot, not a live result, independent review or proof of universal device compatibility. The dashboard has no JavaScript or remote assets.</p></section>
+<section><h2>Re-create this report locally</h2>
+<p>From a trusted source checkout, with Python 3.9+ only (no uv, Home Assistant or optional packages), re-collect the recorded reports:</p>
+<pre>git clone https://github.com/FlyzDev/fixturekit.git
+cd fixturekit
+python -m examples.studio.collect_reports --demo --output-dir studio-demo-local</pre>
+<p>Open <code>studio-demo-local/dashboard.html</code>. This validates and renders existing data; it does not execute tests. Use a new output directory each time.</p></section>
 <section><h2>Run your own synthetic trial</h2>
 <p>Studio remains a source-checkout experiment, separate from the published alpha wheel. With Python, Git and uv installed:</p>
 <pre>git clone https://github.com/FlyzDev/fixturekit.git

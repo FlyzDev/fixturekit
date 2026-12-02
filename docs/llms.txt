@@ -15,3 +15,5 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Cosa first-party example](https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests)
 - [Tapo first-party example](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant#fixturekit-powered-event-regression-tests)
 - [Security reporting](https://github.com/FlyzDev/fixturekit/security/advisories/new)
+
+- [Recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) (first-party synthetic CI snapshot, not live results; source-checkout tooling separate from the published package)

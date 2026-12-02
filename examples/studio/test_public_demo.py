@@ -1,11 +1,15 @@
 """Keep the recorded synthetic public demo consistent with the offline viewer."""
 from html.parser import HTMLParser
 import json
+import io
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import unittest
 
 from examples.studio.collect_reports import SCOPES, collect
+from examples.studio import collect_reports
 
 ROOT = Path(__file__).resolve().parents[2] / "docs" / "studio-demo"
 
@@ -51,3 +55,39 @@ class PublicDemoTests(unittest.TestCase):
         self.assertIn("2f6b20f", page)
         self.assertIn("36/36", page)
         self.assertIn("studio-demo/", (ROOT.parent / "index.html").read_text())
+
+    def test_demo_cli_all_and_subsets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for scope, count in (("all", 36), ("climate", 12), ("consumers", 24)):
+                output = root / scope
+                with redirect_stdout(io.StringIO()) as stdout:
+                    self.assertEqual(collect_reports.main(["--demo", "--scope", scope,
+                                     "--output-dir", str(output)]), 0)
+                self.assertEqual(json.loads(stdout.getvalue())["status"], "pass")
+                manifest = json.loads((output / "manifest.json").read_text())
+                self.assertEqual(manifest["totals"]["passed"], count)
+                if scope == "all":
+                    for file in output.iterdir():
+                        self.assertEqual(file.read_bytes(), (ROOT / file.name).read_bytes())
+
+    def test_demo_refuses_report_paths_and_existing_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                collect_reports.main(["--demo", "--output-dir", str(root / "new"),
+                                      str(ROOT / "cosa.json")])
+            self.assertEqual(error.exception.code, 2)
+            self.assertFalse((root / "new").exists())
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(collect_reports.main(["--demo", "--output-dir", str(root)]), 2)
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_missing_demo_is_not_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(collect_reports, "DEMO", root / "missing"), \
+                    redirect_stdout(io.StringIO()) as stdout, redirect_stderr(io.StringIO()):
+                self.assertEqual(collect_reports.main(["--demo", "--output-dir", str(root / "new")]), 2)
+            self.assertEqual(stdout.getvalue(), "")
+            self.assertFalse((root / "new").exists())

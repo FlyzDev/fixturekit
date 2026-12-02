@@ -96,6 +96,17 @@ false positives, missed checks, and whether the existing tests still pass.
 
 Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run, not live results.
 
+From a trusted current source checkout, reproduce the recorded dashboard
+using Python 3.9+ alone, without optional dependencies or network access
+after checkout:
+
+    python -m examples.studio.collect_reports --demo --output-dir studio-demo-local
+
+Open `studio-demo-local/dashboard.html`. This is report collection,
+not a new test execution. Use `--scope consumers` or `--scope climate`
+to collect only those recorded reports. Choose a new output directory.
+On Windows, use the Python launcher or executable available on your PATH.
+
 The published alpha wheel installs the core CLI and optional pytest
 integration, not Studio. For the current experimental Studio runner,
 clone the trusted main-branch source separately from the release-tag

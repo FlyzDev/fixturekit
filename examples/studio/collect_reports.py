@@ -13,6 +13,7 @@ SCOPES = {
     "all": ("climate-recovery", "climate-frozen", "cosa", "kasa-energy"),
 }
 EXIT = {"pass": 0, "fail": 1, "error": 2}
+DEMO = Path(__file__).resolve().parents[2] / "docs" / "studio-demo"
 
 
 def collect(paths, output_dir, scope="all"):
@@ -60,7 +61,7 @@ def collect(paths, output_dir, scope="all"):
             handle.write(data)
     # Manifest is written last, so an incomplete collection cannot have
     # a normally completed manifest.
-    with (output / "manifest.json").open("x", encoding="utf-8") as handle:
+    with (output / "manifest.json").open("x", encoding="utf-8", newline="\n") as handle:
         json.dump(manifest, handle, indent=2, sort_keys=True)
         handle.write("\n")
     return manifest
@@ -68,12 +69,18 @@ def collect(paths, output_dir, scope="all"):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reports", nargs="+", type=Path)
+    parser.add_argument("reports", nargs="*", type=Path)
+    parser.add_argument("--demo", action="store_true", help="Re-collect the bundled recorded reports; do not execute tests")
     parser.add_argument("--scope", choices=SCOPES, default="all")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.demo and args.reports:
+        parser.error("--demo cannot be combined with report paths")
+    if not args.demo and not args.reports:
+        parser.error("supply report paths or --demo")
+    paths = [DEMO / (name + ".json") for name in SCOPES[args.scope]] if args.demo else args.reports
     try:
-        manifest = collect(args.reports, args.output_dir, args.scope)
+        manifest = collect(paths, args.output_dir, args.scope)
     except (OSError, ValueError, TypeError, KeyError, RecursionError):
         print("Invalid or incomplete collection, or output error. A partial output directory may remain.",
               file=sys.stderr)

@@ -4,3 +4,6 @@
 *.yml text eol=lf
 *.toml text eol=lf
 *.md text eol=lf
+
+# Recorded dashboard and manifest byte comparisons are platform independent.
+docs/studio-demo/*.html text eol=lf

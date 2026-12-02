@@ -145,6 +145,8 @@ laboratory dependencies separate.
 - [x] Fresh full runner on GitHub CI passed; all four reports and hashes verified.
 - [x] Dashboard navigation cards, failure prioritization, expected-outcome
       details and responsive/print stylesheet; structural regressions passed.
+- [x] Recorded public Studio demo verified over HTTP; dependency-free local
+      demo collection from a source checkout.
 - [ ] Complete browser visual review of the redesigned dashboard and beta readiness.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture

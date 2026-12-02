@@ -6,6 +6,17 @@ There is no server, JavaScript, remote asset, or connection to Home Assistant.
 
 Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run, not live results.
 
+From a trusted current source checkout, reproduce the recorded dashboard
+using Python 3.9+ alone, without optional dependencies or network access
+after checkout:
+
+    python -m examples.studio.collect_reports --demo --output-dir studio-demo-local
+
+Open `studio-demo-local/dashboard.html`. This is report collection,
+not a new test execution. Use `--scope consumers` or `--scope climate`
+to collect only those recorded reports. Choose a new output directory.
+On Windows, use the Python launcher or executable available on your PATH.
+
 ## Run the complete Studio catalog
 
 From a trusted FixtureKit source checkout, with Python 3.9+, Git and uv

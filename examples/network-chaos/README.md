@@ -25,7 +25,7 @@ Verify that the revision is `ff428b0e2c46af894c55711c2a3e427fce6b1ef2`.
 Then build the binary from that checkout:
 
     (cd toxiproxy-pilot && go build -trimpath -o ../toxiproxy-server ./cmd/server)
-    python -m pip install iot-fixturekit==0.1.0a7
+    python -m pip install iot-fixturekit==0.1.0a7 python-kasa==0.13.0
     FIXTUREKIT_TOXIPROXY="$PWD/toxiproxy-server" python -m unittest discover -s examples/network-chaos -v
 
 The test starts and stops its own proxy subprocess and synthetic HTTP
@@ -39,7 +39,9 @@ OS-level network sandbox. Do not point the example at a production proxy.
 No upstream code is bundled. The MIT license is retained in the upstream
 checkout. The source build reports version "git"; the exact source revision,
 not that binary version string, identifies the evaluated release.
-The pilot currently uses Python's HTTP client, not a production integration.
+The original pilot uses Python's HTTP client; additional tests exercise
+the pinned python-kasa IoT protocol and XOR TCP transport against a
+synthetic loopback peer. No Home Assistant or physical device is involved.
 Timing is a fault assertion, not a performance benchmark. Studio scenario
 integration and real consumer resilience testing remain separate steps.
 
@@ -55,3 +57,18 @@ no raw payloads, paths, ports, tokens, or tracebacks are serialized. The runner
 returns 0/1/2 for pass/fail/error respectively. The offline viewer can combine
 this report with other reports supplied explicitly. The unified runner and collector support the explicit network scope; the default
 all scope and 36-check recorded demo remain unchanged. See the [Studio instructions](../studio/README.md).
+
+## Kasa transport resilience
+
+The same pinned proxy also exercises python-kasa 0.13.0 with a bounded
+synthetic legacy TCP energy peer. Three tests verify downstream latency,
+read timeout, and disconnect, then a fresh projected energy value using
+the same client after fault removal. The client uses retry_count=0 to
+observe the error before explicitly issuing the next read; automatic retry
+policy, discovery, other transports, firmware and Home Assistant entity
+availability are not evaluated.
+
+    FIXTUREKIT_TOXIPROXY="$PWD/toxiproxy-server" python -m unittest discover -s examples/network-chaos -p test_kasa_network.py -v
+
+These three tests are separate from the existing three-case network report
+and unified network scope. The report totals remain unchanged.

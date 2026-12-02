@@ -68,3 +68,8 @@ Do not infer independent adoption from this first-party evidence.
 
 See [release decision](RELEASE_DECISION.md) for the published Alpha 7
 verification and still-open beta gate.
+
+The optional Kasa transport pilot now has three first-party macOS passes
+against a synthetic loopback peer (python-kasa 0.13.0). This does not
+cover physical devices, Home Assistant availability, automatic retries or
+other transports; hosted acceptance and report integration remain open.

@@ -34,8 +34,8 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/toxiproxy" rev-parse HEAD)" = ff428b0e2c46af894c55711c2a3e427fce6b1ef2
           cd "$RUNNER_TEMP/toxiproxy"
           go build -trimpath -o "$RUNNER_TEMP/toxiproxy-server" ./cmd/server
-      - name: Install released FixtureKit
-        run: python -m pip install iot-fixturekit==0.1.0a7
+      - name: Install released FixtureKit and pinned Kasa client
+        run: python -m pip install iot-fixturekit==0.1.0a7 python-kasa==0.13.0
       - name: Test synthetic loopback faults
         run: FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server" python -m unittest discover -s examples/network-chaos -v
 

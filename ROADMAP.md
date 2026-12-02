@@ -187,7 +187,8 @@ laboratory dependencies separate.
 - [x] Hosted standalone Studio network report workflow passed (run 46864986044).
 - [x] Explicit network scope in unified runner and collector passed on macOS (3/3; manifest hashes verified).
 - [ ] Verify hosted unified network scope and artifact.
-- [ ] Integrate with actual consumer client error handling and evaluate unified execution.
+- [x] Pinned python-kasa 0.13.0 IoT protocol/TCP transport: latency, timeout, disconnect and fresh-value recovery passed locally against a synthetic loopback peer.
+- [ ] Verify hosted Kasa transport resilience; evaluate automatic retry, application integration and separate report scope.
 - [ ] Manual Studio visual review.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose

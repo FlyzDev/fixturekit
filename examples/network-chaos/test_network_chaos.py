@@ -39,10 +39,13 @@ def ephemeral_port():
         return sock.getsockname()[1]
 
 
-class NetworkChaosTests(unittest.TestCase):
+class LoopbackProxyCase(unittest.TestCase):
+    def make_sensor(self):
+        return ThreadingHTTPServer(("127.0.0.1", 0), SensorHandler)
+
     def setUp(self):
         binary = Path(os.environ["FIXTUREKIT_TOXIPROXY"]).resolve(strict=True)
-        self.sensor = ThreadingHTTPServer(("127.0.0.1", 0), SensorHandler)
+        self.sensor = self.make_sensor()
         self.addCleanup(self.sensor.server_close)
         thread = threading.Thread(target=self.sensor.serve_forever, daemon=True)
         thread.start()
@@ -67,7 +70,7 @@ class NetworkChaosTests(unittest.TestCase):
             self.fail("proxy did not start")
         created = self.api("POST", "/proxies", {
             "name": "fixturekit-demo", "listen": "127.0.0.1:0",
-            "upstream": f"127.0.0.1:{self.sensor.server_port}",
+            "upstream": f"127.0.0.1:{self.sensor.server_address[1]}",
             "enabled": True,
         })
         host, port = created["listen"].rsplit(":", 1)
@@ -97,6 +100,17 @@ class NetworkChaosTests(unittest.TestCase):
         finally:
             connection.close()
 
+    def toxic(self, kind, attrs):
+        self.api("POST", "/proxies/fixturekit-demo/toxics", {
+            "name": "demo-fault", "type": kind, "stream": "downstream",
+            "toxicity": 1.0, "attributes": attrs,
+        })
+
+    def clear(self):
+        self.api("DELETE", "/proxies/fixturekit-demo/toxics/demo-fault")
+
+
+class NetworkChaosTests(LoopbackProxyCase):
     def read_sensor(self, timeout=3):
         connection = http.client.HTTPConnection("127.0.0.1", self.port, timeout=timeout)
         try:
@@ -111,15 +125,6 @@ class NetworkChaosTests(unittest.TestCase):
         }}, profile="synthetic-chaos")
         self.assertFalse(audit_json(fixture))
         return fixture["data"]
-
-    def toxic(self, kind, attrs):
-        self.api("POST", "/proxies/fixturekit-demo/toxics", {
-            "name": "demo-fault", "type": kind, "stream": "downstream",
-            "toxicity": 1.0, "attributes": attrs,
-        })
-
-    def clear(self):
-        self.api("DELETE", "/proxies/fixturekit-demo/toxics/demo-fault")
 
     def test_latency_and_recovery(self):
         baseline = self.read_sensor()

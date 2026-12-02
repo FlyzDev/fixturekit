@@ -11,6 +11,7 @@ COMMANDS = {
     "summary": ("export_summary", [], "Export a verified Markdown summary"),
     "compare": ("compare_collections", [], "Compare two verified collections"),
     "history": ("history", [], "Save, inspect and browse named snapshots"),
+    "desktop": ("desktop", [], "Open the experimental local desktop interface"),
     "github-summary": ("github_summary", [], "Append a verified CI job summary"),
 }
 

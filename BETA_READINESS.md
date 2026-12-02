@@ -2387,3 +2387,18 @@ browse passed. All 12 generated demo files match source exactly.
 Unsupported live execution rejected with exit 2 and no output. Viewer
 46936225603 was still running at inspection. No new independent review
 or assistive-technology evidence. Published Core unchanged. Beta HOLD.
+
+## Checkpoint 278: experimental desktop workspace
+
+Confirmed main e1d8442 and ZipApp viewer 46936225603 on all three
+platforms. Added opt-in source-checkout Tk desktop interface, with
+explicit baseline/current folder selection, verified summaries,
+same-scope comparison and exclusive HTML/Markdown exports. Three
+new local regressions; 169/169 Studio tests passed. Actual Mac Tk
+widget smoke created a window and invoked inspect/compare callbacks
+using the historical and authored collections; assertions passed.
+Dialog interactions were stubbed in this smoke. No real user or
+assistive-technology acceptance; no live execution, GUI history
+management or packaged desktop app yet. Tk and display availability
+are conditional. P1 ZIP/ZipApp and published Core unchanged.
+New hosted regression acceptance pending. Beta HOLD.

@@ -65,6 +65,22 @@ commands remain supported, and underlying exit codes and output rules
 are preserved. Studio remains experimental source-checkout tooling,
 not an installed command in the published Alpha 9 Core wheel.
 
+## Experimental desktop workspace
+
+From the trusted source checkout, with Python Tk support and a graphical
+desktop session:
+
+    python -m examples.studio desktop
+
+Select completed collection directories for baseline and current.
+Inspect either collection, compare same-scope inputs, or save a new
+dashboard, comparison HTML or Markdown summary. The desktop window
+does not run live tests or open unverified HTML. Exported files may
+be opened manually in a browser. Existing files are never overwritten.
+Tk support depends on the local Python installation; use the offline
+CLI if Tk or a graphical display is unavailable. This prototype is
+source-checkout only and is not included in the immutable P1 downloads.
+
 ## First live run (recommended)
 
 Start with the recorded demo above. For your first actual test run, use

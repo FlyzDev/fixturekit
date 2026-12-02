@@ -41,4 +41,5 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 
 - [Tuya contributor guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) (synthetic-only workflow, source, checksum, three-platform results and voluntary feedback)
 
-- [Scenario Preview P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip.sha256); source-only Python 3.12, hash-pinned Alpha 10, climate/switch regression and optional Tk editor; package access required for setup)
+- [Scenario Preview P2](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p2.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p2.zip.sha256); source-only Python 3.12, hash-pinned Alpha 10, climate/switch regression and optional Tk editor; package access required for setup)
+- [Historical Scenario Preview P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip.sha256); unchanged for pinned consumers; save before closing its editor)

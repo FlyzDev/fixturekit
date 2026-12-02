@@ -21,7 +21,7 @@ REVISION = "a1576e495be9c84446c1b5864ce95d893f897c9e"
 VERSIONS = {
     "homeassistant": "2026.10.4",
     "pytest-homeassistant-custom-component": "0.13.375",
-    "iot-fixturekit": "0.1.0a7",
+    "iot-fixturekit": "0.1.0a8",
     "vcrpy": "9.4.2",
     "deepdiff": "9.2.1",
     "cachebox": "6.2.11",

@@ -8,8 +8,8 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 
 - [Quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md)
 - [README and CLI usage](https://github.com/FlyzDev/fixturekit/blob/main/README.md)
-- [PyPI package](https://pypi.org/project/iot-fixturekit/0.1.0a7/)
-- [Versioned release](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a7)
+- [PyPI package](https://pypi.org/project/iot-fixturekit/0.1.0a8/)
+- [Versioned release](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a8)
 - [Mixed-event projection](https://github.com/FlyzDev/fixturekit/blob/main/examples/pilot/MIXED_EVENTS.md)
 - [Consumer CI template](https://github.com/FlyzDev/fixturekit/tree/main/examples/ci)
 - [Cosa first-party example](https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests)

@@ -49,7 +49,7 @@ On a POSIX shell, run from the FixtureKit repository root:
 
 The local pilot was verified using the existing Python 3.14.7 lab
 environment with Home Assistant 2026.9.0, DeepDiff 9.2.1 and released
-FixtureKit 0.1.0a7. The hosted workflow targets Python 3.14 and the
+FixtureKit 0.1.0a8. The hosted workflow targets Python 3.14 and the
 consumer's replay Home Assistant version; hosted verification is separate.
 The consumer source is not vendored. Cosa is Apache-2.0.
 

@@ -278,7 +278,7 @@ Build the trusted pinned Toxiproxy binary following the
     python3 -m examples.studio.run_all --scope network --check
     python3 -m examples.studio.run_all --scope network --output-dir studio-network
 
-This scope uses uv with Python 3.12 and released FixtureKit alpha 7.
+This scope uses uv with Python 3.12 and released FixtureKit alpha 8.
 It does not download or authenticate the supplied proxy executable; verify
 the upstream source revision yourself. The runner produces three case outcomes,
 a dashboard and manifest. Native Windows is not accepted for this scope.
@@ -397,3 +397,7 @@ are trusted. This is not an isolation or secret-removal boundary.
 The standalone locked dependency audit, HA wheel builders, candidate
 probe and toolchain evidence subprocesses use the same policy. Other
 standalone commands and CI shell steps do not apply it automatically.
+
+Current execution pins use published Alpha 8. Historical recorded demo
+collections still represent the Alpha 7 runs; they are not relabeled
+as Alpha 8 acceptance evidence.

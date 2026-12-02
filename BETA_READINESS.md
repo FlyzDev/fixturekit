@@ -1,7 +1,7 @@
 # Beta readiness — current alpha baseline
 
 This is a release gate, not a beta release announcement. FixtureKit remains
-at published alpha 0.1.0a7. Evidence recorded on 2026-12-02 is from
+at published alpha 0.1.0a8. Evidence recorded on 2026-12-02 is from
 first-party testing, not independent certification.
 
 ## Candidate scope
@@ -24,7 +24,7 @@ Do not label this baseline beta or stable until those gates are met.
 
 ## Evidence and remaining gates
 
-Alpha 7 publication and fresh hash-pinned install verified; see
+Alpha 8 publication and fresh hash-pinned install verified; see
 [release decision](RELEASE_DECISION.md).
 
 | Gate | State | Evidence or next action |
@@ -461,3 +461,23 @@ actual hook 4/4. See ALPHA8_CANDIDATE.md for exact hashes and
 publication boundaries. Alpha 7 remains the public release.
 Independent review issues #1 and #2 still have no comments.
 Beta HOLD; the alpha candidate acceptance is not a beta waiver.
+
+## Checkpoint 161: Alpha 8 publication and dependency migration
+
+Protected publication run 46882044063 completed successfully. Both
+PyPI download hashes matched the accepted GitHub release bytes; fresh
+public-index hash-pinned installation passed. The first index attempt
+failed during publication propagation, then succeeded. Source and
+consumer pins, four ordinary locks and two experimental HA candidate
+locks now reference Alpha 8; no other dependency versions or hashes
+changed. All four local hash-required audit environments installed
+(1, 14, 17 and 20 distributions, respectively), with zero known
+advisories and exact inventory coverage. Studio 118/118, Climate
+runner 15/15 and lock audit 5/5 regressions passed; 14 workflow
+policies passed. Historical recorded reports unchanged. Current
+extended execution and hosted migration acceptance are tracked
+separately. Beta HOLD.
+Local extended execution with the migrated Alpha 8 pins also passed
+all seven reports, 47/47 checks, zero failures/skips and all eight
+collection-file integrity checks. This is the current local candidate
+evidence, not a replacement of the recorded Alpha 7 demos.

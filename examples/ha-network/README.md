@@ -10,7 +10,7 @@ Build the trusted pinned Toxiproxy executable following the
 macOS, from the repository root:
 
     export FIXTUREKIT_TOXIPROXY="/absolute/path/to/toxiproxy-server"
-    uv run --no-project --python 3.14 --with homeassistant==2026.11.3 --with python-kasa==0.13.0 --with iot-fixturekit==0.1.0a7 python -m unittest discover -s examples/ha-network -v
+    uv run --no-project --python 3.14 --with homeassistant==2026.11.3 --with python-kasa==0.13.0 --with iot-fixturekit==0.1.0a8 python -m unittest discover -s examples/ha-network -v
 
 For both a timeout and a disconnected proxy, the tests check:
 

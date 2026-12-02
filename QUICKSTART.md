@@ -16,11 +16,11 @@ On Windows PowerShell, use the Python launcher (or `python` if the launcher is u
 executable directly (activation is not required):
 
     py -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a7
+    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a8
 
 On macOS/Linux, in the activated environment:
 
-    python -m pip install iot-fixturekit==0.1.0a7
+    python -m pip install iot-fixturekit==0.1.0a8
 
 Create a harmless synthetic file and audit it:
 
@@ -65,14 +65,14 @@ overwriting the candidate. Review every field before sharing real data.
 To try projection and conversion on the versioned synthetic fixtures,
 clone the public source at the release tag:
 
-    git clone --branch v0.1.0a7 https://github.com/FlyzDev/fixturekit.git
+    git clone --branch v0.1.0a8 https://github.com/FlyzDev/fixturekit.git
     cd fixturekit
 
-Keep using the environment where you installed Alpha 7. On Windows,
+Keep using the environment where you installed Alpha 8. On Windows,
 if using explicit executable paths, point to that environment's original
 location after changing directories, or activate the environment first.
 The detached-HEAD notice from cloning a release tag is expected.
-The immutable Alpha 7 archives/tag contain some earlier Alpha 6 documentation;
+The immutable Alpha 8 archives/tag retain some pre-publication Alpha 7 references;
 use the current [quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md)
 for the corrected install version. The release artifacts are not replaced.
 
@@ -140,7 +140,7 @@ diagnostics or private paths.
 
 In your activated project environment, install the published optional pytest extra:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a7"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a8"
 
 The plugin is discovered automatically. For a standalone synthetic trial,
 save this as `test_fixture.py` in a new empty directory (no checkout required):
@@ -183,7 +183,7 @@ Merge the following hook into your existing `.pre-commit-config.yaml`
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a7
+    rev: v0.1.0a8
     hooks:
       - id: iot-fixture-audit
 ```

@@ -1,5 +1,29 @@
 # Release decision — 2026-12-02
 
+Alpha 8 is published on [GitHub](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a8)
+and [PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a8/).
+The immutable tag points to a631a6d9f47b27a8def1c6e4beca60a83cc57a8f.
+The protected [publication workflow](https://github.com/FlyzDev/fixturekit/actions/runs/46882044063)
+passed after authorized environment approval. Both downloaded PyPI
+distribution hashes match the accepted CI bytes. Fresh hash-pinned
+installation from the public index succeeded on Python 3.9.6; the
+downloaded wheel passed synthetic Tuya conversion and re-audit.
+The initially stale simple index subsequently served Alpha 8.
+
+Alpha 8 hardens file and JSON input boundaries and reduces audit
+resource use without adding mandatory dependencies. The exact
+candidate passed 197 Core tests, 19 installed-wheel tests, four
+hook consumer checks and five hosted platform jobs. The archive
+retains some pre-publication documentation; use the current
+[Quickstart](QUICKSTART.md). Do not move the tag or replace files.
+Studio remains experimental source-checkout tooling; its recorded
+demos remain historical Alpha 7 evidence.
+
+**Beta remains HOLD.** Independent review and the optional Climate
+Pillow advisory remain open. No independent adoption is inferred.
+
+## Historical Alpha 7 decision
+
 Alpha 7 is published on [GitHub](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a7)
 and [PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a7/).
 The immutable release tag points to c919b8e5651d73d7b2082d1f3d451b63cbe31b92.

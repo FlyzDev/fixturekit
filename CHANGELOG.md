@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0a8 (unreleased candidate)
+## 0.1.0a8 (2026-12-02)
 
 - Reject special input files and final symlinks; check regular-file size before bounded reads.
 - Bound JSON nesting, structural separators and numeric token lengths before or during parsing.
@@ -9,9 +9,9 @@
 - Tighten the distribution inventory to require the new runtime module and regressions.
 
 The file contract is deliberately stricter. See [compatibility](COMPATIBILITY.md)
-and [candidate review](ALPHA8_CANDIDATE.md). No release has been published.
-Studio remains experimental checkout tooling and continues to use the published
-Alpha 7 pins; its historical reports are not evidence for Alpha 8.
+and [candidate review](ALPHA8_CANDIDATE.md). Published on GitHub and PyPI.
+Studio remains experimental checkout tooling; historical Alpha 7 reports
+are not evidence for Alpha 8.
 
 ## 0.1.0a7 (2026-12-02)
 

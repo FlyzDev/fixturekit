@@ -15,10 +15,10 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = {"network-chaos": (3, 12), "replay": (3, 12), "kasa-energy": (3, 13), "kasa-network": (3, 12)}
 DIRECT_INPUTS = {
-    "network-chaos": (None, ("iot-fixturekit==0.1.0a7",)),
+    "network-chaos": (None, ("iot-fixturekit==0.1.0a8",)),
     "replay": ("examples/replay/requirements.txt", ()),
     "kasa-energy": ("examples/diff/requirements.txt", ("python-kasa==0.13.0",)),
-    "kasa-network": (None, ("iot-fixturekit==0.1.0a7", "python-kasa==0.13.0")),
+    "kasa-network": (None, ("iot-fixturekit==0.1.0a8", "python-kasa==0.13.0")),
 }
 INVENTORY = (
     'import importlib.metadata as m; '

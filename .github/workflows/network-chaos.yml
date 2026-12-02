@@ -99,7 +99,7 @@ jobs:
       - name: Test Home Assistant coordinator network lifecycle
         run: |
           export FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server"
-          uv run --no-project --python 3.14 --with homeassistant==2026.11.3 --with python-kasa==0.13.0 --with iot-fixturekit==0.1.0a7 python -m unittest discover -s examples/ha-network -v
+          uv run --no-project --python 3.14 --with homeassistant==2026.11.3 --with python-kasa==0.13.0 --with iot-fixturekit==0.1.0a8 python -m unittest discover -s examples/ha-network -v
 
       - name: Execute explicit Home Assistant network scope
         run: |

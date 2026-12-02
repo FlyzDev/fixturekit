@@ -1,8 +1,8 @@
-# Alpha 8 candidate — not published
+# Alpha 8 candidate acceptance and publication history
 
-The main source version is 0.1.0a8 for local/hosted candidate
-verification only. The public release remains 0.1.0a7. Its immutable
-tag, artifacts, hashes and publication workflow are unchanged.
+The original candidate assessment below predates publication.
+Alpha 8 is now published; see RELEASE_DECISION.md for the current
+status. Alpha 7 artifacts and tag remain immutable.
 
 Candidate scope: Core local-file hardening, JSON parser limits,
 streaming lexical audit and bounded JSON audit traversal. No new
@@ -79,3 +79,14 @@ The existing Alpha 7 publication workflow still targets Alpha 7.
 No tag, release, publication or dependency-pin promotion was performed
 during this assessment. The independent review and Climate advisory
 gates remain open; beta HOLD.
+
+## Publication completed — checkpoint 161
+
+GitHub prerelease v0.1.0a8 points to the accepted revision a631a6d.
+All four downloaded release files matched the retained CI bytes.
+The authorized pypi environment review was approved through the
+repository account without changing protection rules. Publication
+run 46882044063 passed; PyPI metadata and both downloaded files
+matched the exact approved hashes. Fresh hash-pinned public-index
+installation on Python 3.9.6 and the synthetic conversion/re-audit
+passed. No prior release was replaced.

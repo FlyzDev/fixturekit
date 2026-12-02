@@ -1241,3 +1241,22 @@ policy 15/15. Hosted acceptance pending; do not claim previous
 intermittent failure resolved until confirmed. Stable HA/harness
 still 2026.11.3, issues #1/#2 zero comments at inspection.
 No runtime lock, catalog or published package change. Beta HOLD.
+
+## Checkpoint 203: Climate recovery accepted and early inventory gate
+
+Shared Climate 46907195679 at 00e46ed passed; downloaded both reports
+and verified 12/12 checks and exact advisory coverage for 29 tool
+and 128 runtime packages, zero known findings. This accepts the new
+startup sequence for the observed hosted run, not proof of the exact
+historical failure cause or absence of future intermittent failures.
+At 4bf0e48 the other seven workflows passed.
+
+The TP-Link runner now enforces active scratch-lock inventory equality
+before advisory scan and lifecycle execution, rather than relying on
+post-run offline verification alone. Actual existing locked macOS
+inventory matched all 132 entries. A simulated wrong install failed
+at the inventory stage, with no audit or lifecycle started.
+Runner regressions 6/6, verifier 12/12, workflow policy 15/15 passed.
+New hosted TP-Link run pending. Stable HA/harness remain 2026.11.3,
+independent issues #1/#2 zero comments at inspection. No runtime
+lock, catalog or published-package change. Beta HOLD.

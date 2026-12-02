@@ -68,6 +68,36 @@ class RunnerTests(unittest.TestCase):
             self.assertNotIn("private-argument", json.dumps(result))
             self.assertEqual({p.name for p in output.iterdir()}, {"execution.json"})
 
+    def test_inventory_mismatch_stops_before_audit_or_lifecycle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "evidence"
+            def child(args, **kwargs):
+                args = [str(a) for a in args]
+                if args[-1].endswith("/ha"):
+                    base = Path(args[-1])
+                    base.mkdir()
+                    (base / "toolchain-evidence.json").write_text("{}")
+                elif args[-1].endswith("/prepared"):
+                    prepared = Path(args[-1])
+                    prepared.mkdir()
+                    (prepared / "build-evidence.json").write_text("{}")
+                    (prepared / "tplink.txt").write_bytes(b"expected==1 " + bytes([92, 10]))
+                elif args[-1] == runner.INVENTORY:
+                    kwargs["stdout"].write("unexpected==1\n")
+                elif "-m" in args and "pip_audit" in args:
+                    self.fail("audit started after wrong inventory")
+                elif "--junitxml" in args:
+                    self.fail("lifecycle started after wrong inventory")
+                return subprocess.CompletedProcess(args, 0)
+            with patch.object(runner, "preflight"), patch.object(runner, "snapshot", return_value={}), \
+                 patch.object(runner.sys, "platform", "linux"), patch.object(runner.subprocess, "run", side_effect=child):
+                self.assertEqual(runner.run(output), 2)
+            result = json.loads((output / "execution.json").read_text())
+            self.assertEqual(result["stage"], "inventory")
+            self.assertEqual(result["status"], "error")
+            self.assertFalse((output / "advisories.json").exists())
+            self.assertFalse((output / "lifecycle.json").exists())
+
     def test_failed_preflight_creates_nothing(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "evidence"

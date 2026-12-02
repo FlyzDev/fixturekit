@@ -321,3 +321,13 @@ limited to the fixed CPython Linux/macOS research lock; other markers
 fail closed rather than being evaluated as arbitrary expressions.
 This is a check of recorded consistency, not proof of installed bytes,
 a fresh advisory scan or independent attestation.
+
+## Checkpoint 203: inventory gate before execution
+
+The research runner now compares the installed package/version inventory
+with the active scratch lock before starting the advisory scan or
+lifecycle test. Mismatches fail at the inventory stage and cannot be
+reported as a passing lifecycle. The offline verifier retains the same
+check. Actual existing macOS locked inventory (132 packages) matched;
+a simulated mismatched install stopped before audit and test execution.
+Fresh hosted acceptance pending.

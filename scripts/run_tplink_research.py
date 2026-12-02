@@ -8,11 +8,12 @@ import subprocess
 import sys
 import tempfile
 
-from audit_dependency_lock import INVENTORY, assess
+from audit_dependency_lock import INVENTORY, assess, inventory_entries
 from child_environment import child_environment
 from summarize_tplink_trial import summarize
 from tplink_research_manifest import snapshot, write_manifest
 from tplink_trace import NAME as TRACE_NAME, load as load_trace
+from verify_tplink_research import locked_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "examples/tplink-lifecycle"
@@ -56,6 +57,11 @@ def lifecycle_command(python, junit):
             "-q", PILOT / "test_tplink_lifecycle.py", "--junitxml", junit]
 
 
+def check_installed_inventory(inventory, lock):
+    if inventory_entries(inventory) != locked_inventory(lock, sys.platform):
+        raise ValueError("installed inventory differs from active lock")
+
+
 def run(output):
     preflight()
     output = Path(output).resolve()
@@ -93,14 +99,17 @@ def run(output):
             command(["uv", "pip", "sync", "--python", python, "--require-hashes",
                      "--only-binary", ":all:", "--find-links", prepared / "wheels",
                      prepared / "tplink.txt"], 360)
-            stage = "audit"
+            stage = "inventory"
             with (output / "inventory.txt").open("w", encoding="utf-8") as handle:
                 command([python, "-c", INVENTORY], 30, stdout=handle)
+            inventory = (output / "inventory.txt").read_text(encoding="utf-8")
+            check_installed_inventory(inventory, (prepared / "tplink.txt").read_bytes())
+            stage = "audit"
             scan = command([sys.executable, "-m", "pip_audit", "--disable-pip",
                             "--no-deps", "-r", output / "inventory.txt", "-f", "json",
                             "-o", output / "advisories.json", "--timeout", "15"],
                            360, check=False)
-            audit = assess((output / "inventory.txt").read_text(),
+            audit = assess(inventory,
                            json.loads((output / "advisories.json").read_text()))
             result["audit"] = audit
             if scan.returncode or audit["affected"]:

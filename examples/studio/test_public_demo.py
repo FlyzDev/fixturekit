@@ -63,10 +63,15 @@ class PublicDemoTests(unittest.TestCase):
                 page = path.read_text(encoding="utf-8")
                 parser = Links()
                 parser.feed(page)
-                self.assertEqual(len(parser.code_regions), 2)
+                expected_labels = ({"Package installation command", "Fixture audit command",
+                                    "Passing example output", "Intentional mismatch output"}
+                                   if path.parent == ROOT.parent else None)
                 labels = [r.get("aria-label") for r in parser.code_regions]
+                self.assertEqual(len(labels), 4 if expected_labels is not None else 2)
                 self.assertTrue(all(labels))
-                self.assertEqual(len(set(labels)), 2)
+                self.assertEqual(len(set(labels)), len(labels))
+                if expected_labels is not None:
+                    self.assertEqual(set(labels), expected_labels)
                 self.assertTrue(all(r.get("tabindex") == "0" and
                                     r.get("role") == "region"
                                     for r in parser.code_regions))

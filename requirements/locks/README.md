@@ -1,16 +1,19 @@
 # Experimental dependency locks
 
-These four universal requirements exports were produced with uv 0.13.12
+The original four universal requirements exports were produced with uv 0.13.12
 on 2026-12-02 from the existing direct pins. Only the listed Python minors
 are in scope. All installs require SHA-256 hashes and binary wheels;
 no source builds are permitted by the locked audit workflow.
+The Alpha 9 migration replaces only the FixtureKit version and its two
+verified public distribution hashes; all other versions and hashes remain fixed.
+Fresh hosted acceptance is required.
 
 | Lock | Python | Input |
 | --- | --- | --- |
-| network-chaos.txt | 3.12 | iot-fixturekit==0.1.0a8 |
+| network-chaos.txt | 3.12 | iot-fixturekit==0.1.0a9 |
 | replay.txt | 3.12 | examples/replay/requirements.txt |
 | kasa-energy.txt | 3.13 | examples/diff/requirements.txt + python-kasa==0.13.0 |
-| kasa-network.txt | 3.12 | iot-fixturekit==0.1.0a8 + python-kasa==0.13.0 |
+| kasa-network.txt | 3.12 | iot-fixturekit==0.1.0a9 + python-kasa==0.13.0 |
 
 From the repository root with the selected Python minor, uv 0.13.12
 and pip-audit 2.10.1 installed in a trusted tooling environment:
@@ -30,8 +33,8 @@ To propose a refreshed lock in a scratch directory, use these commands
     cp examples/replay/requirements.txt "$D/replay.in"
     cp examples/diff/requirements.txt "$D/kasa-energy.in"
     printf 'python-kasa==0.13.0\n' >> "$D/kasa-energy.in"
-    printf 'iot-fixturekit==0.1.0a8\npython-kasa==0.13.0\n' > "$D/kasa-network.in"
-    printf 'iot-fixturekit==0.1.0a8\n' > "$D/network-chaos.in"
+    printf 'iot-fixturekit==0.1.0a9\npython-kasa==0.13.0\n' > "$D/kasa-network.in"
+    printf 'iot-fixturekit==0.1.0a9\n' > "$D/network-chaos.in"
     uv pip compile "$D/network-chaos.in" --python-version 3.12 --universal --generate-hashes --no-header --no-annotate -o "$D/network-chaos.txt"
     uv pip compile "$D/replay.in" --python-version 3.12 --universal --generate-hashes --no-header --no-annotate -o "$D/replay.txt"
     uv pip compile "$D/kasa-energy.in" --python-version 3.13 --universal --generate-hashes --no-header --no-annotate -o "$D/kasa-energy.txt"

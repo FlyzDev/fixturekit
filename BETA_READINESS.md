@@ -1873,3 +1873,21 @@ three-platform quickstart to exact Alpha 9 wheel hash; retained
 explicit historical Alpha 8 switch and mixed starter exports.
 No historical reports or portable bytes replaced. New hosted smoke
 acceptance required. Independent review remains open. Beta HOLD.
+
+## Checkpoint 243: active Studio Alpha 9 dependency migration
+
+Tapo Alpha 9 migration passed all three hosted workflows
+46932550638, 46932550557, 46932550556. Published consumer smoke
+46932576702 passed seven jobs, including Alpha 9 audit and no-checkout
+quickstarts plus explicitly historical Alpha 8 portable rehearsals.
+Cosa hosted acceptance remained in progress at inspection.
+Migrated four ordinary wheel-only locks and three HA candidate locks,
+active direct requirements, runner pins and direct-pin regressions
+to the exact published Alpha 9 wheel/sdist hashes. Other dependency
+versions and hashes unchanged. Local Studio 127/127, dependency and
+candidate checks 8/8, policy checks 16/16. Fresh hash-required
+wheel-only Replay environment (14 packages) passed 2/2; Kasa Energy
+environment (20 packages) passed 18/18. Historical demo records and
+portable downloads unchanged. Fresh hosted dependency audits, HA
+candidate and unified platform acceptance required. No independent
+review or new release. Beta HOLD.

@@ -29,7 +29,7 @@ class AuditCoverageTests(unittest.TestCase):
             lock = (ROOT / "requirements" / "locks" / (name + ".txt")).read_text()
             check_direct_pins(name, lock)
             with self.assertRaises(ValueError):
-                check_direct_pins(name, lock.replace("iot-fixturekit==0.1.0a8", "iot-fixturekit==0.1.0a7"))
+                check_direct_pins(name, lock.replace("iot-fixturekit==0.1.0a9", "iot-fixturekit==0.1.0a7"))
 
     def test_duplicate_inventory(self):
         with self.assertRaises(ValueError):
@@ -49,11 +49,11 @@ class AuditCoverageTests(unittest.TestCase):
                 self.assertGreater(kwargs["timeout"], 0)
                 if "pip_audit" in args:
                     (output / "advisories.json").write_text(json.dumps({"dependencies": [
-                        {"name": "iot-fixturekit", "version": "0.1.0a8", "vulns": []}]}))
+                        {"name": "iot-fixturekit", "version": "0.1.0a9", "vulns": []}]}))
                 return type("Result", (), {"returncode": 0})()
             def fake_inventory(args, **kwargs):
                 check_env(kwargs["env"])
-                return "iot-fixturekit==0.1.0a8\n"
+                return "iot-fixturekit==0.1.0a9\n"
             with patch.dict(os.environ, {"UV_OFFLINE": "1", "PIP_TARGET": "bad", "PYTHONPATH": "bad"}), \
                     patch.object(audit.sys, "argv", ["audit", "network-chaos", "--output-dir", str(output)]), \
                     patch.object(audit, "PYTHON", {"network-chaos": sys.version_info[:2]}), \

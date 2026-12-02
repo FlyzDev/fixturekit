@@ -315,7 +315,7 @@ def invocation(identity, python=None):
         return prefix + ["3.14", "--with-requirements", "examples/scenario/requirements-lab.txt",
                          "python", "-m", "examples.scenario.run_lab", "--scenario", identity]
     if identity == "ha-network":
-        return prefix + ["3.14", "--with", "iot-fixturekit==0.1.0a8",
+        return prefix + ["3.14", "--with", "iot-fixturekit==0.1.0a9",
                          "--with", "python-kasa==0.13.0", "--with", "homeassistant==2026.11.3",
                          "python", "examples/ha-network/run_ha_report.py"]
     if identity == "cosa":

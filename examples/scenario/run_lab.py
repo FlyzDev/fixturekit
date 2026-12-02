@@ -23,7 +23,7 @@ VERSIONS = {
     "homeassistant": "2026.11.3",
     "pytest-homeassistant": "2026.11.3",
     "Pillow": "13.0.0",
-    "iot-fixturekit": "0.1.0a8",
+    "iot-fixturekit": "0.1.0a9",
     "vcrpy": "9.4.2",
     "deepdiff": "9.2.1",
     "cachebox": "6.2.11",

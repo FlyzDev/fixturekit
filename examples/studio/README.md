@@ -418,6 +418,6 @@ The standalone locked dependency audit, HA wheel builders, candidate
 probe and toolchain evidence subprocesses use the same policy. Other
 standalone commands and CI shell steps do not apply it automatically.
 
-Current execution pins use published Alpha 8. Recorded demo collections now contain verified Alpha 8 hosted Linux
+Current execution pins use published Alpha 9; fresh hosted acceptance is pending. Recorded demo collections now contain verified Alpha 8 hosted Linux
 reports from runs 46889873850 (all) and 46889147216 (extended). Earlier
 Alpha 7 snapshots remain in repository history.

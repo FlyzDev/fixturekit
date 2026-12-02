@@ -25,7 +25,7 @@ SOURCES = (hab, pyric)
 DIRECT_INPUTS = {
     "climate": ("examples/scenario/requirements-lab.txt", ("homeassistant==2026.11.3", "pillow==13.0.0")),
     "cosa": ("examples/diff/requirements.txt", ("homeassistant==2026.11.3",)),
-    "ha-network": (None, ("iot-fixturekit==0.1.0a8", "python-kasa==0.13.0", "homeassistant==2026.11.3")),
+    "ha-network": (None, ("iot-fixturekit==0.1.0a9", "python-kasa==0.13.0", "homeassistant==2026.11.3")),
 }
 
 

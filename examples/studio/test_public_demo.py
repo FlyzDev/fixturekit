@@ -19,9 +19,12 @@ class Links(HTMLParser):
         super().__init__()
         self.links = []
         self.remote_assets = []
+        self.code_regions = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "pre":
+            self.code_regions.append(attrs)
         if tag == "a":
             self.links.append(attrs.get("href"))
         if tag == "script" or "src" in attrs or "srcset" in attrs:
@@ -46,6 +49,12 @@ class PublicDemoTests(unittest.TestCase):
         parser = Links()
         parser.feed(page)
         self.assertFalse(parser.remote_assets)
+        self.assertEqual(len(parser.code_regions), 2)
+        self.assertEqual(len({r.get("aria-label") for r in parser.code_regions}), 2)
+        self.assertTrue(all(r.get("tabindex") == "0" and r.get("role") == "region"
+                            and r.get("aria-label") for r in parser.code_regions))
+        self.assertIn("pre:focus-visible", page)
+        self.assertIn("@media print", page)
         for name in ("dashboard.html", "manifest.json", "cosa.json", "kasa-energy.json",
                      "climate-recovery.json", "climate-frozen.json"):
             self.assertIn(name, parser.links)

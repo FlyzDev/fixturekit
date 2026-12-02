@@ -7,7 +7,7 @@
 - Match supported pre-commit file extensions case-insensitively, without widening directory scope.
 - Add source, installed-pytest and actual pre-commit regression coverage. No runtime dependencies or fixture schema changes.
 
-Published as an immutable GitHub prerelease; PyPI publication pending. See [candidate acceptance](ALPHA10_CANDIDATE.md).
+Published as an immutable GitHub prerelease and on PyPI. See [candidate acceptance](ALPHA10_CANDIDATE.md).
 
 ## 0.1.0a9 (2026-12-02)
 

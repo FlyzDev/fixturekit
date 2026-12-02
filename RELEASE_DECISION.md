@@ -1,5 +1,23 @@
 # Release decision — 2026-12-02
 
+## Alpha 10 publication (2026-12-02 UTC)
+
+Alpha 10 is published on [GitHub](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a10)
+and [PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a10/). GitHub
+confirms immutable release and tag 382dab331369102a706bba95b1e22ebd278c2427.
+Protected publication 46972948295 passed both jobs after authorized approval.
+Both public PyPI artifacts are byte-identical to the accepted release-check
+46972161895 files. Fresh hash-pinned public-index installation passed after
+initial index propagation delay; downloaded wheel HAR smoke also passed.
+Core acceptance: 213 source tests, 21 installed integration tests, five
+platform jobs and 10 actual hook cases. Candidate external advisory checks
+had zero known affected packages; post-publication full hook advisory
+assessment remains pending. This is not a security certification.
+Historical consumer locks and downloads remain pinned until deliberately
+migrated. Beta HOLD; independent review open.
+
+## Historical Alpha 9 decision
+
 Alpha 9 is published on [GitHub](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a9)
 and [PyPI](https://pypi.org/project/iot-fixturekit/). The immutable
 tag points to 33f04e6a0abf74160ca6be573ce46a3d6f4d7ea9.

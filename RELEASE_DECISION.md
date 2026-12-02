@@ -18,3 +18,8 @@ Further engineering should address observed usability and acceptance
 issues rather than add new engines or inflate test counts. See the
 [independent evaluation guide](REVIEW_GUIDE.md). Do not infer adoption
 from the release.
+
+The immutable release metadata and bundled guides retain some Alpha 6
+references from the candidate source. The package itself is Alpha 7.
+Use the current [Quickstart](QUICKSTART.md); do not replace release bytes
+or move the tag to correct documentation.

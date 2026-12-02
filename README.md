@@ -27,8 +27,7 @@ Both distribution hashes match the published GitHub release.
 
 ## Start here
 
-See [QUICKSTART.md](QUICKSTART.md) for installation and the five-minute local
-consumer demo; see [CONTRIBUTING.md](CONTRIBUTING.md) for pilot feedback.
+See the [current quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md) for a first audit without Git or uv, then the bundled consumer demo; see [CONTRIBUTING.md](CONTRIBUTING.md) for pilot feedback.
 Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run, not live results.
 
 See the [public roadmap](ROADMAP.md) and [beta readiness gates](BETA_READINESS.md) for current priorities and release criteria. The [compatibility contract](COMPATIBILITY.md) describes current formats and migration discipline; the [threat model](THREAT_MODEL.md) explains trust and resource boundaries.

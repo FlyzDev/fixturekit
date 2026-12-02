@@ -4,20 +4,60 @@ This is an experimental developer utility, not a Home Assistant integration.
 It checks local test fixtures and can convert a Tuya diagnostics download into
 a local review candidate. No account, cloud service or device access required.
 
-## Install the published alpha
+## First check without a source checkout
 
-In a virtual environment:
+Use a new empty directory with Python 3.9+ installed. Create and activate
+a virtual environment:
+
+    python -m venv .venv
+    . .venv/bin/activate
+
+On Windows PowerShell, use the Python launcher and the environment's Python
+executable directly (activation is not required):
+
+    py -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a7
+
+On macOS/Linux, in the activated environment:
 
     python -m pip install iot-fixturekit==0.1.0a7
 
-To follow the synthetic examples, clone the public source at the release tag:
+Create a harmless synthetic file and audit it:
+
+    python -c "import json; f=open('fixturekit-demo.json','x',encoding='utf-8'); json.dump({'temperature':21},f); f.close()"
+    iot-fixture-audit fixturekit-demo.json
+
+On PowerShell without activation, use `.\.venv\Scripts\python.exe` in
+place of `python` and `.\.venv\Scripts\iot-fixture-audit.exe` in place
+of `iot-fixture-audit`. The same applies to the remaining commands below.
+
+Expected result: `{"file_index": 1, "findings": []}` and exit 0.
+Try an intentionally synthetic finding:
+
+    python -c "import json; f=open('fixturekit-finding.json','x',encoding='utf-8'); json.dump({'password':'SYNTHETIC_ONLY'},f); f.close()"
+    iot-fixture-audit fixturekit-finding.json
+
+Expected: `sensitive-field`, exit 1. The synthetic value itself is not
+printed. The file-creation commands refuse to replace existing files;
+use a fresh directory on a second attempt. No Git, uv or Home Assistant
+required for this first check.
+
+## Continue with bundled examples
+
+To try projection and conversion on the versioned synthetic fixtures,
+clone the public source at the release tag:
 
     git clone --branch v0.1.0a7 https://github.com/FlyzDev/fixturekit.git
     cd fixturekit
 
-The release page includes SHA256 checksums. The alpha is now available on PyPI.
+Keep using the environment where you installed Alpha 7. On Windows,
+if using explicit executable paths, point to that environment's original
+location after changing directories, or activate the environment first.
+The immutable Alpha 7 archives/tag contain some earlier Alpha 6 documentation;
+use the current [quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md)
+for the corrected install version. The release artifacts are not replaced.
 
-## Alternatively, install from source
+## Alternatively, install from source (skip the published-package install)
 
 From a checkout of https://github.com/FlyzDev/fixturekit:
 

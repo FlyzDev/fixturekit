@@ -9,8 +9,10 @@ No independent evaluation is claimed by the project yet.
 
 ### A. Published Core (approximately five minutes, excluding setup)
 
-Use a new virtual environment and the [released quickstart](https://github.com/FlyzDev/fixturekit/blob/v0.1.0a7/QUICKSTART.md).
-Install iot-fixturekit==0.1.0a7. Audit the bundled synthetic Tuya fixture,
+Use a new virtual environment and the [current quickstart](QUICKSTART.md).
+Install iot-fixturekit==0.1.0a7. Start with the no-checkout audit and
+intentional synthetic finding. For the longer trial, clone v0.1.0a7 for
+its versioned examples. Audit the bundled synthetic Tuya fixture,
 convert the synthetic diagnostic, then audit the resulting candidate.
 Check that a synthetic sensitive-field finding returns exit 1 and
 invalid JSON returns exit 2. Never use actual device diagnostics.

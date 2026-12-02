@@ -46,7 +46,8 @@ def build_window(root, tk, ttk, dialogs, messages):
         row=1, column=0, columnspan=3, sticky="w", pady=(0, 16))
     baseline = tk.StringVar()
     current = tk.StringVar()
-    status = tk.StringVar(value="Choose a completed collection to begin.")
+    status = tk.StringVar(value="Choose collections or create a demonstration workspace.")
+    demo_history = None
 
     def choose(variable):
         value = dialogs.askdirectory(parent=root, mustexist=True)
@@ -137,7 +138,21 @@ def build_window(root, tk, ttk, dialogs, messages):
             status.set(f"History snapshot selected as {role}.")
 
         build_history_window(root, tk, ttk, dialogs, messages,
-                             lambda: selection(current), assign)
+                             lambda: selection(current), assign, initial_history=demo_history)
+
+    def demo_workspace():
+        nonlocal demo_history
+        from .desktop_workspace import create_demo_workspace, WORKSPACE_NAME, DISCLOSURE
+        parent = dialogs.askdirectory(parent=root, mustexist=True,
+                                      title="Choose parent folder for new demo workspace")
+        if not parent:
+            return
+        history, a, b = create_demo_workspace(Path(parent) / WORKSPACE_NAME)
+        demo_history = history
+        baseline.set(str(a))
+        current.set(str(b))
+        show(DISCLOSURE + "\\n" + markdown(compare(a, b)))
+        status.set("Demo workspace created. Authored error is intentional, not a live regression.")
 
     buttons = (
         ("Inspect baseline", lambda: inspect(baseline)),
@@ -147,6 +162,7 @@ def build_window(root, tk, ttk, dialogs, messages):
         ("Save comparison", export_diff),
         ("Save summary", export_markdown),
         ("Snapshot history", history_panel),
+        ("Create demo workspace", demo_workspace),
     )
     for i, (label, action) in enumerate(buttons):
         ttk.Button(actions, text=label, command=lambda a=action: guarded(a)).grid(

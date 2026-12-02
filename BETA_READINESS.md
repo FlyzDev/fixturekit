@@ -2415,3 +2415,15 @@ comparison with stubbed file dialogs. No deletion, overwrite,
 automatic chronology, live execution or packaged GUI. P1 distributions
 unchanged. New hosted acceptance and independent GUI review pending.
 Beta HOLD.
+
+## Checkpoint 280: first-use desktop demonstration workspace
+
+Confirmed main 9ce6b30 and prior desktop viewer 46937076778.
+Added an explicit first-use action to create a new local workspace
+with verified historical and authored snapshots, disclosure README,
+automatic selection and comparison, and preselected history.
+Three new regressions; 175/175 Studio tests passed. Actual Tk
+widget smoke exercised demo creation and history selection with
+a stubbed directory dialog. Existing workspace locations preserved.
+P1 distributions remain unchanged. No live test execution or
+independent user evaluation; hosted acceptance pending. Beta HOLD.

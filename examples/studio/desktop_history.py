@@ -24,7 +24,7 @@ def select_snapshot(root, name):
     return path
 
 
-def build_history_window(parent, tk, ttk, dialogs, messages, get_current, assign):
+def build_history_window(parent, tk, ttk, dialogs, messages, get_current, assign, *, initial_history=None):
     window = tk.Toplevel(parent)
     window.title("FixtureKit Studio · Snapshot history")
     window.geometry("760x480")
@@ -114,4 +114,7 @@ def build_history_window(parent, tk, ttk, dialogs, messages, get_current, assign
             row=0, column=i, sticky="ew", padx=3)
     ttk.Label(frame, textvariable=status, wraplength=440).grid(
         row=5, column=0, columnspan=3, sticky="w")
+    if initial_history is not None:
+        location.set(str(initial_history))
+        guarded(refresh)
     return {"window": window, "location": location, "name": name, "table": table, "status": status}

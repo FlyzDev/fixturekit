@@ -72,6 +72,16 @@ desktop session:
 
     python -m examples.studio desktop
 
+For a first visit, choose Create demo workspace and select an existing
+parent directory. Studio creates a new fixturekit-demo-workspace
+directory with two verified snapshots and a disclosure README. Both
+collections are selected automatically, and the history window opens
+with the new history already selected. The current example is authored
+and intentionally non-passing, not evidence of a real regression.
+Existing workspace directories are never overwritten; choose a
+different parent if necessary. An interrupted write may leave partial
+output.
+
 Select completed collection directories for baseline and current.
 Inspect either collection, compare same-scope inputs, or save a new
 dashboard, comparison HTML or Markdown summary. The desktop window

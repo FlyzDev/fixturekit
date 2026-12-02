@@ -38,3 +38,31 @@ uses this approach through an actual integration's read-only client, including
 HTTP error mapping, malformed JSON, type changes, sequential failure/recovery,
 and request-body matching. Ten local consumer cases passed. This is
 first-party evidence, not independent adoption or full hardware emulation.
+
+## Shared synthetic response contract
+
+The Cosa VCR.py suite and Tapo ordered session double use different
+transport boundaries. The common source-only helper replay_contract.py
+provides immutable response frames, reviewed JSON projection with an
+optional events envelope, a second audit of the final response body,
+and fixed unauthorized, unavailable and malformed-JSON fault frames.
+
+A consumer adapter must:
+
+- Use only reviewed synthetic inputs and fixed synthetic request metadata.
+- Match the intended request (method, endpoint and relevant query/body).
+- Return repeated requests' responses in the declared sequence.
+- Reject unmatched and exhausted requests without real network fallback.
+- Assert complete response consumption and the consumer's actual outcomes.
+- Keep reviewed fixtures unchanged; never record raw production traffic.
+
+The local contract tests execute the same repeated-request sequence through
+VCR.py and a minimal ordered session double. VCR uses record_mode none,
+no playback repeats and explicit method/URI/body matching. This does not
+establish strict global ordering for different VCR request identities.
+The minimal session double is not an HTTP transport.
+
+The existing Cosa and Tapo suites are first-party consumer references;
+they have not yet been migrated to import the shared helper. The helper
+is experimental example code, not a public Core API or a general replay
+engine. No additional dependencies are needed beyond the example lock.

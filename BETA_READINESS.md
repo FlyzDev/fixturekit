@@ -2012,3 +2012,20 @@ This uses a mocked session and bus and existing extracted integration
 functions, not the production polling loop, live HTTP or login
 replay. Hosted acceptance and reusable adapter contract remain open.
 Beta HOLD.
+
+## Checkpoint 252: shared synthetic response replay contract
+
+Tapo 9a2a521 hosted FixtureKit regression 46933355336 and CI
+46933355449 passed; Validate 46933355640 was pending at inspection.
+Added source-only examples/replay/replay_contract.py: immutable
+response frames, projected and audited JSON with optional events
+envelope, fixed synthetic fault frames. Added five tests, including
+the same ordered repeated-request sequence through real VCR/aiohttp
+and a minimal session double. All seven replay example tests passed
+with the existing Alpha 9 hash-locked Python 3.12 environment.
+Documented exact matching, exhaustion, no network fallback, unchanged
+fixtures and complete consumption. VCR ordering is established only
+for repeated matching requests, not arbitrary global request order.
+Actual Cosa and Tapo suites remain separate references, not yet imports
+of this helper. No new Core API, dependencies or independent acceptance.
+Beta HOLD.

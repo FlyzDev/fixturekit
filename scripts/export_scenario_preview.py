@@ -29,7 +29,9 @@ def export(path):
         data = source.read_bytes()
         if len(data) > 256 * 1024:
             raise ValueError('preview member exceeds limit')
-        members[name] = data
+        # All allowlisted members are UTF-8 text; canonicalize checkout line endings.
+        data.decode("utf-8", errors="strict")
+        members[name] = data.replace(b"\r\n", b"\n")
     with Path(path).open('xb') as handle, zipfile.ZipFile(handle, 'w') as archive:
         for name, data in sorted(members.items()):
             item = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))

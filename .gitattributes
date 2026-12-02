@@ -25,3 +25,6 @@ docs/studio-attention-demo/*.html text eol=lf
 # Deterministic executable Python archive.
 docs/downloads/*.pyz binary
 docs/downloads/*.pyz.sha256 text eol=lf
+
+# Scenario preview archives use identical dependency-list bytes on all platforms.
+examples/scenario/requirements-offline.txt text eol=lf

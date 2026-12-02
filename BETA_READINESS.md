@@ -428,3 +428,14 @@ inputs retained the same findings; deep/wide peak RSS fell from
 162.70 to 15.69 MiB. See RESOURCE_MEASUREMENTS.md.
 No published artifact changed. New hosted CI remains pending.
 Pillow and independent acceptance remain open. HOLD beta.
+
+## Checkpoint 156: unreleased Alpha 8 candidate
+
+Main source version advanced to 0.1.0a8 for candidate checks only.
+Published Alpha 7 tag, artifacts, fixed publication workflow and
+Studio dependency pins unchanged. See ALPHA8_CANDIDATE.md.
+Two clean local preparations produced identical wheel and normalized
+source archive bytes; strict distribution and Twine validation,
+197 source tests and 19 installed integration tests passed.
+Final revision-specific read-only CI and hook checks remain required.
+No release authorization or beta gate waiver. HOLD beta.

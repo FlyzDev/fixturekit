@@ -20,6 +20,8 @@ REQUIRED_SOURCE = {
     "examples/synthetic-tuya-diagnostics.json", "tests/golden/cz_DemoPlug01.json",
     "scripts/survey_core.py", "scripts/map_dependencies.py", "scripts/check_distribution.py",
     "integration_tests/test_pytest_plugin.py",
+    "tests/test_file_boundaries.py", "tests/test_json_parse_limits.py",
+    "tests/test_audit_resources.py", "BETA_WORKLIST.md", "ALPHA8_CANDIDATE.md",
     "examples/pilot/plugwise-style-domain.xml",
     "examples/pilot/KASA.md", "examples/pilot/PYISYOX.md", "examples/pilot/PLUGWISE.md",
     "examples/pilot/kasa-style-fixture.json", "examples/pilot/pyisyox-style-response.json",
@@ -28,6 +30,7 @@ REQUIRED_SOURCE = {
 }
 REQUIRED_WHEEL = {
     "iot_fixturekit/__init__.py", "iot_fixturekit/audit.py",
+    "iot_fixturekit/_files.py",
     "iot_fixturekit/cli.py", "iot_fixturekit/core.py",
     "iot_fixturekit/policy.py", "iot_fixturekit/pytest_plugin.py",
     "iot_fixturekit/tuya.py", "iot_fixturekit/plugwise.py",

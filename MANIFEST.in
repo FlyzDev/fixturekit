@@ -42,3 +42,5 @@ include scripts/normalize_sdist.py
 include REVIEW_GUIDE.md
 
 include RELEASE_DECISION.md
+
+include BETA_WORKLIST.md ALPHA8_CANDIDATE.md

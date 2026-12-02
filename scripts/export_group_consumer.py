@@ -21,6 +21,8 @@ SOURCES = {
         "fixtures/shelly/device.json", "policies/shelly.json")},
 }
 MAX_MEMBER = 256 * 1024
+CURRENT_WORKFLOW_PIN = 'iot-fixturekit==0.1.0a10 --hash=sha256:9fd5b812c199084a924003c885a41a7294696a27bb3163d3d0e9f9e7e2edaf8b'
+
 PINS = {"a8": PIN, "a9": (
     "iot-fixturekit==0.1.0a9 "
     "--hash=sha256:f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288\n"
@@ -39,11 +41,14 @@ def export(output, version="a8"):
         data = source.read_bytes()
         if len(data) > MAX_MEMBER:
             raise ValueError("starter member limit")
-        # The copyable sources use the current Alpha 9 pin. Preserve
-        # the historical Alpha 8 archive byte-for-byte when exporting it.
-        if version == "a8" and name in ("README.md", ".github/workflows/fixture-audit.yml"):
-            data = data.replace(b"Alpha 9", b"Alpha 8").replace(
-                PINS["a9"].strip().encode("ascii"), PIN.strip().encode("ascii"))
+        # Keep historical portable archives independent of the current workflow pin.
+        if name == ".github/workflows/fixture-audit.yml":
+            current = CURRENT_WORKFLOW_PIN.encode("ascii")
+            if data.count(current) != 1:
+                raise ValueError("unexpected current workflow pin")
+            data = data.replace(current, PINS[version].strip().encode("ascii"))
+        elif version == "a8" and name == "README.md":
+            data = data.replace(b"Alpha 9", b"Alpha 8")
         members[name] = data
     with Path(output).open("xb") as handle, zipfile.ZipFile(handle, "w") as archive:
         for name, data in sorted(members.items()):

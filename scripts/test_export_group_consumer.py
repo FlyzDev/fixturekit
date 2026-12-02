@@ -40,12 +40,13 @@ class ExportTests(unittest.TestCase):
                 self.assertEqual(archive.read("fixtures/plugwise/device.xml"),
                                  exporter.SOURCES["fixtures/plugwise/device.xml"].read_bytes())
 
-    def test_current_templates_match_alpha9_and_public_archives(self):
-        pin = exporter.PINS["a9"].strip().encode("ascii")
+    def test_current_templates_match_alpha10_and_public_archives(self):
+        pin = exporter.CURRENT_WORKFLOW_PIN.encode("ascii")
         for name in ("fixture-audit.yml", "fixture-audit-groups.yml"):
             content = (exporter.CI / name).read_bytes()
             self.assertIn(pin, content)
-            self.assertNotIn(exporter.PIN.strip().encode("ascii"), content)
+            for historic in exporter.PINS.values():
+                self.assertNotIn(historic.strip().encode("ascii"), content)
         with tempfile.TemporaryDirectory() as directory:
             for version in ("a8", "a9"):
                 target = Path(directory) / (version + ".zip")
@@ -55,7 +56,10 @@ class ExportTests(unittest.TestCase):
                 if version == "a9":
                     with zipfile.ZipFile(target) as archive:
                         for name, source in exporter.SOURCES.items():
-                            self.assertEqual(archive.read(name), source.read_bytes())
+                            expected = source.read_bytes()
+                            if name == ".github/workflows/fixture-audit.yml":
+                                expected = expected.replace(pin, exporter.PINS["a9"].strip().encode("ascii"))
+                            self.assertEqual(archive.read(name), expected)
 
     def test_existing_output_preserved(self):
         with tempfile.TemporaryDirectory() as directory:

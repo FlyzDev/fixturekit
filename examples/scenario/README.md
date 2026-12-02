@@ -91,3 +91,8 @@ Upstream engines are used via their public APIs and test fixtures:
 [DeepDiff](https://github.com/qlustered/deepdiff) (MIT).
 No upstream source bundled; core runtime dependencies unchanged.
 Only the two named synthetic scenarios are validated, not a universal emulator.
+
+The runner ignores ambient PYTEST_* variables when invoking pytest
+for the fixed contract and integration tests. Contract plugin autoload
+is explicitly disabled; integration retains the pinned harness's plugin
+discovery. This protects catalog consistency, not execution isolation.

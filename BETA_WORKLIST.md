@@ -17,13 +17,14 @@ the roadmap's release criteria.
 - Four ordinary wheel-only locks, eight hosted audit jobs, optional
   Linux/macOS HA candidate builds, pinned Go proxy and 14 workflow
   policies. Climate and default HA resolution are not fully locked.
-- All eight workflows at 07f0f56 passed. At cb1dca9 the Core, viewer,
-  replay, lock audit and Pages workflows passed; comparison, climate,
-  network and HA candidate workflows were still running when checked.
-- The supported unified matrix was last run at b09e043. A fresh
-  read-only manual CI run was dispatched against cb1dca9:
-  https://github.com/FlyzDev/fixturekit/actions/runs/46877983597
-  (queued at dispatch; Linux/macOS all, Windows consumers; not yet a pass).
+- All eight workflows at 07f0f56 and all nine automatically triggered
+  workflows at cb1dca9 passed.
+- Current supported unified matrix at cb1dca9 passed all three jobs:
+  https://github.com/FlyzDev/fixturekit/actions/runs/46877983597 .
+  Downloaded artifacts independently reverified locally: Linux 36/36,
+  macOS 36/36, Windows consumers 24/24, all 13 collection files verified.
+  Native Windows climate remains unsupported. This is first-party
+  acceptance of that revision, not a perpetual guarantee.
 
 ## Ordered work and closure evidence
 
@@ -31,7 +32,7 @@ the roadmap's release criteria.
 | --- | --- | --- |
 | P0 | Independent workflow and security evaluation | Actual external reviewer feedback on issues #1/#2 or private security channel; disposition of findings; no self-review presented as independent |
 | P0 | Climate Pillow advisory gate | Compatible supported upstream dependency set, complete fresh advisory scan and passing climate/lab tests; alternatively an explicitly approved scoped release decision with documented residual risk |
-| P0 | Current supported platform matrix | Finished current default unified jobs on Linux/macOS/Windows consumers, verified collected reports; native Windows climate remains unsupported |
+| Closed at cb1dca9 | Current supported platform matrix | 3/3 jobs, 96/96 recorded checks, 13/13 collected files verified; rerun after relevant changes |
 | P1 | Consumer usefulness | Real integration test improvements in existing Cosa/Tapo or another justified workflow; document avoided manual work and limitations, not popularity metrics |
 | P1 | Core resource/failure review | Targeted malformed/oversized/nested and error-path review across supported public entry points; evidence of remaining limitations |
 | P1 | Accessibility | Real assistive-technology and independent usability review; first-party Chrome and PDF inspection already done |
@@ -47,8 +48,11 @@ No scope reduction is approved by this assessment.
 
 HOLD beta. Do not publish, change the version, move the release tag,
 or add unrelated engines just to accumulate tests. Next actionable
-engineering step: inspect the new supported matrix and resolve actual
-failures; review the remaining Climate upstream compatibility gate.
+engineering step: review the remaining Climate upstream compatibility
+gate and targeted public entry-point failure behavior. The published
+pytest-homeassistant-custom-component 0.13.375 still requires HA
+2026.10.4; HA 2026.11.3 requires Pillow 13.0.0. No compatible newer
+released test harness was found. Do not force incompatible pins.
 If no actionable failure or compatible upstream change exists, the
 independent review requirement is a real blocker, not a reason to
 generate more checkpoints. Keep the published alpha available.

@@ -352,3 +352,23 @@ priorities and current CI evidence. Fifty commits after the release tag
 left src/ and tests/ unchanged. Both independent review issues remain
 open without comments. Fresh supported matrix 46877983597 dispatched;
 no result claimed. No existing release criteria waived. HOLD beta.
+
+## Checkpoint 151: supported matrix acceptance
+
+All nine automatic workflows at cb1dca9 and the manually dispatched
+supported matrix (46877983597) passed. Downloaded collections
+reverified with the offline verifier: Linux/macOS 36/36 each, Windows
+consumers 24/24, all 13 collection files verified. This closes the
+current platform acceptance item at that revision, not native Windows
+climate support. The latest published pytest HA harness still pins
+HA 2026.10.4; no compatible released upgrade to HA 2026.11.3 and
+Pillow 13.0.0 was found. No dependency override or gate waiver.
+
+Climate runner now removes ambient PYTEST_* configuration for both
+stages, preserving only the explicit contract plugin-autoload policy.
+15 runner tests passed. With conflicting pytest selection, plugin and
+autoload variables, both full climate scenarios passed 12/12 using
+fresh local clones of the exact pinned upstream revision. The separate
+public clone trial was slow and its result was not yet confirmed.
+New hosted validation remains pending. Independent review and Pillow
+remain open; HOLD beta.

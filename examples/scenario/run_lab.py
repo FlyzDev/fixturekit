@@ -85,7 +85,11 @@ def test_result(path, returncode, expected):
 
 
 def run_tests(cwd, target, report_path, expected, *, contract=False):
-    env = os.environ.copy()
+    # Preserve the pinned harness's normal plugin discovery for the
+    # integration test, but never allow ambient pytest selection/options
+    # or plugin overrides to change the fixed catalog.
+    env = {name: value for name, value in os.environ.items()
+           if not name.upper().startswith("PYTEST_")}
     if contract:
         env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     code = run_command(

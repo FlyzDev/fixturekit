@@ -128,3 +128,9 @@ checkout and tools; do not use real device credentials.
 The shared environment helper is also hashed as an eighth fixed HA
 probe input. This records the selected policy bytes, not trusted
 execution of that policy or independent toolchain attestation.
+
+The Climate runner also removes ambient PYTEST_* variables
+case-insensitively before both pytest stages. Contract tests deliberately
+disable plugin autoload; integration tests retain the pinned harness's
+normal plugin discovery. This does not sandbox pytest plugins or the
+trusted upstream checkout. The caller's environment remains unchanged.

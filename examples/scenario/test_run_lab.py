@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -92,6 +93,34 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(result["status"], "error")
         self.assertEqual(result["stages"][0]["name"], "environment")
         command.assert_not_called()
+
+
+    def test_fixed_pytest_environment_for_both_stages(self):
+        overrides = {"PYTEST_ADDOPTS": "--collect-only",
+                     "PYTEST_PLUGINS": "unwanted.plugin",
+                     "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+                     "pytest_addopts": "--maxfail=1",
+                     "PATH": "trusted"}
+        with patch.dict(os.environ, overrides):
+            original = dict(os.environ)
+            for contract in (True, False):
+                with self.subTest(contract=contract), \
+                        patch.object(run_lab, "run_command", return_value=0) as command, \
+                        patch.object(run_lab, "test_result", return_value={"status": "pass"}):
+                    run_lab.run_tests(self.report.parent, "fixed.py", self.report, 1,
+                                      contract=contract)
+                    args, cwd, timeout, env = command.call_args.args
+                    self.assertIn("fixed.py", args)
+                    self.assertNotIn("--collect-only", args)
+                    self.assertEqual(cwd, self.report.parent)
+                    self.assertEqual(timeout, 90)
+                    self.assertNotIn("PYTEST_ADDOPTS", env)
+                    self.assertNotIn("pytest_addopts", env)
+                    self.assertNotIn("PYTEST_PLUGINS", env)
+                    self.assertEqual(env.get("PYTEST_DISABLE_PLUGIN_AUTOLOAD"),
+                                     "1" if contract else None)
+                    self.assertEqual(env["PATH"], "trusted")
+                    self.assertEqual(dict(os.environ), original)
 
 
 if __name__ == "__main__":

@@ -35,3 +35,7 @@ bundling. The FixtureKit core retains its existing zero runtime dependencies.
 See the [Cosa parser comparison pilot](cosa/README.md) for twelve actual
 consumer cases distinguishing structural drift, parser acceptance and
 projection-policy acceptance.
+
+The [python-kasa energy comparison pilot](kasa/README.md) demonstrates
+representation changes that preserve normalized measurements, and distinguishes
+invalid getter output from projection-policy rejection.

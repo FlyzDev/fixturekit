@@ -119,7 +119,11 @@ laboratory dependencies separate.
       projection outcomes, reviewed expectation matching and CLI exit status.
 - [x] Hosted Cosa JSON report verified.
 - [x] Bounded offline compatibility viewer and mixed Lab dashboard.
-- [ ] Verify hosted HTML artifact and evaluate a second consumer.
+- [x] Hosted HTML compatibility artifact verified byte-for-byte.
+- [x] Second consumer: python-kasa energy representation pilot, 12 local
+      cases passed ([example](examples/diff/kasa/README.md)).
+- [ ] Verify hosted second-consumer tests and extend compatibility reports
+      to represent normalization outcomes without conflating errors and rejections.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
       ([example](examples/ha-lab/README.md)); hosted verification passed.

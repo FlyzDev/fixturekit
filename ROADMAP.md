@@ -26,7 +26,8 @@ No production device or cloud access is needed.
 
 - [x] Document threat model, trust boundaries and known detection limitations
       ([first-party review](THREAT_MODEL.md)); independent review remains open.
-- [ ] Evaluate structured HAR header and cookie auditing using synthetic inputs.
+- [x] Evaluate structured HAR header and cookie auditing using synthetic inputs.
+      Scoped implementation merged; Alpha 10 candidate acceptance pending.
 - [x] Add seeded generative tests for strict projection, determinism and
       nonmutation of input (256 valid and 128 invalid synthetic cases).
 - [ ] Expand malformed, oversized and deeply nested input regression tests.

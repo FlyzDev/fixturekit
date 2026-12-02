@@ -1,11 +1,11 @@
-"""Assess the exact unpublished Alpha 9 hook separately from public dependencies."""
+"""Assess the exact unpublished Alpha 10 hook separately from public dependencies."""
 import argparse
 import json
 from pathlib import Path
 
 from audit_dependency_lock import assess, canonical, inventory_entries
 
-CANDIDATE = "0.1.0a9"
+CANDIDATE = "0.1.0a10"
 NAME = "iot-fixturekit"
 
 

@@ -12,6 +12,7 @@ from pathlib import Path
 
 REQUIRED_SOURCE = {
     "ALPHA9_CANDIDATE.md", "tests/test_projection_resources.py",
+    "ALPHA10_CANDIDATE.md", "tests/test_har_audit.py",
     "examples/ci/audit_tree.py", "examples/ci/audit_groups.py",
     "examples/ci/test_audit_tree.py", "examples/ci/test_audit_groups.py",
     "examples/ci/fixture-audit-groups.yml", "examples/ci/PORTABLE.md",

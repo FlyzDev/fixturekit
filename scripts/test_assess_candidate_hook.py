@@ -3,9 +3,9 @@ import unittest
 
 from assess_candidate_hook import assess_candidate
 
-INVENTORY = "iot-fixturekit==0.1.0a9\npip==26.3\n"
+INVENTORY = "iot-fixturekit==0.1.0a10\npip==26.3\n"
 CANDIDATE = {"name": "iot-fixturekit", "skip_reason":
-             "Dependency not found on PyPI and could not be audited: iot-fixturekit (0.1.0a9)"}
+             "Dependency not found on PyPI and could not be audited: iot-fixturekit (0.1.0a10)"}
 PIP = {"name": "pip", "version": "26.3", "vulns": []}
 
 
@@ -13,11 +13,11 @@ class CandidateAuditTests(unittest.TestCase):
     def test_exact_unpublished_candidate(self):
         result = assess_candidate(INVENTORY, {"dependencies": [CANDIDATE, PIP]})
         self.assertEqual(result, {"packages": 1, "affected": 0,
-                                  "unpublished_candidate": "iot-fixturekit==0.1.0a9"})
+                                  "unpublished_candidate": "iot-fixturekit==0.1.0a10"})
 
     def test_public_candidate_full_coverage(self):
         result = assess_candidate(INVENTORY, {"dependencies": [
-            {"name": "iot-fixturekit", "version": "0.1.0a9", "vulns": []}, PIP]})
+            {"name": "iot-fixturekit", "version": "0.1.0a10", "vulns": []}, PIP]})
         self.assertEqual(result, {"packages": 2, "affected": 0, "unpublished_candidate": None})
 
     def test_external_advisory_is_not_waived(self):
@@ -33,7 +33,7 @@ class CandidateAuditTests(unittest.TestCase):
                      [CANDIDATE, PIP, {"name": "extra", "version": "1", "vulns": []}]):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 assess_candidate(INVENTORY, {"dependencies": rows})
-        for inventory in (INVENTORY.replace("0.1.0a9", "0.1.0a8"),
+        for inventory in (INVENTORY.replace("0.1.0a10", "0.1.0a8"),
                           INVENTORY + "extra==1\n"):
             with self.assertRaises(ValueError):
                 assess_candidate(inventory, {"dependencies": [CANDIDATE, PIP]})

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0a10 (unreleased candidate)
+
+- Audit selected credential headers and cookie values in recognized HAR request/response records after the existing bounded JSON audit.
+- Reject malformed recognized HAR containers and records; retain fixed, path-free findings and invalid-input diagnostics.
+- Match supported pre-commit file extensions case-insensitively, without widening directory scope.
+- Add source, installed-pytest and actual pre-commit regression coverage. No runtime dependencies or fixture schema changes.
+
+Not published. Alpha 9 remains the current public release. See [candidate scope](ALPHA10_CANDIDATE.md).
+
 ## 0.1.0a9 (2026-12-02)
 
 - Compile validated enum choices into per-projection membership sets, avoiding repeated linear scans.

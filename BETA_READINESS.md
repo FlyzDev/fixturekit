@@ -2175,3 +2175,24 @@ renders supplied observations, not provenance; the comparison landing
 page explicitly distinguishes authored input from execution evidence.
 Pages deployment and real browser/assistive-technology review pending.
 Beta HOLD.
+
+## Checkpoint 263: real Chrome browser review and Windows checkout fix
+
+Pages run 46934550607 passed; downloaded seven public authored demo
+files and compared every byte to checkout. Collection integrity 5/5.
+Viewer run 46934551565 passed Linux/macOS but Windows failed exact
+HTML bytes due to checkout CRLF conversion (two existing POSIX skips).
+Added explicit LF attribute for authored demo HTML; comparison remains
+strict. New hosted acceptance pending.
+
+Used installed Chrome 158.0.8127.107 via Playwright on macOS with
+downloaded public files, viewports 320, 390 and 1280 CSS pixels.
+At all widths no page overflow, error/mismatch visible, keyboard Enter
+focuses target report, Back to overview returns focus, no non-file
+requests. At narrow widths the table overflowed locally and arrow-key
+scrolling worked; desktop table fit without horizontal scrolling.
+Initial 200ms scroll observation failed; isolated native scrolling and
+a 650ms observation passed all three widths. This is a first-party
+headless browser observation, not a screen-reader or independent
+accessibility certification. Browser evidence retained locally.
+Beta HOLD.

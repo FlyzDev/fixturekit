@@ -18,3 +18,6 @@ docs/downloads/*.sha256 text eol=lf
 
 # Mixed-profile starter archive reproducibility.
 examples/ci/mixed-fixtures/**/*.xml text eol=lf
+
+# Authored Studio dashboard byte comparisons.
+docs/studio-attention-demo/*.html text eol=lf

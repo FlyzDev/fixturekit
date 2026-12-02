@@ -120,3 +120,12 @@ def test_embedded_uri_credentials(iot_fixture_check, tmp_path):
     assert "192.0.2.10" not in str(err.value)
     path.write_text('{"streams":{"demo":["tapo://192.0.2.10/"]}}')
     iot_fixture_check(path)
+
+
+def test_oversized_input_rejected_without_filename(iot_fixture_check, tmp_path):
+    path = tmp_path / "synthetic-private-name.json"
+    with path.open("wb") as handle:
+        handle.truncate(8 * 1024 * 1024 + 1)
+    with pytest.raises(pytest.fail.Exception, match="unreadable or invalid") as err:
+        iot_fixture_check(path)
+    assert str(path) not in str(err.value)

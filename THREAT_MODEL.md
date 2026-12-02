@@ -62,3 +62,7 @@ A clean audit does not authorize publication.
 
 Do not interpret this document as a declaration that no vulnerabilities
 exist. Report suspected vulnerabilities privately via SECURITY.md.
+
+See [representative synthetic measurements](RESOURCE_MEASUREMENTS.md)
+for first-party wall-time, CPU and peak RSS observations. These do not
+establish worst-case bounds.

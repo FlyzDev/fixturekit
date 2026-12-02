@@ -33,7 +33,7 @@ Do not label this baseline beta or stable until those gates are met.
 | Supported core platform matrix | Recheck candidate revision | Existing Linux, macOS, Windows CI; not equivalent to full Studio portability |
 | Fresh Studio setup on other platforms | Open | Verify newcomer experience and supported interpreter/dependency versions |
 | Dashboard visual/accessibility review | Open | Actual browser desktop/mobile and print review of current design |
-| Threat model and resource bounds | Partial | [First-party threat model](THREAT_MODEL.md) documented; representative resource measurements, mitigation review and independent assessment remain open |
+| Threat model and resource bounds | Partial | [First-party threat model](THREAT_MODEL.md) documented; [representative resource measurements](RESOURCE_MEASUREMENTS.md) and cross-entry-point rejection checks completed; broader mitigation review and independent assessment remain open |
 | Schema and migration contract | First-party documented | [Compatibility and migration contract](COMPATIBILITY.md); alpha behavior remains experimental, stable compatibility guarantees pending |
 | Independent security and consumer review | Open | Use review issue and private security reporting; no real diagnostics |
 | Remaining roadmap criteria | Open | Reconcile scope with stages 1–4, including separate network acceptance |

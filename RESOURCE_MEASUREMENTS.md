@@ -1,0 +1,67 @@
+# Representative synthetic resource measurements
+
+First-party baseline measured on 2026-12-02 on an Apple Silicon Mac mini.
+Source: core at 7808592 (no runtime code changes in this checkpoint).
+These measurements are descriptive, not maximum resource guarantees or
+cross-platform performance claims.
+
+## Reproduce
+
+From a trusted source checkout on macOS or Linux:
+
+    python3 scripts/measure_resources.py
+
+The script runs fixed synthetic workloads in fresh subprocesses, three
+samples per size and workload. Each child has a 30-second timeout.
+Projection measures JSON reading, projection, serialization and an output
+count verification. JSON audit includes file parsing. Text audit includes
+reading a synthetic log. Input construction and import time are excluded
+from wall and CPU measurements. Peak RSS includes interpreter, imports,
+fixture construction and operation; it is not incremental allocation.
+macOS ru_maxrss is converted from bytes, Linux from KiB. Tables give
+medians, not worst cases. No network or private diagnostics are involved.
+
+## Python 3.9.6 (Darwin arm64)
+
+| Workload | Records/lines | Input bytes | Wall ms | CPU ms | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| project | 100 | 7801 | 1.226 | 1.225 | 15.25 |
+| project | 1000 | 78001 | 10.017 | 10.007 | 16.02 |
+| project | 10000 | 780001 | 97.748 | 95.978 | 26.09 |
+| audit | 100 | 7801 | 2.887 | 2.887 | 15.19 |
+| audit | 1000 | 78001 | 26.423 | 26.394 | 15.78 |
+| audit | 10000 | 780001 | 269.596 | 268.304 | 23.03 |
+| audit-text | 100 | 2900 | 0.404 | 0.403 | 15.11 |
+| audit-text | 1000 | 29000 | 3.823 | 3.816 | 15.20 |
+| audit-text | 10000 | 290000 | 37.110 | 36.976 | 16.41 |
+
+## Python 3.12.14 (Darwin arm64)
+
+| Workload | Records/lines | Input bytes | Wall ms | CPU ms | Peak RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| project | 100 | 7801 | 0.802 | 0.801 | 22.45 |
+| project | 1000 | 78001 | 6.449 | 6.430 | 23.25 |
+| project | 10000 | 780001 | 63.388 | 62.844 | 32.08 |
+| audit | 100 | 7801 | 2.330 | 2.212 | 22.31 |
+| audit | 1000 | 78001 | 26.599 | 22.504 | 22.92 |
+| audit | 10000 | 780001 | 200.426 | 196.094 | 29.41 |
+| audit-text | 100 | 2900 | 0.350 | 0.350 | 22.16 |
+| audit-text | 1000 | 29000 | 3.026 | 3.025 | 22.30 |
+| audit-text | 10000 | 290000 | 30.536 | 29.936 | 23.56 |
+
+## Interpretation and limits
+
+These fixed workloads show roughly proportional wall time over the tested
+range. JSON audit costs more than projection in this sample. The maximum
+JSON input tested here is 780,001 bytes, below the 8 MiB CLI limit.
+Different input structure, regex patterns, selected values, host load or
+Python builds can produce different results. No adversarial worst-case
+benchmark, OS-level resource enforcement, or independent review was
+performed. The resource review gate remains partial.
+
+Cross-entry-point regressions separately verify that files one byte over
+the 8 MiB limit return CLI exit 2 and pytest failure without reporting
+the input filename; projection emits no fixture and Tuya writes no
+candidate. Mixed audit runs retain per-file results and error precedence.
+Invalid placeholder policy stops file processing. These are behavioral
+checks, not measurements of the rejected workload.

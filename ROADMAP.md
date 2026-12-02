@@ -26,8 +26,11 @@ No production device or cloud access is needed.
       nonmutation of input (256 valid and 128 invalid synthetic cases).
 - [ ] Expand malformed, oversized and deeply nested input regression tests.
 - [ ] Verify safe failure behavior across CLI, library, pytest and pre-commit.
+      Cross-entry-point oversized-input rejection and audit error precedence
+      passed; broader review and actual hook invocation remain open.
 - [ ] Review distribution integrity, CI permissions and build reproducibility.
-- [ ] Measure time and memory consumption on representative fixtures.
+- [x] Measure time, CPU and peak RSS on fixed representative synthetic fixtures
+      ([measurements](RESOURCE_MEASUREMENTS.md)); worst-case bounds not established.
 
 **Exit criteria:** known high-severity reproducible findings addressed or
 documented with mitigations; resource measurements and supported CI checks pass.

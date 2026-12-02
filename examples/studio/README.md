@@ -147,7 +147,10 @@ Supply two or more existing reports (up to 32, each limited to 64 KiB):
 
     python3 examples/studio/render_report.py recovery.json frozen.json > dashboard.html
 
-The dashboard summarizes all supplied runs and links to each detailed report.
+The dashboard summarizes all supplied runs with overview cards, check counts,
+and links to each detailed report. Non-passing reports are highlighted for
+review, and compatibility mismatches show the expected category and outcomes.
+The layout includes narrow-screen tables and a light print stylesheet.
 An error takes precedence over a failure, and any failure prevents an overall
 PASS. Counts are summed across supplied reports, including repeated runs.
 The order is the supplied file order, not a verified history or timestamp.

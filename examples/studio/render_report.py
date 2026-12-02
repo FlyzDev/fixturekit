@@ -134,7 +134,7 @@ def report_section(report, index=1):
     return f"""<section id="run-{index}" class="report-section">
 <div class="hero"><h2>Run {index} · {scenario_label}</h2><span class="state {overall}">{overall.upper()}</span></div>
 <div class="metrics">{metric_cards(counts)}</div>
-<table><thead><tr><th>Stage</th><th>Result</th><th>Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<div class="lab-table"><table><thead><tr><th>Stage</th><th>Result</th><th>Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>"""
 
 
@@ -164,33 +164,66 @@ def render_many(reports):
     else:
         title = "Studio reports" if any("consumer" in report for report in reports) else "Scenario reports"
         intro = f'{len(reports)} supplied reports · {statuses.count("pass")} passed · {statuses.count("fail")} failed · {statuses.count("error")} errors'
-        navigation = '<nav aria-label="Report navigation"><h2>Runs</h2><ol>' + "".join(
-            f'<li><a href="#run-{index}">Run {index} · {report_title(report)}</a> <span class="state {report["status"]}">{report["status"].upper()}</span></li>'
-            for index, report in enumerate(reports, 1)
-        ) + '</ol><p>Runs follow input order, not verified chronological order. Repeated reports count separately.</p></nav>'
+        cards = []
+        for index, report in enumerate(reports, 1):
+            stats = report_counts(report)
+            status = report["status"]
+            label = "Compatibility" if "consumer" in report else "Virtual device lab"
+            cards.append(
+                f'<li class="run-card"><span class="run-meta">{label}</span>'
+                f'<a href="#run-{index}">Run {index} · {report_title(report)}</a>'
+                f'<div class="run-bottom"><span>{stats["passed"]}/{stats["tests"]} checks passed</span>'
+                f'<span class="state {status}">{status.upper()}</span></div></li>'
+            )
+        attention = [index for index, report in enumerate(reports, 1) if report["status"] != "pass"]
+        warning = ""
+        if attention:
+            warning = '<aside class="attention"><h2>Needs attention</h2><p>Review non-passing reports before relying on these results.</p><ul>' + "".join(
+                f'<li><a href="#run-{i}">Run {i} · {report_title(reports[i-1])}</a></li>' for i in attention
+            ) + '</ul></aside>'
+        navigation = warning + '<nav aria-label="Report navigation"><h2>Runs</h2><ol class="run-grid">' + "".join(cards) + '</ol><p class="muted">Runs follow input order, not verified chronological order. Repeated reports count separately.</p></nav>'
+    if overall == "pass":
+        verdict = "All supplied reports passed their checks."
+    elif overall == "fail":
+        verdict = "At least one supplied report failed. Review the details."
+    else:
+        verdict = "At least one supplied report has an execution error."
+    detail = "Checks count recorded test cases; setup errors may leave cases unexecuted."
+    overview = f'<div class="overview-note"><strong>{verdict}</strong><p>{detail}</p></div>'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>FixtureKit Studio · Local reports</title>
 <style>
-*{{box-sizing:border-box}}body{{margin:0;background:#10151b;color:#e8edf2;font:15px system-ui,sans-serif;line-height:1.5}}
-main{{max-width:960px;margin:auto;padding:48px 24px}}header{{border-bottom:1px solid #33404d;padding-bottom:24px}}
-.eyebrow{{color:#94a5b6;font-size:12px;letter-spacing:2px;text-transform:uppercase}}h1{{font-size:36px;margin:8px 0;line-height:1.2}}h2{{font-size:18px;margin-top:32px}}
-p{{color:#adbac8}}.hero{{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}}
-.metrics{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}}
-.metric{{border:1px solid #33404d;background:#17202a;padding:18px;border-radius:10px;display:grid;gap:4px}}
-.metric strong{{font-size:30px;font-variant-numeric:tabular-nums}}.metric span{{color:#adbac8}}
-table{{width:100%;border-collapse:collapse;text-align:left;background:#17202a}}th,td{{padding:14px;border-bottom:1px solid #33404d}}
-thead th{{font-size:12px;color:#adbac8;text-transform:uppercase;letter-spacing:1px}}tbody th{{font-weight:600}}
-.state{{font-weight:700;font-size:12px;letter-spacing:.8px;white-space:nowrap}}.pass{{color:#86dfb0}}.fail,.error{{color:#ffb1a8}}.not-run{{color:#adbac8}}
-nav ol{{padding-left:24px}}nav li{{margin:8px 0}}a{{color:#a9cef9}}a:focus-visible{{outline:2px solid #a9cef9;outline-offset:3px}}.report-section{{margin-top:32px;scroll-margin-top:12px}}.report-section h2{{margin:0 0 12px}}
- .table-scroll{{overflow-x:auto;max-width:100%}}.table-scroll table{{min-width:570px}}.table-scroll:focus-visible{{outline:2px solid #a9cef9}}
-footer{{margin-top:32px;color:#adbac8;font-size:13px}}@media(max-width:600px){{main{{padding:24px 12px}}.metrics{{grid-template-columns:repeat(2,1fr)}}th,td{{padding:8px}}h1{{font-size:28px}}}}
-</style></head><body><main><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
+:root{{color-scheme:dark;--bg:#101419;--panel:#191f27;--line:#313b48;--text:#eef2f7;--muted:#aebaca;--accent:#92d9ff;--ok:#8be3ba;--bad:#ffc0b4}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}}
+main{{max-width:1120px;margin:auto;padding:40px 28px}}header{{border-bottom:1px solid var(--line);padding-bottom:22px}}
+.eyebrow{{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}}h1{{font-size:clamp(28px,4vw,42px);margin:8px 0;line-height:1.2;letter-spacing:-1px}}h2{{font-size:20px;margin:0 0 12px}}
+p{{color:var(--muted);margin:8px 0}}.hero{{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}}
+.metrics{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}}
+.metric{{border:1px solid var(--line);background:var(--panel);padding:16px;border-radius:10px;display:grid;gap:4px;min-width:0}}
+.metric strong{{font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}}.metric span{{color:var(--muted);overflow-wrap:anywhere}}
+.overview-note{{margin:18px 0 24px}}.overview-note p,.muted{{font-size:13px}}
+.run-grid{{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}}
+.run-card{{border:1px solid var(--line);border-radius:10px;padding:15px;background:var(--panel);display:grid;gap:8px;min-width:0}}
+.run-meta{{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}}.run-card a{{font-weight:650;overflow-wrap:anywhere}}
+.run-bottom{{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}}
+.attention{{border:1px solid var(--line);border-left:4px solid var(--bad);padding:16px;margin:20px 0;border-radius:8px}}.attention ul{{margin-bottom:0}}
+table{{width:100%;border-collapse:collapse;text-align:left;background:var(--panel)}}th,td{{padding:13px;border-bottom:1px solid var(--line);vertical-align:top}}
+thead th{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}}tbody th{{font-weight:600}}tbody tr:nth-child(even){{background:#202832}}
+.state{{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.5px;white-space:nowrap}}.pass{{color:var(--ok)}}.fail,.error{{color:var(--bad)}}.not-run{{color:var(--muted)}}
+a{{color:var(--accent);text-underline-offset:3px}}a:focus-visible,.table-scroll:focus-visible{{outline:2px solid var(--accent);outline-offset:3px}}
+.report-section{{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#151b22;scroll-margin-top:12px;min-width:0}}.report-section h2{{margin:0 0 8px;overflow-wrap:anywhere}}
+.expected{{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:5px;max-width:240px}}.lab-table{{overflow-x:auto}}
+.report-section:target{{outline:2px solid var(--accent);outline-offset:3px}}.table-scroll{{overflow-x:auto;max-width:100%}}.table-scroll table{{min-width:570px}}
+footer{{margin-top:28px;color:var(--muted);font-size:13px}}.back-top{{display:inline-block;margin-top:16px}}
+@media(max-width:600px){{main{{padding:22px 12px}}.metrics{{grid-template-columns:repeat(2,minmax(0,1fr))}}.run-grid{{grid-template-columns:1fr}}.report-section{{padding:12px}}th,td{{padding:8px}}}}
+@media print{{:root{{color-scheme:light;--bg:#fff;--panel:#fff;--line:#ccc;--text:#111;--muted:#333;--accent:#064a70;--ok:#12613c;--bad:#9b2418}}body,.report-section,tbody tr:nth-child(even){{background:#fff}}main{{max-width:none;padding:0}}.run-card,.metric{{break-inside:avoid}}.report-section{{break-before:auto}}tr{{break-inside:avoid}}.table-scroll{{overflow:visible}}.table-scroll table{{min-width:0}}.back-top{{display:none}}}}
+</style></head><body><main id="top"><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
 <div class="hero"><h1>{title}</h1><span class="state {overall}">{overall.upper()}</span></div>
 <p>{intro}</p></header>
-<div class="metrics">{metrics}</div>{navigation}{sections}
-<footer>Local rendering of supplied report data. This viewer does not run tests, verify report provenance, or contact a server.</footer>
+<div class="metrics">{metrics}</div>{overview}{navigation}{sections}
+<footer>Local rendering of supplied report data. This viewer does not run tests, verify report provenance, or contact a server. Expected rejections are matched observations, not device operations. <a class="back-top" href="#top">Back to overview</a></footer>
 </main></body></html>"""
 
 

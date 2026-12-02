@@ -87,10 +87,18 @@ def section(report, index, metric_cards):
         diff = ", ".join(f"{CATEGORIES[k]}: {n}" for k, n in sorted(row["differences"].items())) or "None"
         verdict = "match" if row["matches_expected"] else "mismatch"
         style = "pass" if row["matches_expected"] else "fail"
+        expectation = ""
+        if not row["matches_expected"]:
+            expected_diff, expected_outcome, expected_policy = EXPECTED[row["case"]]
+            if isinstance(expected_diff, str):
+                expected_diff = {expected_diff: 1}
+            expected_label = ", ".join(f"{CATEGORIES[k]}: {n}" for k, n in sorted(expected_diff.items()))
+            expectation = (f'<span class="expected">Expected: {html.escape(expected_label)} · '
+                           f'{expected_outcome.title()} · {expected_policy.replace("-", " ").title()}</span>')
         rows.append(f'<tr><th scope="row">{html.escape(row["case"].replace("-", " "))}</th>'
                     f'<td>{html.escape(diff)}</td><td>{row["parser"].title()}</td>'
                     f'<td>{row["projection"].title()}</td>'
-                    f'<td><span class="state {style}">{verdict.upper()}</span></td></tr>')
+                    f'<td><span class="state {style}">{verdict.upper()}</span>{expectation}</td></tr>')
     summary = report["summary"]
     metrics = metric_cards({"cases": summary["cases"], "matched": summary["matched"],
                             "parser rejects": summary["parser_rejected"],

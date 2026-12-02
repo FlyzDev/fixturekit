@@ -8,21 +8,21 @@ write regression tests. Different projects maintain their own diagnostic-to-fixt
 workflows. This experiment tests whether an explicit projection engine can reduce
 that maintenance without replacing their existing protocol libraries or tests.
 
-**Alpha preview (0.1.0a9).** Independent security review is pending.
+**Alpha preview (0.1.0a10).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
 ## Install the published alpha
 
 In a virtual environment (Python 3.9+):
 
-    python -m pip install iot-fixturekit==0.1.0a9
+    python -m pip install iot-fixturekit==0.1.0a10
 
 For optional pytest integration:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a9"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a10"
 
-[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a9/) ·
-[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a9).
+[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a10/) ·
+[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a10).
 Both distribution hashes match the published GitHub release.
 
 ## Start here
@@ -105,7 +105,7 @@ Unknown secrets, encoded strings, device identifiers and context-specific
 sensitive measurements may remain. Generic mode does not parse XML or JSONL
 structurally. No upstream adoption is claimed.
 
-**Unreleased development change:** files ending in `.har` (case-insensitive)
+**Since Alpha 10:** files ending in `.har` (case-insensitive)
 also check selected request/response header records (Authorization,
 Proxy-Authorization, Cookie, Set-Cookie and X-API-Key) and cookie values in
 `log.entries`. Only the existing exact string masks are accepted. Findings
@@ -174,13 +174,13 @@ Consumers can also use the public hook pinned to the alpha release:
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a9
+    rev: v0.1.0a10
     hooks:
       - id: iot-fixture-audit
         files: '(^|/)(fixtures|golden)/.*\.(?i:json|har|xml|jsonl|log|txt)$'
 ```
 
-The explicit override includes mixed-case extensions with the published Alpha 9 hook.
+Alpha 10 selects mixed-case extensions by default; the explicit pattern documents the intended scope.
 
 See the [pre-commit quickstart](QUICKSTART.md#check-fixtures-before-committing)
 for installation, targeted execution and expected results. Restrict the file

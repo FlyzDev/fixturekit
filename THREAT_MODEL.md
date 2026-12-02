@@ -51,7 +51,7 @@ sanitizer. Generic XML, JSONL and text checks are lexical. Profiles
 cover narrowly documented conventions rather than every device field.
 A clean audit does not authorize publication.
 
-In unreleased development source, recognized HAR request/response headers
+In Alpha 10, recognized HAR request/response headers
 and cookies receive an additional bounded structural pass after ordinary
 JSON validation and auditing. Only five fixed credential-header names and
 cookie values are checked against existing exact string masks. Malformed

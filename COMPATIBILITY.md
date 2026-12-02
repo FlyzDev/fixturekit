@@ -5,7 +5,7 @@ and intended change discipline, not a stable 1.0 compatibility promise.
 
 ## Core package
 
-The published package is `iot-fixturekit==0.1.0a9` (Python 3.9+).
+The published package is `iot-fixturekit==0.1.0a10` (Python 3.9+).
 Alpha 9 changes enum membership implementation,
 not the public fixture envelope, rule syntax, CLI contract or dependencies.
 Core public entry points are `FixtureError`, `project(value, rule)` and
@@ -23,9 +23,9 @@ rule/line pairs. New detection rules may change whether a fixture passes
 an audit, even without a schema change; do not treat a previous clean
 result as permanent clearance.
 
-## Unreleased HAR structural audit
+## HAR structural audit (Alpha 10)
 
-The development branch adds two fixed rule IDs, `har-sensitive-header`
+Alpha 10 adds two fixed rule IDs, `har-sensitive-header`
 and `har-unmasked-cookie`, at structural line 0 for files with a
 case-insensitive .har extension. The existing generic JSON audit runs
 first. Present recognized entries, request/response containers, and

@@ -1,21 +1,21 @@
-# FixtureKit — checkpoint 349 product and operational status
+# FixtureKit — checkpoint 365 product and operational status
 
 Assessment on 2026-12-02. Evidence is revision-specific; this is a first-party
 assessment, not independent acceptance or a security certification.
-Published Core remains experimental 0.1.0a9. Beta HOLD.
+Published Core remains experimental 0.1.0a10. Beta HOLD.
 
 ## What is usable now
 
 | Workflow | Entry point | Scope |
 | --- | --- | --- |
-| Core projection and audit | [PyPI Alpha 9](https://pypi.org/project/iot-fixturekit/0.1.0a9/) / [Quickstart](QUICKSTART.md) | Python 3.9+, local, no mandatory dependencies |
+| Core projection and audit | [PyPI Alpha 10](https://pypi.org/project/iot-fixturekit/0.1.0a10/) / [Quickstart](QUICKSTART.md) | Python 3.9+, local, no mandatory dependencies |
 | Mixed fixture CI | [Starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) | Four synthetic groups, published A9 |
 | Response replay | [Starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) | Synthetic offline test boundary |
 | Tuya contributors | [Guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) | Optional contributor helper, preserves four upstream mask requirements |
 | Studio reports | [Recorded demo](https://flyzdev.github.io/fixturekit/studio-demo/) | Historical first-party CI observations, not live results |
 | Offline Studio desktop | [P2 guide](examples/studio/DESKTOP_PORTABLE.md) | Python ZipApp, optional Tk, local verified reports and history |
 
-Alpha 9 artifacts verified publicly. Supported Studio matrix: 96/96
+Alpha 10 public distribution bytes and clean installation verified; 213 source tests, 21 installed integration tests, 10 hook cases, five platform jobs and full 2/2 hook advisory coverage passed. Historical Alpha 9 Studio evidence follows. Supported Studio matrix: 96/96
 observations and 13/13 collection files, hosted run 46934932079.
 Extended Linux/macOS: 94/94 plus 24/24 separate climate observations,
 run 46932673122. Cosa and Tapo first-party regression/replay consumers
@@ -71,7 +71,7 @@ reporting already enabled. Main history and version tags have active
 rulesets 28600558 and 28600832. Normal fast-forward push was verified.
 The GitHub SBOM matched 223/223 exact PyPI pairs from 14 selected locks;
 this is aggregate visibility, not comprehensive native coverage or
-proof that advisory evaluation is complete. Existing release assets
+proof that advisory evaluation is complete. Alpha 10 is immutable; earlier release assets
 are preserved by policy and are not retroactively immutable. See
 [Security policy](SECURITY.md) and [future publication procedure](RELEASE_DECISION.md).
 Automatic dependency updates remain disabled; hash locks are reviewed
@@ -80,7 +80,7 @@ deliberately. No independent security certification is claimed.
 ## Adoption and operational handoff
 
 The first alpha release was published 2026-12-01; Alpha 9 was published
-2026-12-02. The observation window is too short to judge organic demand.
+2026-12-02, followed by Alpha 10 the same UTC day. The observation window is too short to judge organic demand.
 At this checkpoint, both public evaluation issues have zero comments;
 no independent adoption is established. Owner-visible traffic baseline
 is kept locally, not in the public repository. Clone counts may include

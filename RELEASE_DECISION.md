@@ -12,7 +12,8 @@ initial index propagation delay; downloaded wheel HAR smoke also passed.
 Core acceptance: 213 source tests, 21 installed integration tests, five
 platform jobs and 10 actual hook cases. Candidate external advisory checks
 had zero known affected packages; post-publication full hook advisory
-assessment remains pending. This is not a security certification.
+assessment covered both iot-fixturekit 0.1.0a10 and pip 26.3 with zero
+known findings (checkpoint 365). This is not a security certification.
 Historical consumer locks and downloads remain pinned until deliberately
 migrated. Beta HOLD; independent review open.
 
@@ -62,9 +63,9 @@ For the next genuinely approved candidate:
    environment approval and trusted-publishing boundaries; obtain
    approval before publication. Verify the public PyPI bytes afterward.
 
-This procedure is not yet exercised on a future immutable release.
+This procedure was exercised for the immutable Alpha 10 release.
 The current publication workflow is pinned to already-published
-Alpha 9; do not dispatch it again. No new release is authorized by
+Alpha 10; do not dispatch it again. No new release is authorized by
 this document. Beta remains HOLD.
 
 ## Historical Alpha 8 decision

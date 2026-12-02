@@ -1,15 +1,17 @@
 # IoT FixtureKit
 
-> Local-first, open-source Python CLI and library for Home Assistant and IoT integration test fixtures. Published alpha 7, Python 3.9+, Apache-2.0.
+> Local-first, open-source Python CLI and library for Home Assistant and IoT integration test fixtures. Published alpha 10, Python 3.9+, Apache-2.0.
 
-Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, heuristic sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Not an automatic anonymizer, comprehensive secret scanner or privacy guarantee. Review policies and use synthetic data. Alpha 6 adds bounded embedded URI credential checks.
+Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, heuristic sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Not an automatic anonymizer, comprehensive secret scanner or privacy guarantee. Review policies and use synthetic data. Alpha 8 added bounded file and JSON processing and lower audit resource use. Alpha 9 improves enum projection efficiency. Alpha 10 adds scoped HAR header/cookie audit and case-insensitive pre-commit extensions.
 
 ## Documentation
 
+- [One-test maintainer pilot](https://github.com/FlyzDev/fixturekit/blob/main/PILOT.md) (synthetic XML, replay, mixed-profile audit; voluntary feedback)
+
 - [Quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md)
 - [README and CLI usage](https://github.com/FlyzDev/fixturekit/blob/main/README.md)
-- [PyPI package](https://pypi.org/project/iot-fixturekit/0.1.0a8/)
-- [Versioned release](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a8)
+- [PyPI package](https://pypi.org/project/iot-fixturekit/0.1.0a10/)
+- [Versioned release](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a10)
 - [Mixed-event projection](https://github.com/FlyzDev/fixturekit/blob/main/examples/pilot/MIXED_EVENTS.md)
 - [Consumer CI template](https://github.com/FlyzDev/fixturekit/tree/main/examples/ci)
 - [Cosa first-party example](https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests)
@@ -17,3 +19,22 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Security reporting](https://github.com/FlyzDev/fixturekit/security/advisories/new)
 
 - [Recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) (first-party synthetic CI snapshot, not live results; source-checkout tooling separate from the published package)
+
+- [Portable switch replay example](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip) (Python 3.12; nine local synthetic consumer checks, no Home Assistant)
+- [Independent evaluation guide](https://github.com/FlyzDev/fixturekit/blob/main/REVIEW_GUIDE.md) (independent feedback pending; beta HOLD)
+
+- [Portable mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip.sha256); four synthetic groups, Python 3.12, hash-pinned published Alpha 9)
+
+- [Portable response replay starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip.sha256); Python 3.12, four local checks, only published Alpha 9 dependency)
+
+- [Studio failure demonstration](https://flyzdev.github.io/fixturekit/studio-attention-demo/) (intentionally modified synthetic reports, not execution evidence)
+
+- [Studio Offline P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip.sha256); portable Python 3.9+ offline viewer, comparison, history and summaries; live execution excluded)
+
+- [Single-file Studio Offline P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.pyz) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.pyz.sha256); Python ZipApp, no extraction or optional dependencies, offline only)
+
+- [Studio Desktop P2](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-desktop-p2.pyz) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-desktop-p2.pyz.sha256); optional Tk desktop, demo workspace and named snapshots; Python 3.9+, offline only)
+
+- [Tuya contributor starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip.sha256); Python 3.12, published Alpha 9, four additional upstream media/alarm mask checks, synthetic only)
+
+- [Tuya contributor guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) (synthetic-only workflow, source, checksum, three-platform results and voluntary feedback)

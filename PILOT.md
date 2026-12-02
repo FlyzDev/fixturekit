@@ -30,12 +30,12 @@ bug still exists. No Plugwise or Home Assistant installation is required.
 In a new empty directory, use a disposable virtual environment. On macOS/Linux:
 
     python3 -m venv .venv
-    .venv/bin/python -m pip install iot-fixturekit==0.1.0a9
+    .venv/bin/python -m pip install iot-fixturekit==0.1.0a10
 
 On Windows PowerShell (use `python` if the `py` launcher is unavailable):
 
     py -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a9
+    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a10
 
 Neither setup requires shell activation or changes to your existing environment.
 

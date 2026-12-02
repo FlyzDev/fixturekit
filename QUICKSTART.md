@@ -26,11 +26,11 @@ On Windows PowerShell, use the Python launcher (or `python` if the launcher is u
 executable directly (activation is not required):
 
     py -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a9
+    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a10
 
 On macOS/Linux, in the activated environment:
 
-    python -m pip install iot-fixturekit==0.1.0a9
+    python -m pip install iot-fixturekit==0.1.0a10
 
 Create a harmless synthetic file and audit it:
 
@@ -54,7 +54,7 @@ required for this first check.
 
 ## Project a synthetic response without cloning
 
-After installing Alpha 9 above, save the following as project_demo.py
+After installing Alpha 10 above, save the following as project_demo.py
 in the same new directory. This is a fully local example: the input is
 synthetic and the explicit policy retains only a boolean and bounded number.
 
@@ -118,10 +118,10 @@ overwriting the candidate. Review every field before sharing real data.
 To try projection and conversion on the versioned synthetic fixtures,
 clone the public source at the release tag:
 
-    git clone --branch v0.1.0a9 https://github.com/FlyzDev/fixturekit.git
+    git clone --branch v0.1.0a10 https://github.com/FlyzDev/fixturekit.git
     cd fixturekit
 
-Keep using the environment where you installed Alpha 9. On Windows,
+Keep using the environment where you installed Alpha 10. On Windows,
 if using explicit executable paths, point to that environment's original
 location after changing directories, or activate the environment first.
 The detached-HEAD notice from cloning a release tag is expected.
@@ -194,7 +194,7 @@ diagnostics or private paths.
 
 In your activated project environment, install the published optional pytest extra:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a9"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a10"
 
 The plugin is discovered automatically. For a standalone synthetic trial,
 save this as `test_fixture.py` in a new empty directory (no checkout required):
@@ -237,7 +237,7 @@ Merge the following hook into your existing `.pre-commit-config.yaml`
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a9
+    rev: v0.1.0a10
     hooks:
       - id: iot-fixture-audit
 ```
@@ -276,7 +276,7 @@ repos:
 This changes extension matching only; directory names and other selection
 filters remain unchanged. Test the selection with a tracked synthetic
 file such as `fixtures/device.JSON`. A skipped hook is not an audit pass.
-The corrected default is in development source, not the published tag.
+Alpha 10 includes the corrected default; the override is only needed for Alpha 9.
 
 ### Separate profiles in a mixed fixture repository
 
@@ -287,7 +287,7 @@ applying a device-specific profile to the entire fixture tree.
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a9
+    rev: v0.1.0a10
     hooks:
       - id: iot-fixture-audit
         alias: fixture-generic

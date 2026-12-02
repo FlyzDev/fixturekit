@@ -1,6 +1,6 @@
 # Independent evaluation guide
 
-FixtureKit is experimental. The published Core is 0.1.0a9; the Studio
+FixtureKit is experimental. The published Core is 0.1.0a10; the Studio
 examples are separate source-checkout tooling. The goal is useful,
 reproducible feedback, not endorsements, stars or dependency counts.
 No independent evaluation is claimed by the project yet.
@@ -12,11 +12,11 @@ For a short maintainer-focused experiment with one existing test, see [PILOT.md]
 ### A. Published Core (approximately five minutes, excluding setup)
 
 Use a new virtual environment and the [current quickstart](QUICKSTART.md).
-Install iot-fixturekit==0.1.0a9. Start with the no-checkout audit and
+Install iot-fixturekit==0.1.0a10. Start with the no-checkout audit and
 intentional synthetic finding. Try the no-checkout synthetic projection to
 verify the explicit policy preserves selected behavior. The Quickstart also includes a
 no-checkout synthetic Tuya conversion; try it before cloning anything.
-For the longer trial, clone v0.1.0a9 for its versioned examples. Audit
+For the longer trial, clone v0.1.0a10 for its versioned examples. Audit
 the bundled synthetic Tuya fixture,
 convert the synthetic diagnostic, then audit the resulting candidate.
 Check that a synthetic sensitive-field finding returns exit 1 and

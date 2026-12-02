@@ -1533,3 +1533,18 @@ The default audit output remains path-free. Empty selection still
 fails with status 2. Eight local regressions passed against the
 hash-locked Alpha 8 wheel on macOS. New revision hosted acceptance
 pending. No package version or publication changes. Beta HOLD.
+
+## Checkpoint 219: aggregate consumer audit reporting
+
+Checkpoint 218 hosted source matrix 46927558863 (5/5) and published
+consumer smoke 46927558545 (7/7) passed. Added opt-in --summary
+to the reviewed-tree helper with versioned aggregate JSON, disjoint
+clean/findings/invalid counts, per-rule file counts and original
+0/1/2 exit precedence. Default per-file output remains unchanged.
+Selection errors have fixed identifiers without misleading totals.
+Local exact published Alpha 8 wheel acceptance: 12/12 regressions;
+synthetic pilot directory run selected eight JSON files (five clean,
+three with mac findings, zero invalid), actual exit 1. These are
+synthetic example observations, not a finding on a real device.
+The published smoke now exercises aggregate mode. New hosted
+acceptance pending. No Core or published artifact changes. Beta HOLD.

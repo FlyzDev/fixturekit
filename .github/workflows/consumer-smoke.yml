@@ -25,6 +25,7 @@ jobs:
           cp examples/synthetic-tuya-fixture.json tests/fixtures/synthetic.json
           python examples/ci/audit_tree.py tests/fixtures --profile generic
           python examples/ci/test_audit_tree.py
+          python examples/ci/audit_tree.py tests/fixtures --profile generic --summary
       - name: Reject a synthetic credential without disclosing it
         shell: bash
         run: |

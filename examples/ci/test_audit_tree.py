@@ -48,6 +48,42 @@ class TreeTests(unittest.TestCase):
         self.assertEqual(self.run_tree("--list-only"),
                          (2, [{"error": "invalid-or-empty-fixture-tree"}]))
 
+    def test_summary_mixed_outcomes(self):
+        (self.root / "a.json").write_text("{")
+        (self.root / "b.json").write_text('{"category":"cz","product_id":"Demo","status":{}}')
+        (self.root / "c.json").write_text("{}")
+        code, rows = self.run_tree("--profile", "tuya", "--summary")
+        self.assertEqual(code, 2)
+        self.assertEqual(rows, [{"schema_version": 1, "profile": "tuya",
+                                 "status": "error", "files": 3, "clean": 1,
+                                 "with_findings": 1, "invalid": 1,
+                                 "files_by_rule": {"tuya-shape": 1}}])
+
+    def test_summary_pass_and_fail(self):
+        path = self.root / "a.json"
+        path.write_text('{"category":"cz","product_id":"Demo","status":{}}')
+        code, rows = self.run_tree("--profile", "tuya", "--summary")
+        self.assertEqual((code, rows[0]["status"], rows[0]["clean"]), (0, "pass", 1))
+        path.write_text("{}")
+        code, rows = self.run_tree("--profile", "tuya", "--summary")
+        self.assertEqual((code, rows[0]["status"], rows[0]["with_findings"]), (1, "fail", 1))
+
+    def test_summary_rule_counts_are_per_file(self):
+        from iot_fixturekit.audit import Finding
+        for name in ("a.json", "b.json"):
+            (self.root / name).write_text("{}")
+        with patch.object(audit_tree, "audit_file",
+                          return_value=[Finding("demo-rule", 1), Finding("demo-rule", 2)]):
+            code, rows = self.run_tree("--summary")
+        self.assertEqual(code, 1)
+        self.assertEqual(rows[0]["files_by_rule"], {"demo-rule": 2})
+
+    def test_summary_selection_error_is_not_clean(self):
+        code, rows = self.run_tree("--summary")
+        self.assertEqual(code, 2)
+        self.assertEqual(rows, [{"schema_version": 1, "profile": "generic",
+                                 "status": "error", "error": "invalid-or-empty-fixture-tree"}])
+
     def test_empty_selection(self):
         (self.root / "readme.txt").touch()
         self.assertEqual(self.run_tree(), (2, [{"error": "invalid-or-empty-fixture-tree"}]))

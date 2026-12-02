@@ -34,6 +34,22 @@ and returns 0 for a nonempty valid selection. Do not use it in shared
 CI logs or upload its output: filenames may themselves be sensitive.
 Changing the tree or profile can change the ordinals.
 
+For machine-readable aggregate reporting instead of per-file rows:
+
+    python scripts/audit_tree.py tests/fixtures/tuya --profile tuya --summary
+
+The single JSON object has schema_version 1, profile, status, files,
+clean, with_findings, invalid and files_by_rule. Rule counts represent
+the number of files with each rule, not the number of occurrences.
+A file can contribute to multiple rule counts. A selection error returns
+status error with a fixed error identifier instead of file totals.
+Exit codes remain 0 (pass), 1 (findings), 2 (invalid/error).
+Summary mode is mutually exclusive with --list-only. The default
+per-file audit and its existing output are unchanged. The summary
+does not include paths or matched values, but still requires normal
+review before sharing; counts do not certify privacy.
+
+
 
 Generic mode is the default. For Tuya, Overkiz, Kasa/Tapo or PyISYox JSON, choose the corresponding
 profile. For Plugwise XML, use a separate job with --profile plugwise. Do not apply the same profile indiscriminately to mixed formats. The audit cannot

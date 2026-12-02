@@ -1,0 +1,51 @@
+"""Exercise research runner failure and output directory boundaries."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import run_tplink_research as runner
+
+
+class RunnerTests(unittest.TestCase):
+    def test_existing_output_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            marker = output / "keep.txt"
+            marker.write_text("untouched")
+            with patch.object(runner, "preflight"), patch.object(runner.subprocess, "run") as child:
+                with self.assertRaises(FileExistsError):
+                    runner.run(output)
+            child.assert_not_called()
+            self.assertEqual(marker.read_text(), "untouched")
+            self.assertEqual(list(output.iterdir()), [marker])
+
+    def test_build_failure_records_only_stage_and_cleans_scratch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "evidence"
+            with patch.object(runner, "preflight"), patch.object(
+                runner.subprocess, "run",
+                side_effect=subprocess.CalledProcessError(9, ["private-argument"]),
+            ) as child:
+                self.assertEqual(runner.run(output), 2)
+            scratch = Path(child.call_args.args[0][-1]).parent
+            self.assertFalse(scratch.exists())
+            result = json.loads((output / "execution.json").read_text())
+            self.assertEqual(result["status"], "error")
+            self.assertEqual(result["stage"], "build")
+            self.assertNotIn("private-argument", json.dumps(result))
+            self.assertEqual({p.name for p in output.iterdir()}, {"execution.json"})
+
+    def test_failed_preflight_creates_nothing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "evidence"
+            with patch.object(runner, "preflight", side_effect=ValueError("missing tool")):
+                with self.assertRaises(ValueError):
+                    runner.run(output)
+            self.assertFalse(output.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

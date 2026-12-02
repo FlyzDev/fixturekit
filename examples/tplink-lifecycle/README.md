@@ -177,3 +177,34 @@ and using a bounded external test invocation resulted in a pass
 established. The research workflow's test step now has a three-minute
 timeout. New hosted acceptance remains pending. Stable upstream
 release and full integration scope remain outside acceptance.
+
+## Checkpoint 183: single-command local research runner
+
+From a trusted checkout, on Linux/macOS with Git, a native compiler
+and uv available, run the following separate research command:
+
+    uv run --no-project --python 3.14 --with uv==0.13.12 --with pip-audit==2.10.1 python scripts/run_tplink_research.py --output-dir tplink-evidence
+
+The selected output directory must not exist. Python 3.14.2+ within
+3.14, uv 0.13.12 and pip-audit 2.10.1 are checked before creating it.
+The runner builds the fixed wheels in temporary scratch, installs a
+fresh hash-required wheel-only environment, requires a complete
+zero-finding dependency audit, and runs the scoped lifecycle. It
+strips ambient Python, pip, uv and pytest overrides; it is not a
+sandbox. Temporary wheels, sources, environment and raw JUnit XML are
+discarded. The output contains the exact scratch lock, unsigned
+build/toolchain evidence, inventory, advisory results, counts-only
+lifecycle and execution summaries. Failures are nonzero; a failed
+preflight creates no output. Subprocess calls have stage-specific
+deadlines, not a process-tree containment guarantee.
+
+Hosted run 46895569613 at 639764d passed both OS jobs including
+scheduled polling and reload. Downloaded evidence reverified:
+Linux 129 packages, macOS 132, zero known findings. The new local
+runner passed from a fresh macOS environment in 80.25s overall,
+with the lifecycle passing in 12.93s, 132 audited packages and seven
+retained evidence files. The manual research workflow now invokes
+the same runner; its new hosted verification is pending.
+Stable HA 2026.12 still unpublished at inspection. This remains
+a pre-release switch-only research pilot, not an accepted Studio
+catalog entry.

@@ -1,0 +1,117 @@
+"""Run the isolated, audited TP-Link research pilot in disposable scratch."""
+import argparse
+from importlib.metadata import PackageNotFoundError, version
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+from audit_dependency_lock import INVENTORY, assess
+from child_environment import child_environment
+from summarize_tplink_trial import summarize
+
+ROOT = Path(__file__).resolve().parents[1]
+PILOT = ROOT / "examples/tplink-lifecycle"
+
+
+def preflight():
+    if sys.platform not in ("linux", "darwin") or sys.version_info[:2] != (3, 14) or sys.version_info < (3, 14, 2):
+        raise ValueError("Linux/macOS with Python 3.14.2+ within 3.14 required")
+    for tool in ("uv", "git", "cc"):
+        if not shutil.which(tool):
+            raise ValueError("missing required tool: " + tool)
+    if subprocess.check_output(["uv", "--version"], env=child_environment(),
+                               text=True, timeout=15).split()[1] != "0.13.12":
+        raise ValueError("uv 0.13.12 required")
+    try:
+        audit_version = version("pip-audit")
+    except PackageNotFoundError as exc:
+        raise ValueError("pip-audit 2.10.1 required") from exc
+    if audit_version != "2.10.1":
+        raise ValueError("pip-audit 2.10.1 required")
+
+
+def run(output):
+    preflight()
+    output = Path(output).resolve()
+    output.mkdir(exist_ok=False)
+    env = {k: v for k, v in child_environment().items()
+           if not k.upper().startswith("PYTEST_")}
+    stage = "build"
+    result = {"status": "error", "scope": "research-only-tplink-switch"}
+
+    def command(args, seconds, *, cwd=ROOT, stdout=None, check=True):
+        return subprocess.run([str(a) for a in args], cwd=cwd, env=env,
+                              timeout=seconds, stdout=stdout, check=check)
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="fixturekit-tplink-research-") as directory:
+            root = Path(directory)
+            base, jpeg, prepared = (root / name for name in ("ha", "jpeg", "prepared"))
+            command([sys.executable, ROOT / "scripts/probe_ha_wheels.py",
+                     "--output-dir", base], 900)
+            shutil.copyfile(base / "toolchain-evidence.json", output / "ha-toolchain-evidence.json")
+            command([sys.executable, ROOT / "scripts/build_pyturbojpeg_wheel.py",
+                     "--download", "--output-dir", jpeg], 480)
+            command([sys.executable, ROOT / "scripts/prepare_tplink_candidate.py",
+                     "--ha-probe", base, "--jpeg-build", jpeg, "--output-dir", prepared], 60)
+            for name in ("build-evidence.json", "tplink.txt"):
+                shutil.copyfile(prepared / name, output / name)
+
+            stage = "install"
+            python = root / "env/bin/python"
+            command(["uv", "venv", "--python", sys.executable, root / "env"], 120)
+            command(["uv", "pip", "sync", "--python", python, "--require-hashes",
+                     "--only-binary", ":all:", "--find-links", prepared / "wheels",
+                     prepared / "tplink.txt"], 360)
+            stage = "audit"
+            with (output / "inventory.txt").open("w", encoding="utf-8") as handle:
+                command([python, "-c", INVENTORY], 30, stdout=handle)
+            scan = command([sys.executable, "-m", "pip_audit", "--disable-pip",
+                            "--no-deps", "-r", output / "inventory.txt", "-f", "json",
+                            "-o", output / "advisories.json", "--timeout", "15"],
+                           360, check=False)
+            audit = assess((output / "inventory.txt").read_text(),
+                           json.loads((output / "advisories.json").read_text()))
+            result["audit"] = audit
+            if scan.returncode or audit["affected"]:
+                return 2
+
+            stage = "lifecycle"
+            junit = root / "result.xml"
+            try:
+                code = command([python, "-m", "pytest", "--asyncio-mode=auto",
+                                "-o", "asyncio_default_fixture_loop_scope=function",
+                                "-q", PILOT / "test_tplink_lifecycle.py",
+                                "--junitxml", junit], 180, cwd=PILOT, check=False).returncode
+            except subprocess.TimeoutExpired:
+                code = 124
+            lifecycle = summarize(junit, code)
+            (output / "lifecycle.json").write_text(json.dumps(lifecycle, indent=2) + "\n")
+            if lifecycle["status"] != "pass":
+                return code or 2
+            result["status"] = "pass"
+            return 0
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        result["error_type"] = type(exc).__name__
+        return 2
+    finally:
+        result["stage"] = stage
+        (output / "execution.json").write_text(json.dumps(result, indent=2) + "\n")
+        print(json.dumps(result))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        return run(args.output_dir)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        parser.exit(2, str(exc) + "\n")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

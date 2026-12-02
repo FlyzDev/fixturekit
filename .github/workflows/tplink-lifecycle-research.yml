@@ -22,33 +22,10 @@ jobs:
       - run: python -m pip install uv==0.13.12 pip-audit==2.10.1
       - name: Verify preparation regressions
         run: python scripts/test_prepare_tplink_candidate.py
-      - name: Build fixed source wheels
-        shell: bash
-        run: |
-          mkdir evidence
-          python scripts/probe_ha_wheels.py --output-dir ha-probe
-          cp ha-probe/toolchain-evidence.json evidence/ha-toolchain-evidence.json
-          python scripts/build_pyturbojpeg_wheel.py --download --output-dir jpeg-build
-          python scripts/prepare_tplink_candidate.py --ha-probe ha-probe --jpeg-build jpeg-build --output-dir tplink-candidate
-          cp tplink-candidate/build-evidence.json tplink-candidate/tplink.txt evidence/
-      - name: Install hash-checked research environment and audit
-        shell: bash
-        run: |
-          uv venv --python "$(command -v python)" tplink-env
-          uv pip sync --python tplink-env/bin/python --require-hashes --only-binary :all: --find-links tplink-candidate/wheels tplink-candidate/tplink.txt
-          tplink-env/bin/python -c 'from scripts.audit_dependency_lock import INVENTORY; exec(INVENTORY)' > evidence/inventory.txt
-          python -m pip_audit --disable-pip --no-deps -r evidence/inventory.txt -f json -o evidence/advisories.json --timeout 15
-          python -c 'from scripts.audit_dependency_lock import assess; import json,pathlib; p=pathlib.Path("evidence"); r=assess((p/"inventory.txt").read_text(),json.loads((p/"advisories.json").read_text())); assert r["affected"]==0; print(r)'
-      - name: Execute scoped built-in switch lifecycle
-        timeout-minutes: 3
-        shell: bash
-        run: |
-          code=0
-          (cd examples/tplink-lifecycle && ../../tplink-env/bin/python -m pytest --asyncio-mode=auto -o asyncio_default_fixture_loop_scope=function -q test_tplink_lifecycle.py --junitxml=../../tplink-result.xml) || code=$?
-          summary_code=0
-          python scripts/summarize_tplink_trial.py --junit tplink-result.xml --exit-code "$code" --output evidence/lifecycle.json || summary_code=$?
-          if test "$code" -ne 0; then exit "$code"; fi
-          exit "$summary_code"
+      - name: Verify research runner regressions
+        run: python scripts/test_run_tplink_research.py
+      - name: Run disposable locked lifecycle research
+        run: python scripts/run_tplink_research.py --output-dir evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

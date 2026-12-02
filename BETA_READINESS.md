@@ -853,3 +853,17 @@ macOS invocation passed 1/1 in 11.17s; root cause of stall not
 independently established. Research test step capped at three
 minutes. New hosted acceptance pending; no default Studio scope
 or dependency change. FixtureKit beta HOLD.
+
+## Checkpoint 183: reusable isolated TP-Link research command
+
+Run 46895569613 at 639764d passed Linux/macOS polling and reload;
+downloaded scratch locks, recorded source digests, audit inventories
+and lifecycle summaries verified. Linux 129/macOS 132 distributions,
+zero known findings. Stable HA 2026.12 remains unpublished at
+inspection. Added one local disposable research runner, used also
+by manual hosted CI. Real fresh locked macOS execution PASS in
+80.25s overall, lifecycle 12.93s, 132 packages audited, seven
+retained evidence files; no source or wheel bytes retained there.
+Runner boundary regressions 3/3, preparation 2/2, policy 15/15.
+New shared-runner hosted acceptance pending. No change to default
+Studio catalog or independent review status. Beta HOLD.

@@ -23,6 +23,10 @@ For both a timeout and a disconnected proxy, the tests check:
 
 The update adapter is a small synthetic example, not Home Assistant's
 bundled TP-Link integration. No physical device, discovery, entity
-registry, state machine publication, scheduled polling or real installation
-is exercised. The test uses explicit refresh calls and retry_count=0.
+registry persistence or real installation is exercised. The first two tests
+use explicit refresh calls and retry_count=0. A third test uses a real
+EntityPlatform, loaded temporary registries and a two-second coordinator
+poll interval. It observes state_changed events for 12500 mW, unavailable
+and 25000 mW, without explicit refresh after initial setup. Entity removal
+clears the state and stops subsequent peer requests.
 This pilot is separate from the fixed Studio report scopes.

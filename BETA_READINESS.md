@@ -79,5 +79,7 @@ A separate Home Assistant 2025.12.5 coordinator pilot passed two local
 loopback fault scenarios on macOS. A synthetic update adapter maps Kasa
 transport failures to UpdateFailed; explicit refreshes verify availability,
 last-good-data retention, ordered listener notification and fresh recovery.
-This is not the bundled TP-Link integration or state registry acceptance;
-scheduled refresh and hosted validation remain open.
+A third local test uses a real EntityPlatform and temporary registries,
+observes scheduled refresh state_changed events and verifies that entity
+removal stops peer requests. This is not the bundled TP-Link integration
+or registry persistence acceptance; hosted validation remains open.

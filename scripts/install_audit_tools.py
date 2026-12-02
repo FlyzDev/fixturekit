@@ -8,6 +8,7 @@ import sys
 
 from audit_dependency_lock import INVENTORY, assess
 from child_environment import child_environment
+from check_tool_lock_inputs import check_file
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "requirements/locks/audit-tools.txt"
@@ -16,6 +17,7 @@ LOCK = ROOT / "requirements/locks/audit-tools.txt"
 def install(output):
     if sys.version_info[:2] not in ((3, 12), (3, 13), (3, 14)):
         raise ValueError("Python 3.12, 3.13 or 3.14 required")
+    check_file("audit-tools")
     output = Path(output).resolve()
     output.mkdir(exist_ok=False)
     env = child_environment()

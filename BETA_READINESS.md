@@ -934,3 +934,29 @@ audit evidence. The real pre-commit hook's internal environment,
 initial bootstrap and publication workflow remain outside this
 change. No release publication or tag changes. Hosted release
 verification pending; beta HOLD.
+
+## Checkpoint 188: hosted release-tool acceptance
+
+Release check 46898646001 at 9d9cda5 passed. Downloaded candidate
+SOURCE_REVISION, both SHA-256 sums, distribution checks (9 wheel,
+41 required source members), and all nine runtime Python modules
+matched the exact Git revision. Candidate wheel SHA-256
+ebcf6c14629234cf4ac0b195c84c6d84a146aa62ddf3e9c8e7a6c8f08dc445cc;
+sdist SHA-256
+1e5515e622bd52e122444fa9cba6a163dc94801fdf3ae63f2de4d4e019f235ca.
+These are unpublished verification artifacts, not replacement Alpha 8
+release bytes. Exact hosted tool audits: 30 audit, 31 build, 15 test
+distributions, zero known findings. Reverified downloaded 8 tool and
+8 runtime inventories from 46897967118, plus 2 tool and 2 runtime
+inventories from 46897968659: 23 complete inventories in total,
+zero known findings. All six workflows at 9d9cda5 passed.
+HA wheel provenance 46897967411 Linux passed, macOS final extended
+Studio step pending at inspection. Stable HA 2026.12 and matching
+harness unpublished at inspection.
+
+Added a direct-input drift gate for the three tool locks before
+audit-tool setup or release environment installation. Three gate
+regressions and two installer regressions passed. This checks exact
+direct pins, not all transitive semantics. No actual lock contents,
+published package, publishing workflow or catalog changed.
+Independent evaluation remains open. Beta HOLD.

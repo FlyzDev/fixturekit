@@ -8,6 +8,8 @@ on:
       - 'examples/studio/**'
       - 'scripts/*child_environment.py'
       - 'scripts/install_audit_tools.py'
+      - 'scripts/*check_tool_lock_inputs.py'
+      - 'scripts/test_install_audit_tools.py'
       - 'requirements/locks/habluetooth-build.txt'
       - 'requirements/locks/audit-tools.*'
       - 'scripts/*build_habluetooth_wheel.py'
@@ -23,6 +25,8 @@ on:
       - 'examples/studio/**'
       - 'scripts/*child_environment.py'
       - 'scripts/install_audit_tools.py'
+      - 'scripts/*check_tool_lock_inputs.py'
+      - 'scripts/test_install_audit_tools.py'
       - 'requirements/locks/habluetooth-build.txt'
       - 'requirements/locks/audit-tools.*'
       - 'scripts/*build_habluetooth_wheel.py'
@@ -52,6 +56,7 @@ jobs:
         with:
           go-version: '1.27.4'
           cache: false
+      - run: python scripts/test_check_tool_lock_inputs.py
       - run: python scripts/test_install_audit_tools.py
       - name: Install and audit hash-locked audit tooling
         run: python scripts/install_audit_tools.py --output-dir "${{ runner.temp }}/fixturekit-audit-tools" --github-path

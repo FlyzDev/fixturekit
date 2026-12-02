@@ -9,6 +9,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
@@ -21,10 +24,28 @@ jobs:
           curl -fsSL --max-time 60 "$base/iot_fixturekit-0.1.0a8.tar.gz" -o dist/iot_fixturekit-0.1.0a8.tar.gz
           cd dist
           printf '%s\n' '34c47a53d4d35b8614db7ab9f4af8c180c9fc3f9f588f2e9c3c30e6f2b2293ab  iot_fixturekit-0.1.0a8-py3-none-any.whl' 'a2fa4dcff0d1f59453a21b250da0c6a6148ffc12852ef9dc5ec58e64de9b3b23  iot_fixturekit-0.1.0a8.tar.gz' | sha256sum -c -
+      - name: Prepare audited hash-locked verification tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/test_check_tool_lock_inputs.py
+          python scripts/install_audit_tools.py --output-dir "$RUNNER_TEMP/audit-tools" --github-path
+      - name: Install and audit release verification environments
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/check_tool_lock_inputs.py release-build release-test
+          mkdir "$RUNNER_TEMP/release-evidence"
+          for name in release-build release-test; do
+            uv venv --python "$(command -v python)" "$RUNNER_TEMP/$name"
+            uv pip sync --python "$RUNNER_TEMP/$name/bin/python" --require-hashes --only-binary :all: "requirements/locks/$name.txt"
+            "$RUNNER_TEMP/$name/bin/python" -c 'from scripts.audit_dependency_lock import INVENTORY; exec(INVENTORY)' > "$RUNNER_TEMP/release-evidence/$name-inventory.txt"
+            python -m pip_audit --disable-pip --no-deps -r "$RUNNER_TEMP/release-evidence/$name-inventory.txt" -f json -o "$RUNNER_TEMP/release-evidence/$name-audit.json" --timeout 15
+            python -c 'import sys,json; from pathlib import Path; from scripts.audit_dependency_lock import assess; p=Path(sys.argv[1]); n=sys.argv[2]; r=assess((p/(n+"-inventory.txt")).read_text(),json.loads((p/(n+"-audit.json")).read_text())); assert r["affected"]==0; print(r)' "$RUNNER_TEMP/release-evidence" "$name"
+          done
       - name: Verify distribution and source archive
         run: |
-          python -m pip install twine==7.0.0
-          python -m twine check --strict dist/*
+          "$RUNNER_TEMP/release-build/bin/python" -m twine check --strict dist/*
           mkdir -p "$RUNNER_TEMP/source"
           tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/source"
           python "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a8/scripts/check_distribution.py" dist
@@ -32,15 +53,25 @@ jobs:
           PYTHONPATH=src python -m unittest discover -s tests -q
       - name: Verify installed wheel
         run: |
-          python -m venv "$RUNNER_TEMP/fixturekit-venv"
-          "$RUNNER_TEMP/fixturekit-venv/bin/python" -m pip install dist/*.whl pytest
+          uv pip install --python "$RUNNER_TEMP/release-test/bin/python" --no-deps dist/*.whl
           cd "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a8"
-          "$RUNNER_TEMP/fixturekit-venv/bin/python" -m pytest integration_tests -q
+          "$RUNNER_TEMP/release-test/bin/python" -m pytest integration_tests -q
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: distributions
           path: dist/
           if-no-files-found: error
+      - name: Retain verification-tool evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: publication-verification-tools
+          path: |
+            ${{ runner.temp }}/audit-tools/inventory.txt
+            ${{ runner.temp }}/audit-tools/advisories.json
+            ${{ runner.temp }}/release-evidence/
+          if-no-files-found: warn
+          retention-days: 7
   publish:
     needs: verify-release
     runs-on: ubuntu-24.04

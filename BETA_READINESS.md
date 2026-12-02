@@ -1300,3 +1300,28 @@ real hosted bundles (two current and two historical) passed.
 Verifier 14/14, runner 8/8, policy 15/15 passed. Standard CI
 exercises the verifier; no redundant native trial dispatched.
 No runtime lock, catalog or published package changes. Beta HOLD.
+
+## Checkpoint 206: publication verification tool locks
+
+Research run 46908179005 at 73d3085 passed both platforms.
+Downloaded nine-file bundles passed the current verifier, including
+129/132 active runtime pins, recorded wheel metadata, all 54 source
+digests and matching public traces. Both 29-package tool advisory
+inventories passed with zero known findings. At 4162305 Core, replay
+and Pages passed; comparison pending at inspection. Stable HA and
+official harness remain 2026.11.3; issues #1/#2 have no comments.
+
+Migrated only the read-only verification job of publish-pypi.yml
+to the existing audited hash-locked audit, release-build and
+release-test environments. Checkout uses persist-credentials false.
+Tool evidence is a separate artifact. The privileged publish job
+was confirmed byte-identical to the previous version; exact Alpha
+8 hashes and protected environment are unchanged. Local rehearsal
+using existing locked tools and exact downloaded published archives
+passed both SHA-256 checks, strict Twine, distribution checks
+(9 wheel / 41 source members), 197 source tests and 19 installed
+wheel tests. Workflow policy 15/15 and policy regressions 2/2 passed.
+No fresh local tool installation or advisory scan for this rehearsal.
+The changed publication workflow has not been dispatched; no new
+publication or replacement of existing artifacts. Hosted acceptance
+of the verification migration remains open. Beta HOLD.

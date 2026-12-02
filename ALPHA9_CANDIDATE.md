@@ -64,3 +64,16 @@ Release creation and PyPI publication remain separate decisions.
 Use the exact candidate revision for the tag and exact verified
 artifact bytes, never this later documentation revision.
 Existing published Alpha 8 remains unchanged. Beta HOLD.
+
+## Checkpoint 237: GitHub prerelease and publication preparation
+
+GitHub prerelease v0.1.0a9 created with the four exact accepted files.
+Remote tag verified at 33f04e6a0abf74160ca6be573ce46a3d6f4d7ea9.
+All four downloaded release assets matched the accepted CI files
+byte-for-byte, including both archive digests. The optional comparison
+workflow 46931422645 also passed. PyPI was still unpublished at
+inspection. Publication and read-only rehearsal now pin Alpha 9 release
+URLs and exact accepted hashes; protected environment and verification
+steps are unchanged. Fresh read-only rehearsal required before
+dispatching publication. Existing Alpha 8 release files unchanged.
+Beta HOLD.

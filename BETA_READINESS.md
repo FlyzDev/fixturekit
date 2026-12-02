@@ -1819,3 +1819,15 @@ not covered by the public advisory index. Technical GO for exact
 Core bytes recorded in ALPHA9_CANDIDATE.md; optional comparison
 pending at inspection. No tag, release or publication performed.
 Independent review remains open. Beta HOLD.
+
+## Checkpoint 237: verified Alpha 9 GitHub prerelease
+
+Created https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a9
+at exact accepted source 33f04e6; uploaded the checked wheel, source
+archive, checksum manifest and source revision. Downloaded all four
+assets and verified byte-for-byte equality with accepted CI files.
+Optional comparison 46931422645 passed. PyPI 0.1.0a9 remained absent
+at pre-release inspection. Updated protected publication and read-only
+verification jobs to exact Alpha 9 hashes; no publication dispatched.
+Published consumer pins remain Alpha 8 until PyPI acceptance.
+Beta HOLD.

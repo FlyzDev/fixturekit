@@ -257,6 +257,27 @@ to enable the configured hooks for future commits, following your
 repository's existing hook conventions. Do not stage real sensitive
 diagnostics to test this workflow.
 
+### Include mixed-case fixture extensions with Alpha 9
+
+The published `v0.1.0a9` hook selects lowercase extensions only. For
+example, `fixtures/device.JSON` is skipped by default, even though the
+CLI supports it. To audit mixed-case extensions with the published tag,
+add this override to the hook in your existing configuration:
+
+```yaml
+repos:
+  - repo: https://github.com/FlyzDev/fixturekit
+    rev: v0.1.0a9
+    hooks:
+      - id: iot-fixture-audit
+        files: '(^|/)(fixtures|golden)/.*\.(?i:json|har|xml|jsonl|log|txt)$'
+```
+
+This changes extension matching only; directory names and other selection
+filters remain unchanged. Test the selection with a tracked synthetic
+file such as `fixtures/device.JSON`. A skipped hook is not an audit pass.
+The corrected default is in development source, not the published tag.
+
 ### Separate profiles in a mixed fixture repository
 
 The default hook uses the generic audit. If your project has distinct

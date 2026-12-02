@@ -210,7 +210,10 @@ def check(inventory_path=None, build_wheelhouse=None):
             ("fixtures/clean.json", '{"temperature":21.2}', 0, "Passed"),
             ("fixtures/finding.json", '{"password":"SYNTHETIC_MARKER"}', 1, "sensitive-field"),
             ("fixtures/invalid.json", '{"value":1,"value":2}', 1, "unreadable-or-invalid"),
+            ("fixtures/upper.JSON", '{"password":"SYNTHETIC_MARKER"}', 1, "sensitive-field"),
+            ("fixtures/mixed.JsOn", '{"temperature":21.2}', 0, "Passed"),
             ("unrelated/ignored.json", '{"password":"SYNTHETIC_OUTSIDE_SCOPE"}', 0, "Skipped"),
+            ("unrelated/ignored.JSON", '{"password":"SYNTHETIC_OUTSIDE_SCOPE"}', 0, "Skipped"),
         )
         for path, content, _, _ in cases:
             (repo / path).write_text(content + "\n", encoding="utf-8")
@@ -236,7 +239,7 @@ def check(inventory_path=None, build_wheelhouse=None):
             if inventory_path is not None:
                 with inventory_path.open("x", encoding="utf-8") as handle:
                     handle.write(inventory)
-    print("Pre-commit consumer contracts PASS (4/4)")
+    print(f"Pre-commit consumer contracts PASS ({len(cases)}/{len(cases)})")
 
 
 if __name__ == "__main__":

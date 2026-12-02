@@ -32,6 +32,22 @@ class TreeTests(unittest.TestCase):
         self.assertEqual(rows[1], {"file_index": 2, "findings": []})
         self.assertEqual(rows[2]["findings"][0]["rule"], "tuya-shape")
 
+    def test_local_index_matches_audit(self):
+        (self.root / "z.json").write_text("{")
+        (self.root / "a.json").write_text("{}")
+        code, rows = self.run_tree()
+        self.assertEqual(code, 2)
+        self.assertNotIn("relative_path", rows[0])
+        self.assertEqual(rows[1]["file_index"], 2)
+        code, index = self.run_tree("--list-only")
+        self.assertEqual(code, 0)
+        self.assertEqual(index, [{"file_index": 1, "relative_path": "a.json"},
+                                 {"file_index": 2, "relative_path": "z.json"}])
+
+    def test_list_mode_still_rejects_empty_selection(self):
+        self.assertEqual(self.run_tree("--list-only"),
+                         (2, [{"error": "invalid-or-empty-fixture-tree"}]))
+
     def test_empty_selection(self):
         (self.root / "readme.txt").touch()
         self.assertEqual(self.run_tree(), (2, [{"error": "invalid-or-empty-fixture-tree"}]))

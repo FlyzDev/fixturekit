@@ -1,5 +1,6 @@
 """Audit a small reviewed fixture tree using the installed FixtureKit."""
 import argparse
+import json
 import os
 from pathlib import Path
 import stat
@@ -49,12 +50,19 @@ def main(argv=None):
     parser.add_argument("root", type=Path)
     parser.add_argument("--profile", default="generic",
                         choices=("generic", "tuya", "kasa", "overkiz", "pyisyox", "plugwise"))
+    parser.add_argument("--list-only", action="store_true",
+                        help="print local relative file paths instead of auditing; not for public CI logs")
     args = parser.parse_args(argv)
     try:
         files = collect(args.root, ".xml" if args.profile == "plugwise" else ".json")
     except (OSError, ValueError):
         print('{"error":"invalid-or-empty-fixture-tree"}')
         return 2
+    if args.list_only:
+        for index, path in enumerate(files, 1):
+            print(json.dumps({"file_index": index,
+                              "relative_path": path.relative_to(args.root).as_posix()}, ensure_ascii=True))
+        return 0
     # A single call preserves globally ordered ordinals and exit-code precedence.
     # The separator prevents a filename beginning with "-" becoming an option.
     return audit_main(["--profile", args.profile, "--", *map(str, files)])

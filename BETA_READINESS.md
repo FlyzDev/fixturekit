@@ -1521,3 +1521,15 @@ now uses this helper and pinned action SHAs; hosted source matrix and
 published smoke include its tests. New helper is source-checkout
 consumer tooling, not an installed Core command. Hosted acceptance
 pending. No package version or published artifact changes. Beta HOLD.
+
+## Checkpoint 218: resolve fixture ordinals locally
+
+Published consumer smoke 46927400218 at 1ddbd02 passed all seven
+jobs. The reviewed-tree helper now provides explicit --list-only
+mode using the same selection and ordering as normal audit mode.
+It reports relative paths, not contents, and must be used locally:
+names can be sensitive and a changed tree invalidates the mapping.
+The default audit output remains path-free. Empty selection still
+fails with status 2. Eight local regressions passed against the
+hash-locked Alpha 8 wheel on macOS. New revision hosted acceptance
+pending. No package version or publication changes. Beta HOLD.

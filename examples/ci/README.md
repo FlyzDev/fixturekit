@@ -7,7 +7,7 @@ wheel pinned by SHA256. No secrets or device access are needed. Adjust the
 directory to a small, reviewed fixture tree and update the path filter.
 The helper audits JSON files in one deterministic, relative-path-sorted
 invocation, preserving the installed audit's 0/1/2 exit status and global
-file ordinals. It never uploads fixture contents or prints file paths.
+file ordinals. The normal audit never uploads fixture contents or prints file paths.
 It rejects empty selections, matching special files and file symlinks,
 and skips directory symlinks and supported junctions. It accepts at most
 4,096 matching files and 20,000 enumerated entries. These are selection
@@ -23,6 +23,17 @@ separate CI steps or jobs so an earlier failure does not hide another group:
 
 Each group starts its own file ordinals at 1. The helper selects JSON
 (or XML for Plugwise), case-insensitively, and does not cover unlisted formats.
+
+To resolve a finding's file_index, reproduce the selection locally with
+the same root, profile and unchanged tree:
+
+    python scripts/audit_tree.py tests/fixtures/tuya --profile tuya --list-only
+
+This prints relative paths and ordinals, does not audit file contents,
+and returns 0 for a nonempty valid selection. Do not use it in shared
+CI logs or upload its output: filenames may themselves be sensitive.
+Changing the tree or profile can change the ordinals.
+
 
 Generic mode is the default. For Tuya, Overkiz, Kasa/Tapo or PyISYox JSON, choose the corresponding
 profile. For Plugwise XML, use a separate job with --profile plugwise. Do not apply the same profile indiscriminately to mixed formats. The audit cannot

@@ -11,6 +11,7 @@ assignees: ""
 **Evaluation route (choose any, or describe your own)**
 
 - [ ] Published Core quickstart
+- [ ] Synthetic HTTP archive (HAR) trial
 - [ ] Recorded Studio demo (no installation)
 - [ ] Portable offline switch replay
 - [ ] Mixed-profile audit or response replay starter

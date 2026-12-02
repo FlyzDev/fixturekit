@@ -22,6 +22,12 @@ convert the synthetic diagnostic, then audit the resulting candidate.
 Check that a synthetic sensitive-field finding returns exit 1 and
 invalid JSON returns exit 2. Never use actual device diagnostics.
 
+For HTTP fixture maintainers, the [synthetic HAR trial](QUICKSTART.md#check-an-http-archive-without-a-live-device)
+checks masked, unmasked and malformed records with expected exits 0, 1
+and 2. Compare its selected header/cookie checks with your existing
+redactor or lint rules; note relevant additional findings, redundant
+checks or false positives. Do not share real captures.
+
 Report whether the output preserves useful test data, which manual
 steps it replaces, and whether it fits an existing test workflow.
 

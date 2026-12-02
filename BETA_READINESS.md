@@ -1758,3 +1758,21 @@ Additional membership-set memory is required; no worst-case CPU
 or memory guarantee. New source requires hosted acceptance and
 fresh candidate distribution verification. Published Alpha 8
 is unchanged; independent review remains open. Beta HOLD.
+
+## Checkpoint 233: installed candidate acceptance and resource comparison
+
+Checkpoint 232 source matrix 46930743183 passed all five jobs.
+Release candidate workflow 46930742462 passed all steps, including
+source distribution tests, installed integration tests, actual nested
+hook and dependency audits. Downloaded candidate artifact 15632403074,
+checked both SHA256SUMS and SOURCE_REVISION f040d489c5713a33715032a54486b66ee9f96d60.
+Installed candidate and exact published Alpha 8 in separate disposable
+Python 3.12.14 environments. Three fresh subprocesses per configuration
+compared 10,000 values against 1, 100 and 10,000 enum options.
+Every output matched; median time for largest case was 3.191394 s
+published versus 0.002674 s candidate, median peak RSS 17.6875 versus
+18.125 MiB. See RESOURCE_MEASUREMENTS.md for all medians.
+Artifact checksum and revision metadata are not signed provenance.
+Candidate metadata remains 0.1.0a8; do not publish it under the
+existing version or replace existing release files. Independent
+review remains open. Beta HOLD.

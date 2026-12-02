@@ -152,3 +152,21 @@ Both returned identical data. Timing excludes input construction and
 imports; this is not a general speedup, peak memory measurement, or
 worst-case guarantee. Per-call membership sets trade additional memory
 for avoiding repeated scans.
+
+## Checkpoint 233: installed candidate comparison
+
+Three fresh subprocesses per version and workload, Mac mini Python 3.12.14.
+Both environments contain the installed wheel, no source imports.
+Each input contains 10,000 repetitions of the final enum choice.
+Median in-process projection time excludes construction and imports;
+peak RSS includes interpreter, inputs and output. All outputs matched.
+
+| Choices | Published time / peak RSS | Candidate time / peak RSS |
+| ---: | --- | --- |
+| 1 | 3.559 ms / 16.859 MiB | 2.009 ms / 16.938 MiB |
+| 100 | 35.487 ms / 16.859 MiB | 2.095 ms / 16.891 MiB |
+| 10000 | 3191.394 ms / 17.688 MiB | 2.674 ms / 18.125 MiB |
+
+Descriptive same-host results, not general performance thresholds.
+The largest case uses approximately 0.44 MiB additional peak RSS.
+The candidate is not the published Alpha 8 artifact despite the same metadata version.

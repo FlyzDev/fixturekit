@@ -2794,3 +2794,15 @@ tables and seven headings. Added structural regression. Historical
 Studio dashboards and portable packages unchanged. No actual screen
 reader user review or accessibility conformance claim. Pages pending.
 Beta HOLD.
+
+## Checkpoint 310: interactive desktop review boundary
+
+Confirmed main 9d450eb and successful Pages 46950789939; landing and
+Tuya pages both matched exact live bytes. Windows Tk 8.6.15 probe
+constructed windows but returned root-only traversal; separate
+probe confirmed unmapped/not viewable. Mac system Tk 8.5 probe did
+not return and was stopped. No valid desktop keyboard or screen
+reader acceptance, no proven desktop defect or code change. Added
+interactive review protocol with synthetic-only tasks and explicit
+acceptance boundaries. P2 and historical artifacts unchanged.
+Beta HOLD.

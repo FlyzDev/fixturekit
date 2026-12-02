@@ -2724,3 +2724,18 @@ Repeated experiment matched bytes. This is single-host post-build
 normalization, not independent native Windows reproduction or a
 general release builder; compressor/host portability remains open.
 No published artifact or release workflow changed. Beta HOLD.
+
+## Checkpoint 305: Windows execution of canonical experiment
+
+Confirmed main 0cdf4b9. On authorized desktop-2080, disposable checkout
+of that exact revision, downloaded retained run 46934170354 artifacts
+and v0.1.0a9 public release files. All eight input hashes checked by
+experiment. Windows 10 build 19045 x64, Python 3.12.10, zlib 1.3.1.
+Four output pairs converged to Mac mini CP304 wheel SHA-256
+f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288
+and canonical source SHA-256
+928c590740cce655f22428154666e120bebe9f48b024a24cbee2dc3bae6e02ca.
+This establishes two-host normalization of fixed retained artifacts,
+not a fresh native Windows build or generic release pipeline. Linux
+execution of the canonical experiment remains open. No published
+artifact or release workflow changed. Beta HOLD.

@@ -32,6 +32,14 @@ Absence of alerts is not evidence that every secret or vulnerability
 would be detected. Review the current [repository security dashboard](https://github.com/FlyzDev/fixturekit/security)
 for live status.
 
+Main history is protected by active repository ruleset 28600558:
+branch deletion and non-fast-forward updates are prohibited, with no
+configured bypass actors. Normal fast-forward updates remain allowed
+by policy; pull requests and required status checks are not enforced
+by this ruleset. Default Actions workflow permissions are read-only,
+and Actions cannot approve pull requests. These settings are
+defense-in-depth, not independent review or release attestation.
+
 ## Security boundaries
 
 FixtureKit performs local projection and heuristic fixture checks. It is

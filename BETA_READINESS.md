@@ -2902,3 +2902,13 @@ locked pairs present, none missing. Aggregate graph visibility only;
 not manifest-level attribution, installed bytes, native coverage or
 completed advisory evaluation. Existing explicit inventory audits
 remain required. No dependency, CI or settings changes. Beta HOLD.
+
+## Checkpoint 331: main history protection
+
+Confirmed main cd55ff1. CP330 created active main-only ruleset
+28600558, deletion and non-fast-forward restrictions, no configured
+bypass actors. CP331 rechecked effective rules and default read-only
+Actions permissions with automatic PR approval disabled. No PR or
+required-check mandate added. Normal push remains allowed by policy;
+no destructive push attempted. Existing release and independent
+review gates remain unchanged. Beta HOLD.

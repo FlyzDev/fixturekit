@@ -1,0 +1,45 @@
+name: Alpha 9 cross-platform reproduction
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 33f04e6a0abf74160ca6be573ce46a3d6f4d7ea9
+          path: released-source
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install released build lock
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r released-source/requirements/locks/release-build.txt
+      - name: Retrieve immutable reference artifacts
+        shell: bash
+        run: |
+          mkdir reference
+          base=https://github.com/FlyzDev/fixturekit/releases/download/v0.1.0a9
+          for name in iot_fixturekit-0.1.0a9-py3-none-any.whl iot_fixturekit-0.1.0a9.tar.gz; do
+            curl -fsSL --max-time 60 "$base/$name" -o "reference/$name"
+          done
+      - name: Rebuild and compare
+        run: python scripts/reproduce_alpha9.py --source released-source --reference reference --output reproduction
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: alpha9-reproduction-${{ matrix.os }}
+          path: reproduction/result.json
+          if-no-files-found: warn
+          retention-days: 7

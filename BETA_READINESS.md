@@ -2099,3 +2099,16 @@ regression (5/5 total). Both existing archives canonicalized on the
 same host match exactly. Independent cross-host canonical compression
 and Windows reproduction remain open. Published release bytes and
 publication workflow unchanged; no release or beta promotion.
+
+## Checkpoint 258: read-only cross-platform reproduction workflow
+
+Added manual three-platform workflow using the exact released Alpha 9
+source revision, original hash-locked build tools and digest-verified
+published reference files. Records wheel byte equality, source file
+content equality, canonical source equality on each host and runtime
+compression version in result.json. Fresh macOS worktree rehearsal
+passed all three comparisons. Initial workflow YAML scalar was rejected
+by policy validation and corrected to a block scalar before commit.
+Hosted Linux/macOS/Windows results and cross-host canonical digest
+comparison remain pending. No publication permissions or modifications
+to the released artifacts. Beta HOLD.

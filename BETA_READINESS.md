@@ -2767,3 +2767,16 @@ three-platform workflow separate from original reproduction/publication.
 Hosted acceptance pending. This is Alpha 9-specific, not a generic
 future-version builder; no publication or release artifact changes.
 Beta HOLD.
+
+## Checkpoint 308: hosted canonical build acceptance
+
+Confirmed main f4b8f5f and manual run 46949770167, all three jobs
+successful. Downloaded the three retained bundles (21 files); all
+six normalized distribution files matched exact reviewed SHA-256
+values and local CP304 bytes. Raw reproduction pass: Linux true,
+macOS true, Windows false; normalized all true. The original raw
+Windows discrepancy remains recorded and no release gate was waived.
+Alpha 9-specific canonical rehearsal accepted across hosted platforms.
+No generic future-version builder or publication change. Freeze
+further reproduction experiments until a concrete release candidate.
+Independent review remains open. Beta HOLD.

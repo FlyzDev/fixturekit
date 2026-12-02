@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 237
+## Current decision — checkpoint 238
 
 **HOLD beta. Published Alpha 8 remains available.**
 

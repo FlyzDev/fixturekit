@@ -1831,3 +1831,13 @@ at pre-release inspection. Updated protected publication and read-only
 verification jobs to exact Alpha 9 hashes; no publication dispatched.
 Published consumer pins remain Alpha 8 until PyPI acceptance.
 Beta HOLD.
+
+## Checkpoint 238: protected Alpha 9 publication started
+
+Read-only rehearsal 46931881503 passed at bf9c463. Dispatched
+protected publication 46931992736 on main at that exact revision.
+The run was queued at initial inspection; publication not yet
+verified. PyPI 0.1.0a9 version JSON returned 404 before dispatch.
+No existing release assets or environment protection changed.
+Consumer pins remain Alpha 8 pending exact public bytes, installation
+and advisory verification. Independent review open. Beta HOLD.

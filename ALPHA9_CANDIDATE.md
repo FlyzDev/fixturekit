@@ -77,3 +77,15 @@ URLs and exact accepted hashes; protected environment and verification
 steps are unchanged. Fresh read-only rehearsal required before
 dispatching publication. Existing Alpha 8 release files unchanged.
 Beta HOLD.
+
+## Checkpoint 238: protected publication dispatched
+
+Read-only rehearsal 46931881503 passed every verification step
+at bf9c463090ddefd7dcd73db706d1e1b9fb8cd8c7. The protected PyPI
+publication workflow 46931992736 was dispatched at that revision.
+At dispatch inspection the run was queued; no successful publication
+is claimed. The protected pypi environment is unchanged.
+After completion, verify PyPI metadata, both exact artifact hashes,
+a fresh hash-locked installation, and complete published advisory
+coverage before migrating consumer pins or declaring publication.
+Beta HOLD.

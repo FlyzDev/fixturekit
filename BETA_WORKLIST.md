@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 291
+## Current decision — checkpoint 292
 
 **HOLD beta. Published Alpha 9 is available; historical Alpha 8 evidence remains revision-specific.**
 
@@ -17,7 +17,7 @@
 | Desktop Studio P2 | Public executable archive and checksum byte-verified; clean Python 3.9.6 CLI; actual Windows Python 3.12.10/Tk 8.6 and macOS Tk widget smoke passed; independent GUI review open |
 | Native Windows Studio prototype | Local unsigned x64 console and GUI one-file EXEs built and tested (workspace and actual Tk widgets, PE GUI subsystem and version metadata verified); seven packaging wheel hashes verified; seven packaging wheels advisory scan zero known findings; new Python 3.14.10/OpenSSL 3.5.9 build and frozen probes passed; 18-file pinned draft notice bundle embedded and byte-verified; 18/18 native binaries unchanged, PE mitigation flags and asInvoker verified, Defender custom scan completed without matching new detections; 22-member deterministic local review ZIP verified and tamper rejected; clean host, native advisory, redistribution review and signing pending; not publicly distributed |
 | Shared response replay | Two first-party consumer migrations and digest guards accepted; public Alpha 9 portable starter verified (46933794958), 4/4 standalone tests |
-| Independent workflow and security review | OPEN; issues #1 and #2 updated to Alpha 9, current public starter and exact review revision; both still zero comments at checkpoint 290; targeted one-test maintainer pilot added; three new first-party synthetic upstream-source evaluations passed, no independent adoption |
+| Independent workflow and security review | OPEN; issues #1 and #2 updated to Alpha 9, current public starter and exact review revision; both still zero comments at checkpoint 290; targeted one-test maintainer pilot added; three first-party evaluations and 29 comparative cases passed; Tuya contributor workflow prioritized; existing upstream four media/alarm checks must remain, no independent adoption |
 | Windows HA | Consumer direct pins supported; native Climate and candidate builds unsupported |
 | TP-Link real integration research | Scoped switch lifecycle and seven-observation trace passed Linux/macOS (46902518783); pre-release HA only |
 | Published switch consumer | Five source CI jobs and three exact published-wheel rehearsals passed (46903141907, 46903656086); portable export hosted acceptance passed (46904156841); public ZIP deployment verified; downloaded example 9/9 |

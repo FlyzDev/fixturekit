@@ -2574,3 +2574,16 @@ cryptography, explicitly pinned by upstream dev configuration; installed
 51.0.0 in disposable environment. Transitive deps not locked/audited.
 No actual fixtures fetched, no upstream modifications or outreach,
 no independent acceptance. Existing native candidate frozen. Beta HOLD.
+
+## Checkpoint 292: comparative maintainer tradeoffs
+
+Confirmed main 7146d85. Narrow local alternatives matched selected
+Overkiz (6/6) and PyISYox (12/12) cases. Reviewed current Tuya README
+manual extraction and tests/test_fixtures.py at 72a24cb, digest-pinned
+actual validator body with pytest decorator removed. Eleven synthetic
+comparisons passed: Alpha 9 normalizes device_info and rejects synthetic
+password marker, but accepts four unmasked media/alarm datapoints
+that existing upstream tests reject. Preserve upstream checks. Tuya
+contributor-side conversion prioritized; no measured maintainer time
+savings, no upstream changes or real data, no independent adoption.
+Existing P1/P2, Core and native candidate unchanged. Beta HOLD.

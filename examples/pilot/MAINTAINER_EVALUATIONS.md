@@ -79,3 +79,5 @@ All three checks passed in Python 3.12.14. No automatic outreach is
 planned or performed. Review project contribution policies and obtain
 maintainer interest before any upstream proposal. Overkiz AGENTS.md
 and Tuya contribution guide were inspected; no upstream files modified.
+
+See [comparison with local alternatives](TRADEOFFS.md) for the subsequent 29-case evaluation and Tuya priority decision.

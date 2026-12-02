@@ -2880,3 +2880,14 @@ to explicit stable mode, linked the interactive accessibility review
 and expanded feedback template choices. Both review issues remain open
 with zero comments. No independent review, new release, repository
 settings change or redundant lifecycle execution. Beta HOLD.
+
+## Checkpoint 328: repository security controls verified
+
+Confirmed main e6268d6. CP325 enabled Secret Scanning and Push
+Protection, CP327 enabled Dependabot Alerts. Fresh API checks confirm
+all three and private vulnerability reporting enabled; no open alerts
+returned. Initial scan completion and dependency coverage are unverified.
+Automatic security updates remain disabled; deliberate hash-lock review
+retained. Both pinned review issues remain open with zero comments.
+Documented settings and limitations in SECURITY.md. No release, CI
+permission or dependency changes. Independent review open; Beta HOLD.

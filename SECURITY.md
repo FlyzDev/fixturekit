@@ -12,6 +12,21 @@ Use a minimal synthetic reproduction whenever possible.
 
 No response time or security support commitment is currently offered.
 
+## Repository security controls
+
+As verified on 2026-12-02, GitHub Secret Scanning, Push Protection,
+Dependabot Alerts and private vulnerability reporting are enabled.
+These supplement, rather than replace, the project's local audit and
+hash-locked dependency checks. Automated dependency security updates
+remain disabled so proposed changes can be reviewed and exact locks
+regenerated and tested deliberately.
+
+The API returned no open secret or dependency alerts at that inspection;
+initial scan completion and full dependency coverage were not established.
+Absence of alerts is not evidence that every secret or vulnerability
+would be detected. Review the current [repository security dashboard](https://github.com/FlyzDev/fixturekit/security)
+for live status.
+
 ## Security boundaries
 
 FixtureKit performs local projection and heuristic fixture checks. It is

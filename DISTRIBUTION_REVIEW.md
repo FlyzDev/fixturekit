@@ -67,3 +67,28 @@ already installed through pre-commit. This is syntax validation, not
 full GitHub Actions semantic validation. The release-check build now
 uses the observed build tool versions and commit-derived epoch; source
 archive timestamp normalization remains an open task.
+
+## Source archive timestamp normalization
+
+The read-only hosted release check at 1a6690e
+([run 46841143725](https://github.com/FlyzDev/fixturekit/actions/runs/46841143725))
+passed build, archive validation, source tests, installed-wheel tests
+and the actual pre-commit hook.
+
+A subsequent candidate-only normalizer rewrites gzip and tar member
+timestamps to the commit-derived epoch, removes timestamp PAX overrides,
+and preserves member content, order and non-time metadata. It takes
+trusted local build output only, rejects unsupported archive members
+and existing destinations, and never extracts files to disk. The
+16 MiB compressed-file and member-payload limits and 2,048 member limit
+are sanity checks, not a general untrusted-archive security sandbox.
+
+Reprocessing the two earlier archives at the same epoch produced
+identical normalized source archives, SHA-256:
+`675d8ef7ffa1cd057d4cfe0fd88a8a7aff25a6c2e88084f518fd397179babf41`.
+The existing wheels remain unchanged. Tests cover preserved bytes and
+metadata, idempotence, no overwrite and unsupported members.
+The read-only candidate workflow now normalizes its own generated
+archive before checking and testing it. The published alpha workflow
+and previously published artifacts are untouched. This procedure does
+not establish independently reproducible or cross-platform builds.

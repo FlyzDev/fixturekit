@@ -5,6 +5,7 @@ import zipfile
 from pathlib import Path
 
 REQUIRED_SOURCE = {
+    "scripts/normalize_sdist.py", "tests/test_normalize_sdist.py",
     "THREAT_MODEL.md", "COMPATIBILITY.md", "BETA_READINESS.md",
     "RESOURCE_MEASUREMENTS.md", "ROADMAP.md", "scripts/measure_resources.py",
     "scripts/check_precommit.py", "tests/test_seeded_projection.py", "tests/test_failure_contract.py",

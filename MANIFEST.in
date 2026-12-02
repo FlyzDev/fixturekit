@@ -36,3 +36,5 @@ include THREAT_MODEL.md COMPATIBILITY.md BETA_READINESS.md ROADMAP.md
 include RESOURCE_MEASUREMENTS.md scripts/measure_resources.py
 
 include scripts/check_precommit.py DISTRIBUTION_REVIEW.md
+
+include scripts/normalize_sdist.py

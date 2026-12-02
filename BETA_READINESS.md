@@ -170,3 +170,10 @@ macOS (46871647919). Unified Kasa Energy and Kasa Network now execute
 with hash-locked wheel-only installs and no fallback; 107 local
 Studio tests passed. Remaining scopes, Pillow and independent review
 keep the dependency gate open.
+
+The combined 47-check run with locked Kasa reports passed locally
+and all eight collection files verified. HA wheel provenance pilot:
+verified habluetooth 7.2.2 source, three hash-locked build tools with
+clean advisory scan and local macOS ARM64 wheel build. Full HA
+wheel-only install still fails at PyRIC 0.1.6.3. Candidate wheels
+are not distributed; no reproducible or sandboxed build guarantee.

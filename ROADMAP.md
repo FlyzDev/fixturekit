@@ -220,4 +220,5 @@ these projects are already integrated or endorse FixtureKit.
 - [ ] Resolve remaining Pillow constraint and verify hosted climate/lab/proxy upgrades.
 - [x] Three hash-locked wheel-only Python environments, local clean scans and test acceptance; automated six-job audit matrix configured.
 - [x] Hosted six-job lock matrix passed; unified Kasa Energy and Kasa Network hash-locked execution implemented.
-- [ ] Resolve HA wheel/build provenance, lock remaining Studio scopes and review independent security feedback.
+- [x] Verified habluetooth source and hash-locked build tooling; local candidate wheel generated.
+- [ ] Inventory further source-only dependencies (PyRIC), establish build provenance, lock remaining Studio scopes and review independent security feedback.

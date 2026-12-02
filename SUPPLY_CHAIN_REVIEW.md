@@ -226,3 +226,43 @@ execution path. No change to the published Core or recorded demos.
 
 Direct execution through the new locked setup passed Kasa Energy 12/12
 and Kasa Network 5/5 locally with uv 0.13.12 and rebuilt Go proxy.
+
+## HA source-build provenance pilot
+
+The previous combined run with locked Kasa reports completed locally:
+47/47 checks, all eight collection files verified (197.57 seconds).
+The prior hosted network runs 46871647580 and 46871000864 and lock
+audit run 46872162066 completed successfully.
+
+PyPI lists only habluetooth-7.2.2.tar.gz for version 7.2.2, not a
+wheel on any platform. The 132789-byte archive matches SHA-256
+0ac541654962044c0d2ebb7a97c14675eb50db8a0c0cf9f8e253e9cd36bebb52
+in both candidate HA locks. Its pyproject build requirements resolve to
+Cython 3.3.2, poetry-core 2.5.0 and setuptools 84.2.1; their hash-locked
+wheel-only build environment scanned clean (three distributions).
+
+The fixed archive was built with Python 3.14.7 and uv 0.13.12 on
+macOS ARM64, using no build isolation and uv offline mode inside a
+separately provisioned disposable environment. A local native wheel
+was generated with SHA-256
+e37b8286126448ba91b9f0b46193721fec372598dcc4a7fa7d106f3b8ae8b255.
+The candidate wheel is not published or included in the repository.
+A narrow source verification/build script and build-dependency lock
+are provided for local reproduction experiments, not production use.
+Offline uv flags do not sandbox the upstream build backend; compiler,
+SDK, interpreter and operating-system provenance and deterministic
+output are not established.
+
+Replacing the source hash with the local wheel hash in scratch HA
+Network and Cosa locks exposed a second source-only package:
+PyRIC 0.1.6.3 (PyPI sdist SHA-256
+b539b01cafebd2406c00097f94525ea0f8ecd1dd92f7731f43eac0ef16c2ccc9).
+Both wheel-only installs failed; neither HA runtime lock is accepted.
+Do not relax the wheel-only runtime policy or publish these local
+binary artifacts. Further source/build dependency inventory, compiler
+provenance, cross-platform acceptance and Pillow remain open.
+
+The checked-in pilot script repeated the local build and emitted the same
+wheel SHA-256 in a second scratch directory; two source-integrity tests
+and 107 Studio tests passed. This is a same-host observation, not
+cross-host reproducibility or signed provenance.

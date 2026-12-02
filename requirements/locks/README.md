@@ -47,3 +47,22 @@ report scopes are not yet hash-locked. HA Network and Cosa
 candidate locks failed the macOS wheel-only install for habluetooth 7.2.2;
 they are not included. Climate has an unresolved Pillow advisory gate.
 The audit tooling's own transitive dependencies are not locked here.
+
+## Experimental source-build pilot
+
+habluetooth-build.txt is a separate three-package build-tool lock,
+not an HA runtime lock. Obtain the exact habluetooth 7.2.2 source
+archive from PyPI, then run with Python 3.14.2+ (3.14 series),
+uv 0.13.12 and trusted native compiler/SDK:
+
+    python scripts/test_build_habluetooth_wheel.py
+    python scripts/build_habluetooth_wheel.py /path/to/habluetooth-7.2.2.tar.gz --output-dir candidate-wheel
+
+The script verifies the source filename, size and fixed SHA-256,
+creates a disposable build environment, installs hash-locked wheels,
+builds with uv offline mode and records a candidate wheel hash.
+It does not isolate the build backend from the operating system,
+lock the compiler or guarantee reproducibility. The output is not
+a signed attestation or an accepted runtime dependency. Do not
+publish it or replace a runtime lock with it without further review.
+PyRIC remains a separate source-only dependency blocker.

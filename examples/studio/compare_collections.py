@@ -33,6 +33,11 @@ def transition(before, after):
 def compare(baseline, current):
     a, old = verify_with_reports(baseline)
     b, new = verify_with_reports(current)
+    return compare_verified(a, old, b, new)
+
+
+def compare_verified(a, old, b, new):
+    """Compare results already verified by the caller."""
     if a["scope"] != b["scope"]:
         raise ValueError("different collection scopes")
     changes = []

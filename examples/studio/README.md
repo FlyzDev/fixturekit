@@ -549,3 +549,16 @@ displayed names with the existing compare command. The index has no
 scripts, remote assets or automatic baseline selection. Snapshot names
 are user-supplied; review them before sharing the index. The output
 file must be new and outside the history directory.
+
+### Browse named comparisons without a server
+
+    python -m examples.studio.history --history studio-history browse --scope all --output-dir history-browser
+
+Open index.html in the new output directory, expand a baseline and
+choose a current snapshot. The bundle contains precomputed directional
+comparisons for 2–12 verified snapshots in the chosen scope (up to
+132 comparison pages). It is static, read-only and requires no JavaScript
+or server. Use the compare command directly for larger histories.
+Regenerate the bundle after adding snapshots; it is not a live view.
+Keep the output directory outside history and use a new directory.
+Snapshot names are user-supplied; review before sharing.

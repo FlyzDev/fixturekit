@@ -2307,3 +2307,16 @@ No runtime changes, automatic baseline selection, interactive server
 or chronology claim. User-chosen snapshot names require review before
 sharing. Actual browser review and hosted acceptance of this index
 pending. Beta HOLD.
+
+## Checkpoint 272: browser snapshot selection
+
+Confirmed main e93460d and viewer 46935357055. Added bounded static
+browser bundle for 2–12 same-scope verified snapshots, both directional
+comparisons, native disclosure controls and navigation back to selection.
+No JavaScript, network service, history mutation or automatic baseline.
+Three new regressions; 160/160 local Studio tests passed. Generated
+bundle from two real Linux CI snapshots and exercised selection,
+comparison and return navigation in headless Chrome at 390px.
+Hosted acceptance pending. Static output requires regeneration after
+history changes and may leave an incomplete directory after interrupted
+writing. Beta HOLD.

@@ -98,6 +98,9 @@ def main(argv=None):
     commands.add_parser("list")
     view = commands.add_parser("view")
     view.add_argument("--output", required=True, type=Path)
+    browser = commands.add_parser("browse")
+    browser.add_argument("--scope", required=True)
+    browser.add_argument("--output-dir", required=True, type=Path)
     diff = commands.add_parser("compare")
     diff.add_argument("baseline")
     diff.add_argument("current")
@@ -114,6 +117,10 @@ def main(argv=None):
             text = render_history(list_snapshots(args.history))
             with args.output.open("xb") as f:
                 f.write(text.encode("utf-8"))
+        elif args.command == "browse":
+            from .history_browser import build
+            count, pairs = build(args.history, args.scope, args.output_dir)
+            print(json.dumps({"snapshots": count, "comparisons": pairs}))
         else:
             result = compare(snapshot(args.history, args.baseline),
                              snapshot(args.history, args.current))

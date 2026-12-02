@@ -27,10 +27,17 @@ This reproduces a narrow finding from the historical first-party
 [Plugwise pilot](examples/pilot/PLUGWISE.md); it does not claim an upstream
 bug still exists. No Plugwise or Home Assistant installation is required.
 
-[Create a new virtual environment](QUICKSTART.md#first-check-without-a-source-checkout)
-for your platform, then install the exact published version:
+In a new empty directory, use a disposable virtual environment. On macOS/Linux:
 
-    python -m pip install iot-fixturekit==0.1.0a9
+    python3 -m venv .venv
+    .venv/bin/python -m pip install iot-fixturekit==0.1.0a9
+
+On Windows PowerShell (use `python` if the `py` launcher is unavailable):
+
+    py -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a9
+
+Neither setup requires shell activation or changes to your existing environment.
 
 Save this as pilot_xml.py:
 
@@ -50,8 +57,16 @@ Save this as pilot_xml.py:
             assert result.returncode == expected, result.returncode
         print("Both expected outcomes matched")
 
-Run python pilot_xml.py. The synthetic suffix must be rejected, while
-the documented placeholder passes. This is one selected XML field,
+Run the saved script with the same environment's Python:
+
+    .venv/bin/python pilot_xml.py
+
+On Windows PowerShell:
+
+    .\.venv\Scripts\python.exe pilot_xml.py
+
+Expect `Both expected outcomes matched`. The synthetic suffix must be rejected,
+while the documented placeholder passes. This is one selected XML field,
 not a complete scanner. Existing device-specific checks still matter.
 
 See [three concrete maintainer evaluations](examples/pilot/MAINTAINER_EVALUATIONS.md) for scoped Overkiz, PyISYox and Tuya examples. These are first-party rehearsals, not endorsements.

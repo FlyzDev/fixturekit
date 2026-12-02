@@ -20,6 +20,32 @@ recovery after the fault expires. All three states remain available;
 the first two readings must match and the third must change. The manifest
 requires a duration of 30–120 seconds and a temperature range of at least 2 degrees.
 
+## Lightweight offline regression (experimental)
+
+If you only need to exercise the response-to-state boundary, the source-only
+prototype reuses the same two scenario contracts, the shared replay frame
+helper and the bounded DeepDiff adapter without installing Home Assistant.
+Use Python 3.12 in a fresh virtual environment, from the repository root:
+
+    python -m pip install --require-hashes --only-binary=:all: -r examples/scenario/requirements-offline.txt
+    python -m examples.scenario.offline_regression
+    python -m unittest examples.scenario.test_offline_regression -v
+
+Select `--scenario climate-recovery` or `--scenario climate-frozen` to run
+one case. Both scenarios use fixed synthetic values and an ordered in-memory
+session double with no network transport. The report contains scenario names,
+observation counts, fixed failure stages and counts-only structural differences.
+The prototype detects stale availability during an outage and a reading that
+stays frozen after recovery. Exit 0 means passed, 1 comparison failure, 2
+execution or contract error. Installation requires package access; execution
+requires no device, network service or Home Assistant installation.
+
+This is a sequential regression example, not a time simulation, actual device
+parser acceptance, or a released Core command. The fixed manifest duration is
+not simulated here. The existing full HA lab remains separate. The optional
+requirements reuse the reviewed comparison dependency hashes and published
+Alpha 10 wheel, with no changes to the existing locks or Core dependencies.
+
 ## Run the lab in one command
 
 Use Linux or macOS for the pinned Home Assistant lab. Native Windows is

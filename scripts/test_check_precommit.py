@@ -1,4 +1,6 @@
 """Inventory boundaries for the disposable pre-commit consumer."""
+import hashlib
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -45,6 +47,49 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             hook.check(path)
         self.assertEqual(path.read_text(), "untouched")
+
+
+class WheelhouseTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.house = self.root / "wheels"
+        self.house.mkdir()
+        self.wheel = self.house / "setuptools-1.2.3-py3-none-any.whl"
+        self.wheel.write_bytes(b"synthetic wheel")
+        self.digest = hashlib.sha256(self.wheel.read_bytes()).hexdigest()
+        self.addCleanup(patch.stopall)
+        patch.object(hook, "setuptools_lock",
+                     return_value=("1.2.3", {self.digest}, "synthetic lock")).start()
+
+    def test_verified_backend(self):
+        self.assertEqual(hook.verify_wheelhouse(self.house), self.digest)
+
+    def test_tampered_backend_rejected(self):
+        self.wheel.write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            hook.verify_wheelhouse(self.house)
+
+    def test_extra_backend_rejected(self):
+        (self.house / "extra.whl").touch()
+        with self.assertRaisesRegex(ValueError, "unexpected"):
+            hook.verify_wheelhouse(self.house)
+
+    def test_inherited_index_and_virtualenv_config_removed(self):
+        env = hook.locked_hook_env(
+            {"PATH": "/test", "PIP_INDEX_URL": "https://example.invalid",
+             "PIP_EXTRA_INDEX_URL": "https://example.invalid",
+             "PIP_NO_BUILD_ISOLATION": "1", "VIRTUALENV_DOWNLOAD": "1",
+             "PRE_COMMIT_HOME": "/cache"}, self.house, self.root)
+        for key in ("PIP_INDEX_URL", "PIP_EXTRA_INDEX_URL",
+                    "PIP_NO_BUILD_ISOLATION", "VIRTUALENV_DOWNLOAD"):
+            self.assertNotIn(key, env)
+        self.assertEqual(env["PIP_NO_INDEX"], "1")
+        self.assertEqual(env["PIP_FIND_LINKS"], self.house.resolve().as_uri())
+        self.assertEqual(env["PIP_CONFIG_FILE"], os.devnull)
+        self.assertEqual(env["VIRTUALENV_NO_DOWNLOAD"], "1")
+        self.assertEqual(env["PRE_COMMIT_HOME"], "/cache")
 
 
 if __name__ == "__main__":

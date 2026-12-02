@@ -1385,3 +1385,20 @@ Independent issues #1 and #2 remain open with zero comments. The
 installed nested hook inventory does not establish hash-locked
 bootstrap or temporary build-isolation dependency coverage. No
 new publication, tag change, or gate waiver. Beta HOLD.
+
+## Checkpoint 210: restricted nested hook build backend
+
+The release-check candidate now downloads the single setuptools backend
+wheel from the existing audited release-build lock using pip hash checking.
+The isolated hook check verifies the exact wheelhouse membership and digest,
+discards inherited pip/virtualenv settings, disables pip indexes and cache,
+and points pip at the verified local wheelhouse. Virtualenv periodic
+updates and downloads are disabled with fresh app-data. The ordinary
+consumer invocation is unchanged. Mac mini Python 3.12.14: 8/8 inventory
+and wheelhouse regressions, 4/4 real pre-commit contracts passed.
+Backend wheel SHA256:
+ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2.
+Installed hook inventory still contains iot-fixturekit 0.1.0a8 and pip 26.3.
+This is restricted pip resolution, not an operating-system network sandbox
+or independent hash attestation of virtualenv's bundled seed pip. Hosted
+release-check acceptance pending. No publication or version change. Beta HOLD.

@@ -55,7 +55,8 @@ jobs:
       - name: Exercise actual pre-commit hook
         run: |
           python scripts/test_check_precommit.py
-          "$RUNNER_TEMP/release-test/bin/python" scripts/check_precommit.py --inventory "$RUNNER_TEMP/release-evidence/hook-inventory.txt"
+          python scripts/check_precommit.py --prepare-wheelhouse "$RUNNER_TEMP/hook-build-wheels"
+          "$RUNNER_TEMP/release-test/bin/python" scripts/check_precommit.py --build-wheelhouse "$RUNNER_TEMP/hook-build-wheels" --inventory "$RUNNER_TEMP/release-evidence/hook-inventory.txt"
       - name: Audit actual nested hook environment
         run: |
           python -m pip_audit --disable-pip --no-deps -r "$RUNNER_TEMP/release-evidence/hook-inventory.txt" -f json -o "$RUNNER_TEMP/release-evidence/hook-audit.json" --timeout 15

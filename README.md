@@ -1,7 +1,7 @@
 # IoT FixtureKit
 
 **Experimental local-first tooling for converting IoT diagnostics into
-reproducible test fixtures.** No network access, no telemetry, no automatic uploads.
+reproducible test fixtures.** The core runs offline, with no telemetry or automatic uploads. Optional lab setup can fetch public dependencies and source checkouts.
 
 Home Assistant integration authors frequently need real device behavior to
 write regression tests. Different projects maintain their own diagnostic-to-fixture
@@ -36,7 +36,7 @@ and [disposable Home Assistant virtual-device lab](examples/ha-lab/README.md).
 The [shared climate scenarios](examples/scenario/README.md) combines
 these engines in two experimental workflows: unavailable/recovery and frozen sensor/recovery.
 Run the bundled lab with [one command](examples/scenario/README.md#run-the-lab-in-one-command) and get a structured JSON report.
-Run the fixed scenario catalog and generate a local dashboard in one command with [Studio](examples/studio/README.md#run-studio).
+Run the four supported synthetic observations and generate a combined dashboard with the [Studio unified runner](examples/studio/README.md#run-the-complete-studio-catalog). Optional Studio setup fetches pinned public sources and dependencies; the core remains offline.
 For real loopback TCP faults, see the optional [Toxiproxy network chaos pilot](examples/network-chaos/README.md).
 
 ## Run the synthetic demo

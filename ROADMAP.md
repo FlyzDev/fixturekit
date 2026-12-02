@@ -128,8 +128,9 @@ laboratory dependencies separate.
 - [x] Hosted Kasa and Cosa JSON/HTML artifacts verified.
 - [x] Fixed-scope unified report collection with canonical order, hashes and
       aggregate status; local four-report collection verified.
-- [ ] Verify hosted consumer collection and climate artifacts; evaluate
-      single-entry orchestration across separate test environments.
+- [x] Hosted consumer collection and climate artifacts verified.
+- [x] Fixed single-entry execution runner across separate dependency environments.
+- [ ] Verify fresh full runner on CI; improve first-run UX, visual review and beta readiness.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
       ([example](examples/ha-lab/README.md)); hosted verification passed.

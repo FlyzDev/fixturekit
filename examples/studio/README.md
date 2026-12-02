@@ -4,6 +4,39 @@ The first Studio component renders the bundled Lab v1 JSON report as a
 standalone HTML dashboard. It requires Python's standard library only.
 There is no server, JavaScript, remote asset, or connection to Home Assistant.
 
+## Run the complete Studio catalog
+
+From a trusted FixtureKit source checkout, with Python 3.9+, Git and uv
+available on PATH:
+
+    python3 -m examples.studio.run_all --output-dir studio-full-01
+
+The runner executes the two climate cases using Python 3.14 and the two
+consumer cases using separate Python 3.13 dependency environments. It uses
+fixed commands and reviewed dependency pins, and clones the pinned public
+Cosa checkout into a temporary directory. Dependency setup and upstream
+fetches require internet access; no real device calls are involved.
+Use `--scope climate` or `--scope consumers` for a smaller fixed catalog.
+
+Each completed, validated report is retained in `reports/`. If every
+selected report is present and consistent with its process exit code,
+`collection/dashboard.html` and `collection/manifest.json` are generated.
+Open that dashboard locally in a browser. `execution.json` records the
+status of each selected observation and whether collection completed.
+A missing or invalid report cannot produce an overall pass, and later
+observations still execute after a failed child. Valid test failure/error
+reports are preserved.
+
+The output directory must be new. Exit codes: 0 pass, 1 unexpected test
+behavior, 2 execution/report/collection error. Child stderr is not included
+in output; for diagnosis use the individual example commands below.
+Each command has a timeout; these are separate dependency environments,
+not OS security sandboxes, complete process-tree or resource isolation,
+or a guarantee of a fully locked transitive dependency graph. Only run
+trusted code and synthetic examples. Network Chaos is not part of this
+catalog yet. A separate manual Unified Studio execution workflow can run
+the full catalog on GitHub; regular CI keeps its existing independent jobs.
+
 ## Run Studio
 
 List the reviewed bundled scenarios (no Lab dependencies required):

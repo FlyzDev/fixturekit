@@ -7,3 +7,5 @@
 
 # Recorded dashboard and manifest byte comparisons are platform independent.
 docs/studio-demo/*.html text eol=lf
+
+docs/studio-extended-demo/*.html text eol=lf

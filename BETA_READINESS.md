@@ -578,3 +578,24 @@ passed on the subsequent run 46886763239, unlike the preceding run;
 the original failure cause remains unknown because no report was
 retained. The new opt-in Linux execution and macOS acceptance were
 still running at inspection. No default-mode promotion or beta waiver.
+
+## Checkpoint 169: hosted platform correction and evidence retention
+
+Windows viewer regression correction passed all three hosted jobs
+at bd16dde (46887142281). Linux candidate job at cfd517d
+(46886763239) completed successfully, including direct and opt-in
+locked Climate. Downloaded evidence confirms 127 Climate, 106 HA
+Network and 107 Cosa packages with exact audit coverage and zero
+known findings; both direct Climate reports passed, the opt-in
+execution and manifest record 12/12, and recorded source inputs
+and wheel-manifest digest match. The uploaded manifest alone is
+not a downloadable full collection for independent byte verification.
+The macOS job was still running at inspection.
+
+The preceding shared (unlocked) Climate run 46886763224 also
+returned a scenario error without retaining failure JSON. Its
+successor 46887142177 passed. The shared workflow now logs and
+retains available fixed scenario JSON and attempts the bounded
+diagnostic on failure, preserving the original nonzero status.
+Intermittent failure cause remains unconfirmed. Default execution
+is unchanged, no lock promotion or beta waiver.

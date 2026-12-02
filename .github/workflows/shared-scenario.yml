@@ -51,8 +51,19 @@ jobs:
         run: python -m unittest discover -s examples/scenario -p test_run_lab.py -v
       - name: Run isolated lab scenarios
         run: |
-          python -m examples.studio.run_studio --output-dir "$RUNNER_TEMP/fixturekit-studio-results"
+          code=0
+          python -m examples.studio.run_studio --output-dir "$RUNNER_TEMP/fixturekit-studio-results" || code=$?
+          for name in climate-recovery climate-frozen; do
+            if test -f "$RUNNER_TEMP/fixturekit-studio-results/$name.json"; then
+              cat "$RUNNER_TEMP/fixturekit-studio-results/$name.json"
+            fi
+          done
+          if test "$code" -ne 0; then
+            python -m examples.scenario.diagnose_report > "$RUNNER_TEMP/fixturekit-studio-results/climate-diagnostic.json" || true
+          fi
+          exit "$code"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
         with:
           name: climate-scenario-reports
           path: ${{ runner.temp }}/fixturekit-studio-results/

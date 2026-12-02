@@ -19,10 +19,11 @@ No production device or cloud access is needed.
 
 ## 2. Security and reliability
 
-- [ ] Document threat model, trust boundaries and known detection limitations.
+- [x] Document threat model, trust boundaries and known detection limitations
+      ([first-party review](THREAT_MODEL.md)); independent review remains open.
 - [ ] Evaluate structured HAR header and cookie auditing using synthetic inputs.
-- [ ] Add seeded generative tests for strict projection, determinism and
-      nonmutation of input.
+- [x] Add seeded generative tests for strict projection, determinism and
+      nonmutation of input (256 valid and 128 invalid synthetic cases).
 - [ ] Expand malformed, oversized and deeply nested input regression tests.
 - [ ] Verify safe failure behavior across CLI, library, pytest and pre-commit.
 - [ ] Review distribution integrity, CI permissions and build reproducibility.
@@ -70,7 +71,8 @@ to increase usage metrics.
 - [ ] Validate newcomer setup using the public documentation and released wheels.
       First-party released-wheel quickstart passed; independent newcomer feedback pending.
       See [beta readiness](BETA_READINESS.md) for evidence and open gates.
-- [ ] Document schema compatibility, error codes and migration policy.
+- [x] Document current alpha schema compatibility, error codes and migration
+      discipline ([contract](COMPATIBILITY.md)); no stable guarantee yet.
 - [ ] Test published examples across supported CI environments.
 - [ ] Improve actionable errors without disclosing input contents.
 - [ ] Invite independent technical and security review.

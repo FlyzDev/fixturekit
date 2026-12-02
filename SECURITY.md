@@ -20,3 +20,6 @@ general-purpose secret scanner. A clean audit does not authorize sharing
 a fixture. Review input policies and output manually before sharing.
 
 Do not run untrusted code on a personal self-hosted runner.
+
+See [THREAT_MODEL.md](THREAT_MODEL.md) for the current first-party trust
+boundary and resource-limit review, including residual risks.

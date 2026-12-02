@@ -1,0 +1,85 @@
+# Compatibility and migration contract
+
+FixtureKit is alpha software. This document describes current behavior
+and intended change discipline, not a stable 1.0 compatibility promise.
+
+## Core package
+
+The published package is `iot-fixturekit==0.1.0a6` (Python 3.9+).
+Core public entry points are `FixtureError`, `project(value, rule)` and
+`build_fixture(value, policy, profile=...)` from `iot_fixturekit`.
+The last returns the v1 envelope with exactly `schema_version`, `profile`
+and `data`. Projection rules are currently unversioned objects: object
+fields/optional_fields, arrays with items/max_items, enum, boolean,
+integer and number. Unknown rule keys are rejected; unknown input object
+fields are omitted. Selected optional fields are validated if present.
+There are no implicit defaults or coercions.
+
+The separate placeholder policy uses `version: 1` and `placeholders`;
+it is not a projection policy or fixture envelope. Audit findings are
+rule/line pairs. New detection rules may change whether a fixture passes
+an audit, even without a schema change; do not treat a previous clean
+result as permanent clearance.
+
+## CLI contracts
+
+| Command | Exit 0 | Exit 1 | Exit 2 |
+| --- | --- | --- | --- |
+| iot-fixturekit | JSON fixture emitted | Not used for normal validation | Rejected input/policy or output limit; no fixture |
+| iot-fixture-audit | All inputs have no known findings | Findings and no invalid input | Invalid policy or at least one invalid/unreadable input |
+| iot-fixture-tuya | Candidate written; manual review required | Audit rejected candidate | Invalid input or unwritable destination |
+| Studio render_report | HTML rendered, even if report says fail/error | Not used for normal validation | Invalid report or rendering input |
+| Studio collect_reports / run_all / run_studio | All selected reports pass | Failure without execution error | Execution/report/collection error or error report |
+
+Audit produces one JSON line per processed file with file_index and
+findings or error; an invalid placeholder policy stops processing.
+Projection uses stdout for the fixture, stderr for its fixed rejection
+diagnostic. Tuya prints candidate-written on stdout, and rejection/error
+on stderr. Studio run_all progress goes to stderr; --quiet suppresses
+progress, not diagnostics. --check emits prerequisite JSON, not a run.
+Argparse usage errors return 2. Interrupts, broken pipes, filesystem
+failures and unexpected runtime errors are not a guaranteed normal
+reporting path.
+
+The pytest callable iot_fixture_check uses the same audit and reports
+rule IDs on findings. The pre-commit hook selects fixture/golden files
+by its configured patterns; it does not audit every repository file.
+
+## Experimental Studio source-checkout formats
+
+Studio is not installed by the alpha wheel. The four fixed identities
+are climate-recovery, climate-frozen, cosa and kasa-energy. The Lab v1
+schema has scenario/status/stages; Cosa compatibility v1 has consumer,
+revision, status, summary and cases; Kasa energy v1 uses version instead
+of revision and normalization outcomes instead of parser outcomes.
+Each has schema_version 1; these are distinct schemas, not interchangeable
+records. Valid failure/error reports remain useful. Expected rejection
+or conversion error can be a successful compatibility observation.
+A schema-valid report is not proof of genuine execution.
+
+Collection manifest v1 records scope, overall status, totals, ordered
+reports, and generated-file lengths and SHA-256. Unified execution v1
+records scope, status, per-identity results and collection_complete.
+An incomplete execution may have no collection. Treat an absent or
+incomplete manifest as incomplete evidence. The prerelease execution
+summary has already gained fixed diagnostic reasons without changing
+its schema version; do not use exact field equality across alpha revisions.
+Use matched source-checkout tooling and reports for the current experiments.
+
+## Migration discipline
+
+- Pin package versions and, for Studio, source revisions in reproducible
+  workflows. Preserve original reports; never overwrite previous evidence.
+- Before incompatible changes, document the affected contract and example
+  migration. For established versioned data formats, introduce a new
+  schema version and explicit reader support rather than silently
+  reinterpreting a prior version. Reject unsupported versions by default.
+- Review changes to detection rules, policy bounds, fixed case catalogs
+  and CLI exit semantics as behavior changes. Add regression tests.
+- Use explicit conversion and manual review if a policy or fixture needs
+  migration. There is no general automatic migration utility yet.
+- Stable compatibility and deprecation guarantees will be defined before
+  1.0; no such guarantee is implied for this alpha.
+
+See BETA_READINESS.md for the release decision and THREAT_MODEL.md for
+trust and resource boundaries.

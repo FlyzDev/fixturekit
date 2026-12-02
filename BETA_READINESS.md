@@ -1669,3 +1669,23 @@ environment. All four groups passed; exit 0. The installed wheel
 may have been served from the local uv cache. This is first-party
 acceptance, not independent review. Added evaluation route F for
 external reviewers. No Core change or new PyPI release. Beta HOLD.
+
+## Checkpoint 228: real Tapo consumer regression
+
+A clean first-party consumer clone at a38a41a reproduced duplicate
+fresh event emission within a single poll using FixtureKit-projected
+synthetic click and rotation events. RED: expected raw log IDs
+[102,103], observed [102,102,103,103]. The fix uses a poll-local
+emitted-key set while preserving existing bounded history and event
+identity semantics. GREEN: five FixtureKit tests and twenty existing
+consumer tests passed locally; compileall passed. A second test
+ensures a reused log ID with a different timestamp remains distinct.
+The consumer development dependency is now hash-pinned Alpha 8.
+Consumer commit e1e7a7b0e0680fe12fd548dd5f6ebe17b699f314 was
+pushed to FlyzDev/tapo-s200b-h200-homeassistant main.
+Hosted regression 46929477774, CI 46929477782 and validation
+46929477801 are pending. Tests execute extracted actual processing
+functions with a mocked HA event bus, not full HA or physical devices.
+No consumer release or new FixtureKit PyPI publication. This is
+first-party evidence of useful regression testing, not independent
+adoption. Beta HOLD.

@@ -1776,3 +1776,16 @@ Artifact checksum and revision metadata are not signed provenance.
 Candidate metadata remains 0.1.0a8; do not publish it under the
 existing version or replace existing release files. Independent
 review remains open. Beta HOLD.
+
+## Checkpoint 234: versioned Alpha 9 candidate
+
+No published 0.1.0a9 was present at inspection (PyPI version JSON
+HTTP 404 and no remote tag). Bumped source metadata to 0.1.0a9
+and documented the sole Core change relative to Alpha 8, the enum
+allowlist preparation. Added candidate release notes and required
+source archive inventory for the new consumer examples. Existing
+published Alpha 8 pins, artifact bytes and publication workflow
+remain unchanged. Local source and workflow checks required before
+push; fresh exact-revision read-only release-check and platform
+matrix required before any Alpha 9 release. No tag or publication.
+Beta HOLD.

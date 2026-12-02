@@ -6,6 +6,8 @@ and intended change discipline, not a stable 1.0 compatibility promise.
 ## Core package
 
 The published package is `iot-fixturekit==0.1.0a8` (Python 3.9+).
+The unreleased Alpha 9 candidate changes enum membership implementation,
+not the public fixture envelope, rule syntax, CLI contract or dependencies.
 Core public entry points are `FixtureError`, `project(value, rule)` and
 `build_fixture(value, policy, profile=...)` from `iot_fixturekit`.
 The last returns the v1 envelope with exactly `schema_version`, `profile`

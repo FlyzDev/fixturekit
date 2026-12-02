@@ -46,3 +46,6 @@ include RELEASE_DECISION.md
 include BETA_WORKLIST.md ALPHA8_CANDIDATE.md
 
 include examples/ci/PORTABLE.md scripts/export_group_consumer.py scripts/test_export_group_consumer.py
+
+include ALPHA9_CANDIDATE.md
+include examples/plugwise-parser/README.md examples/plugwise-parser/test_consumer.py examples/plugwise-parser/requirements.in examples/plugwise-parser/requirements.txt

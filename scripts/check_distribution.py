@@ -11,6 +11,15 @@ import zipfile
 from pathlib import Path
 
 REQUIRED_SOURCE = {
+    "ALPHA9_CANDIDATE.md", "tests/test_projection_resources.py",
+    "examples/ci/audit_tree.py", "examples/ci/audit_groups.py",
+    "examples/ci/test_audit_tree.py", "examples/ci/test_audit_groups.py",
+    "examples/ci/fixture-audit-groups.yml", "examples/ci/PORTABLE.md",
+    "examples/ci/mixed-fixtures/fixturekit.json",
+    "scripts/export_group_consumer.py", "scripts/test_export_group_consumer.py",
+    "examples/plugwise-parser/domain.xml", "examples/plugwise-parser/README.md",
+    "examples/plugwise-parser/test_consumer.py", "examples/plugwise-parser/requirements.txt",
+    "examples/plugwise-parser/requirements.in",
     "scripts/normalize_sdist.py", "tests/test_normalize_sdist.py",
     "DISTRIBUTION_REVIEW.md", "tests/test_check_distribution.py",
     "THREAT_MODEL.md", "COMPATIBILITY.md", "BETA_READINESS.md",

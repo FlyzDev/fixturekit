@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0a9 (unreleased candidate)
+
+- Compile validated enum choices into per-projection membership sets, avoiding repeated linear scans.
+- Preserve the v1 fixture envelope, policy semantics, CLI contracts and dependency-free Core.
+- Add large-enum and shared-rule regression coverage. Additional memory is used for membership sets.
+- Bundle the reviewed multi-profile CI helper, deterministic starter exporter and optional Plugwise helper example in the source distribution. These examples are not installed Core commands.
+
+Published Alpha 8 remains unchanged. See [Alpha 9 candidate](ALPHA9_CANDIDATE.md).
+
 ## 0.1.0a8 (2026-12-02)
 
 - Reject special input files and final symlinks; check regular-file size before bounded reads.

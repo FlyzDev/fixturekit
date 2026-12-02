@@ -1891,3 +1891,19 @@ environment (20 packages) passed 18/18. Historical demo records and
 portable downloads unchanged. Fresh hosted dependency audits, HA
 candidate and unified platform acceptance required. No independent
 review or new release. Beta HOLD.
+
+## Checkpoint 244: Plugwise Alpha 9 migration and consumer acceptance
+
+Cosa 46932545964 passed both hosted jobs; Tapo's three workflows
+and published consumer smoke 7/7 previously passed. Migrated
+optional Plugwise helper lock and version assertion to published
+Alpha 9 without altering other dependencies. Fresh Python 3.13.15
+hash-required wheel-only install of 17 packages; 11/11 tests passed.
+Strict advisory assessment of all 17 installed distributions returned
+zero known findings. Local evidence retained in plugwise-audit-244.
+This is point-in-time, first-party synthetic evidence, not live
+hardware or independent acceptance. Studio migration 9c24474
+ordinary dependency audit 46932673106 was 7/8 successful with one
+pending at inspection; unified 46932673019, candidate probe
+46932673122 and scenario runs remained in progress. Do not infer
+their acceptance. Beta HOLD.

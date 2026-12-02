@@ -44,7 +44,7 @@ def project_measurements(root):
 class PlugwiseConsumerTests(unittest.TestCase):
     def setUp(self):
         self.assertEqual(version("plugwise"), "1.18.0")
-        self.assertEqual(version("iot-fixturekit"), "0.1.0a8")
+        self.assertEqual(version("iot-fixturekit"), "0.1.0a9")
         self.root = ElementTree.parse(SAMPLE).getroot()
 
     def test_audited_xml_preserves_selection_and_measurements(self):

@@ -1,7 +1,7 @@
 # Offline Plugwise XML consumer pilot
 
 This independent-of-hardware example uses the published plugwise 1.18.0
-package (MIT) and FixtureKit Alpha 8. It exercises the actual
+package (MIT) and FixtureKit Alpha 9. It exercises the actual
 check_heater_central and format_measure utility functions on an authored
 synthetic XML document, not a real device response or full integration.
 
@@ -30,5 +30,6 @@ Run in an isolated Python 3.13 environment from the repository root:
 No device, network calls during the tests, upstream changes or independent
 adoption are claimed. The separate optional dependency lock does not
 change Core runtime dependencies or the accepted Studio catalog. This
-pilot does not establish complete dependency security or actual device
+local Alpha 9 migration audited all 17 installed packages with zero
+known advisories. The point-in-time scan does not establish security or device
 compatibility.

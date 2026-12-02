@@ -1857,3 +1857,19 @@ changelog, compatibility and release decision. Existing consumer
 locks and public ZIPs remain historical Alpha 8 pending controlled
 migration. No prior file or tag replaced. Independent review open.
 Beta HOLD.
+
+## Checkpoint 242: first-party consumer migration
+
+Cosa e1559ab64d3ec1c4861b39ee0e32496ed168cf89 and Tapo
+fe662b44f36ab1dcf90151c600a5859b93f712b3 pushed with published
+Alpha 9 development-only pins. Cosa locked resolver initially
+reported missing version from stale metadata; package refresh
+resolved without relaxing constraints. Cosa 97 ordinary + 10 replay
+tests passed; Tapo fresh hash-required no-cache install, 5 fixture
++ 20 ordinary tests and compileall passed. Cosa existing HA
+deprecation warning remains. Both remote consumer CI acceptances
+pending. Updated published consumer smoke main audit and no-checkout
+three-platform quickstart to exact Alpha 9 wheel hash; retained
+explicit historical Alpha 8 switch and mixed starter exports.
+No historical reports or portable bytes replaced. New hosted smoke
+acceptance required. Independent review remains open. Beta HOLD.

@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - name: Install pinned alpha
         run: |
-          printf '%s\n' 'iot-fixturekit==0.1.0a8 --hash=sha256:34c47a53d4d35b8614db7ab9f4af8c180c9fc3f9f588f2e9c3c30e6f2b2293ab' > "$RUNNER_TEMP/fixturekit-requirements.txt"
+          printf '%s\n' 'iot-fixturekit==0.1.0a9 --hash=sha256:f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288' > "$RUNNER_TEMP/fixturekit-requirements.txt"
           python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
       - name: Audit reviewed JSON fixtures
         shell: bash
@@ -31,7 +31,7 @@ jobs:
           python examples/ci/audit_tree.py tests/fixtures --profile generic --summary --github-summary --junit "$RUNNER_TEMP/fixture-audit.xml"
           grep -Fq '| Clean | 1 |' "$GITHUB_STEP_SUMMARY"
           python -c 'import sys, xml.etree.ElementTree as E; r=E.parse(sys.argv[1]).getroot(); assert r.attrib["tests"]=="1" and r.attrib["failures"]=="0" and r.attrib["errors"]=="0"' "$RUNNER_TEMP/fixture-audit.xml"
-      - name: Rehearse exported mixed-profile starter
+      - name: Rehearse historical Alpha 8 mixed-profile starter
         shell: bash
         run: |
           python scripts/test_export_group_consumer.py
@@ -110,9 +110,9 @@ jobs:
           cd fixturekit-quickstart
           python -m venv .venv
           . .venv/bin/activate
-          printf '%s\n' 'iot-fixturekit==0.1.0a8 --hash=sha256:34c47a53d4d35b8614db7ab9f4af8c180c9fc3f9f588f2e9c3c30e6f2b2293ab' > requirements.txt
+          printf '%s\n' 'iot-fixturekit==0.1.0a9 --hash=sha256:f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288' > requirements.txt
           python -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r requirements.txt
-          python -c 'from importlib.metadata import version; assert version("iot-fixturekit") == "0.1.0a8"'
+          python -c 'from importlib.metadata import version; assert version("iot-fixturekit") == "0.1.0a9"'
           python -c "import json; f=open('fixturekit-demo.json','x',encoding='utf-8'); json.dump({'temperature':21},f); f.close()"
           iot-fixture-audit fixturekit-demo.json > clean.json
           python -c "import json; assert json.load(open('clean.json')) == {'file_index':1,'findings':[]}"
@@ -132,10 +132,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $py = '.\.venv\Scripts\python.exe'
           $audit = '.\.venv\Scripts\iot-fixture-audit.exe'
-          'iot-fixturekit==0.1.0a8 --hash=sha256:34c47a53d4d35b8614db7ab9f4af8c180c9fc3f9f588f2e9c3c30e6f2b2293ab' | Set-Content -Encoding ascii requirements.txt
+          'iot-fixturekit==0.1.0a9 --hash=sha256:f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288' | Set-Content -Encoding ascii requirements.txt
           & $py -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r requirements.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $py -c 'from importlib.metadata import version; assert version("iot-fixturekit") == "0.1.0a8"'
+          & $py -c 'from importlib.metadata import version; assert version("iot-fixturekit") == "0.1.0a9"'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $py -c "import json; f=open('fixturekit-demo.json','x',encoding='utf-8'); json.dump({'temperature':21},f); f.close()"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

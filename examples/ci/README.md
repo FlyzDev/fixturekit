@@ -133,3 +133,23 @@ emit fixture paths or values. For JUnit, Actions Markdown or local
 file-index mapping, use audit_tree.py on individual groups.
 This is an optional source-checkout helper, not an installed command
 or a filesystem sandbox. Use a trusted configuration and tree.
+
+
+A ready-to-run synthetic repository layout is provided in mixed-fixtures/.
+From the FixtureKit checkout, with the released package installed:
+
+    python examples/ci/audit_groups.py examples/ci/mixed-fixtures/fixturekit.json
+
+The four groups cover generic JSON, Tuya JSON, Plugwise XML and
+Shelly-style JSON with an explicit reviewed placeholder policy. All
+four are expected to pass. Removing only the Shelly policy from a
+disposable copy produces a MAC finding and exit 1.
+
+For CI, use fixture-audit-groups.yml instead of fixture-audit.yml
+as .github/workflows/fixture-audit.yml. Copy both helper scripts
+into scripts/ and adapt the configuration and path filters together.
+The sample workflow watches fixtures/, policies/, configuration and
+both scripts, uses read-only permissions, pinned action revisions and
+the exact published Alpha 8 wheel hash. It emits the group JSON report
+and fails the job on nonzero exit. Review the configuration before
+using it; this example is not a claim of external integration adoption.

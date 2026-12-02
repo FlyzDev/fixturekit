@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain_objects>
+  <gateway>
+    <short_id>abcdefgh</short_id>
+    <wifi_ip>127.0.0.2</wifi_ip>
+    <lan_ip>127.0.0.1</lan_ip>
+    <ip_addresses>127.0.0.3</ip_addresses>
+    <hostname>smile000000</hostname>
+    <longitude>4.49</longitude>
+    <latitude>52.21</latitude>
+    <city>Sassenheim</city>
+    <postal_code>2171</postal_code>
+  </gateway>
+</domain_objects>

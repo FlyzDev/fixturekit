@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import shutil
 import unittest
 from unittest.mock import patch
 
@@ -91,6 +92,25 @@ class GroupTests(unittest.TestCase):
             self.skipTest("symlink creation unavailable")
         self.groups[0]["root"] = "alias"
         self.assertEqual(self.invoke()[0], 2)
+
+    def test_checked_in_example_and_policy_removal(self):
+        source = Path(__file__).resolve().parent / "mixed-fixtures"
+        demo = self.root / "demo"
+        shutil.copytree(source, demo)
+        config = demo / "fixturekit.json"
+        code, report = audit_groups.run(config)
+        self.assertEqual(code, 0)
+        self.assertEqual(report["totals"],
+                         {"files": 4, "clean": 4, "with_findings": 0, "invalid": 0})
+        self.assertEqual([g["id"] for g in report["groups"]],
+                         ["general", "tuya", "plugwise", "shelly"])
+        data = json.loads(config.read_text())
+        del data["groups"][-1]["policy"]
+        config.write_text(json.dumps(data))
+        code, report = audit_groups.run(config)
+        self.assertEqual(code, 1)
+        self.assertEqual(report["groups"][-1]["files_by_rule"], {"mac": 1})
+        self.assertEqual(report["totals"]["clean"], 3)
 
     def test_empty_selection(self):
         (self.root / "general/a.json").unlink()

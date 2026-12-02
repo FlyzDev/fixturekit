@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "id": "general",
+      "root": "fixtures/general",
+      "profile": "generic"
+    },
+    {
+      "id": "tuya",
+      "root": "fixtures/tuya",
+      "profile": "tuya"
+    },
+    {
+      "id": "plugwise",
+      "root": "fixtures/plugwise",
+      "profile": "plugwise"
+    },
+    {
+      "id": "shelly",
+      "root": "fixtures/shelly",
+      "profile": "generic",
+      "policy": "policies/shelly.json"
+    }
+  ]
+}

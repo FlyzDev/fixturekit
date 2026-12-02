@@ -1,0 +1,12 @@
+{
+  "status": {
+    "wifi": {
+      "mac": "11:22:33:44:55:66",
+      "ssid": "Wifi-Network-Name"
+    },
+    "switch:0": {
+      "output": true,
+      "apower": 42.5
+    }
+  }
+}

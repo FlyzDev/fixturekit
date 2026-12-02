@@ -1611,3 +1611,18 @@ Configured public group IDs appear in reports; paths and matched
 values do not. No aggregate JUnit or Markdown exporter added.
 New hosted acceptance pending. No version or publication changes.
 Independent acceptance remains open. Beta HOLD.
+
+## Checkpoint 224: configured consumer CI starter
+
+Checkpoint 223 published consumer smoke 46928482166 passed all
+seven jobs. Source matrix 46928482171 had four completed passes
+and Windows pending at inspection. Added a runnable four-group
+synthetic layout and alternative pinned, read-only CI starter.
+The local exact published Alpha 8 wheel run passed all four groups;
+a disposable copy with the Shelly policy removed produced one MAC
+finding and exit 1. Eleven group regressions passed; CI now checks
+the actual checked-in configuration and exact aggregate totals.
+The new starter watches its configured example paths and both
+helper scripts. Hosted acceptance of this revision remains pending.
+No independent adoption, Core version change or publication.
+Beta HOLD.

@@ -26,6 +26,8 @@ jobs:
           python examples/ci/audit_tree.py tests/fixtures --profile generic
           python examples/ci/test_audit_tree.py
           python examples/ci/test_audit_groups.py
+          python examples/ci/audit_groups.py examples/ci/mixed-fixtures/fixturekit.json > "$RUNNER_TEMP/fixture-groups.json"
+          python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="pass" and r["totals"]=={"files":4,"clean":4,"with_findings":0,"invalid":0}; assert [g["id"] for g in r["groups"]]==["general","tuya","plugwise","shelly"]' "$RUNNER_TEMP/fixture-groups.json"
           python examples/ci/audit_tree.py tests/fixtures --profile generic --summary --github-summary --junit "$RUNNER_TEMP/fixture-audit.xml"
           grep -Fq '| Clean | 1 |' "$GITHUB_STEP_SUMMARY"
           python -c 'import sys, xml.etree.ElementTree as E; r=E.parse(sys.argv[1]).getroot(); assert r.attrib["tests"]=="1" and r.attrib["failures"]=="0" and r.attrib["errors"]=="0"' "$RUNNER_TEMP/fixture-audit.xml"

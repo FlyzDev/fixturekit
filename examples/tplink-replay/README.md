@@ -23,8 +23,10 @@ switch-trace.json files. SHA-256:
 0469ef5118c31f76fb7e6be980df5a7b6c6b442ae9834abb8fd8e662a79be822.
 The hosted nine-file evidence bundles passed offline verification.
 These are first-party observations, not an independent attestation.
-The live producer requires a pre-release HA environment; the offline
-consumer does not. The nine checks passed against the exact published
+The historical producer used a pre-release HA environment. Stable HA
+2026.12.0 with published Alpha 9 reproduced the exact trace on Linux
+and macOS (run 46953164577). The offline consumer requires no HA; its
+portable Alpha 8 example remains unchanged. The nine checks passed against the exact published
 Alpha 8 wheel in a separate macOS Python 3.12 environment.
 
 See the [producer research guide](../tplink-lifecycle/README.md) for

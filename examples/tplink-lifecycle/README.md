@@ -1,8 +1,9 @@
 # Research-only built-in TP-Link switch lifecycle pilot
 
 This isolated synthetic experiment is not in the accepted Studio catalog
-or default CI. The current research test requires the pre-release Home
-Assistant and official pytest-homeassistant 2026.12.0b6, the exact
+or default CI. The historical default research mode uses pre-release Home
+Assistant and official pytest-homeassistant 2026.12.0b6. Explicit
+--stable mode uses 2026.12.0 and FixtureKit Alpha 9. Both use the exact
 bundled TP-Link pin python-kasa[speedups]==0.13.0, PyAV 19.0.2 and Pillow
 13.0.0. It explicitly rejects the historical affected stable environment.
 The stable Studio environment remains unchanged.

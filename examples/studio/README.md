@@ -652,3 +652,22 @@ or server. Use the compare command directly for larger histories.
 Regenerate the bundle after adding snapshots; it is not a live view.
 Keep the output directory outside history and use a new directory.
 Snapshot names are user-supplied; review before sharing.
+
+## Optional stable TP-Link lifecycle research (checkpoint 315)
+
+The [stable research pilot](../tplink-lifecycle/README.md) passed
+Linux and macOS using HA 2026.12.0 and published Alpha 9. It is not
+a bundled Studio scenario. Its separate evidence format records one
+lifecycle test and seven observations per platform, not seven tests.
+Download the two nine-file research artifacts from
+[run 46953164577](https://github.com/FlyzDev/fixturekit/actions/runs/46953164577)
+and verify each against the exact source revision:
+
+    python scripts/verify_tplink_research.py PATH_TO_EVIDENCE --stable --revision 288d99f42d8deabfd2a36cc7840768097aa12a3c
+
+Use the resulting counts-only summary alongside Studio reports. Do
+not import the research files as Studio collections, combine the
+counts, or infer physical-device validation. The artifacts are
+unsigned and subject to CI retention; the repository retains the
+reviewed synthetic trace and offline replay example. No new catalog
+scope or portable viewer release is needed without user demand.

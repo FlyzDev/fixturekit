@@ -34,7 +34,7 @@ Alpha 8 downloads; they are not eight independently supported products.
 | P1 | Product onboarding | Fix reproducible setup or usability friction identified by a user or a fresh task-specific review |
 | P1 | Reduce operational overhead | Measure CI activity and remove redundant work only where coverage remains intact |
 | P2 | Distribution reproducibility | A9 canonical fresh-build rehearsal passed 3/3 (46949770167), 6/6 output files verified; raw Windows bytes still differ. Reassess generalization only for a real future candidate |
-| P2 | Studio accessibility and stable HA scope | Actual assistive-technology review and supported upstream lifecycle evidence |
+| P2 | Studio accessibility and stable HA scope | Actual assistive-technology review remains open; scoped stable TP-Link lifecycle accepted 2/2 (46953164577), separate from Studio |
 | Deferred | Native Windows release | Clean host, native advisory coverage, redistribution clearance and signing |
 | Deferred | More engines and profiles | Resume only for a demonstrated integration need |
 

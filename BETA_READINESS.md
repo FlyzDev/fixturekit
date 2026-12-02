@@ -2849,3 +2849,13 @@ observation trace bytes on both platforms and historical replay.
 Stable research acceptance achieved; default catalog and public
 artifacts unchanged, no full integration or independent review claim.
 Beta HOLD.
+
+## Checkpoint 315: stable research product boundary
+
+Confirmed main 01a6233. Updated current entry points and stale
+pre-release descriptions, preserving historical portable Alpha 8
+consumer and accepted Studio catalog. Studio guide links the exact
+stable research verifier/revision and explains one lifecycle test
+versus seven observations. No duplicate execution or inflated
+Studio totals. No new feature scope absent demonstrated need.
+Independent evaluation remains open. Beta HOLD.

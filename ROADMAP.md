@@ -298,8 +298,9 @@ consumer workflows. They do not demonstrate external adoption.
 Next engineering priorities are release/distribution reproducibility and
 real accessibility review. The second-consumer replay contract was accepted
 within its synthetic test scope at checkpoint 256.
-Keep the pre-release TP-Link research scope separate from stable HA;
-reassess stable upstream support before promotion. The structured HAR
+CP314 accepted the separate stable HA 2026.12.0 scoped TP-Link
+research on Linux/macOS. Keep its one-test/seven-observation evidence
+separate from Studio totals; promote only for a demonstrated need. The structured HAR
 experiment was blocked at checkpoint 216 and remains unvalidated;
 do not treat it as a completed mitigation. Avoid adding engines or
 rerunning successful suites without a demonstrated reason.

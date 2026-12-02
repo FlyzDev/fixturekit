@@ -1,4 +1,4 @@
-# FixtureKit — checkpoint 300 product and operational status
+# FixtureKit — checkpoint 316 product and operational status
 
 Assessment on 2026-12-02. Evidence is revision-specific; this is a first-party
 assessment, not independent acceptance or a security certification.
@@ -63,6 +63,12 @@ demonstrated defects, material friction or an authorized review path.
 Checkpoint 301: [CI operations](CI_OPERATIONS.md) records a measured
 100-run sample and narrow push-only documentation exclusions in six
 optional workflows. Main matrix, PR tests and publication gates remain
-unchanged; hosted trigger acceptance pending. Next: verify observed
-trigger behavior without repeating accepted suites.
+unchanged; CP316 observed comparison/replay filtering on two documentation-only
+pushes, with successful Core Tests and positive trigger controls.
+Freeze CI changes absent measured friction.
 See [current beta gates](BETA_WORKLIST.md) and [roadmap](ROADMAP.md).
+
+CP316: both independent evaluation issues remain open with zero
+comments; one star and zero forks. Independent evaluation, security
+review and interactive accessibility remain external gates. No new
+feature scope or release candidate is justified by these observations.

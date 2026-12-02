@@ -58,3 +58,16 @@ workflow-policy test suite to guard the exact exclusion lists and
 preserve PR/manual triggers. All three policy regression tests, all
 18 workflow checks and the publication rehearsal passed locally.
 No jobs cancelled or rerun. Actual savings remain unverified.
+
+## Checkpoint 316: observed push filtering
+
+Each of the latest 60 runs for Core Tests, comparison and replay
+covered the relevant December 2 push window. Documentation-only
+commits 4f06fd7 and b813dc3 (BETA_READINESS.md and BETA_WORKLIST.md)
+had successful Core Tests runs 46949375415 and 46950237012, but
+no corresponding comparison or replay runs in those samples.
+Source-changing 288d99f triggered both optional workflows and both
+passed; 1ef91a6 triggered both as well. This supports the intended
+filter behavior for these two workflows (four absent optional runs);
+not a complete six-workflow acceptance or billing measurement.
+No additional filter change or duplicate execution.

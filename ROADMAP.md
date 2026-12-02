@@ -27,7 +27,9 @@ No production device or cloud access is needed.
 - [x] Document threat model, trust boundaries and known detection limitations
       ([first-party review](THREAT_MODEL.md)); independent review remains open.
 - [x] Evaluate structured HAR header and cookie auditing using synthetic inputs.
-      Scoped implementation merged; Alpha 10 candidate acceptance pending.
+      Scoped implementation published in Alpha 10; the pinned one-file HAR CI
+      example passed hosted clean/finding/invalid acceptance ([PR #8](https://github.com/FlyzDev/fixturekit/pull/8)).
+      This is not complete HAR sanitization or independent security review.
 - [x] Add seeded generative tests for strict projection, determinism and
       nonmutation of input (256 valid and 128 invalid synthetic cases).
 - [ ] Expand malformed, oversized and deeply nested input regression tests.
@@ -70,9 +72,15 @@ defer modules without evidence of need.
 
 ## 4. Real integration workflows
 
-- [ ] Improve Cosa thermostat parser tests for missing and stale values.
-- [ ] Improve Tapo event tests for order, deduplication and optional parameters.
-- [ ] Evaluate additional offline report and configuration contracts.
+- [x] Improve Cosa thermostat fixture coverage for missing optional humidity
+      and invalid values against the pinned real parser ([PR #6](https://github.com/FlyzDev/fixturekit/pull/6)).
+- [ ] Evaluate stale Cosa values if a concrete consumer need is identified.
+- [x] Improve Tapo event tests for order, deduplication and optional parameters,
+      including neutral rotations at shared timestamps in the actual first-party
+      consumer ([consumer PR #3](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant/pull/3)).
+- [x] Evaluate an additional offline report contract in a first-party consumer;
+      synthetic inventory freshness and offline attribution cases passed.
+      No private consumer data or independent acceptance is claimed.
 - [ ] Document reproducible examples and limitations for each useful workflow.
 
 **Exit criteria:** meaningful test improvements in actual consumer projects.

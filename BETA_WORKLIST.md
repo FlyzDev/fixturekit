@@ -82,3 +82,25 @@ on attempt 2. No pins or protections were relaxed.
 
 P0 remains independent review and the Climate Pillow advisory.
 Current platform acceptance needs completion at e356ce2.
+
+## Hosted Alpha 8 acceptance — checkpoint 163
+
+All 12 migration workflows at e356ce2 completed successfully, including
+the three package-index propagation retries. The new supported platform
+matrix 46883237524 passed Linux/macOS all and Windows consumers:
+96/96 checks, 13/13 collection files independently reverified locally.
+Network workflow 46883231028 passed; its four downloaded collections
+were reverified (extended 47/47, HTTP 3/3, Kasa 5/5, HA 3/3).
+The experimental HA candidate run 46883230904 passed both OS jobs;
+all four installed inventories contain Alpha 8 and have complete
+advisory coverage with zero known findings. Toolchain input digests
+match the exact migration revision, and retained wheel-manifest
+digests and opt-in Studio execution were verified. This is observed
+build evidence, not independent attestation.
+
+The current supported platform gate is closed at e356ce2; native
+Windows Climate remains unsupported. Review issues #1 and #2 were
+updated in place for Alpha 8, preserving their independent-feedback
+purpose. Both remain open with no comments. Historical public demos
+are not relabeled. Beta remains HOLD: independent review and the
+Climate Pillow advisory are still open. No release gate waived.

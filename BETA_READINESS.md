@@ -493,3 +493,19 @@ Alpha 8.
 Failed jobs were rerun on the same revision, with no dependency or
 hash changes. Consumer smoke succeeded on attempt 2. Remaining
 hosted acceptance pending; do not claim full migration acceptance.
+
+## Checkpoint 163: hosted Alpha 8 migration accepted
+
+All 12 workflows on e356ce2 passed after unchanged retries for the
+three index-resolution failures. Downloaded unified collections
+(46883237524) reverified locally: 96/96 checks, 13/13 files.
+Downloaded network collections (46883231028) also reverified:
+extended 47/47, HTTP 3/3, Kasa 5/5, HA 3/3. Experimental HA
+candidate evidence (46883230904): complete audit coverage, zero
+known advisories in 106/107 Linux and 108/109 macOS distributions;
+all inventories contain Alpha 8. Fixed input digests and retained
+wheel-manifest hashes matched, opt-in HA Studio passed on both OS.
+Unsigned observations are not independent attestation.
+Current supported-platform acceptance closed at e356ce2.
+Existing independent review issues #1/#2 updated to Alpha 8;
+no comments or independent acceptance. Beta HOLD.

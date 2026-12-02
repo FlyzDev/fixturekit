@@ -483,3 +483,21 @@ fixed unavailable notice and returns 2. A valid non-passing collection
 can be summarized successfully, but the execution step's failing exit
 status is preserved. Do not use summary success as a test verdict.
 No extra packages or write permissions to the repository are required.
+
+### Compare two collections
+
+From a trusted current source checkout:
+
+    python -m examples.studio.compare_collections baseline/collection current/collection
+    python -m examples.studio.compare_collections baseline/collection current/collection --format json --output comparison.json
+
+Both collections must verify against the current viewer and have the
+same scope. The caller selects baseline and current order. The comparison
+distinguishes pass-to-fail regressions, recoveries, new execution errors,
+execution recovery and non-comparable unexecuted stages. Climate results
+are compared at stage level, not individual test identity. Changes in
+recorded data without a status transition are also indicated.
+Exit 0 indicates successful comparison, not passing tests; exit 2
+indicates invalid inputs or output failure. Existing files are preserved.
+No history database, verified chronology, causality or execution provenance
+is implied. Review the output before sharing.

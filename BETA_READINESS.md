@@ -2235,3 +2235,17 @@ regressions; 142/142 Studio tests and 17 workflow policies passed.
 No repository write permission, automatic issue/PR posting, schema
 or published Core change. Hosted acceptance of new integration pending.
 Beta HOLD.
+
+## Checkpoint 267: verified collection comparison
+
+Confirmed checkpoint 266 main push aee5b80. Unified Studio run
+46934932079 was still executing at inspection. Added local same-scope
+comparison of two verified report collections, with Markdown and JSON,
+report-level and fixed case/stage transitions, distinct execution
+errors and unexecuted stages, and detection of changed report data
+without a status transition. Four new regressions; 146/146 local
+Studio tests passed. Authored demo comparison reports one new setup
+error and one Cosa regression; reverse comparison distinguishes
+execution recovery and ordinary recovery. No chronology, causality,
+history storage or new published Core claim. Hosted acceptance pending.
+Beta HOLD.

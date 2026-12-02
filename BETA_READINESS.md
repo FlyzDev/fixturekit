@@ -2816,3 +2816,14 @@ av 19.0.2 non-yanked wheels available. Separate stable hash candidate
 resolved with uv 0.13.12 and A9 exact wheel hash. Not installed, built
 or audited yet; no lifecycle acceptance or default catalog changes.
 Historical beta research preserved. Beta HOLD.
+
+## Checkpoint 312: stable TP-Link lifecycle local PASS
+
+Confirmed main 1c98a66. All three fixed native wheels built; separate
+stable scratch lock installed 132/132 expected packages; complete
+pip-audit scan zero known findings. Disposable test copy changed only
+three version assertions. Actual scoped stable lifecycle 1/1 PASS
+(13.56s, five upstream warnings), seven-observation trace validated and
+byte-identical to historical trace. No old evidence, published artifact
+or default catalog changed. Stable reusable runner and hosted acceptance
+remain open. Beta HOLD.

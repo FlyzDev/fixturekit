@@ -374,3 +374,23 @@ Sources: [HA release](https://github.com/home-assistant/core/releases/tag/2026.1
 [official harness](https://pypi.org/project/pytest-homeassistant/2026.12.0/),
 [stream pin](https://github.com/home-assistant/core/blob/2026.12.0/homeassistant/components/stream/manifest.json),
 [TP-Link pin](https://github.com/home-assistant/core/blob/2026.12.0/homeassistant/components/tplink/manifest.json).
+
+## Checkpoint 312: local stable lifecycle acceptance
+
+Mac mini ARM64, Python 3.14.7, uv 0.13.12, pip-audit 2.10.1.
+Built all three fixed source wheels with the existing locked native
+build tooling; patched only their source hashes in the separate stable
+lock. Installed 132 distributions in a fresh hash-required wheel-only
+environment, exact active inventory matched and complete advisory
+scan reported zero known findings. A disposable copy of the accepted
+lifecycle test changed exactly three version assertions (HA/harness
+2026.12.0 and FixtureKit 0.1.0a9); all test operations unchanged.
+Original SHA-256 3f23b3a12034fba27a81472d7b3a02cbed37df6396e518ec8d262aea63e3564a;
+modified SHA-256 fec7aa37c97c274df841a8fdc31c83fd95b704f51e5c065b5366759ce3825ea2.
+Restricted test environment, explicit pytest bootstrap, one passed
+in 13.56s (five upstream deprecation warnings). All seven observations
+validated; trace SHA-256 identical to the historical synthetic trace
+0469ef5118c31f76fb7e6be980df5a7b6c6b442ae9834abb8fd8e662a79be822.
+This is a local scoped stable test, not a full integration or independent
+acceptance. The beta research runner was not modified. Stable reusable
+runner and hosted Linux/macOS validation remain open; no catalog promotion.

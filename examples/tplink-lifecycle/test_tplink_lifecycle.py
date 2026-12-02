@@ -54,8 +54,11 @@ class Server(socketserver.ThreadingTCPServer):
 
 @pytest.mark.asyncio
 async def test_lifecycle(hass, socket_enabled):
-    assert version("homeassistant")=="2026.11.3"
-    assert version("python-kasa")=="0.12.0"
+    assert version("homeassistant") == "2026.12.0b6"
+    assert version("pytest-homeassistant") == "2026.12.0b6"
+    assert version("python-kasa") == "0.13.0"
+    assert version("av") == "19.0.2"
+    assert version("Pillow") == "13.0.0"
     pytest_socket.socket_allow_hosts(["127.0.0.1"], allow_unix_socket=True)
     server=Server()
     thread=threading.Thread(target=server.serve_forever,daemon=True); thread.start()

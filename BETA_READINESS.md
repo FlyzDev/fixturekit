@@ -753,3 +753,22 @@ Do not force an incompatible dependency upgrade; revisit when a
 compatible non-yanked upstream dependency set can be verified.
 Existing default HA candidate environments remain unchanged.
 Independent review remains open; beta HOLD.
+
+## Checkpoint 177: TP-Link pre-release remediation candidate
+
+On 2026-12-02 the latest stable HA and official harness were still
+2026.11.3, whose stream dependency av 19.0.0 remains yanked.
+Published matching 2026.12.0b6 distributions and upstream tagged
+manifests confirm av 19.0.2, python-kasa[speedups] 0.13.0 and
+Pillow 13.0.0. A separate macOS Python 3.14.7 pre-release environment
+resolved these exact direct pins normally; no overrides.
+Complete installed inventory audit: 132 packages, zero known findings,
+no skipped entries. Real scoped TP-Link lifecycle passed twice
+(7.87s and 6.37s), including the repository test with explicit
+version checks. The historical affected stable test version remains
+in git history, not the current pilot. This environment is not yet
+fully hash-locked and the HA release is a beta. The test still
+restricts platform forwarding to switches and mocks discovery and
+unrelated dependency startup. No default Studio or CI promotion.
+Wait for a compatible stable upstream release before acceptance.
+Independent review remains open; FixtureKit beta HOLD.

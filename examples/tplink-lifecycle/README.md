@@ -1,10 +1,11 @@
 # Research-only built-in TP-Link switch lifecycle pilot
 
 This isolated synthetic experiment is not in the accepted Studio catalog
-or default CI. It uses Home Assistant 2026.11.3, its official
-pytest-homeassistant 2026.11.3 harness and the exact bundled TP-Link
-manifest requirement python-kasa[speedups]==0.12.0 (not the separate
-FixtureKit transport pilot's 0.13.0).
+or default CI. The current research test requires the pre-release Home
+Assistant and official pytest-homeassistant 2026.12.0b6, the exact
+bundled TP-Link pin python-kasa[speedups]==0.13.0, PyAV 19.0.2 and Pillow
+13.0.0. It explicitly rejects the historical affected stable environment.
+The stable Studio environment remains unchanged.
 
 The real config entry, Device.connect, legacy XOR TCP transport,
 TPLinkDataUpdateCoordinator, TPLinkSwitch, state registry, switch service
@@ -19,7 +20,7 @@ protocols or all installation dependencies. Unload leaves an unavailable
 restored state, and the peer must receive no requests for six seconds
 (longer than the five-second normal polling interval).
 
-## Acceptance blocked by upstream media dependency
+## Historical stable blocker and pre-release candidate
 
 The real config-flow import also requires ffmpeg and stream dependencies.
 The observed HA 2026.11.3 stream manifest pins av==19.0.0, which uv
@@ -37,3 +38,28 @@ Local macOS Python 3.14.7 exploratory result: 1 passed, 5 deprecation
 warnings, 6.36 seconds. The seven observations are stages of one test,
 not seven independently executed cases. This does not close the
 independent review or bundled integration acceptance gates.
+
+## Checkpoint 177: upstream remediation candidate
+
+On 2026-12-02 PyPI still reported 2026.11.3 as the latest stable HA
+and matching official harness, but both 2026.12.0b6 distributions were
+published. The b3, b5 and b6 tagged stream manifests pin av==19.0.2
+and TP-Link pins python-kasa[speedups]==0.13.0. PyPI metadata confirmed
+that av 19.0.2 and both b6 distributions were not wholly yanked.
+The historical stable av 19.0.0 pin remains yanked.
+
+A separate disposable Python 3.14.7 macOS environment resolved the
+official beta harness and manifest pins without dependency overrides.
+The exact installed 132-distribution inventory was scanned by
+pip-audit 2.10.1 with complete coverage and zero known findings.
+The scoped real switch lifecycle passed in 7.87 seconds; upstream
+deprecation warnings remain. This is a first-party pre-release
+experiment, not an accepted fully locked environment. No discovery,
+media, physical-device or unrelated platform acceptance is claimed.
+Stable release and full dependency locking are still required before
+promotion; no existing stable pins or Studio catalog are changed.
+
+Upstream references:
+- https://github.com/home-assistant/core/blob/2026.12.0b6/homeassistant/components/stream/manifest.json
+- https://github.com/home-assistant/core/blob/2026.12.0b6/homeassistant/components/tplink/manifest.json
+- https://pypi.org/project/av/19.0.2/

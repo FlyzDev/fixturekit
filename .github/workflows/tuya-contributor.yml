@@ -1,0 +1,49 @@
+name: Portable Tuya contributor
+on:
+  push:
+    paths:
+      - 'examples/tuya-contributor/**'
+      - 'examples/pilot/tuya-loader-diagnostics.json'
+      - 'scripts/export_tuya_contributor.py'
+      - 'scripts/test_tuya_contributor_distribution.py'
+      - 'scripts/export_group_consumer.py'
+      - 'docs/downloads/fixturekit-tuya-contributor-a9.zip*'
+      - 'LICENSE'
+      - '.gitattributes'
+      - '.github/workflows/tuya-contributor.yml'
+  pull_request:
+    paths:
+      - 'examples/tuya-contributor/**'
+      - 'examples/pilot/tuya-loader-diagnostics.json'
+      - 'scripts/export_tuya_contributor.py'
+      - 'scripts/test_tuya_contributor_distribution.py'
+      - 'scripts/export_group_consumer.py'
+      - 'docs/downloads/fixturekit-tuya-contributor-a9.zip*'
+      - 'LICENSE'
+      - '.gitattributes'
+      - '.github/workflows/tuya-contributor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install exact published Alpha 9
+        shell: bash
+        run: |
+          printf '%s\n' 'iot-fixturekit==0.1.0a9 --hash=sha256:f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288' > "$RUNNER_TEMP/tuya-requirements.txt"
+          python -m pip install --require-hashes --only-binary=:all: --no-deps -r "$RUNNER_TEMP/tuya-requirements.txt"
+      - name: Verify and rehearse extracted starter
+        run: python scripts/test_tuya_contributor_distribution.py

@@ -2599,3 +2599,16 @@ loaded the generated synthetic candidate. Masks are rejected rather
 than automatically rewritten; existing upstream tests and manual
 review remain necessary. No Core changes, upstream outreach, real
 data or independent acceptance. Beta HOLD.
+
+## Checkpoint 294: portable Tuya contributor starter
+
+Confirmed main 6cedabf. Deterministic seven-member ZIP uses exact
+published Alpha 9 wheel hash, synthetic positive and negative inputs,
+helper, five tests, instructions and license. SHA-256
+982e40f2203e492c4414cf55d66db450afdc2670d8f523f2e532ab5cb4e85666.
+Extracted outside checkout into fresh Python 3.12.14 environment;
+only Alpha 9 installed. Positive conversion, repeated output rejection,
+negative media-mask rejection with no output, and 5/5 tests passed.
+Added three-platform hosted workflow and landing links. Hosted and
+public download acceptance pending. Core, P1/P2 and native candidate
+unchanged. No independent adoption. Beta HOLD.

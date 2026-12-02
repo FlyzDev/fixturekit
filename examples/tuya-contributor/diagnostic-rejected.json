@@ -1,0 +1,35 @@
+{
+  "home_assistant": {
+    "installation": "DEMO_ONLY"
+  },
+  "data": {
+    "id": "DEMO_ACCOUNT_ID",
+    "terminal_id": "DEMO_TERMINAL",
+    "home_assistant": {
+      "internal": "DEMO"
+    },
+    "category": "cz",
+    "product_id": "DemoPlug01",
+    "online": true,
+    "function": {
+      "switch_1": {
+        "type": "Boolean",
+        "value": "{}"
+      }
+    },
+    "status_range": {
+      "switch_1": {
+        "type": "Boolean",
+        "value": "{}"
+      }
+    },
+    "status": {
+      "switch_1": true,
+      "device_info": "DEMO_ENCODED_INFO",
+      "doorbell_pic": "SYNTHETIC_ONLY"
+    },
+    "local_strategy": {},
+    "name": "Synthetic plug",
+    "product_name": "Synthetic plug model"
+  }
+}

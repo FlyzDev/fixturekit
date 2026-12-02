@@ -55,7 +55,7 @@ not a complete scanner. Existing device-specific checks still matter.
 
 See [three concrete maintainer evaluations](examples/pilot/MAINTAINER_EVALUATIONS.md) for scoped Overkiz, PyISYox and Tuya examples. These are first-party rehearsals, not endorsements.
 
-For the prioritized Tuya contributor workflow, try the [single-command preparation helper](examples/tuya-contributor/README.md), which keeps the four existing upstream media/alarm mask requirements.
+For the prioritized Tuya contributor workflow, download the [portable Tuya starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip.sha256)), or try the [single-command preparation helper](examples/tuya-contributor/README.md), which keeps the four existing upstream media/alarm mask requirements.
 
 ## 3. Compare against your existing workflow
 

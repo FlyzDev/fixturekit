@@ -6,6 +6,8 @@ preserves four media/alarm masking requirements from Tuya Device Handlers
 [72a24cb](https://github.com/home-assistant-libs/tuya-device-handlers/blob/72a24cb344e8ba2abb507f601d5fb48c72d64f51/tests/test_fixtures.py).
 It does not change the published Core or the upstream project.
 
+For a no-checkout trial, download the [portable starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip) and [checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip.sha256). Verify the archive and follow its README.
+
 From the repository root, use an isolated Python 3.12 environment:
 
     python -m pip install iot-fixturekit==0.1.0a9

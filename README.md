@@ -105,6 +105,15 @@ Unknown secrets, encoded strings, device identifiers and context-specific
 sensitive measurements may remain. Generic mode does not parse XML or JSONL
 structurally. No upstream adoption is claimed.
 
+**Unreleased development change:** files ending in `.har` (case-insensitive)
+also check selected request/response header records (Authorization,
+Proxy-Authorization, Cookie, Set-Cookie and X-API-Key) and cookie values in
+`log.entries`. Only the existing exact string masks are accepted. Findings
+use fixed rule IDs and structural line 0. Malformed recognized header/cookie
+lists or records fail as invalid input. This is not full HAR validation;
+query parameters, bodies, arbitrary header names and cookie names still
+require manual review. Published Alpha 9 does not include these checks.
+
 ## Tuya diagnostics adapter (experimental)
 
 Create a **local review candidate**, not a publication-ready fixture:

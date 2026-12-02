@@ -159,3 +159,28 @@ with pytest.raises(pytest.fail.Exception, match="^fixture audit: unreadable or i
                             capture_output=True, text=True, timeout=10)
     assert result.returncode == 0
     assert result.stdout == result.stderr == ""
+
+
+def test_har_structural_findings(iot_fixture_check, tmp_path):
+    import json
+    path = tmp_path / "synthetic-fixture.HAR"
+    header = {"name": "Authorization", "value": ""}
+    cookie = {"name": "demo", "value": ""}
+    document = {"log": {"entries": [{"request": {"headers": [header]},
+                                      "response": {"cookies": [cookie]}}]}}
+    path.write_text(json.dumps(document), encoding="utf-8")
+    iot_fixture_check(path)
+    header["value"] = cookie["value"] = "DEMO_VALUE"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    with pytest.raises(pytest.fail.Exception) as err:
+        iot_fixture_check(path)
+    assert str(err.value) == "fixture audit findings: har-sensitive-header, har-unmasked-cookie"
+    assert "DEMO_VALUE" not in str(err.value)
+
+
+def test_har_malformed_structure(iot_fixture_check, tmp_path):
+    path = tmp_path / "synthetic-fixture.har"
+    path.write_text('{"log":{"entries":[{"request":null}]}}', encoding="utf-8")
+    with pytest.raises(pytest.fail.Exception, match="unreadable or invalid") as err:
+        iot_fixture_check(path)
+    assert str(path) not in str(err.value)

@@ -212,6 +212,9 @@ def check(inventory_path=None, build_wheelhouse=None):
             ("fixtures/invalid.json", '{"value":1,"value":2}', 1, "unreadable-or-invalid"),
             ("fixtures/upper.JSON", '{"password":"SYNTHETIC_MARKER"}', 1, "sensitive-field"),
             ("fixtures/mixed.JsOn", '{"temperature":21.2}', 0, "Passed"),
+            ("fixtures/clean.HAR", '{"log":{"entries":[{"request":{"headers":[{"name":"Authorization","value":""}]}}]}}', 0, "Passed"),
+            ("fixtures/finding.HAR", '{"log":{"entries":[{"response":{"cookies":[{"name":"demo","value":"SYNTHETIC_MARKER"}]}}]}}', 1, "har-unmasked-cookie"),
+            ("fixtures/invalid.har", '{"log":{"entries":[{"request":null}]}}', 1, "unreadable-or-invalid"),
             ("unrelated/ignored.json", '{"password":"SYNTHETIC_OUTSIDE_SCOPE"}', 0, "Skipped"),
             ("unrelated/ignored.JSON", '{"password":"SYNTHETIC_OUTSIDE_SCOPE"}', 0, "Skipped"),
         )

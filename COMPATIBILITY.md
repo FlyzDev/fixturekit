@@ -23,6 +23,22 @@ rule/line pairs. New detection rules may change whether a fixture passes
 an audit, even without a schema change; do not treat a previous clean
 result as permanent clearance.
 
+## Unreleased HAR structural audit
+
+The development branch adds two fixed rule IDs, `har-sensitive-header`
+and `har-unmasked-cookie`, at structural line 0 for files with a
+case-insensitive .har extension. The existing generic JSON audit runs
+first. Present recognized entries, request/response containers, and
+header/cookie lists must have the expected container types; malformed
+recognized shapes or record names fail with exit 2. Selected header
+and cookie values that are missing, non-string or not exact masks
+produce findings (exit 1 unless another invalid input takes precedence).
+Files without a recognized log.entries path retain ordinary JSON
+auditing, not full HAR validation. Generic .json files, the Python
+audit_json API and the placeholder-policy format do not gain HAR
+semantics. The new findings cannot be exempted by the MAC-only policy.
+Existing published Alpha 9 behavior is unchanged.
+
 ## CLI contracts
 
 | Command | Exit 0 | Exit 1 | Exit 2 |

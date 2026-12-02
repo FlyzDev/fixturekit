@@ -192,7 +192,8 @@ laboratory dependencies separate.
 - [ ] Verify hosted Kasa transport report and application-level integration.
 - [x] Home Assistant DataUpdateCoordinator/CoordinatorEntity loopback timeout and disconnect recovery: 2/2 first-party macOS passes with a synthetic Kasa update adapter.
 - [x] Local Home Assistant scheduled polling, state publication and entity unload: real EntityPlatform and state_changed events across a loopback timeout; no peer requests after removal.
-- [ ] Verify hosted coordinator pilot and actual bundled integration lifecycle.
+- [x] Explicit ha-network Studio scope: three real coordinator cases passed locally; JSON, offline dashboard and manifest hashes verified.
+- [ ] Verify hosted coordinator report and actual bundled integration lifecycle.
 - [ ] Manual Studio visual review.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose

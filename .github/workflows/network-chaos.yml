@@ -85,3 +85,15 @@ jobs:
         run: |
           export FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server"
           uv run --no-project --python 3.13 --with homeassistant==2025.12.5 --with python-kasa==0.13.0 --with iot-fixturekit==0.1.0a7 python -m unittest discover -s examples/ha-network -v
+
+      - name: Execute explicit Home Assistant network scope
+        run: |
+          export FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server"
+          python -m examples.studio.run_all --scope ha-network --check
+          python -m examples.studio.run_all --scope ha-network --output-dir "$RUNNER_TEMP/ha-network"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ha-network-report
+          path: ${{ runner.temp }}/ha-network/
+          if-no-files-found: error

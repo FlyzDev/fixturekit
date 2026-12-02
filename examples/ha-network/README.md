@@ -29,4 +29,10 @@ EntityPlatform, loaded temporary registries and a two-second coordinator
 poll interval. It observes state_changed events for 12500 mW, unavailable
 and 25000 mW, without explicit refresh after initial setup. Entity removal
 clears the state and stops subsequent peer requests.
-This pilot is separate from the fixed Studio report scopes.
+Run the three-case Studio report with the same pinned proxy:
+
+    python3 -m examples.studio.run_all --scope ha-network --check
+    python3 -m examples.studio.run_all --scope ha-network --output-dir studio-ha-network
+
+The explicit scope generates JSON, offline HTML and a SHA-256 manifest.
+It is not part of the default all scope or recorded demo.

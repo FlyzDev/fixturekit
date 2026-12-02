@@ -45,7 +45,7 @@ def preflight(scope):
     if scope not in SCOPES:
         raise ValueError("unknown scope")
     checks = []
-    for tool in (("uv",) if scope in ("network", "kasa-network") else ("git", "uv")):
+    for tool in (("uv",) if scope in ("network", "kasa-network", "ha-network") else ("git", "uv")):
         available = shutil.which(tool) is not None
         checks.append({"check": tool, "status": "pass" if available else "missing"})
     required = []
@@ -56,18 +56,20 @@ def preflight(scope):
         required.append("examples/scenario/requirements-lab.txt")
     if scope in ("all", "consumers"):
         required.append("examples/diff/requirements.txt")
-    if scope in ("network", "kasa-network"):
+    if scope in ("network", "kasa-network", "ha-network"):
         checks.append({"check": "native-network-platform",
                        "status": "pass" if supports_native_network() else "unsupported"})
         checks.append({"check": "toxiproxy-binary",
                        "status": "pass" if network_binary() is not None else "missing"})
-        required.append("examples/network-chaos/run_report.py" if scope == "network" else "examples/network-chaos/run_kasa_report.py")
+        required.append({"network": "examples/network-chaos/run_report.py",
+                         "kasa-network": "examples/network-chaos/run_kasa_report.py",
+                         "ha-network": "examples/ha-network/run_ha_report.py"}[scope])
     checks.append({"check": "requirements", "status": "pass" if all(
         (ROOT / path).is_file() for path in required) else "missing"})
     note = "Local prerequisites only; Python downloads, dependency resolution and network access are not tested."
     if scope in ("all", "climate") and not native_climate:
         note += " Native Windows cannot run the pinned Home Assistant climate lab. Use --scope consumers on Windows, or run the full catalog on Linux/macOS."
-    if scope in ("network", "kasa-network"):
+    if scope in ("network", "kasa-network", "ha-network"):
         note += " Linux/macOS only. Set FIXTUREKIT_TOXIPROXY to the absolute path of a trusted pinned executable; preflight does not authenticate or execute it."
     return {"scope": scope, "status": "pass" if all(c["status"] == "pass" for c in checks)
             else "error", "checks": checks, "note": note}
@@ -153,6 +155,10 @@ def invocation(identity):
         return prefix + ["3.12", "--with", "iot-fixturekit==0.1.0a7",
                          "--with", "python-kasa==0.13.0",
                          "python", "examples/network-chaos/run_kasa_report.py"]
+    if identity == "ha-network":
+        return prefix + ["3.13", "--with", "iot-fixturekit==0.1.0a7",
+                         "--with", "python-kasa==0.13.0", "--with", "homeassistant==2025.12.5",
+                         "python", "examples/ha-network/run_ha_report.py"]
     base = prefix + ["3.13", "--with-requirements", "examples/diff/requirements.txt"]
     if identity == "cosa":
         return base + ["--with", "homeassistant==2025.12.5",
@@ -168,7 +174,7 @@ def execute(identity, scratch):
     if identity == "cosa":
         consumer = scratch / "cosa-upstream"
         prepare_cosa(consumer)
-    if identity in ("network-chaos", "kasa-network") and (not supports_native_network() or network_binary() is None):
+    if identity in ("network-chaos", "kasa-network", "ha-network") and (not supports_native_network() or network_binary() is None):
         raise ExecutionError("network-prerequisite-missing")
     path = scratch / "observation.json"
     with path.open("xb") as handle:
@@ -251,7 +257,7 @@ def main(argv=None):
     if args.output_dir is None:
         parser.error("--output-dir is required for execution")
     if checks["status"] != "pass":
-        if args.scope in ("network", "kasa-network") and any(c["status"] == "unsupported" for c in checks["checks"]):
+        if args.scope in ("network", "kasa-network", "ha-network") and any(c["status"] == "unsupported" for c in checks["checks"]):
             print("Network scope is currently limited to Linux and macOS.", file=sys.stderr)
             return 2
         if any(c["status"] == "unsupported" for c in checks["checks"]):

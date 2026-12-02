@@ -15,8 +15,15 @@ KASA_CASES = {
     "retry-recovery": "Automatic retry and recovery",
     "retry-exhausted": "Retry exhaustion and later recovery",
 }
-CATALOGS = {IDENTITY: CASES, KASA_IDENTITY: KASA_CASES}
-TITLES = {IDENTITY: TITLE, KASA_IDENTITY: "Kasa transport resilience"}
+HA_IDENTITY = "ha-network"
+HA_CASES = {
+    "timeout-availability": "Timeout, availability and recovery",
+    "disconnect-availability": "Disconnect, availability and recovery",
+    "scheduled-state-unload": "Scheduled state recovery and entity unload",
+}
+CATALOGS = {IDENTITY: CASES, KASA_IDENTITY: KASA_CASES, HA_IDENTITY: HA_CASES}
+TITLES = {IDENTITY: TITLE, KASA_IDENTITY: "Kasa transport resilience",
+          HA_IDENTITY: "Home Assistant coordinator resilience"}
 EXIT = {"pass": 0, "fail": 1, "error": 2}
 
 
@@ -50,6 +57,7 @@ def section(report, index, metric_cards):
     catalog = CATALOGS[report["scenario"]]
     title = TITLES[report["scenario"]]
     is_kasa = report["scenario"] == KASA_IDENTITY
+    is_ha = report["scenario"] == HA_IDENTITY
     rows = "".join(
         f'<tr><th scope="row">{catalog[case["id"]]}</th><td><span class="state {case["status"]}">{case["status"].upper()}</span></td></tr>'
         for case in report["cases"])
@@ -57,6 +65,9 @@ def section(report, index, metric_cards):
     label = f"Run {index} " + ("Kasa transport checks" if is_kasa else "loopback fault checks")
     note = ("Pinned python-kasa legacy TCP transport against a synthetic loopback peer; not physical device or Home Assistant acceptance."
             if is_kasa else "Synthetic HTTP client on loopback only; not production consumer or device acceptance.")
+    if is_ha:
+        label = f"Run {index} Home Assistant coordinator checks"
+        note = "Real Home Assistant coordinator and synthetic Kasa update adapter on loopback; not bundled TP-Link integration or physical device acceptance."
     return f"""<section id="run-{index}" class="report-section">
 <div class="hero"><h2>Run {index} · {title}</h2><span class="state {status}">{status.upper()}</span></div>
 <p>{note} Execution errors count as non-passing checks.</p>

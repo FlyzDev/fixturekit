@@ -293,3 +293,13 @@ retry observations; it is not part of the recorded demo or default scope:
 
     python3 -m examples.studio.run_all --scope kasa-network --check
     python3 -m examples.studio.run_all --scope kasa-network --output-dir studio-kasa-network
+
+The explicit `ha-network` scope uses the same proxy prerequisites with
+Python 3.13, Home Assistant 2025.12.5 and python-kasa 0.13.0:
+
+    python3 -m examples.studio.run_all --scope ha-network --check
+    python3 -m examples.studio.run_all --scope ha-network --output-dir studio-ha-network
+
+Three cases exercise coordinator availability, scheduled state recovery
+and entity unload against a synthetic peer. This does not test the
+bundled TP-Link integration. The default all scope and demo remain unchanged.

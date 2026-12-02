@@ -83,3 +83,7 @@ A third local test uses a real EntityPlatform and temporary registries,
 observes scheduled refresh state_changed events and verifies that entity
 removal stops peer requests. This is not the bundled TP-Link integration
 or registry persistence acceptance; hosted validation remains open.
+
+The explicit ha-network Studio scope passed all three coordinator cases
+locally, with verified JSON, HTML and manifest hashes. The recorded demo
+and default 36-check scope are unchanged; hosted scope validation is open.

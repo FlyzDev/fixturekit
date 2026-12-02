@@ -272,3 +272,15 @@ class UnifiedTests(unittest.TestCase):
         self.assertEqual(json.loads((self.target / "collection/manifest.json").read_text())["totals"]["passed"], 5)
         self.assertNotIn("kasa-network", run_all.SCOPES["all"])
         self.assertIn("python-kasa==0.13.0", run_all.invocation("kasa-network"))
+
+    def test_ha_network_scope_collection(self):
+        from examples.studio.chaos_view import HA_CASES
+        report = {"schema_version": 1, "scenario": "ha-network", "status": "pass",
+                  "cases": [{"id": identity, "status": "pass"} for identity in HA_CASES]}
+        with patch.object(run_all, "execute", return_value=report) as execute:
+            result = run_all.run("ha-network", self.target)
+        self.assertEqual([c.args[0] for c in execute.call_args_list], ["ha-network"])
+        self.assertTrue(result["collection_complete"])
+        self.assertEqual(json.loads((self.target / "collection/manifest.json").read_text())["totals"]["passed"], 3)
+        self.assertNotIn("ha-network", run_all.SCOPES["all"])
+        self.assertIn("homeassistant==2025.12.5", run_all.invocation("ha-network"))

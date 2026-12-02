@@ -12,6 +12,7 @@ SCOPES = {
     "consumers": ("cosa", "kasa-energy"),
     "network": ("network-chaos",),
     "kasa-network": ("kasa-network",),
+    "ha-network": ("ha-network",),
     "all": ("climate-recovery", "climate-frozen", "cosa", "kasa-energy"),
 }
 EXIT = {"pass": 0, "fail": 1, "error": 2}
@@ -88,7 +89,7 @@ def main(argv=None):
     parser.add_argument("--scope", choices=SCOPES, default="all")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
-    if args.demo and args.scope in ("network", "kasa-network"):
+    if args.demo and args.scope in ("network", "kasa-network", "ha-network"):
         parser.error("the recorded demo has no network report")
     if args.demo and args.reports:
         parser.error("--demo cannot be combined with report paths")

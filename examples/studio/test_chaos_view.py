@@ -57,3 +57,20 @@ class ChaosViewTests(unittest.TestCase):
         value["scenario"] = "network-chaos"
         with self.assertRaises(ValueError):
             validate_any(value)
+
+    def test_ha_catalog_and_error(self):
+        from examples.studio.chaos_view import HA_CASES
+        value = {"schema_version": 1, "scenario": "ha-network", "status": "pass",
+                 "cases": [{"id": identity, "status": "pass"} for identity in HA_CASES]}
+        self.assertEqual(report_counts(value)["passed"], 3)
+        output = render_many([report(), value])
+        self.assertIn("Home Assistant coordinator resilience", output)
+        self.assertIn("Run 2 Home Assistant coordinator checks", output)
+        self.assertIn("not bundled TP-Link integration", output)
+        value["cases"][-1]["status"] = "error"
+        value["status"] = "error"
+        self.assertEqual(report_counts(value)["failed"], 1)
+        self.assertNotIn("All supplied reports passed", render_many([value]))
+        value["scenario"] = "network-chaos"
+        with self.assertRaises(ValueError):
+            validate_any(value)

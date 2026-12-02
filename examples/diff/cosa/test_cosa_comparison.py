@@ -79,6 +79,41 @@ class CosaComparisonTests(unittest.TestCase):
         self.compare_case("humidity", {"type_changes": 1}, value=None,
                           policy_accepts=False, snapshot_field="humidity", snapshot_value=None)
 
+    def test_separate_optional_humidity_fixture_preserves_parser_behavior(self):
+        # Keep the canonical strict policy and historical matrix unchanged.
+        policy = deepcopy(self.policy)
+        endpoint = policy["fields"]["endpoint"]
+        endpoint["optional_fields"] = {"humidity": endpoint["fields"].pop("humidity")}
+        for missing in (False, True):
+            with self.subTest(missing=missing):
+                raw = deepcopy(self.baseline)
+                if missing:
+                    del raw["endpoint"]["humidity"]
+                before = deepcopy(raw)
+                generated = build_fixture(raw, policy, profile="cosa")
+                self.assertFalse(audit_json(generated))
+                self.assertEqual(generated["data"], raw)
+                self.assertEqual(raw, before)
+                self.assertEqual(api.parse_endpoint(generated["data"], "endpoint-test-1").humidity,
+                                 None if missing else 45)
+
+    def test_optional_humidity_does_not_relax_validation(self):
+        policy = deepcopy(self.policy)
+        endpoint = policy["fields"]["endpoint"]
+        endpoint["optional_fields"] = {"humidity": endpoint["fields"].pop("humidity")}
+        for value in (None, True, "45", -1, 101):
+            with self.subTest(value=value):
+                raw = deepcopy(self.baseline)
+                raw["endpoint"]["humidity"] = value
+                with self.assertRaises(FixtureError):
+                    build_fixture(raw, policy, profile="cosa")
+        raw = deepcopy(self.baseline)
+        del raw["endpoint"]["temperature"]
+        with self.assertRaises(FixtureError):
+            build_fixture(raw, policy, profile="cosa")
+        with self.assertRaises(api.CosaPayloadError):
+            api.parse_endpoint(raw, "endpoint-test-1")
+
     def test_unknown_mode_accepted_by_parser_only(self):
         self.compare_case("mode", {"values_changed": 1}, value="synthetic-mode",
                           policy_accepts=False, snapshot_field="mode", snapshot_value="synthetic-mode")

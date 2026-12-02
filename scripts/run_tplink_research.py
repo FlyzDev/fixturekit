@@ -1,5 +1,7 @@
 """Run the isolated, audited TP-Link research pilot in disposable scratch."""
 import argparse
+import hashlib
+import re
 from importlib.metadata import PackageNotFoundError, version
 import json
 from pathlib import Path
@@ -8,12 +10,12 @@ import subprocess
 import sys
 import tempfile
 
-from audit_dependency_lock import INVENTORY, assess, inventory_entries
+from audit_dependency_lock import INVENTORY, assess, canonical, inventory_entries
 from child_environment import child_environment
 from summarize_tplink_trial import summarize
 from tplink_research_manifest import snapshot, write_manifest
 from tplink_trace import NAME as TRACE_NAME, load as load_trace
-from verify_tplink_research import locked_inventory
+from verify_tplink_research import INPUTS, LOCK, git_bytes, locked_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "examples/tplink-lifecycle"
@@ -57,6 +59,39 @@ def lifecycle_command(python, junit):
             "-q", PILOT / "test_tplink_lifecycle.py", "--junitxml", junit]
 
 
+def check_research_inputs(initial):
+    """Reject source drift and stale direct pins before native build work."""
+    revision = initial["revision"]
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("invalid research revision")
+    for name, expected in initial["source_sha256"].items():
+        if hashlib.sha256(git_bytes(revision, name)).hexdigest() != expected:
+            raise ValueError("research source differs from committed revision")
+    for name in INPUTS:
+        if (ROOT / name).read_bytes() != git_bytes(revision, name):
+            raise ValueError("HA toolchain source differs from committed revision")
+    check_direct_inputs((PILOT / "requirements-beta.in").read_text(encoding="utf-8"),
+                        (ROOT / LOCK).read_bytes())
+
+
+def check_direct_inputs(source, lock):
+    expected = locked_inventory(lock, sys.platform)
+    seen = set()
+    for line in source.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        match = re.fullmatch(r"([A-Za-z0-9_.-]+)(?:\[[A-Za-z0-9_,-]+\])?==([^\s;]+)", line)
+        if not match:
+            raise ValueError("unsupported direct research pin")
+        name, version = match.groups()
+        name = canonical(name)
+        if name in seen or expected.get(name) != version:
+            raise ValueError("direct research pin differs from lock")
+        seen.add(name)
+    if not seen:
+        raise ValueError("empty direct research pins")
+
+
 def check_installed_inventory(inventory, lock):
     if inventory_entries(inventory) != locked_inventory(lock, sys.platform):
         raise ValueError("installed inventory differs from active lock")
@@ -68,6 +103,7 @@ def run(output):
     if output.exists():
         raise FileExistsError("output directory already exists")
     initial = snapshot()
+    check_research_inputs(initial)
     output.mkdir(exist_ok=False)
     env = {k: v for k, v in child_environment().items()
            if not k.upper().startswith("PYTEST_")}

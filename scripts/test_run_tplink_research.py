@@ -54,7 +54,7 @@ class RunnerTests(unittest.TestCase):
     def test_build_failure_records_only_stage_and_cleans_scratch(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "evidence"
-            with patch.object(runner, "preflight"), patch.object(runner, "snapshot", return_value={}), patch.object(
+            with patch.object(runner, "preflight"), patch.object(runner, "snapshot", return_value={}), patch.object(runner, "check_research_inputs"), patch.object(
                 runner.subprocess, "run",
                 side_effect=subprocess.CalledProcessError(9, ["private-argument"]),
             ) as child:
@@ -89,7 +89,7 @@ class RunnerTests(unittest.TestCase):
                 elif "--junitxml" in args:
                     self.fail("lifecycle started after wrong inventory")
                 return subprocess.CompletedProcess(args, 0)
-            with patch.object(runner, "preflight"), patch.object(runner, "snapshot", return_value={}), \
+            with patch.object(runner, "preflight"), patch.object(runner, "snapshot", return_value={}), patch.object(runner, "check_research_inputs"), \
                  patch.object(runner.sys, "platform", "linux"), patch.object(runner.subprocess, "run", side_effect=child):
                 self.assertEqual(runner.run(output), 2)
             result = json.loads((output / "execution.json").read_text())
@@ -97,6 +97,27 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(result["status"], "error")
             self.assertFalse((output / "advisories.json").exists())
             self.assertFalse((output / "lifecycle.json").exists())
+
+    def test_stale_source_stops_before_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "evidence"
+            with patch.object(runner, "preflight"), patch.object(runner, "snapshot", return_value={
+                    "revision": "a" * 40, "source_sha256": {"fixed.py": "0" * 64}}), \
+                    patch.object(runner, "git_bytes", return_value=b"committed"), \
+                    patch.object(runner.subprocess, "run") as child:
+                with self.assertRaisesRegex(ValueError, "committed revision"):
+                    runner.run(output)
+                child.assert_not_called()
+            self.assertFalse(output.exists())
+
+    def test_direct_pin_drift(self):
+        lock = b"python-kasa==0.13.0 " + bytes([92, 10])
+        with patch.object(runner.sys, "platform", "linux"):
+            runner.check_direct_inputs("python-kasa[speedups]==0.13.0", lock)
+            for source in ("python-kasa==0.12.0", "python-kasa>=0.13.0", "",
+                           "python-kasa==0.13.0\npython-kasa==0.13.0"):
+                with self.assertRaises(ValueError):
+                    runner.check_direct_inputs(source, lock)
 
     def test_failed_preflight_creates_nothing(self):
         with tempfile.TemporaryDirectory() as directory:

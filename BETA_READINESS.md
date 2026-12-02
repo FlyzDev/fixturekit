@@ -1260,3 +1260,23 @@ Runner regressions 6/6, verifier 12/12, workflow policy 15/15 passed.
 New hosted TP-Link run pending. Stable HA/harness remain 2026.11.3,
 independent issues #1/#2 zero comments at inspection. No runtime
 lock, catalog or published-package change. Beta HOLD.
+
+## Checkpoint 204: reject stale research input before native build
+
+At 58b2314 the new early inventory gate passed hosted Linux
+(46907689472); downloaded nine-file evidence verified against
+that exact revision, including all 129 runtime entries. macOS
+still running at inspection. Core, replay and Pages passed.
+Stable HA/harness remain 2026.11.3; issues #1/#2 zero comments.
+
+The runner now compares fixed pilot source and HA toolchain
+inputs with committed Git bytes before creating output or starting
+a build. Direct dependency names/versions must match active lock
+entries; extras semantics are not resolved by this check. Both
+platforms' seven current direct pins matched. Eight runner and
+twelve verifier regressions passed, including stale source refusal
+before subprocess build and direct pin drift. Workflow policy
+15/15 passed. This checks named inputs, not arbitrary working-tree
+files or concurrent mutation. No lock, catalog or published
+package changes; fresh hosted execution of this change pending.
+Beta HOLD.

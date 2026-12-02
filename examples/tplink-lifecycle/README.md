@@ -331,3 +331,14 @@ reported as a passing lifecycle. The offline verifier retains the same
 check. Actual existing macOS locked inventory (132 packages) matched;
 a simulated mismatched install stopped before audit and test execution.
 Fresh hosted acceptance pending.
+
+## Checkpoint 204: committed-input preflight
+
+Before creating scratch or an evidence directory, the runner compares
+the recorded pilot source hashes and fixed HA toolchain input files to
+the selected committed Git revision. Uncommitted changes to these
+inputs are rejected. The seven direct dependency pins must match
+the active lock for the current platform; this checks names and
+versions, not extras resolution semantics. Unrelated working-tree
+changes are outside this check. Source hashes are still checked again
+after execution. This is not isolation against concurrent mutation.

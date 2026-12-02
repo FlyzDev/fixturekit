@@ -1,12 +1,13 @@
 # Experimental dependency locks
 
-These three universal requirements exports were produced with uv 0.13.12
+These four universal requirements exports were produced with uv 0.13.12
 on 2026-12-02 from the existing direct pins. Only the listed Python minors
 are in scope. All installs require SHA-256 hashes and binary wheels;
 no source builds are permitted by the locked audit workflow.
 
 | Lock | Python | Input |
 | --- | --- | --- |
+| network-chaos.txt | 3.12 | iot-fixturekit==0.1.0a7 |
 | replay.txt | 3.12 | examples/replay/requirements.txt |
 | kasa-energy.txt | 3.13 | examples/diff/requirements.txt + python-kasa==0.13.0 |
 | kasa-network.txt | 3.12 | iot-fixturekit==0.1.0a7 + python-kasa==0.13.0 |
@@ -30,6 +31,8 @@ To propose a refreshed lock in a scratch directory, use these commands
     cp examples/diff/requirements.txt "$D/kasa-energy.in"
     printf 'python-kasa==0.13.0\n' >> "$D/kasa-energy.in"
     printf 'iot-fixturekit==0.1.0a7\npython-kasa==0.13.0\n' > "$D/kasa-network.in"
+    printf 'iot-fixturekit==0.1.0a7\n' > "$D/network-chaos.in"
+    uv pip compile "$D/network-chaos.in" --python-version 3.12 --universal --generate-hashes --no-header --no-annotate -o "$D/network-chaos.txt"
     uv pip compile "$D/replay.in" --python-version 3.12 --universal --generate-hashes --no-header --no-annotate -o "$D/replay.txt"
     uv pip compile "$D/kasa-energy.in" --python-version 3.13 --universal --generate-hashes --no-header --no-annotate -o "$D/kasa-energy.txt"
     uv pip compile "$D/kasa-network.in" --python-version 3.12 --universal --generate-hashes --no-header --no-annotate -o "$D/kasa-network.txt"
@@ -42,8 +45,7 @@ not the availability of those files or safety of their code.
 Local macOS ARM64 hash-checked installs and audits passed. Hosted Linux, Windows and macOS checks passed all six jobs
 (run 46871647919). The standalone
 Replay, Kasa Energy and initial Network Chaos CI installs use these locks.
-The unified Studio runner uses the Kasa Energy and Kasa Network locks; other
-report scopes are not yet hash-locked. HA Network and Cosa
+The unified Studio runner uses the Kasa Energy, Kasa Network and HTTP Network locks; the experimental HA option uses separately generated candidate locks. Climate is not hash-locked. HA Network and Cosa
 candidate locks failed the macOS wheel-only install for habluetooth 7.2.2;
 they are not included. Climate has an unresolved Pillow advisory gate.
 The audit tooling's own transitive dependencies are not locked here.

@@ -23,6 +23,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {os: ubuntu-24.04, python: '3.12', environment: network-chaos}
+          - {os: macos-latest, python: '3.12', environment: network-chaos}
           - {os: ubuntu-24.04, python: '3.12', environment: replay}
           - {os: ubuntu-24.04, python: '3.13', environment: kasa-energy}
           - {os: ubuntu-24.04, python: '3.12', environment: kasa-network}

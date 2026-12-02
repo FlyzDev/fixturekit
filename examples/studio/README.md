@@ -351,15 +351,15 @@ Use disposable synthetic loopback environments without real credentials
 or untrusted network exposure. Offline report inspection requires no
 optional dependencies.
 
-### Locked Kasa execution
+### Locked Kasa and HTTP execution
 
 The unified runner creates a fresh temporary uv environment for Kasa
 Energy (Python 3.13) and Kasa Network (Python 3.12), installs the matching
 [hash-locked wheel requirements](../../requirements/locks/README.md) with
 `--require-hashes --only-binary :all:`, then runs the prepared interpreter
 directly. No unlocked fallback is allowed. Preflight checks the lock file
-exists but does not verify downloads. Climate, Cosa, HTTP network and
-HA-network still use their original dependency resolution. Advisory
+exists but does not verify downloads. The HTTP network scope also uses a dedicated one-package hash lock.
+Climate and the default Cosa/HA-network paths use their original resolution. Advisory
 checks run separately in CI; a local test run is not a fresh security audit.
 
 ### Experimental HA candidate execution
@@ -374,8 +374,7 @@ wheel-only installation. The default invocation remains unchanged.
     python3 -m examples.studio.run_all --scope ha-network --ha-candidate --output-dir candidate-ha-network
 
 HA Network additionally needs the trusted proxy binary configured as
-above. The option also works with all and extended, but does not lock
-Climate or the HTTP network scope. Git, uv, a native compiler and the
+above. The option also works with all and extended, but does not lock Climate. Git, uv, a native compiler and the
 candidate source checkout are required. Preflight does not execute
 builds. Each selected HA report has its own temporary build and runtime
 environment, removed after execution. The execution summary identifies

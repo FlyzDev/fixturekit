@@ -246,3 +246,8 @@ these projects are already integrated or endorse FixtureKit.
       without changing default execution.
 - [ ] Validate hosted opt-in Studio execution and newer toolchain evidence;
       resolve remaining Pillow and independent acceptance gates.
+
+- [x] Hash-lock the one-package HTTP Network scope and add Linux/macOS
+      advisory jobs; real local report and integrity checks passed.
+- [ ] Verify hosted opt-in and HTTP lock evidence; address the remaining
+      Climate advisory and independent acceptance gates before beta.

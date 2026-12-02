@@ -18,7 +18,7 @@ class AuditCoverageTests(unittest.TestCase):
                 assess("x==1\n", {"dependencies": rows})
 
     def test_direct_pins_match_and_drift_rejected(self):
-        for name in ("replay", "kasa-energy", "kasa-network"):
+        for name in ("replay", "kasa-energy", "kasa-network", "network-chaos"):
             lock = (ROOT / "requirements" / "locks" / (name + ".txt")).read_text()
             check_direct_pins(name, lock)
             with self.assertRaises(ValueError):

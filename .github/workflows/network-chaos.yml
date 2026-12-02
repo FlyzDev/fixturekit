@@ -4,6 +4,7 @@ on:
     paths:
       - 'examples/network-chaos/**'
       - 'requirements/locks/kasa-network.txt'
+      - 'requirements/locks/network-chaos.txt'
       - 'requirements/locks/kasa-energy.txt'
       - 'examples/ha-network/**'
       - '.github/workflows/network-chaos.yml'
@@ -12,6 +13,7 @@ on:
     paths:
       - 'examples/network-chaos/**'
       - 'requirements/locks/kasa-network.txt'
+      - 'requirements/locks/network-chaos.txt'
       - 'requirements/locks/kasa-energy.txt'
       - 'examples/ha-network/**'
       - '.github/workflows/network-chaos.yml'

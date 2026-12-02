@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 COSA_URL = "https://github.com/FlyzDev/cosa-ha.git"
 COSA_REVISION = "31f009a26f9fb556cd7de8e6a3b1716c8e1334a3"
 LOCKED = {
+    "network-chaos": ("3.12", "network-chaos.txt", ("examples/network-chaos/run_report.py",)),
     "kasa-energy": ("3.13", "kasa-energy.txt", ("-m", "examples.diff.kasa.compatibility")),
     "kasa-network": ("3.12", "kasa-network.txt", ("examples/network-chaos/run_kasa_report.py",)),
 }
@@ -226,9 +227,6 @@ def invocation(identity, python=None):
     if identity in SCOPES["climate"]:
         return prefix + ["3.14", "--with-requirements", "examples/scenario/requirements-lab.txt",
                          "python", "-m", "examples.scenario.run_lab", "--scenario", identity]
-    if identity == "network-chaos":
-        return prefix + ["3.12", "--with", "iot-fixturekit==0.1.0a7",
-                         "python", "examples/network-chaos/run_report.py"]
     if identity == "ha-network":
         return prefix + ["3.14", "--with", "iot-fixturekit==0.1.0a7",
                          "--with", "python-kasa==0.13.0", "--with", "homeassistant==2026.11.3",

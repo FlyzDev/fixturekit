@@ -368,3 +368,16 @@ The new CLI passed the local ha-network scope (3/3, two collection files)
 and consumers scope (24/24, three collection files), with the opt-in mode
 recorded in both execution summaries. Four new orchestration regressions
 passed (111 total Studio tests). Hosted opt-in verification is configured.
+
+## Minimal HTTP network lock
+
+The HTTP network report requires only the dependency-free released
+FixtureKit alpha 7 wheel. Its separate requirements lock contains the
+same published artifact hashes as the existing accepted locks. The
+unified runner now installs it in a fresh hash-required wheel-only
+environment and executes the prepared interpreter. The local real
+proxy scope passed 3/3, two collection files verified, and its
+single-package advisory inventory was clean. Two Linux/macOS lock
+audit jobs were added (eight total). Studio 111/111 and audit script
+4/4 regressions passed. Hosted toolchain-evidence run 46874216691
+completed successfully; the newer opt-in run remains pending.

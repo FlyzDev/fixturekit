@@ -205,3 +205,25 @@ Hosted HA candidate probe passed both Linux and macOS jobs
 inventories and both 12-case Cosa matrices. PyRIC hash matched across
 hosts, habluetooth native hashes differed. Experimental --ha-candidate
 Studio execution is opt-in; default behavior and beta HOLD remain.
+
+## Consolidated current gate assessment (checkpoint 143)
+
+This supersedes earlier intermediate supply-chain status paragraphs,
+not their historical evidence. Published alpha 7 remains unchanged.
+
+| Area | Current state |
+| --- | --- |
+| Core package, synthetic quickstart, released alpha | First-party pass |
+| Studio report collection, offline verification, supported scopes | First-party pass; 111 local regression tests |
+| Replay, Kasa Energy, Kasa Network, HTTP Network | Hash-locked wheel-only installs; HTTP lock hosted verification pending |
+| Cosa and HA Network candidate mode | Linux/macOS build and install/audit tests passed; opt-in runner hosted validation pending |
+| Climate and standalone HA lab | Pillow 12.3.0 advisory gate open; upstream harness constrains version |
+| Go proxy | Updated compiler and binary scan first-party pass |
+| Native Windows | Core and consumer scope supported; climate and HA candidate mode not supported |
+| Independent workflow and technical acceptance | Open; no independent acceptance received |
+| Manual accessibility and broader threat assessment | Open |
+| Full lock/toolchain provenance and license review | Open |
+
+**Decision: HOLD beta.** Prioritize observed acceptance issues and
+upstream dependency resolution instead of increasing scenario counts.
+Do not publish a new version or modify the immutable alpha release.

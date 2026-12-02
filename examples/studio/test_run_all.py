@@ -240,7 +240,7 @@ class UnifiedTests(unittest.TestCase):
         self.assertTrue(result["collection_complete"])
         manifest = json.loads((self.target / "collection/manifest.json").read_text())
         self.assertEqual(manifest["totals"]["passed"], 3)
-        self.assertIn("3.12", run_all.invocation("network-chaos"))
+        self.assertEqual(run_all.invocation("network-chaos", "locked-python"), ["locked-python", "examples/network-chaos/run_report.py"])
 
     def test_network_preflight_rejects_missing_or_unsupported_binary(self):
         with patch.object(run_all.shutil, "which", return_value="/synthetic/uv"), \
@@ -263,6 +263,7 @@ class UnifiedTests(unittest.TestCase):
             return 0
         with patch.object(run_all, "supports_native_network", return_value=True), \
                 patch.object(run_all, "network_binary", return_value=self.root), \
+                patch.object(run_all, "prepare_locked", return_value="locked-python"), \
                 patch.object(run_all, "command", side_effect=command):
             self.assertEqual(run_all.execute("network-chaos", self.root), chaos_report())
 
@@ -332,7 +333,7 @@ class UnifiedTests(unittest.TestCase):
         self.assertFalse((self.target / "collection").exists())
 
     def test_locked_setup_requires_hashes_and_binary_wheels(self):
-        for name in ("kasa-energy", "kasa-network"):
+        for name in ("network-chaos", "kasa-energy", "kasa-network"):
             with self.subTest(name=name), patch.object(run_all, "command", return_value=0) as cmd:
                 python = run_all.prepare_locked(name, self.root)
                 first, second = [c.args for c in cmd.call_args_list]

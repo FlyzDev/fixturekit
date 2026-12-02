@@ -1,0 +1,81 @@
+# Try FixtureKit in one existing integration test
+
+A small, voluntary evaluation for integration maintainers. Keep your existing
+redactor, parser tests and CI. No dependency adoption or upstream PR is needed.
+Use a disposable branch and wholly synthetic data. Stop if the test adds no value.
+
+## 1. Pick a real maintenance problem
+
+| Problem | Small experiment |
+| --- | --- |
+| Reviewed fixtures need a second check | Run the mixed-profile starter; adapt one group in a disposable branch. |
+| Response shapes drift | Add an explicit projection to one existing parser regression. |
+| Recovery is hard to reproduce | Try the response replay starter at your existing mock boundary. |
+| CI reports are difficult to compare | Open the authored Studio comparison; no installation needed. |
+
+- [Mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip.sha256))
+- [Response replay starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip.sha256))
+- [Studio comparison](https://flyzdev.github.io/fixturekit/studio-attention-demo/comparison.html) (authored, not a real regression)
+
+Verify downloads and read their README before running. The starters use published
+Alpha 9 and Python 3.12. Installation requires package access.
+
+## 2. A concrete five-minute XML example
+
+If you maintain XML fixtures, try an extra structural placeholder check.
+This reproduces a narrow finding from the historical first-party
+[Plugwise pilot](examples/pilot/PLUGWISE.md); it does not claim an upstream
+bug still exists. No Plugwise or Home Assistant installation is required.
+
+In a new virtual environment install the exact published version:
+
+    python -m pip install iot-fixturekit==0.1.0a9
+
+Save this as pilot_xml.py:
+
+    import subprocess
+    import sys
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "synthetic.xml"
+        for value, expected in (("abcdefgh", 0), ("abcdefgh-extra", 1)):
+            p.write_text(f"<domain><short_id>{value}</short_id></domain>", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, "-m", "iot_fixturekit.audit", "--profile", "plugwise", str(p)],
+                capture_output=True, text=True, check=False,
+            )
+            assert result.returncode == expected, result.returncode
+        print("Both expected outcomes matched")
+
+Run python pilot_xml.py. The synthetic suffix must be rejected, while
+the documented placeholder passes. This is one selected XML field,
+not a complete scanner. Existing device-specific checks still matter.
+
+## 3. Compare against your existing workflow
+
+For one synthetic fixture or mock sequence, record the original test outcome,
+the additional FixtureKit outcome, setup time, and maintenance cost.
+An extra finding is useful only if it is relevant; a false positive or
+redundant check is a valid negative result. Do not remove existing safeguards.
+Do not share real fixtures, credentials, identifiers, local paths or raw logs.
+
+## 4. Report back (even if it did not help)
+
+Use [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1) or the
+[pilot feedback template](https://github.com/FlyzDev/fixturekit/issues/new?template=pilot-feedback.md).
+A useful response contains:
+
+    Workflow:
+    FixtureKit version:
+    Environment:
+    Original test outcome:
+    Additional outcome:
+    Time / manual steps:
+    Would keep it? Why or why not?
+
+No project name or endorsement is required. For suspected security issues
+use [private reporting](https://github.com/FlyzDev/fixturekit/security/advisories/new).
+A clean audit does not certify privacy. First-party evidence is not adoption.
+For a deeper review, see [REVIEW_GUIDE.md](REVIEW_GUIDE.md).

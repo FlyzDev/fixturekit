@@ -6,6 +6,8 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 
 ## Documentation
 
+- [One-test maintainer pilot](https://github.com/FlyzDev/fixturekit/blob/main/PILOT.md) (synthetic XML, replay, mixed-profile audit; voluntary feedback)
+
 - [Quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md)
 - [README and CLI usage](https://github.com/FlyzDev/fixturekit/blob/main/README.md)
 - [PyPI package](https://pypi.org/project/iot-fixturekit/0.1.0a9/)

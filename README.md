@@ -81,6 +81,8 @@ device adapters are implemented yet. All examples are synthetic.
 
 ## Pilot validation
 
+[Try one existing integration test](PILOT.md) and compare the outcome with your existing workflow. Negative or partial feedback is welcome.
+
 Start with maintainer-approved, narrowly scoped adapters for existing fixture
 workflows. Do not request upstream adoption until compatibility and maintenance
 benefit have been demonstrated. Research notes are maintained separately in the repository.

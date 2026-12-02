@@ -2550,3 +2550,14 @@ PowerShell stderr/quoting handling; direct Python assertion then
 passed. EXE reproducibility, native advisory review, redistribution
 clearance, signing, clean-host and independent acceptance remain
 open. No public EXE or review ZIP; P1/P2 and Core unchanged. Beta HOLD.
+
+## Checkpoint 290: maintainer-focused evaluation
+
+Confirmed main 8b21098. Native unsigned review candidate frozen; no
+native release. GitHub reported one star, zero forks, zero comments
+on pilot #1 and review #2. Added short PILOT.md for evaluating one
+existing integration regression with synthetic data, explicit comparison
+to current workflow and safe feedback. Exact documented XML snippet
+passed outside checkout using the installed published Alpha 9 wheel.
+Linked from README, evaluation guide, Pages and llms.txt. No third-party
+outreach or independent acceptance claimed. Beta HOLD.

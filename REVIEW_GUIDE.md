@@ -5,6 +5,8 @@ examples are separate source-checkout tooling. The goal is useful,
 reproducible feedback, not endorsements, stars or dependency counts.
 No independent evaluation is claimed by the project yet.
 
+For a short maintainer-focused experiment with one existing test, see [PILOT.md](PILOT.md).
+
 ## Choose one evaluation
 
 ### A. Published Core (approximately five minutes, excluding setup)

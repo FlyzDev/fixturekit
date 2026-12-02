@@ -269,6 +269,13 @@ these projects are already integrated or endorse FixtureKit.
 
 ## Current priorities
 
+Checkpoint 290: freeze native Windows prototyping at the local unsigned
+review candidate. Public P2 remains available. Prioritize a maintainer
+using one existing test, actionable independent feedback, and reducing
+integration friction. The short [maintainer pilot](PILOT.md) is the
+entry point; no unsolicited upstream issue, PR or comment. Stars,
+downloads and first-party experiments are not adoption.
+
 Checkpoint 250 assessment (2026-12-02): published Alpha 9 Core,
 exact public artifact verification, supported Studio matrix, extended
 Linux/macOS catalog and the public mixed-profile starter are accepted

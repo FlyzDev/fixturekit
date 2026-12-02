@@ -2029,3 +2029,18 @@ for repeated matching requests, not arbitrary global request order.
 Actual Cosa and Tapo suites remain separate references, not yet imports
 of this helper. No new Core API, dependencies or independent acceptance.
 Beta HOLD.
+
+## Checkpoint 253: shared replay helper adopted by first-party consumers
+
+Source replay contract workflow 46933479431 passed at 7a48e9b.
+All three prior Tapo workflows passed. Cosa c992f939ca011bbdf96e870be82843201b2b7f7c
+and Tapo eced872791cc93aefc2ccde414f1d54217f5b636 pushed with
+byte-identical test-only copies of replay_contract.py from 7a48e9b,
+SHA256 08ef7c58e90b6819b9c5ebb0c5dac98f22ddd36fce20ff719b0dd85cfa36c0aa.
+Both record exact source provenance. Cosa uses reviewed JSON
+projection and fixed malformed/unavailable frames; Tapo uses the
+events envelope and fixed failure frames. Local Cosa 97+10 and
+Tapo 20+8 tests passed, total 135. Existing HA deprecation warning
+remains. No runtime dependency or actual transport changes.
+New consumer hosted acceptance pending. Copies need deliberate
+synchronization; no independent adoption. Beta HOLD.

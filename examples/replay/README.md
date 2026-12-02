@@ -62,7 +62,10 @@ no playback repeats and explicit method/URI/body matching. This does not
 establish strict global ordering for different VCR request identities.
 The minimal session double is not an HTTP transport.
 
-The existing Cosa and Tapo suites are first-party consumer references;
-they have not yet been migrated to import the shared helper. The helper
+The existing Cosa and Tapo suites now import exact, test-only copies
+of the shared helper from revision 7a48e9b (Cosa c992f93, Tapo eced872).
+Each records the source revision and SHA-256 in REPLAY_CONTRACT.md.
+Local consumer acceptance passed; hosted acceptance of these migrations
+is pending. The copies require deliberate synchronization on updates. The helper
 is experimental example code, not a public Core API or a general replay
 engine. No additional dependencies are needed beyond the example lock.

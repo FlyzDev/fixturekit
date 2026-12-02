@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (not published)
+## 0.1.0a7 (candidate; not published)
 
 Core changes since the released Alpha 6:
 
@@ -23,7 +23,7 @@ Experimental source-checkout examples (not part of the installed wheel):
   portability and independent evaluation remain open.
 
 See [compatibility](COMPATIBILITY.md) and [beta readiness](BETA_READINESS.md).
-No next version has been assigned or approved for publication.
+Candidate version assigned for verification only. Publication not approved.
 
 ## 0.1.0a6 (2026-12-01)
 

@@ -17,6 +17,16 @@ not a new test execution. Use `--scope consumers` or `--scope climate`
 to collect only those recorded reports. Choose a new output directory.
 On Windows, use the Python launcher or executable available on your PATH.
 
+## Portable offline distribution
+
+Download [Studio Offline P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip)
+and its [SHA-256 checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip.sha256).
+Verify the archive digest, extract into a trusted new directory, and
+run the included README commands with Python 3.9+. No repository
+checkout or third-party packages are needed for the offline tools.
+Live execution and prerequisite checks remain source-checkout only.
+This experimental archive is separate from the published Core wheel.
+
 ## One Studio command
 
 From a trusted source checkout, run:

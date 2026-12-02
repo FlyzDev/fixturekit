@@ -2330,3 +2330,15 @@ Four new regressions including an offline demo/verify/history/compare/
 summary workflow; 164/164 Studio tests passed. Individual module
 commands remain supported. No published wheel, network service or
 runtime dependency change. New hosted acceptance pending. Beta HOLD.
+
+## Checkpoint 274: portable offline Studio distribution
+
+Confirmed main a7339cf. Added deterministic 30-member experimental
+Studio Offline P1 ZIP and SHA-256 sidecar, fixed source subset, Apache-2.0
+license and historical/authored demo inputs. No live runner or optional
+dependencies. Isolated extraction and help/demo/verify/summary/compare/
+history/browse passed; live run rejected before output creation.
+Published Core wheel unchanged. Public links and CI byte-check added.
+Archive is a first-party source-derived snapshot, not a PyPI package
+or beta release. Hosted acceptance and public download verification
+pending. Beta HOLD.

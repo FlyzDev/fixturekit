@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'examples/studio/**'
+      - 'scripts/export_studio_portable.py'
       - 'scripts/*child_environment.py'
       - 'docs/studio-demo/**'
       - 'docs/studio-extended-demo/**'
@@ -17,6 +18,7 @@ on:
   pull_request:
     paths:
       - 'examples/studio/**'
+      - 'scripts/export_studio_portable.py'
       - 'scripts/*child_environment.py'
       - 'docs/studio-demo/**'
       - 'docs/studio-extended-demo/**'

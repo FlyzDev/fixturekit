@@ -26,3 +26,5 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Portable response replay starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip.sha256); Python 3.12, four local checks, only published Alpha 9 dependency)
 
 - [Studio failure demonstration](https://flyzdev.github.io/fixturekit/studio-attention-demo/) (intentionally modified synthetic reports, not execution evidence)
+
+- [Studio Offline P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip.sha256); portable Python 3.9+ offline viewer, comparison, history and summaries; live execution excluded)

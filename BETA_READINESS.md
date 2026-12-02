@@ -1101,3 +1101,23 @@ Core CI now exercises the example; new hosted matrix pending.
 No general protocol replay or upstream endorsement claimed.
 Stable HA 2026.12 and official harness unpublished at inspection.
 No new runtime pins, catalog promotion or publication. Beta HOLD.
+
+## Checkpoint 196: published consumer rehearsal
+
+Core run 46903141907 at 3b88605 passed all five Python/platform
+jobs, including the new offline replay step in each job. Stable
+HA and official harness remain 2026.11.3 at inspection; independent
+issues #1/#2 remain without comments.
+
+Added a published-wheel consumer rehearsal in a new directory
+outside the repository, copying only the recorded trace, validation
+script, test and tool lock. The exact published wheel and existing
+release-test lock are installed with required hashes and wheel-only
+resolution. Recorded trace hash, installed package location and
+absence of HA are checked before executing nine tests with the
+explicit FixtureKit pytest plugin. Actual fresh macOS Python 3.12
+rehearsal passed 9/9 in 0.05s test execution. Workflow policy
+15/15 passed. Manual published consumer CI adds three OS jobs.
+The rehearsal requires network installation and trusted bootstrap;
+no fresh advisory scan or sandbox claim. Hosted acceptance pending.
+No new dependency pins, catalog changes or publication. Beta HOLD.

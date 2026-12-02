@@ -119,3 +119,20 @@ jobs:
           $result = $finding | ConvertFrom-Json
           if ($result.file_index -ne 1 -or $result.findings.Count -ne 1 -or $result.findings[0].rule -ne 'sensitive-field' -or $result.findings[0].line -ne 0 -or $finding -match 'SYNTHETIC_ONLY') { throw 'Unexpected finding result' }
           exit 0
+
+  recorded-switch-consumer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Run recorded trace against exact published Alpha 8 wheel
+        run: python scripts/run_published_switch_consumer.py --output-dir "${{ runner.temp }}/switch-consumer"

@@ -29,3 +29,21 @@ Alpha 8 wheel in a separate macOS Python 3.12 environment.
 
 See the [producer research guide](../tplink-lifecycle/README.md) for
 scope, provenance limitations and the live research command.
+
+## Published-wheel rehearsal
+
+The source checkout also contains a read-only consumer rehearsal:
+
+    python scripts/run_published_switch_consumer.py --output-dir switch-consumer
+
+Use Python 3.12 with pip and a new output directory. This copies only
+the sample, example test, validation script and lock into the new
+directory. It installs the exact published wheel and hash-locked
+release test tools, verifies the trace hash and installed package
+location, and runs the nine checks outside the repository. No HA is
+installed. Network access is needed for installation; the tests
+themselves use only local synthetic observations. The output includes
+a disposable virtual environment which can be removed after use.
+This is not a sandbox, and does not perform a fresh advisory scan.
+The manual published consumer CI workflow runs the same rehearsal
+on Linux, macOS and Windows.

@@ -2427,3 +2427,16 @@ widget smoke exercised demo creation and history selection with
 a stubbed directory dialog. Existing workspace locations preserved.
 P1 distributions remain unchanged. No live test execution or
 independent user evaluation; hosted acceptance pending. Beta HOLD.
+
+## Checkpoint 281: portable desktop P2
+
+Confirmed main 4098a9e and prior snapshot-history viewer 46937557982.
+Added deterministic 34-member P2 executable archive, based on the
+digest-pinned P1 ZipApp with three desktop modules, embedded demo
+materialization and separate documentation. P1 ZIP and ZipApp bytes
+unchanged. Isolated CLI and packaged workspace tests passed; actual
+Tk widget smoke from an isolated P2 archive exercised demo creation
+and history display with stubbed dialogs. Tk/display required for GUI,
+offline CLI remains available without Tk. No native executable,
+live runner or independent GUI acceptance. Hosted acceptance and
+public download verification pending. Beta HOLD.

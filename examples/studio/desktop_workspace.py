@@ -17,7 +17,8 @@ DISCLOSURE = (
 )
 
 
-def create_demo_workspace(output, *, docs=DOCS):
+def create_demo_workspace(output, *, docs=None):
+    docs = DOCS if docs is None else docs
     root = Path(output)
     prepared = {}
     for name, demo in ((BASELINE, "studio-demo"), (CURRENT, "studio-attention-demo")):

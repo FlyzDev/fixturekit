@@ -151,7 +151,7 @@ def build_window(root, tk, ttk, dialogs, messages):
         demo_history = history
         baseline.set(str(a))
         current.set(str(b))
-        show(DISCLOSURE + "\\n" + markdown(compare(a, b)))
+        show(DISCLOSURE + "\n" + markdown(compare(a, b)))
         status.set("Demo workspace created. Authored error is intentional, not a live regression.")
 
     buttons = (
@@ -167,7 +167,8 @@ def build_window(root, tk, ttk, dialogs, messages):
     for i, (label, action) in enumerate(buttons):
         ttk.Button(actions, text=label, command=lambda a=action: guarded(a)).grid(
             row=i // 3, column=i % 3, sticky="ew", padx=3, pady=3)
-    show("Select a collection containing manifest.json, dashboard.html and the recorded reports.\n\n"
+    show("New here? Choose Create demo workspace to explore the bundled examples.\n\n"
+         "Select a collection containing manifest.json, dashboard.html and the recorded reports.\n\n"
          "Use Inspect to verify and review. Select two same-scope collections to compare.\n"
          "Saved HTML and Markdown files must be new. No live tests are run.")
     return {"baseline": baseline, "current": current, "preview": preview, "status": status}

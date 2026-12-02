@@ -67,6 +67,16 @@ not an installed command in the published Alpha 9 Core wheel.
 
 ## Experimental desktop workspace
 
+Alternatively download the experimental [Desktop P2 ZipApp](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-desktop-p2.pyz)
+and [checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-desktop-p2.pyz.sha256).
+Verify the executable archive before running:
+
+    python fixturekit-studio-desktop-p2.pyz desktop
+
+The P2 archive includes the offline P1 commands and optional Tk desktop
+tools, but not the live runner. See DESKTOP_PORTABLE.md.
+
+
 From the trusted source checkout, with Python Tk support and a graphical
 desktop session:
 
@@ -95,8 +105,7 @@ and selection verifies the chosen record again. No delete or overwrite
 operation is provided.
 
 Tk support depends on the local Python installation; use the offline
-CLI if Tk or a graphical display is unavailable. This prototype is
-source-checkout only and is not included in the immutable P1 downloads.
+CLI if Tk or a graphical display is unavailable. The immutable P1 downloads do not include the desktop interface.
 
 ## First live run (recommended)
 

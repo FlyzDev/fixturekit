@@ -1043,3 +1043,25 @@ with the new source snapshot; corrected and reran successfully.
 Fresh hosted manifest acceptance pending. Unsigned consistency
 evidence, not independent attestation. No runtime/catalog changes.
 Beta HOLD.
+
+## Checkpoint 193: loopback environment isolation
+
+TP-Link manifest run 46901275421 at a60ad19 passed both OS jobs.
+Downloaded 16 research evidence files: 30 pilot source digests,
+22 HA toolchain input digests, six source substitutions and
+14 retained-file digests verified. Runtime inventories Linux 129,
+macOS 132 and tool inventories 29 each passed exact-coverage
+advisory scans with zero known findings.
+
+A previous local mock assertion rendered an ambient credential.
+Checked the current value against the tracked working tree and
+downloaded evidence without displaying the value; zero matches.
+This does not establish that the credential was never exposed;
+rotation remains recommended and was not performed. Runner mock
+tests now use synthetic environment settings. The real loopback
+lifecycle uses an explicit environment allowlist and temporary
+HOME/XDG directories. Existing locked macOS lifecycle 1/1,
+runner 5/5, verifier 9/9 and workflow policy 15/15 passed.
+Build/install/audit retain the trusted-host policy; no sandbox
+claim. New hosted acceptance pending. Stable HA 2026.12 and
+matching official harness unpublished at inspection. Beta HOLD.

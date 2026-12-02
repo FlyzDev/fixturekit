@@ -272,3 +272,22 @@ it does not claim the new source coverage. The manual research workflow
 now runs the offline verifier before accepting a successful run.
 The manifest is unsigned and cannot establish execution authenticity,
 complete dependency provenance or independent acceptance.
+
+## Checkpoint 193: loopback test environment boundary
+
+The research lifecycle subprocess now receives a small allowlist
+of host environment settings and a disposable HOME/XDG directory.
+It does not inherit ambient token variables, SSH agent sockets or
+proxy configuration. Build, installation and audit subprocesses
+retain the previous trusted-host environment policy because they
+need native toolchains and network access. This is not filesystem
+or process sandboxing. Runner mock regressions now use a synthetic
+environment so a mock assertion cannot render real environment
+credentials. The real lifecycle passed locally in the existing
+hash-locked environment with the restricted test environment.
+Fresh hosted verification remains pending.
+
+The preceding manifest run 46901275421 passed both Linux/macOS
+jobs. The downloaded eight-file bundles each passed offline
+verification against a60ad19, including all 15 pilot source
+hashes and 11 HA toolchain input hashes.

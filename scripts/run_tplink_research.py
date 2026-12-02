@@ -34,6 +34,17 @@ def preflight():
         raise ValueError("pip-audit 2.10.1 required")
 
 
+def lifecycle_environment(source, home):
+    """The loopback-only test does not need host tokens, proxies or agents."""
+    keep = {"PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ", "TMPDIR", "TMP", "TEMP"}
+    env = {k: v for k, v in source.items() if k in keep}
+    env.update(HOME=str(home), XDG_CONFIG_HOME=str(home / "config"),
+               XDG_CACHE_HOME=str(home / "cache"), XDG_DATA_HOME=str(home / "data"),
+               PYTHONNOUSERSITE="1", UV_NO_CONFIG="1",
+               PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
+    return env
+
+
 def lifecycle_command(python, junit):
     # Home Assistant must initialize its httpx alias before other plugins.
     # Load only the fixtures needed by this fixed test, in a fixed order.
@@ -57,8 +68,8 @@ def run(output):
     stage = "build"
     result = {"status": "error", "scope": "research-only-tplink-switch"}
 
-    def command(args, seconds, *, cwd=ROOT, stdout=None, check=True):
-        return subprocess.run([str(a) for a in args], cwd=cwd, env=env,
+    def command(args, seconds, *, cwd=ROOT, stdout=None, check=True, child_env=None):
+        return subprocess.run([str(a) for a in args], cwd=cwd, env=env if child_env is None else child_env,
                               timeout=seconds, stdout=stdout, check=check)
 
     try:
@@ -96,9 +107,12 @@ def run(output):
 
             stage = "lifecycle"
             junit = root / "result.xml"
+            home = root / "test-home"
+            home.mkdir()
             try:
                 code = command(lifecycle_command(python, junit), 180,
-                               cwd=PILOT, check=False).returncode
+                               cwd=PILOT, check=False,
+                               child_env=lifecycle_environment(env, home)).returncode
             except subprocess.TimeoutExpired:
                 code = 124
             lifecycle = summarize(junit, code)

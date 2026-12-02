@@ -1,5 +1,6 @@
 """Exercise research runner failure and output directory boundaries."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -10,6 +11,27 @@ import run_tplink_research as runner
 
 
 class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        # Mock failure messages may render call arguments, including env.
+        # Never give subprocess mocks the operator's real environment.
+        patcher = patch.dict(os.environ, {"PATH": os.defpath, "LANG": "C"}, clear=True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_lifecycle_environment_excludes_host_credentials(self):
+        home = Path("/scratch/home")
+        source = {"PATH": "/usr/bin", "LANG": "C", "HOME": "/private",
+                  "TYPESAFE_API_KEY": "synthetic-only", "SSH_AUTH_SOCK": "/agent",
+                  "HTTPS_PROXY": "synthetic-proxy", "PYTEST_ADDOPTS": "bad",
+                  "XDG_CONFIG_HOME": "/private/config", "UNRECOGNIZED": "secret"}
+        actual = runner.lifecycle_environment(source, home)
+        self.assertEqual(set(actual), {"PATH", "LANG", "HOME", "XDG_CONFIG_HOME",
+                         "XDG_CACHE_HOME", "XDG_DATA_HOME", "PYTHONNOUSERSITE",
+                         "UV_NO_CONFIG", "PYTEST_DISABLE_PLUGIN_AUTOLOAD"})
+        self.assertEqual(actual["HOME"], str(home))
+        self.assertEqual(actual["PYTEST_DISABLE_PLUGIN_AUTOLOAD"], "1")
+        self.assertNotIn("synthetic-only", actual.values())
+
     def test_explicit_homeassistant_first_plugin_order(self):
         cmd = runner.lifecycle_command(Path("python"), Path("report.xml"))
         self.assertEqual(cmd[1], "-c")

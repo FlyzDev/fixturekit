@@ -565,3 +565,16 @@ a bounded diagnostic without suppressing the original failure;
 it tests the new opt-in path after direct Climate acceptance.
 Default Climate execution remains unchanged. Linux candidate
 acceptance unresolved. Beta HOLD.
+
+## Checkpoint 168: platform regression correction
+
+At cfd517d, hosted Windows viewer failed one test because its
+simulated supported-OS preflight mocked network support but not
+Climate support. The test now explicitly simulates both supported
+and unsupported platform predicates and checks the specific
+unsupported scope/platform reason. Production behavior is unchanged.
+Local Studio regressions 120/120 passed. Linux direct locked Climate
+passed on the subsequent run 46886763239, unlike the preceding run;
+the original failure cause remains unknown because no report was
+retained. The new opt-in Linux execution and macOS acceptance were
+still running at inspection. No default-mode promotion or beta waiver.

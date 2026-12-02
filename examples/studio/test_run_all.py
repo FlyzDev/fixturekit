@@ -370,12 +370,19 @@ class UnifiedTests(unittest.TestCase):
             self.assertIn({"check": "requirements", "status": "missing"}, result["checks"])
 
     def test_ha_candidate_requires_explicit_supported_scope(self):
-        with patch.object(run_all.shutil, "which", return_value="tool"), patch.object(run_all, "supports_native_network", return_value=True):
+        with patch.object(run_all.shutil, "which", return_value="tool"), \
+             patch.object(run_all, "supports_native_network", return_value=True), \
+             patch.object(run_all, "supports_native_climate", return_value=True):
             self.assertEqual(run_all.preflight("consumers", ha_candidate=True)["status"], "pass")
             self.assertEqual(run_all.preflight("climate", ha_candidate=True)["status"], "pass")
-            self.assertEqual(run_all.preflight("network", ha_candidate=True)["status"], "error")
-        with patch.object(run_all, "supports_native_network", return_value=False):
+            checks = run_all.preflight("network", ha_candidate=True)["checks"]
+            self.assertIn({"check": "ha-candidate-scope", "status": "unsupported"}, checks)
+        with patch.object(run_all, "supports_native_network", return_value=False), \
+             patch.object(run_all, "supports_native_climate", return_value=False):
             self.assertEqual(run_all.preflight("consumers", ha_candidate=True)["status"], "error")
+            result = run_all.preflight("climate", ha_candidate=True)
+            self.assertEqual(result["status"], "error")
+            self.assertIn({"check": "native-climate-platform", "status": "unsupported"}, result["checks"])
 
     def test_candidate_build_and_install_are_fixed(self):
         with patch.object(run_all, "supports_native_network", return_value=True), patch.object(run_all, "command", return_value=0) as cmd:

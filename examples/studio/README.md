@@ -80,6 +80,40 @@ trusted code and synthetic examples. Network Chaos is not part of this
 catalog yet. A separate manual Unified Studio execution workflow can run
 the full catalog on GitHub; regular CI keeps its existing independent jobs.
 
+## Recover from an incomplete Studio run
+
+The runner's exit 2 means execution or collection did not complete as
+expected. Open `execution.json` in the chosen output directory and look
+at `results`. An observation with `report: false` has no validated report;
+a retained report with status fail or error is different. Do not interpret
+an incomplete collection as a passing run.
+
+| Reason or symptom | Next step |
+| --- | --- |
+| Missing prerequisites | Run `--check --scope consumers` (or your chosen scope); make Git and uv available on PATH and verify the checkout contains the requirements files. |
+| Output directory already exists | Choose a new --output-dir. Keep the old directory for comparison. |
+| child-timeout | Verify the pinned Python environment and public dependency downloads; try the smaller scope or the individual example below. |
+| consumer-setup-failed / consumer-revision-mismatch | Check access to the public Cosa repository and the pinned revision. Do not substitute a different revision just to get a pass. |
+| missing-or-invalid-report | Check whether the individual example can run with its documented dependencies. This code can also mean the child never produced a valid report. |
+| child-output-limit / child-output-read-failed | Inspect the individual example locally; do not relax the report size limit or import arbitrary stdout as a report. |
+| child-result-mismatch | Check the individual example's exit status and its fixed report identity; do not edit results to force a match. |
+| execution-or-output-error, or collection incomplete with all reports present | Check the output directory, available disk space and permissions; keep the existing evidence and retry in a fresh directory. |
+
+Use the individual example instructions in [Climate](../scenario/README.md),
+[Cosa](../diff/cosa/README.md) or [Kasa](../diff/kasa/README.md) to diagnose
+one observation. The unified runner intentionally discards child stderr
+and does not expose private paths. These are recovery suggestions, not
+precise diagnoses.
+
+You can render a retained, validated report without re-running its engine:
+
+    python3 examples/studio/render_report.py studio-first-run/reports/kasa-energy.json > kasa-review.html
+
+Only run that command if the named report exists; choose a new HTML filename.
+This is a view of one supplied report, not a complete catalog result. Check
+`execution.json` for missing observations before relying on the dashboard.
+Share only reviewed synthetic information, not private paths or raw diagnostics.
+
 ## Run Studio
 
 Advanced: climate-only runner. For a first run, use the recommended consumer

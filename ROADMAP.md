@@ -13,8 +13,9 @@ secret scanner, an anonymizer, or a privacy guarantee.
 - [x] Verify public PyPI artifacts, clean installation and current documentation.
 - [x] Publish Alpha 7 resource-hardening changes and verify exact published
       bytes and fresh installation.
-- [ ] Upgrade existing first-party consumer tests and evaluate another
-      meaningful offline configuration-testing workflow.
+- [x] Upgrade existing public first-party consumer tests (Cosa and Tapo) to Alpha 7;
+      local and hosted tests passed.
+- [ ] Evaluate another meaningful offline configuration-testing workflow.
 
 **Exit criteria:** reproducible installation and passing consumer tests.
 No production device or cloud access is needed.
@@ -83,7 +84,13 @@ to increase usage metrics.
 - [x] Document current alpha schema compatibility, error codes and migration
       discipline ([contract](COMPATIBILITY.md)); no stable guarantee yet.
 - [ ] Test published examples across supported CI environments.
+      The published-package no-checkout quickstart passed on Linux, macOS
+      and Windows ([run 46851787621](https://github.com/FlyzDev/fixturekit/actions/runs/46851787621));
+      full Studio portability is assessed separately.
 - [ ] Improve actionable errors without disclosing input contents.
+      Studio now distinguishes existing output directories and points to
+      retained reports; its [recovery guide](examples/studio/README.md#recover-from-an-incomplete-studio-run)
+      explains fixed reason codes. Broader error-path review remains open.
 - [ ] Invite independent technical and security review.
       [Evaluation guide](REVIEW_GUIDE.md) and public review issues are available;
       genuine external review is still pending.

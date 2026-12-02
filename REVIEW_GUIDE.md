@@ -38,6 +38,15 @@ a narrow screen, keyboard navigation, visible focus, horizontally
 scrollable tables and print preview. Record the browser, viewport and
 specific issue rather than a generic pass.
 
+### Optional extension to B: execute the smaller Studio catalog
+
+If you maintain IoT integration tests and have Git and uv installed, try
+the actual consumer scope in the [Studio guide](examples/studio/README.md#first-live-run-recommended).
+Record setup separately from test execution. If setup fails, note the fixed
+reason code and whether the [recovery instructions](examples/studio/README.md#recover-from-an-incomplete-studio-run)
+helped. The two consumer reports contain 24 expected observations; an
+incomplete run is useful feedback, not a passing result.
+
 ### C. Technical review
 
 Read [THREAT_MODEL.md](THREAT_MODEL.md), [COMPATIBILITY.md](COMPATIBILITY.md)

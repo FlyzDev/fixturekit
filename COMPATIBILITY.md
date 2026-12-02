@@ -101,3 +101,6 @@ and independent API output are preserved. The Unified Runner bounds captured
 child stdout to 64 KiB; over-limit results record child-output-limit and
 read failures record child-output-read-failed. Neither produces a valid
 report or overall pass. The runner remains source-checkout tooling.
+
+The opt-in extended scope collects the seven existing report identities
+(47 checks); it does not change the default all scope or demo.

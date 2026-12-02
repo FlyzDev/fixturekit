@@ -50,26 +50,28 @@ def preflight(scope):
         checks.append({"check": tool, "status": "pass" if available else "missing"})
     required = []
     native_climate = supports_native_climate()
-    if scope in ("all", "climate"):
+    if scope in ("all", "climate", "extended"):
         checks.append({"check": "native-climate-platform",
                        "status": "pass" if native_climate else "unsupported"})
         required.append("examples/scenario/requirements-lab.txt")
-    if scope in ("all", "consumers"):
+    if scope in ("all", "consumers", "extended"):
         required.append("examples/diff/requirements.txt")
-    if scope in ("network", "kasa-network", "ha-network"):
+    if scope in ("network", "kasa-network", "ha-network", "extended"):
         checks.append({"check": "native-network-platform",
                        "status": "pass" if supports_native_network() else "unsupported"})
         checks.append({"check": "toxiproxy-binary",
                        "status": "pass" if network_binary() is not None else "missing"})
-        required.append({"network": "examples/network-chaos/run_report.py",
-                         "kasa-network": "examples/network-chaos/run_kasa_report.py",
-                         "ha-network": "examples/ha-network/run_ha_report.py"}[scope])
+        network_requirements = {"network": "examples/network-chaos/run_report.py",
+                                "kasa-network": "examples/network-chaos/run_kasa_report.py",
+                                "ha-network": "examples/ha-network/run_ha_report.py"}
+        required.extend(network_requirements.values() if scope == "extended"
+                        else (network_requirements[scope],))
     checks.append({"check": "requirements", "status": "pass" if all(
         (ROOT / path).is_file() for path in required) else "missing"})
     note = "Local prerequisites only; Python downloads, dependency resolution and network access are not tested."
-    if scope in ("all", "climate") and not native_climate:
+    if scope in ("all", "climate", "extended") and not native_climate:
         note += " Native Windows cannot run the pinned Home Assistant climate lab. Use --scope consumers on Windows, or run the full catalog on Linux/macOS."
-    if scope in ("network", "kasa-network", "ha-network"):
+    if scope in ("network", "kasa-network", "ha-network", "extended"):
         note += " Linux/macOS only. Set FIXTUREKIT_TOXIPROXY to the absolute path of a trusted pinned executable; preflight does not authenticate or execute it."
     return {"scope": scope, "status": "pass" if all(c["status"] == "pass" for c in checks)
             else "error", "checks": checks, "note": note}

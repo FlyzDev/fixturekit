@@ -26,6 +26,10 @@ class UnifiedTests(unittest.TestCase):
     def report(self, name, scratch):
         if name == "network-chaos":
             return chaos_report()
+        if name in ("kasa-network", "ha-network"):
+            from examples.studio.chaos_view import CATALOGS
+            return {"schema_version": 1, "scenario": name, "status": "pass",
+                    "cases": [{"id": identity, "status": "pass"} for identity in CATALOGS[name]]}
         if name == "cosa":
             return cosa_report()
         if name == "kasa-energy":
@@ -284,3 +288,43 @@ class UnifiedTests(unittest.TestCase):
         self.assertEqual(json.loads((self.target / "collection/manifest.json").read_text())["totals"]["passed"], 3)
         self.assertNotIn("ha-network", run_all.SCOPES["all"])
         self.assertIn("homeassistant==2025.12.5", run_all.invocation("ha-network"))
+
+    def test_extended_catalog_and_manifest(self):
+        with patch.object(run_all, "execute", side_effect=self.report) as execute:
+            result = run_all.run("extended", self.target)
+        expected = ["climate-recovery", "climate-frozen", "cosa", "kasa-energy",
+                    "network-chaos", "kasa-network", "ha-network"]
+        self.assertEqual([call.args[0] for call in execute.call_args_list], expected)
+        self.assertTrue(result["collection_complete"])
+        manifest = json.loads((self.target / "collection/manifest.json").read_text())
+        self.assertEqual(manifest["scope"], "extended")
+        self.assertEqual(manifest["totals"], {"tests": 47, "passed": 47, "failed": 0, "skipped": 0})
+        self.assertEqual(len(run_all.SCOPES["all"]), 4)
+
+    def test_extended_requires_both_platform_checks_and_proxy(self):
+        with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
+                patch.object(run_all, "supports_native_network", return_value=False), \
+                patch.object(run_all, "supports_native_climate", return_value=False), \
+                patch.object(run_all, "network_binary", return_value=None), \
+                patch.object(run_all, "run") as execute, redirect_stderr(io.StringIO()):
+            result = run_all.preflight("extended")
+            self.assertEqual(result["status"], "error")
+            checks = {item["check"]: item["status"] for item in result["checks"]}
+            self.assertEqual(checks["native-network-platform"], "unsupported")
+            self.assertEqual(checks["native-climate-platform"], "unsupported")
+            self.assertEqual(checks["toxiproxy-binary"], "missing")
+            self.assertEqual(run_all.main(["--scope", "extended", "--output-dir", str(self.target)]), 2)
+            execute.assert_not_called()
+        self.assertFalse(self.target.exists())
+
+    def test_extended_incomplete_child_preserves_six_reports(self):
+        def execute(name, scratch):
+            if name == "kasa-network":
+                raise run_all.ExecutionError("child-result-mismatch")
+            return self.report(name, scratch)
+        with patch.object(run_all, "execute", side_effect=execute):
+            result = run_all.run("extended", self.target)
+        self.assertEqual(result["status"], "error")
+        self.assertFalse(result["collection_complete"])
+        self.assertEqual(len(list((self.target / "reports").glob("*.json"))), 6)
+        self.assertFalse((self.target / "collection").exists())

@@ -15,6 +15,7 @@ SCOPES = {
     "ha-network": ("ha-network",),
     "all": ("climate-recovery", "climate-frozen", "cosa", "kasa-energy"),
 }
+SCOPES["extended"] = SCOPES["all"] + SCOPES["network"] + SCOPES["kasa-network"] + SCOPES["ha-network"]
 EXIT = {"pass": 0, "fail": 1, "error": 2}
 DEMO = Path(__file__).resolve().parents[2] / "docs" / "studio-demo"
 
@@ -89,7 +90,7 @@ def main(argv=None):
     parser.add_argument("--scope", choices=SCOPES, default="all")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
-    if args.demo and args.scope in ("network", "kasa-network", "ha-network"):
+    if args.demo and args.scope in ("network", "kasa-network", "ha-network", "extended"):
         parser.error("the recorded demo has no network report")
     if args.demo and args.reports:
         parser.error("--demo cannot be combined with report paths")

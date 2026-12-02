@@ -18,7 +18,7 @@ permissions:
 jobs:
   chaos:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -96,4 +96,39 @@ jobs:
         with:
           name: ha-network-report
           path: ${{ runner.temp }}/ha-network/
+          if-no-files-found: error
+
+      - name: Execute extended Studio catalog
+        run: |
+          export FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server"
+          python -m examples.studio.run_all --scope extended --check
+          python -m examples.studio.run_all --scope extended --output-dir "$RUNNER_TEMP/extended"
+      - name: Verify extended collection
+        env:
+          STUDIO_OUTPUT: ${{ runner.temp }}/extended
+        run: |
+          python - <<'CHECK'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["STUDIO_OUTPUT"])
+          expected = ["climate-recovery", "climate-frozen", "cosa", "kasa-energy", "network-chaos", "kasa-network", "ha-network"]
+          summary = json.loads((root / "execution.json").read_text())
+          assert summary["scope"] == "extended" and summary["status"] == "pass" and summary["collection_complete"]
+          assert [r["id"] for r in summary["results"]] == expected
+          collection = root / "collection"
+          manifest = json.loads((collection / "manifest.json").read_text())
+          assert manifest["scope"] == "extended" and manifest["status"] == "pass"
+          assert manifest["totals"] == {"tests": 47, "passed": 47, "failed": 0, "skipped": 0}
+          assert [r["id"] for r in manifest["reports"]] == expected
+          assert set(manifest["files"]) == {"dashboard.html", *(name + ".json" for name in expected)}
+          for name, meta in manifest["files"].items():
+              raw = (collection / name).read_bytes()
+              assert len(raw) == meta["bytes"] and hashlib.sha256(raw).hexdigest() == meta["sha256"]
+          print("47/47 and eight collection file hashes verified")
+          CHECK
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-studio-report
+          path: ${{ runner.temp }}/extended/
           if-no-files-found: error

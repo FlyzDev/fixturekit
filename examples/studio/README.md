@@ -93,7 +93,7 @@ may retain handles or write their own files. Each command has a timeout;
 these are separate dependency environments,
 not OS security sandboxes, complete process-tree or resource isolation,
 or a guarantee of a fully locked transitive dependency graph. Only run
-trusted code and synthetic examples. Network Chaos is available only in the explicit network scope. A separate manual Unified Studio execution workflow runs the full catalog
+trusted code and synthetic examples. Network Chaos is available in explicit network scopes and the opt-in extended catalog. A separate manual Unified Studio execution workflow runs the full catalog
 on Linux/macOS and the explicitly limited consumer catalog on Windows,
 including an early rejection check for unsupported Windows scopes.
 The full native Windows acceptance gate remains open.
@@ -303,3 +303,16 @@ Python 3.13, Home Assistant 2025.12.5 and python-kasa 0.13.0:
 Three cases exercise coordinator availability, scheduled state recovery
 and entity unload against a synthetic peer. This does not test the
 bundled TP-Link integration. The default all scope and demo remain unchanged.
+
+## Extended catalog
+
+With the pinned Toxiproxy executable configured as above, Git and uv
+available, run all seven report identities (47 checks) on Linux/macOS:
+
+    python3 -m examples.studio.run_all --scope extended --check
+    python3 -m examples.studio.run_all --scope extended --output-dir studio-extended
+
+The default all scope remains 36 checks. Extended also needs the climate
+lab dependencies and the optional network dependencies. The recorded demo
+does not contain network reports, so extended cannot be used with --demo.
+For offline collection, supply all seven reports with --scope extended.

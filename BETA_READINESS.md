@@ -87,3 +87,9 @@ or registry persistence acceptance; hosted validation remains open.
 The explicit ha-network Studio scope passed all three coordinator cases
 locally, with verified JSON, HTML and manifest hashes. The recorded demo
 and default 36-check scope are unchanged; hosted scope validation is open.
+
+The opt-in extended Studio catalog passed locally on macOS (47/47 checks
+across seven reports, all eight collection file hashes verified). It requires
+the pinned loopback proxy executable in addition to existing prerequisites.
+The default 36-check catalog and recorded demo remain unchanged. Hosted
+extended acceptance and independent review are still open.

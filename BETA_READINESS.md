@@ -2806,3 +2806,13 @@ reader acceptance, no proven desktop defect or code change. Added
 interactive review protocol with synthetic-only tasks and explicit
 acceptance boundaries. P2 and historical artifacts unchanged.
 Beta HOLD.
+
+## Checkpoint 311: stable HA upstream remediation available
+
+Confirmed main ad89484. GitHub stable 2026.12.0 release and PyPI HA/
+official matching harness non-yanked wheels published December 2
+at 19:19 UTC. Tagged stable stream and TP-Link requirements verified,
+av 19.0.2 non-yanked wheels available. Separate stable hash candidate
+resolved with uv 0.13.12 and A9 exact wheel hash. Not installed, built
+or audited yet; no lifecycle acceptance or default catalog changes.
+Historical beta research preserved. Beta HOLD.

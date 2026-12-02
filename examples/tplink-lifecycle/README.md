@@ -354,3 +354,23 @@ not retained, so their bytes cannot be independently checked here.
 Native wheel tags are restricted to the documented Linux/macOS
 architecture families. This is metadata consistency, not binary
 verification or provenance attestation.
+
+## Checkpoint 311: stable release available, candidate lock only
+
+On 2026-12-02, HA and the matching official pytest-homeassistant
+2026.12.0 stable wheels were published (19:19 UTC); PyPI metadata
+confirmed non-yanked wheels and exact matching HA dependency. The
+stable tagged stream manifest pins av 19.0.2, PyTurboJPEG 1.8.3 and
+numpy 2.3.2; TP-Link retains python-kasa[speedups] 0.13.0. PyAV
+19.0.2 has non-yanked wheels. Separate requirements-stable.in/.txt
+were resolved using the existing uv 0.13.12 tool, Python 3.14.2 universal
+hash generation. The candidate uses published FixtureKit Alpha 9.
+This is resolution only: native wheel preparation, full inventory
+audit and stable lifecycle execution remain required. The accepted
+pre-release runner and lock are unchanged. Do not promote into
+Studio or install the candidate as a production environment yet.
+
+Sources: [HA release](https://github.com/home-assistant/core/releases/tag/2026.12.0),
+[official harness](https://pypi.org/project/pytest-homeassistant/2026.12.0/),
+[stream pin](https://github.com/home-assistant/core/blob/2026.12.0/homeassistant/components/stream/manifest.json),
+[TP-Link pin](https://github.com/home-assistant/core/blob/2026.12.0/homeassistant/components/tplink/manifest.json).

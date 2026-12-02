@@ -13,9 +13,9 @@ CASES = (
 EXIT = {"pass": 0, "fail": 1, "error": 2}
 
 
-def observe(test_class=NetworkChaosTests):
+def observe(test_class=NetworkChaosTests, catalog=CASES, scenario="network-chaos"):
     cases = []
-    for identity, method in CASES:
+    for identity, method in catalog:
         result = unittest.TestResult()
         test_class(method).run(result)
         if result.testsRun != 1 or result.errors or result.skipped or result.expectedFailures or result.unexpectedSuccesses:
@@ -25,7 +25,7 @@ def observe(test_class=NetworkChaosTests):
         else:
             status = "pass"
         cases.append({"id": identity, "status": status})
-    return {"schema_version": 1, "scenario": "network-chaos",
+    return {"schema_version": 1, "scenario": scenario,
             "status": max((case["status"] for case in cases), key=EXIT.__getitem__),
             "cases": cases}
 

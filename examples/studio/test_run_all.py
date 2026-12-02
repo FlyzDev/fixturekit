@@ -259,3 +259,16 @@ class UnifiedTests(unittest.TestCase):
                 patch.object(run_all, "network_binary", return_value=self.root), \
                 patch.object(run_all, "command", side_effect=command):
             self.assertEqual(run_all.execute("network-chaos", self.root), chaos_report())
+
+
+    def test_kasa_network_scope_collection(self):
+        from examples.studio.chaos_view import KASA_CASES
+        report = {"schema_version": 1, "scenario": "kasa-network", "status": "pass",
+                  "cases": [{"id": identity, "status": "pass"} for identity in KASA_CASES]}
+        with patch.object(run_all, "execute", return_value=report) as execute:
+            result = run_all.run("kasa-network", self.target)
+        self.assertEqual([c.args[0] for c in execute.call_args_list], ["kasa-network"])
+        self.assertTrue(result["collection_complete"])
+        self.assertEqual(json.loads((self.target / "collection/manifest.json").read_text())["totals"]["passed"], 5)
+        self.assertNotIn("kasa-network", run_all.SCOPES["all"])
+        self.assertIn("python-kasa==0.13.0", run_all.invocation("kasa-network"))

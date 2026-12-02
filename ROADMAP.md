@@ -188,7 +188,8 @@ laboratory dependencies separate.
 - [x] Explicit network scope in unified runner and collector passed on macOS (3/3; manifest hashes verified).
 - [ ] Verify hosted unified network scope and artifact.
 - [x] Pinned python-kasa 0.13.0 IoT protocol/TCP transport: latency, timeout, disconnect and fresh-value recovery passed locally against a synthetic loopback peer.
-- [ ] Verify hosted Kasa transport resilience; evaluate automatic retry, application integration and separate report scope.
+- [x] Kasa automatic retry recovery and exhaustion verified locally with real request counts; separate five-case Studio scope implemented.
+- [ ] Verify hosted Kasa transport report and application-level integration.
 - [ ] Manual Studio visual review.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose

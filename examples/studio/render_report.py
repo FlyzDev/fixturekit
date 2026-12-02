@@ -85,7 +85,7 @@ def consumer_view(report):
 
 
 def is_chaos(report):
-    return type(report) is dict and report.get("scenario") == chaos_view.IDENTITY
+    return type(report) is dict and type(report.get("scenario")) is str and report["scenario"] in chaos_view.CATALOGS
 
 
 def validate_any(report):
@@ -98,7 +98,7 @@ def validate_any(report):
 
 def report_title(report):
     if is_chaos(report):
-        return chaos_view.TITLE
+        return chaos_view.TITLES[report["scenario"]]
     return consumer_view(report).TITLE if "consumer" in report else SCENARIOS[report["scenario"]]
 
 

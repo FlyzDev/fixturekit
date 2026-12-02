@@ -286,3 +286,10 @@ To collect a previously generated network report without execution:
 
 The pilot uses a synthetic HTTP client and loopback only; it is not real
 consumer resilience acceptance.
+
+The explicit `kasa-network` scope uses the same prerequisites and the
+pinned python-kasa 0.13.0 client. It produces five transport fault and
+retry observations; it is not part of the recorded demo or default scope:
+
+    python3 -m examples.studio.run_all --scope kasa-network --check
+    python3 -m examples.studio.run_all --scope kasa-network --output-dir studio-kasa-network

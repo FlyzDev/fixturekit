@@ -5,6 +5,7 @@ import json
 import socketserver
 import struct
 import time
+import threading
 
 from kasa import DeviceConfig
 from kasa.exceptions import KasaException, TimeoutError as KasaTimeoutError
@@ -36,6 +37,8 @@ class SyntheticEnergyPeer(socketserver.StreamRequestHandler):
                 payload = self.rfile.read(size)
                 if len(payload) != size or json.loads(XorEncryption.decrypt(payload)) != REQUEST:
                     return
+                with self.server.count_lock:
+                    self.server.requests += 1
                 response = {"emeter": {"get_realtime": {
                     "err_code": 0, "power_mw": self.server.power_mw,
                 }}}
@@ -47,6 +50,15 @@ class SyntheticEnergyPeer(socketserver.StreamRequestHandler):
 class EnergyServer(socketserver.ThreadingTCPServer):
     daemon_threads = True
     power_mw = 12500
+
+    def __init__(self, *args):
+        self.requests = 0
+        self.count_lock = threading.Lock()
+        super().__init__(*args)
+
+    def request_count(self):
+        with self.count_lock:
+            return self.requests
 
 
 class KasaNetworkTests(LoopbackProxyCase):
@@ -98,3 +110,53 @@ class KasaNetworkTests(LoopbackProxyCase):
 
     def test_kasa_disconnect(self):
         asyncio.run(self.exercise("disconnect"))
+
+
+    async def retry_exercise(self, recover):
+        self.assertEqual(version("python-kasa"), "0.13.0")
+        config = DeviceConfig(host="127.0.0.1", port_override=self.port, timeout=1)
+        client = IotProtocol(transport=XorTransport(config=config))
+        async def read(retries):
+            raw = await client.query(REQUEST, retry_count=retries)
+            fixture = build_fixture(raw["emeter"]["get_realtime"], POLICY, profile="synthetic-kasa-network")
+            self.assertFalse(audit_json(fixture))
+            return fixture["data"]["power_mw"]
+
+        try:
+            self.assertEqual(await read(0), 12500)
+            self.toxic("timeout", {"timeout": 0})
+            self.sensor.power_mw = 25000
+            if recover:
+                # Clear the fault after the timed-out first attempt resets its
+                # socket, during the pinned client's real retry backoff.
+                async def restore():
+                    deadline = time.monotonic() + 4
+                    while self.sensor.request_count() < 2 or client._transport.writer is not None:
+                        if time.monotonic() >= deadline:
+                            self.fail("first timeout did not reset transport")
+                        await asyncio.sleep(0.01)
+                    self.clear()
+                task = asyncio.create_task(restore())
+                try:
+                    self.assertEqual(await asyncio.wait_for(read(1), 8), 25000)
+                    await task
+                finally:
+                    if not task.done():
+                        task.cancel()
+                        await asyncio.gather(task, return_exceptions=True)
+                self.assertEqual(self.sensor.request_count(), 3)
+            else:
+                with self.assertRaises(KasaTimeoutError):
+                    await asyncio.wait_for(read(1), 8)
+                self.assertEqual(self.sensor.request_count(), 3)
+                self.clear()
+                self.assertEqual(await read(0), 25000)
+                self.assertEqual(self.sensor.request_count(), 4)
+        finally:
+            await client.close()
+
+    def test_kasa_retry_recovers(self):
+        asyncio.run(self.retry_exercise(True))
+
+    def test_kasa_retry_exhausted(self):
+        asyncio.run(self.retry_exercise(False))

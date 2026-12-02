@@ -61,14 +61,19 @@ all scope and 36-check recorded demo remain unchanged. See the [Studio instructi
 ## Kasa transport resilience
 
 The same pinned proxy also exercises python-kasa 0.13.0 with a bounded
-synthetic legacy TCP energy peer. Three tests verify downstream latency,
+synthetic legacy TCP energy peer. Five tests verify downstream latency,
 read timeout, and disconnect, then a fresh projected energy value using
-the same client after fault removal. The client uses retry_count=0 to
-observe the error before explicitly issuing the next read; automatic retry
-policy, discovery, other transports, firmware and Home Assistant entity
+the same client after fault removal. Three tests use retry_count=0; two
+additional timeout tests use retry_count=1 and count real requests at the
+peer to verify retry recovery and exhaustion. The recovery test observes
+the pinned transport reset before clearing the fault during retry backoff.
+Discovery, other transports, firmware and Home Assistant entity
 availability are not evaluated.
 
     FIXTUREKIT_TOXIPROXY="$PWD/toxiproxy-server" python -m unittest discover -s examples/network-chaos -p test_kasa_network.py -v
 
-These three tests are separate from the existing three-case network report
-and unified network scope. The report totals remain unchanged.
+Use the explicit kasa-network scope for its five-case Studio report:
+
+    FIXTUREKIT_TOXIPROXY="$PWD/toxiproxy-server" python -m examples.studio.run_all --scope kasa-network --output-dir studio-kasa-network
+
+The default and original network scope totals remain unchanged.

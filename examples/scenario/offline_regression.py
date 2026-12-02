@@ -171,10 +171,18 @@ def load_manifest(document):
 
 
 def run_manifest(path, reader=None):
+    try:
+        document = read_json(path)
+    except (FixtureError, ValueError, OSError, TypeError, KeyError, RecursionError):
+        return {"kind": "custom-climate", "status": "error", "stage": "manifest"}
+    return run_document(document, reader)
+
+
+def run_document(document, reader=None):
+    """Run an already parsed, reviewed synthetic manifest without file I/O."""
     stage = "manifest"
     kind = "custom-climate"
     try:
-        document = read_json(path)
         device = manifest_device(document)
         kind = "custom-" + device
         frames, expected = load_manifest(document)

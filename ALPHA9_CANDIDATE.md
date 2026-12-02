@@ -39,3 +39,28 @@ inventory fails. The ordinary and publication assessments remain
 strict and unchanged. This is not a security clearance for the
 unpublished package. Four new regressions and five existing coverage
 tests passed. A fresh candidate check is required before release.
+
+## Checkpoint 236: exact candidate technical acceptance
+
+Core technical GO for these exact retained bytes, not a rebuild.
+Source revision 33f04e6a0abf74160ca6be573ce46a3d6f4d7ea9.
+Release-check 46931422432 and source matrix 46931422776 passed.
+Downloaded artifact 15631834167, verified both SHA256SUMS entries,
+SOURCE_REVISION, distribution inventory (9 runtime and 57 required
+source members), and all nine wheel runtime modules against Git.
+Local extracted source 199/199; fresh installed wheel 19/19;
+isolated installed version and enum smoke passed.
+Downloaded audit evidence 15632133858 confirms pip 26.3 covered
+with zero known findings; the unpublished candidate is explicitly
+not covered by the public index. Offline replay and Pages passed;
+optional comparison still running at inspection.
+
+Exact hashes:
+
+    f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288  iot_fixturekit-0.1.0a9-py3-none-any.whl
+    124778e52b97cc28eb08735b3ad3a3375dd82961626afebf7330675d13578296  iot_fixturekit-0.1.0a9.tar.gz
+
+Release creation and PyPI publication remain separate decisions.
+Use the exact candidate revision for the tag and exact verified
+artifact bytes, never this later documentation revision.
+Existing published Alpha 8 remains unchanged. Beta HOLD.

@@ -1804,3 +1804,18 @@ Local four new tests, five existing audit tests, and 16 workflow
 policies passed. Hosted candidate artifact was not retained by the
 failed run. Technical release decision remains pending new exact
 revision acceptance. No publication or tag. Beta HOLD.
+
+## Checkpoint 236: versioned Alpha 9 technical acceptance
+
+Exact candidate 33f04e6 accepted in release-check 46931422432 and
+five-platform matrix 46931422776. Downloaded both candidate files
+from artifact 15631834167; checked SHA256SUMS, SOURCE_REVISION,
+distribution inventory and 9/9 runtime source bytes. Local
+Python 3.12.14 extracted source tests 199/199, installed integration
+19/19, isolated version and enum smoke passed. Downloaded audit
+evidence 15632133858 confirmed external hook dependency covered
+and zero known findings; the first-party unpublished version is
+not covered by the public advisory index. Technical GO for exact
+Core bytes recorded in ALPHA9_CANDIDATE.md; optional comparison
+pending at inspection. No tag, release or publication performed.
+Independent review remains open. Beta HOLD.

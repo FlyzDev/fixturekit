@@ -21,3 +21,7 @@ examples/ci/mixed-fixtures/**/*.xml text eol=lf
 
 # Authored Studio dashboard byte comparisons.
 docs/studio-attention-demo/*.html text eol=lf
+
+# Deterministic executable Python archive.
+docs/downloads/*.pyz binary
+docs/downloads/*.pyz.sha256 text eol=lf

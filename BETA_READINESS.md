@@ -2360,3 +2360,16 @@ no non-file requests passed. First-party acceptance only. Public P1
 is an experimental offline archive, not installed Core or live runner.
 Independent feedback and assistive-technology review remain open.
 Beta HOLD.
+
+## Checkpoint 276: single-file Studio ZipApp
+
+Confirmed main 5b60de8. Added deterministic 31-member Python ZipApp
+and SHA-256 sidecar. Reuses P1 offline modules and embedded reports;
+fixed archive-only package import compatibility for Python 3.9 after
+initial import failures in renderer and Kasa view. Isolated standalone
+workflow passed on Python 3.9.6 and 3.12.14, including both demos,
+byte equality, comparison, history, browser export and live-run
+rejection. Published P1 ZIP digest unchanged. Authored-demo exit 2
+is intentional and retains a complete collection. Public distribution
+links and CI checks added. Hosted acceptance and public download
+verification pending. Beta HOLD.

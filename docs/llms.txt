@@ -28,3 +28,5 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Studio failure demonstration](https://flyzdev.github.io/fixturekit/studio-attention-demo/) (intentionally modified synthetic reports, not execution evidence)
 
 - [Studio Offline P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip.sha256); portable Python 3.9+ offline viewer, comparison, history and summaries; live execution excluded)
+
+- [Single-file Studio Offline P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.pyz) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.pyz.sha256); Python ZipApp, no extraction or optional dependencies, offline only)

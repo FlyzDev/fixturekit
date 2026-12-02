@@ -4,6 +4,7 @@ on:
     paths:
       - 'examples/studio/**'
       - 'scripts/export_studio_portable.py'
+      - 'scripts/export_studio_zipapp.py'
       - 'scripts/*child_environment.py'
       - 'docs/studio-demo/**'
       - 'docs/studio-extended-demo/**'
@@ -19,6 +20,7 @@ on:
     paths:
       - 'examples/studio/**'
       - 'scripts/export_studio_portable.py'
+      - 'scripts/export_studio_zipapp.py'
       - 'scripts/*child_environment.py'
       - 'docs/studio-demo/**'
       - 'docs/studio-extended-demo/**'

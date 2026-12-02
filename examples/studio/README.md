@@ -27,6 +27,23 @@ checkout or third-party packages are needed for the offline tools.
 Live execution and prerequisite checks remain source-checkout only.
 This experimental archive is separate from the published Core wheel.
 
+### Single-file executable archive
+
+Download [Studio Offline P1 ZipApp](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.pyz)
+and [SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.pyz.sha256).
+Verify the executable archive before running:
+
+    python fixturekit-studio-offline-p1.pyz --help
+    python fixturekit-studio-offline-p1.pyz demo --output-dir baseline
+    python fixturekit-studio-offline-p1.pyz authored-demo --output-dir current
+    python fixturekit-studio-offline-p1.pyz compare baseline current --format html --output comparison.html
+
+The authored demo returns exit 2 intentionally and leaves a complete
+verified collection. No extraction or installation is needed; embedded
+demo reports are materialized into a temporary directory during execution.
+This remains an experimental offline application, not the live runner
+or the installed Core package. See ZIPAPP.md for details.
+
 ## One Studio command
 
 From a trusted source checkout, run:

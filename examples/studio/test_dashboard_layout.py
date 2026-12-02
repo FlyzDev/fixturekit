@@ -152,3 +152,33 @@ class DashboardLayoutTests(unittest.TestCase):
         self.assertIn("Read timeout and recovery: FAIL", panel)
         self.assertIn("Disconnect and recovery: ERROR", panel)
         self.assertNotIn("Latency and recovery", panel)
+
+    def test_suggested_actions_distinguish_failure_types(self):
+        failed = climate_report()
+        failed["status"] = failed["stages"][-1]["status"] = "fail"
+        error = climate_report()
+        error.update(status="error", stages=[
+            {"name": "environment", "status": "error",
+             "reason": "stage-execution-failed"}])
+        output = render_many([failed, error])
+        panel = output.split('<aside class="attention"', 1)[1].split("</aside>", 1)[0]
+        self.assertIn("Check the local setup output", panel)
+        self.assertIn("passing recorded checks do not override a failed run", panel)
+        self.assertEqual(panel.count("Suggested next step:"), 2)
+        self.assertNotIn("Suggested next step:", render_many([climate_report()]))
+
+    def test_incomplete_report_has_distinct_guidance(self):
+        error = climate_report()
+        error.update(status="error", stages=[
+            {"name": "environment", "status": "error",
+             "reason": "invalid-or-incomplete-report"}])
+        output = render_many([error])
+        self.assertIn("do not count missing checks as passing", output)
+
+    def test_consumer_guidance_does_not_recommend_accepting_drift(self):
+        report = cosa_report()
+        report["cases"][0]["matches_expected"] = False
+        report["summary"]["matched"] = 11
+        report["status"] = "fail"
+        output = render_many([report])
+        self.assertIn("change the policy or expectation only after reviewing", output)

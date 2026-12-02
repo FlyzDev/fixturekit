@@ -418,7 +418,7 @@ The standalone locked dependency audit, HA wheel builders, candidate
 probe and toolchain evidence subprocesses use the same policy. Other
 standalone commands and CI shell steps do not apply it automatically.
 
-Current execution pins use published Alpha 9; fresh hosted acceptance is pending. Recorded demo collections now contain verified Alpha 8 hosted Linux
+Current execution pins use published Alpha 9; the supported hosted Studio matrix passed in run 46932673019, with extended Linux/macOS acceptance in 46932673122. Recorded demo collections now contain verified Alpha 8 hosted Linux
 reports from runs 46889873850 (all) and 46889147216 (extended). Earlier
 Alpha 7 snapshots remain in repository history.
 
@@ -447,3 +447,8 @@ Recreate the authored collection in a new directory with:
 
 Integrity passes even though the authored report status is error.
 The generic dashboard itself renders supplied data, not provenance.
+
+Each non-passing report now includes a suggested next step based on its
+validated status and category. This is fixed local guidance, not automatic
+repair, log analysis or a diagnosis of physical devices. A mismatch is
+not a reason to relax an expectation without reviewing intended behavior.

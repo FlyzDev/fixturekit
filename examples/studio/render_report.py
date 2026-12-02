@@ -204,6 +204,24 @@ def attention_details(report):
     return [f'{label}: runner failed despite passing recorded checks']
 
 
+def next_steps(report):
+    """Suggest bounded review actions, not diagnoses or automated fixes."""
+    if is_chaos(report):
+        return "Inspect the non-passing loopback checks and the local test output. Reproduce with the same synthetic peer and pinned transport; do not infer a physical-device failure."
+    if "consumer" in report:
+        return "Compare the observed and expected outcomes in the matrix. Re-run the synthetic regression with the pinned consumer; change the policy or expectation only after reviewing the intended behavior."
+    stage = report["stages"][-1]
+    if stage["status"] == "error":
+        if stage["reason"] == "invalid-or-incomplete-report":
+            return "Inspect the local runner output and report completeness. Recreate the report in a new output directory; do not count missing checks as passing."
+        if stage["name"] in ("environment", "upstream"):
+            return "Check the local setup output, required tools and pinned dependencies before retrying in a new output directory."
+        return "Inspect the local execution output for this stage before retrying. Keep unexecuted checks separate from passing checks."
+    if not stage["failed"] and not stage["skipped"]:
+        return "Inspect the runner exit status and local output; passing recorded checks do not override a failed run."
+    return "Review the failed or skipped checks in this stage, then reproduce the same synthetic scenario in a new output directory."
+
+
 def attention_panel(reports):
     failing = [(i, r) for i, r in enumerate(reports, 1) if r["status"] != "pass"]
     if not failing:
@@ -216,7 +234,8 @@ def attention_panel(reports):
                           for detail in attention_details(report))
         items.append(f'<li><a href="#run-{index}">Run {index} · {report_title(report)}</a> '
                      f'<span class="state {report["status"]}">{report["status"].upper()}</span>'
-                     f'<ul>{details}</ul></li>')
+                     f'<ul>{details}</ul><p><strong>Suggested next step:</strong> '
+                     f'{html.escape(next_steps(report))}</p></li>')
     return ('<aside class="attention" aria-labelledby="attention-title">'
             '<h2 id="attention-title">Needs attention</h2>'
             '<p>Review execution errors first, then failed expectations. '

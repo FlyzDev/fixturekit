@@ -2196,3 +2196,15 @@ a 650ms observation passed all three widths. This is a first-party
 headless browser observation, not a screen-reader or independent
 accessibility certification. Browser evidence retained locally.
 Beta HOLD.
+
+## Checkpoint 264: suggested next steps in Studio
+
+Previous Windows checkout correction accepted in three-platform
+viewer run 46934678702. Added fixed, status-specific next steps for
+compatibility, network, setup, incomplete-report and runner failures.
+No automatic fixes, diagnosis or report-schema change. Three new
+regressions; 135/135 local Studio tests passed. Regenerated only
+authored failure dashboard and its manifest; five-file integrity
+passed, historical passing snapshots unchanged. Corrected stale
+Studio Alpha 9 hosted-acceptance documentation. New hosted viewer
+and public authored-demo deployment remain pending. Beta HOLD.

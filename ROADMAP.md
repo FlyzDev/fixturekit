@@ -30,7 +30,8 @@ No production device or cloud access is needed.
       passed; actual hook consumer checks passed. Broader mitigation review remains open.
 - [ ] Review distribution integrity, CI permissions and build reproducibility.
       [Local archive and hook review](DISTRIBUTION_REVIEW.md) passed; same-environment wheel and normalized source archive repeatability
-      passed; hosted candidate passed before normalization. Independent
+      passed; hosted normalized candidate passed. Internal wheel/source integrity
+      checks strengthened. Independent
       and cross-platform build reproducibility remain open.
 - [x] Measure time, CPU and peak RSS on fixed representative synthetic fixtures
       ([measurements](RESOURCE_MEASUREMENTS.md)); worst-case bounds not established.

@@ -1,11 +1,18 @@
 """Check expected distribution members without extracting or printing payloads."""
 import argparse
+import base64
+import csv
+import hashlib
+import io
+import re
+import stat
 import tarfile
 import zipfile
 from pathlib import Path
 
 REQUIRED_SOURCE = {
     "scripts/normalize_sdist.py", "tests/test_normalize_sdist.py",
+    "DISTRIBUTION_REVIEW.md", "tests/test_check_distribution.py",
     "THREAT_MODEL.md", "COMPATIBILITY.md", "BETA_READINESS.md",
     "RESOURCE_MEASUREMENTS.md", "ROADMAP.md", "scripts/measure_resources.py",
     "scripts/check_precommit.py", "tests/test_seeded_projection.py", "tests/test_failure_contract.py",
@@ -27,33 +34,99 @@ REQUIRED_WHEEL = {
 }
 
 
+MAX_BYTES = 16 * 1024 * 1024
+MAX_MEMBERS = 2048
+METADATA = {"licenses/LICENSE", "METADATA", "WHEEL", "entry_points.txt", "top_level.txt", "RECORD"}
+
+
+def safe_name(name):
+    return (type(name) is str and not any(part in ("", ".", "..") for part in name.split("/"))
+            and not any(c in name for c in ("\\", ":", "\x00")))
+
+
+def wheel_contents(path, stem):
+    metadata = stem + ".dist-info/"
+    expected = REQUIRED_WHEEL | {metadata + name for name in METADATA}
+    with zipfile.ZipFile(path) as archive:
+        members = archive.infolist()
+        names = {m.filename for m in members}
+        if (len(members) != len(names) or names != expected or len(members) > MAX_MEMBERS
+                or sum(m.file_size for m in members) > MAX_BYTES):
+            raise ValueError("unexpected wheel inventory")
+        for m in members:
+            mode = stat.S_IFMT(m.external_attr >> 16)
+            if not safe_name(m.filename) or m.is_dir() or mode not in (0, stat.S_IFREG):
+                raise ValueError("unsupported wheel member")
+        data = {name: archive.read(name) for name in names}
+    record = metadata + "RECORD"
+    rows = list(csv.reader(io.StringIO(data[record].decode("utf-8"), newline="")))
+    if (any(len(row) != 3 for row in rows) or len(rows) != len(names)
+            or {row[0] for row in rows} != names):
+        raise ValueError("invalid wheel RECORD inventory")
+    for name, digest, length in rows:
+        if name == record:
+            if digest or length:
+                raise ValueError("invalid RECORD self entry")
+            continue
+        actual = base64.urlsafe_b64encode(hashlib.sha256(data[name]).digest()).decode("ascii").rstrip("=")
+        if digest != "sha256=" + actual or length != str(len(data[name])):
+            raise ValueError("wheel RECORD mismatch")
+    return {name: data[name] for name in REQUIRED_WHEEL}, data[metadata + "licenses/LICENSE"]
+
+
+def source_contents(path, stem):
+    names = set()
+    directories = set()
+    contents = {}
+    total = 0
+    with tarfile.open(path, "r:gz") as archive:
+        for index, member in enumerate(archive):
+            name = member.name
+            parts = name.split("/")
+            if (index >= MAX_MEMBERS or name in names or not safe_name(name)
+                    or parts[0] != stem or member.type not in (tarfile.REGTYPE, tarfile.DIRTYPE)
+                    or member.size < 0 or (member.isdir() and member.size != 0)):
+                raise ValueError("unsupported source archive member")
+            if index == 0 and (name != stem or not member.isdir()):
+                raise ValueError("invalid source root")
+            if len(parts) > 1 and "/".join(parts[:-1]) not in directories:
+                raise ValueError("missing source parent directory")
+            relative = "/".join(parts[1:])
+            if (parts[1:2] and parts[1] in {"docs", "research", "raw"}
+                    or "raw" in parts[1:] or relative.endswith(".private.json")):
+                raise ValueError("private source archive member")
+            names.add(name)
+            total += member.size
+            if total > MAX_BYTES:
+                raise ValueError("source archive payload limit")
+            if member.isdir():
+                directories.add(name)
+            else:
+                with archive.extractfile(member) as handle:
+                    contents[relative] = handle.read()
+    if not REQUIRED_SOURCE <= set(contents):
+        raise ValueError("missing source archive members")
+    return contents
+
+
 def validate(directory):
     wheels = list(directory.glob("*.whl"))
     sources = list(directory.glob("*.tar.gz"))
     if len(wheels) != 1 or len(sources) != 1:
         raise ValueError("expected exactly one wheel and one source archive")
-    with zipfile.ZipFile(wheels[0]) as archive:
-        names = set(archive.namelist())
-        if not any(n.endswith(".dist-info/licenses/LICENSE") for n in names):
-            raise ValueError("missing wheel license")
-        if not REQUIRED_WHEEL <= names:
-            raise ValueError("missing wheel members")
-        if any(not (name.startswith("iot_fixturekit/") or
-                    name.split("/")[0].endswith(".dist-info")) for name in names):
-            raise ValueError("unexpected wheel member")
-    with tarfile.open(sources[0], "r:gz") as archive:
-        names = set()
-        for member in archive.getmembers():
-            parts = member.name.split("/")
-            if member.name.startswith("/") or ".." in parts or not (member.isfile() or member.isdir()):
-                raise ValueError("unsafe source archive member")
-            if len(parts) > 1:
-                names.add("/".join(parts[1:]))
-        if not REQUIRED_SOURCE <= names:
-            raise ValueError("missing source archive members")
-        if any(name.split("/")[0] in {"docs", "research", "raw"} or
-               "raw" in name.split("/") or name.endswith(".private.json") for name in names):
-            raise ValueError("private source archive member")
+    stem = sources[0].name[:-7]
+    if not re.fullmatch(r"iot_fixturekit-[0-9][A-Za-z0-9.]*", stem):
+        raise ValueError("unexpected source distribution name")
+    if wheels[0].name != stem + "-py3-none-any.whl":
+        raise ValueError("distribution names disagree")
+    if any(p.stat().st_size > MAX_BYTES for p in (*wheels, *sources)):
+        raise ValueError("distribution size limit")
+    wheel, license_bytes = wheel_contents(wheels[0], stem)
+    source = source_contents(sources[0], stem)
+    source_runtime = {name[4:]: data for name, data in source.items()
+                      if name.startswith("src/iot_fixturekit/")}
+    if source_runtime != wheel or source["LICENSE"] != license_bytes:
+        raise ValueError("wheel and source contents disagree")
     return len(REQUIRED_WHEEL), len(REQUIRED_SOURCE)
 
 

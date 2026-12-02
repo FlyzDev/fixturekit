@@ -92,3 +92,19 @@ The read-only candidate workflow now normalizes its own generated
 archive before checking and testing it. The published alpha workflow
 and previously published artifacts are untouched. This procedure does
 not establish independently reproducible or cross-platform builds.
+
+## Candidate inventory and internal consistency
+
+The normalized candidate release check at d2ee9f5
+([run 46841534978](https://github.com/FlyzDev/fixturekit/actions/runs/46841534978))
+passed. The candidate checker now verifies the fixed core wheel inventory,
+consistent distribution names, unique archive members, ordinary file
+types, source root and parent directories, and file/member size limits.
+It validates every wheel RECORD SHA-256 and length against the actual
+member bytes and compares all packaged core modules and the license
+byte-for-byte with the source archive. This is an internal consistency
+check for trusted locally generated candidates, not authenticity or
+provenance verification, a complete source allowlist, or a safe parser
+for untrusted archives. A malicious party could modify both archives.
+The fixed wheel inventory may need an explicit update when packaging
+tools or the package layout change. Published alpha files are unchanged.

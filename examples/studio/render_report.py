@@ -7,8 +7,10 @@ import sys
 
 if __package__:
     from . import compatibility_view as compatibility
+    from . import kasa_view
 else:
     import compatibility_view as compatibility
+    import kasa_view
 
 MAX_BYTES = 65536
 MAX_REPORTS = 32
@@ -71,19 +73,29 @@ def validate(report):
     return report
 
 
+COMPATIBILITY_VIEWS = {"cosa": compatibility, "kasa-energy": kasa_view}
+
+
+def consumer_view(report):
+    name = report["consumer"]
+    if type(name) is not str or name not in COMPATIBILITY_VIEWS:
+        raise ValueError("unsupported consumer")
+    return COMPATIBILITY_VIEWS[name]
+
+
 def validate_any(report):
     if type(report) is dict and "consumer" in report:
-        return compatibility.validate(report)
+        return consumer_view(report).validate(report)
     return validate(report)
 
 
 def report_title(report):
-    return compatibility.TITLE if "consumer" in report else SCENARIOS[report["scenario"]]
+    return consumer_view(report).TITLE if "consumer" in report else SCENARIOS[report["scenario"]]
 
 
 def report_counts(report):
     if "consumer" in report:
-        return compatibility.counts(report)
+        return consumer_view(report).counts(report)
     return {k: sum(s.get(k, 0) for s in report["stages"])
             for k in ("tests", "passed", "failed", "skipped")}
 
@@ -98,7 +110,7 @@ def read_report(path):
 
 def report_section(report, index=1):
     if "consumer" in report:
-        return compatibility.section(report, index, metric_cards)
+        return consumer_view(report).section(report, index, metric_cards)
     validate(report)
     by_name = {stage["name"]: stage for stage in report["stages"]}
     counts = {k: sum(s.get(k, 0) for s in report["stages"])

@@ -122,8 +122,10 @@ laboratory dependencies separate.
 - [x] Hosted HTML compatibility artifact verified byte-for-byte.
 - [x] Second consumer: python-kasa energy representation pilot, 12 local
       cases passed ([example](examples/diff/kasa/README.md)).
-- [ ] Verify hosted second-consumer tests and extend compatibility reports
-      to represent normalization outcomes without conflating errors and rejections.
+- [x] Hosted second-consumer tests passed.
+- [x] Multi-consumer compatibility reporting and offline Studio viewer,
+      separating normalization outcomes from policy decisions.
+- [ ] Verify hosted Kasa report artifacts and consider unified report collection.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
       ([example](examples/ha-lab/README.md)); hosted verification passed.

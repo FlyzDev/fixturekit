@@ -46,3 +46,21 @@ Direct optional dependencies are pinned; the full transitive environment
 is not locked. The FixtureKit core has no new dependencies. Consumer
 code is installed separately under its own license; no integration
 or upstream endorsement is implied.
+
+## Compatibility matrix
+
+With the same pinned optional environment, generate a version-1 report:
+
+    python -m examples.diff.kasa.compatibility > kasa-compatibility.json
+    python examples/studio/render_report.py kasa-compatibility.json > kasa-compatibility.html
+
+The report preserves normalization outcomes (normalized, invalid, error)
+and policy outcomes (accept, reject, filtered, not-run). Invalid output or
+a conversion error must not proceed to projection. The report carries
+only fixed case IDs, difference counts, outcome labels and expectation
+matches, not measurements or exception details. Exit 0 means all reviewed
+expectations matched, 1 means an observed mismatch, and 2 means execution
+was incomplete without a JSON report. The consumer is pinned by installed
+package version, not by an authenticated source attestation.
+
+Cosa and Kasa reports can be combined with the same offline Studio viewer.

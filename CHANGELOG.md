@@ -1,6 +1,31 @@
 # Changelog
 
-## 0.1.0a6 (candidate)
+## Unreleased (not published)
+
+Core changes since the released Alpha 6:
+
+- Limit aggregate JSON audit text to 8,388,608 characters, counting each
+  key and string value occurrence. Exceeding the budget is invalid input.
+- Bound Tuya candidate serialization to 8 MiB of UTF-8 including the final
+  newline, before file creation or returning an independent API result.
+- Omit excluded Tuya fields before traversing their contents; audit the
+  retained tree before deep copying. Preserve valid candidate formatting.
+- Expand regression, resource, distribution-integrity and real pre-commit
+  checks. These bounds are not complete memory or CPU isolation.
+
+Experimental source-checkout examples (not part of the installed wheel):
+
+- Add fixed climate and consumer compatibility scenarios, report collection,
+  Unified Runner, offline Studio dashboards and a recorded public demo.
+- Bound captured Unified Runner child stdout; add preflight, progress and
+  incomplete-run diagnostics.
+- Validate offline Studio on Linux, Windows and macOS. Full engine
+  portability and independent evaluation remain open.
+
+See [compatibility](COMPATIBILITY.md) and [beta readiness](BETA_READINESS.md).
+No next version has been assigned or approved for publication.
+
+## 0.1.0a6 (2026-12-01)
 
 - Detect nonempty username/password authorities in selected network and IoT URIs.
 - Add installed pytest regression and verify mixed-event examples in the source distribution.

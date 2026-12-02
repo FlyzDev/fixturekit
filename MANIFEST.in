@@ -40,3 +40,5 @@ include scripts/check_precommit.py DISTRIBUTION_REVIEW.md
 include scripts/normalize_sdist.py
 
 include REVIEW_GUIDE.md
+
+include RELEASE_DECISION.md

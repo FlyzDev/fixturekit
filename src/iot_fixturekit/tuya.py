@@ -25,7 +25,7 @@ class AuditRejected(FixtureError):
 
 
 def _prepare_candidate(document):
-    """Return (filename, candidate), without mutating input.
+    """Return (filename, candidate, serialized bytes), without mutating input.
 
     Implements the documented Tuya fixture extraction rules. Unknown datapoints
     are preserved for functional compatibility and may contain private data.

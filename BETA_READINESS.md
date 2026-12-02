@@ -62,3 +62,6 @@ the strength of this document.
    for technical review. Follow [SECURITY.md](SECURITY.md) for vulnerabilities.
 
 Do not infer independent adoption from this first-party evidence.
+
+See [next release decision](RELEASE_DECISION.md) for the distinction
+between a potential incremental alpha and the still-open beta gate.

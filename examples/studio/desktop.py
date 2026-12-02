@@ -127,6 +127,18 @@ def build_window(root, tk, ttk, dialogs, messages):
             save_new(path, inspect_collection(source))
             status.set("Verified summary saved. Review before sharing.")
 
+    def history_panel():
+        from .desktop_history import build_history_window
+
+        def assign(role, path):
+            variable = baseline if role == "baseline" else current
+            variable.set(str(path))
+            show("Verified snapshot selected. Inspect or compare to refresh this preview.")
+            status.set(f"History snapshot selected as {role}.")
+
+        build_history_window(root, tk, ttk, dialogs, messages,
+                             lambda: selection(current), assign)
+
     buttons = (
         ("Inspect baseline", lambda: inspect(baseline)),
         ("Inspect current", lambda: inspect(current)),
@@ -134,6 +146,7 @@ def build_window(root, tk, ttk, dialogs, messages):
         ("Save dashboard", export_dashboard),
         ("Save comparison", export_diff),
         ("Save summary", export_markdown),
+        ("Snapshot history", history_panel),
     )
     for i, (label, action) in enumerate(buttons):
         ttk.Button(actions, text=label, command=lambda a=action: guarded(a)).grid(

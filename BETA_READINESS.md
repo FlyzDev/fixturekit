@@ -2402,3 +2402,16 @@ assistive-technology acceptance; no live execution, GUI history
 management or packaged desktop app yet. Tk and display availability
 are conditional. P1 ZIP/ZipApp and published Core unchanged.
 New hosted regression acceptance pending. Beta HOLD.
+
+## Checkpoint 279: desktop snapshot history
+
+Confirmed main dd2bc12; hosted acceptance was queued at inspection.
+Added a Tk history window for verified snapshot listing, importing
+the current collection under an explicit new name, and selecting
+saved records as baseline or current. Invalid history and tampered
+selections fail closed. Three new local regressions; 172/172 Studio
+tests passed. Actual Tk widget smoke exercised import, selection and
+comparison with stubbed file dialogs. No deletion, overwrite,
+automatic chronology, live execution or packaged GUI. P1 distributions
+unchanged. New hosted acceptance and independent GUI review pending.
+Beta HOLD.

@@ -77,6 +77,13 @@ Inspect either collection, compare same-scope inputs, or save a new
 dashboard, comparison HTML or Markdown summary. The desktop window
 does not run live tests or open unverified HTML. Exported files may
 be opened manually in a browser. Existing files are never overwritten.
+Open Snapshot history to select an existing dedicated history folder
+(or create an empty one through the folder dialog). Save the selected
+current collection under a new snapshot name, or select a verified
+record and use it as baseline/current. The list verifies all snapshots
+and selection verifies the chosen record again. No delete or overwrite
+operation is provided.
+
 Tk support depends on the local Python installation; use the offline
 CLI if Tk or a graphical display is unavailable. This prototype is
 source-checkout only and is not included in the immutable P1 downloads.

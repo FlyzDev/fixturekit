@@ -2454,3 +2454,19 @@ available; downloaded archive, sidecar, landing page and llms.txt all
 byte-matched. Clean Python 3.9.6 venv with no third-party distributions:
 demo and desktop help passed. Hosted P2 viewer acceptance pending.
 No native installer or live runner; P1 and Core unchanged. Beta HOLD.
+
+## Checkpoint 283: Windows native executable prototype
+
+Confirmed main f3f29eb and public P2 acceptance. Built a local x64
+single-file console-enabled desktop EXE from the exact P2 archive
+on desktop-2080, Windows 10, Python 3.12.10, Tk 8.6, PyInstaller
+6.22.3. Seven packaging wheel hashes verified against PyPI metadata;
+offline require-hashes install and pip check passed. EXE 10554240
+bytes, SHA-256 5c1b9252d3f9d23067328abe044c890989ddc04cc116ca8bc35a1d6fa4dfe9c2.
+Frozen workspace/verification/export and real Tk widget smoke passed;
+non-GUI test repeated with Python absent from PATH and PYTHONHOME/
+PYTHONPATH removed. Python was still installed on the host. Dialogs
+stubbed. Authenticode NotSigned. Build recipe and wheel lock retained.
+No public EXE, independent advisory/license review, clean-host
+acceptance, reproducibility or signing claim. P1/P2 and Core unchanged.
+Beta HOLD.

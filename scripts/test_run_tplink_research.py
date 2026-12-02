@@ -10,6 +10,13 @@ import run_tplink_research as runner
 
 
 class RunnerTests(unittest.TestCase):
+    def test_explicit_homeassistant_first_plugin_order(self):
+        cmd = runner.lifecycle_command(Path("python"), Path("report.xml"))
+        self.assertEqual(cmd[1], "-c")
+        self.assertTrue(cmd[2].startswith("import homeassistant; import pytest;"))
+        self.assertEqual([cmd[i+1] for i, arg in enumerate(cmd) if arg == "-p"],
+                         ["pytest_homeassistant.bootstrap", "pytest_asyncio.plugin", "pytest_socket"])
+
     def test_existing_output_preserved(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
@@ -30,6 +37,7 @@ class RunnerTests(unittest.TestCase):
                 side_effect=subprocess.CalledProcessError(9, ["private-argument"]),
             ) as child:
                 self.assertEqual(runner.run(output), 2)
+            self.assertEqual(child.call_args.kwargs["env"]["PYTEST_DISABLE_PLUGIN_AUTOLOAD"], "1")
             scratch = Path(child.call_args.args[0][-1]).parent
             self.assertFalse(scratch.exists())
             result = json.loads((output / "execution.json").read_text())

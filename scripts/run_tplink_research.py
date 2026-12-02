@@ -33,12 +33,23 @@ def preflight():
         raise ValueError("pip-audit 2.10.1 required")
 
 
+def lifecycle_command(python, junit):
+    # Home Assistant must initialize its httpx alias before other plugins.
+    # Load only the fixtures needed by this fixed test, in a fixed order.
+    return [python, "-c", "import homeassistant; import pytest; raise SystemExit(pytest.main())",
+            "-p", "pytest_homeassistant.bootstrap", "-p", "pytest_asyncio.plugin",
+            "-p", "pytest_socket", "--asyncio-mode=auto",
+            "-o", "asyncio_default_fixture_loop_scope=function",
+            "-q", PILOT / "test_tplink_lifecycle.py", "--junitxml", junit]
+
+
 def run(output):
     preflight()
     output = Path(output).resolve()
     output.mkdir(exist_ok=False)
     env = {k: v for k, v in child_environment().items()
            if not k.upper().startswith("PYTEST_")}
+    env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     stage = "build"
     result = {"status": "error", "scope": "research-only-tplink-switch"}
 
@@ -82,10 +93,8 @@ def run(output):
             stage = "lifecycle"
             junit = root / "result.xml"
             try:
-                code = command([python, "-m", "pytest", "--asyncio-mode=auto",
-                                "-o", "asyncio_default_fixture_loop_scope=function",
-                                "-q", PILOT / "test_tplink_lifecycle.py",
-                                "--junitxml", junit], 180, cwd=PILOT, check=False).returncode
+                code = command(lifecycle_command(python, junit), 180,
+                               cwd=PILOT, check=False).returncode
             except subprocess.TimeoutExpired:
                 code = 124
             lifecycle = summarize(junit, code)

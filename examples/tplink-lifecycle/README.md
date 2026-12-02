@@ -208,3 +208,18 @@ the same runner; its new hosted verification is pending.
 Stable HA 2026.12 still unpublished at inspection. This remains
 a pre-release switch-only research pilot, not an accepted Studio
 catalog entry.
+
+## Checkpoint 184: deterministic test bootstrap
+
+Shared runner CI 46896280015 at 32484d7 passed macOS but failed
+Linux during pytest plugin autoload, after successful locked
+installation and complete zero-finding audit of 129 packages.
+The observed failure was httpx imported before Home Assistant's
+httpx2 alias initialization. Reproduced locally by importing
+respx.plugin before homeassistant. The runner now imports Home
+Assistant first, disables automatic pytest plugin discovery and
+loads only the fixed HA bootstrap, asyncio and socket plugins.
+The real locked macOS lifecycle passed with this explicit
+bootstrap in 11.91s; four runner regressions and all 15 workflow
+policy checks passed. Linux correction requires hosted confirmation.
+No dependency pin changes. Stable HA 2026.12 still unpublished.

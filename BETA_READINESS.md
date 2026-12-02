@@ -867,3 +867,20 @@ retained evidence files; no source or wheel bytes retained there.
 Runner boundary regressions 3/3, preparation 2/2, policy 15/15.
 New shared-runner hosted acceptance pending. No change to default
 Studio catalog or independent review status. Beta HOLD.
+
+## Checkpoint 184: deterministic TP-Link pytest bootstrap
+
+Shared runner 46896280015 at 32484d7: macOS PASS, Linux FAIL
+(exit 3) during pytest plugin autoload after successful locked
+installation and complete 129-package zero-finding audit.
+Downloaded failure evidence confirms lifecycle-stage error.
+The exact import-order error was reproduced locally by importing
+respx.plugin before homeassistant; this establishes a reproducer,
+not the identity of the first plugin in the hosted failure.
+Fixed the runner to initialize HA before pytest and disable
+autoload, explicitly registering only the three required plugins.
+Actual locked macOS lifecycle 1/1 passed in 11.91s; runner
+regressions 4/4 and workflow policy 15/15 passed. New hosted
+validation pending. Stable HA 2026.12 unpublished at inspection;
+independent issues #1/#2 remain open with no comments.
+No stable dependency changes or Studio promotion. Beta HOLD.

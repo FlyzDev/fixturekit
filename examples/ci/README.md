@@ -195,3 +195,17 @@ GitHub Markdown summary. Review results locally before sharing.
 This is not a capture or sanitizer; keep existing redaction and manual
 review. See the [synthetic HAR trial](../../QUICKSTART.md#check-an-http-archive-without-a-live-device).
 The version-pinned Alpha 8/9 portable ZIPs are unchanged.
+
+### One-file HAR CI setup (networked runner)
+
+Alternatively copy [fixture-audit-har-single.yml](fixture-audit-har-single.yml)
+as `.github/workflows/fixture-audit-har.yml` in the consumer repository.
+No helper scripts need to be copied. The job checks out the consumer and
+public FixtureKit source into separate directories, verifies the full
+helper commit SHA, and installs the same hash-pinned Alpha 10 wheel.
+It refuses symlinked fixture root ancestors and uses the same aggregate
+report and exit codes as the copyable helper. Use a GitHub-hosted runner
+with access to GitHub and PyPI. Review the pinned source before use;
+updating the helper revision is an explicit maintenance step. Keep the
+three-file version if you prefer vendored helper code or local execution.
+Do not add both workflow variants to the same project.

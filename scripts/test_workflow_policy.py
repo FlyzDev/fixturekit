@@ -57,6 +57,26 @@ class WorkflowPolicyTests(unittest.TestCase):
                 self.assertIn(".github/workflows/" + name, push[:-2])
                 self.assertIsNone(triggers["workflow_dispatch"])
 
+    def test_single_file_har_template_uses_pinned_separate_checkouts(self):
+        path = Path("examples/ci/fixture-audit-har-single.yml")
+        workflow = yaml.safe_load(path.read_text())
+        check(workflow, path.name)
+        steps = workflow["jobs"]["fixture-audit"]["steps"]
+        consumer, helper = (step["with"] for step in steps
+                            if step.get("uses", "").startswith("actions/checkout@"))
+        self.assertEqual(consumer, {"path": "consumer", "persist-credentials": False})
+        self.assertEqual(helper, {
+            "repository": "FlyzDev/fixturekit",
+            "ref": "ddb8ac3d6d1a1f03703c4923669f01cfb2eb9aae",
+            "path": "fixturekit-tools", "persist-credentials": False,
+        })
+        self.assertIn(helper["ref"], steps[2]["run"])
+        self.assertEqual(steps[-1]["working-directory"], "consumer")
+        self.assertIn("../fixturekit-tools/examples/ci/audit_har_tree.py", steps[-1]["run"])
+        for path in ("tests", "tests/fixtures", "tests/fixtures/har"):
+            self.assertIn("test ! -L " + path, steps[-1]["run"])
+        self.assertIn("iot-fixturekit==0.1.0a10 --hash=sha256:9fd5b812c199084a924003c885a41a7294696a27bb3163d3d0e9f9e7e2edaf8b", steps[-2]["run"])
+
     def test_reject_publication_gate_changes(self):
         for change in (
             lambda d: d[True].update({"push": None}),

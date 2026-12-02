@@ -1,6 +1,6 @@
 # FixtureKit mixed-profile audit starter
 
-This synthetic example needs Python 3.12 and the exact published Alpha 8
+This synthetic example needs Python 3.12 and the exact published Alpha 9
 wheel. It is not a Home Assistant integration and does not need a device,
 account or repository checkout.
 

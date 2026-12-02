@@ -19,7 +19,12 @@ class ExportTests(unittest.TestCase):
                 self.assertEqual(archive.read("requirements.txt"), exporter.PIN.encode("ascii"))
                 self.assertIsNone(archive.testzip())
                 for name, source in exporter.SOURCES.items():
-                    self.assertEqual(archive.read(name), source.read_bytes())
+                    if name == "README.md":
+                        self.assertIn(b"Alpha 8", archive.read(name))
+                    elif name == ".github/workflows/fixture-audit.yml":
+                        self.assertIn(exporter.PIN.strip().encode("ascii"), archive.read(name))
+                    else:
+                        self.assertEqual(archive.read(name), source.read_bytes())
 
     def test_alpha9_pin_and_workflow_match(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -34,6 +39,23 @@ class ExportTests(unittest.TestCase):
                 self.assertIn(b"Alpha 9", archive.read("README.md"))
                 self.assertEqual(archive.read("fixtures/plugwise/device.xml"),
                                  exporter.SOURCES["fixtures/plugwise/device.xml"].read_bytes())
+
+    def test_current_templates_match_alpha9_and_public_archives(self):
+        pin = exporter.PINS["a9"].strip().encode("ascii")
+        for name in ("fixture-audit.yml", "fixture-audit-groups.yml"):
+            content = (exporter.CI / name).read_bytes()
+            self.assertIn(pin, content)
+            self.assertNotIn(exporter.PIN.strip().encode("ascii"), content)
+        with tempfile.TemporaryDirectory() as directory:
+            for version in ("a8", "a9"):
+                target = Path(directory) / (version + ".zip")
+                exporter.export(target, version)
+                published = exporter.ROOT / "docs/downloads" / ("fixturekit-mixed-starter-" + version + ".zip")
+                self.assertEqual(target.read_bytes(), published.read_bytes())
+                if version == "a9":
+                    with zipfile.ZipFile(target) as archive:
+                        for name, source in exporter.SOURCES.items():
+                            self.assertEqual(archive.read(name), source.read_bytes())
 
     def test_existing_output_preserved(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -39,9 +39,11 @@ def export(output, version="a8"):
         data = source.read_bytes()
         if len(data) > MAX_MEMBER:
             raise ValueError("starter member limit")
-        if version == "a9" and name in ("README.md", ".github/workflows/fixture-audit.yml"):
-            data = data.replace(b"Alpha 8", b"Alpha 9").replace(
-                PIN.strip().encode("ascii"), PINS["a9"].strip().encode("ascii"))
+        # The copyable sources use the current Alpha 9 pin. Preserve
+        # the historical Alpha 8 archive byte-for-byte when exporting it.
+        if version == "a8" and name in ("README.md", ".github/workflows/fixture-audit.yml"):
+            data = data.replace(b"Alpha 9", b"Alpha 8").replace(
+                PINS["a9"].strip().encode("ascii"), PIN.strip().encode("ascii"))
         members[name] = data
     with Path(output).open("xb") as handle, zipfile.ZipFile(handle, "w") as archive:
         for name, data in sorted(members.items()):

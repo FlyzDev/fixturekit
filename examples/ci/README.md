@@ -2,7 +2,7 @@
 
 Copy fixture-audit.yml into your own repository's .github/workflows directory
 and audit_tree.py into scripts/audit_tree.py.
-It uses a hosted Ubuntu runner, read-only permissions, and the published PyPI alpha 8
+It uses a hosted Ubuntu runner, read-only permissions, and the published PyPI alpha 9
 wheel pinned by SHA256. No secrets or device access are needed. Adjust the
 directory to a small, reviewed fixture tree and update the path filter.
 The helper audits JSON files in one deterministic, relative-path-sorted
@@ -90,7 +90,7 @@ See the project pilot issue for feedback on false positives and setup time.
 For reviewed synthetic placeholders shared across JSON fixtures, the
 helper also accepts --policy /path/to/reviewed-policy.json in default
 and summary audit modes. Keep the policy outside the selected fixture
-tree. The installed Alpha 8 exact-path MAC placeholder policy applies
+tree. The installed Alpha 9 exact-path MAC placeholder policy applies
 to every selected file; no wildcard, credential or global exemptions
 are added. Invalid policies stop the scan with exit 2. Listing and
 Plugwise XML modes do not accept policies. Use a separate tree and
@@ -150,7 +150,7 @@ as .github/workflows/fixture-audit.yml. Copy both helper scripts
 into scripts/ and adapt the configuration and path filters together.
 The sample workflow watches fixtures/, policies/, configuration and
 both scripts, uses read-only permissions, pinned action revisions and
-the exact published Alpha 8 wheel hash. It emits the group JSON report
+the exact published Alpha 9 wheel hash. It emits the group JSON report
 and fails the job on nonzero exit. Review the configuration before
 using it; this example is not a claim of external integration adoption.
 

@@ -120,3 +120,21 @@ Local macOS preparation reproduced the previously installed scratch
 lock, the fixed JPEG download/build matched the earlier wheel digest,
 and the lifecycle passed in 6.40 seconds. The matching stable HA
 release remained unpublished at inspection. Hosted acceptance pending.
+
+## Checkpoint 180: fixture projection of real integration observations
+
+The lifecycle now calls published FixtureKit Alpha 8 on the actual Kasa
+device sys_info obtained by the built-in TP-Link integration. The explicit
+allowlist retains only relay_state (integer 0 or 1). Synthetic MAC and
+device identifiers are present in the source but omitted from the
+projected fixture, which must pass the heuristic audit. Baseline,
+external change, service-driven change, stale data during disconnect
+and fresh recovery are checked. The unavailable entity state is asserted
+separately from the cached relay data; a cached value is not proof of
+availability. Local locked macOS execution passed 1/1 in 6.38 seconds.
+No raw device information is published. This is still one lifecycle
+test, not five separate acceptance cases.
+
+Manual research run 46894147211 was dispatched on fa081e9 after the
+workflow became registered; it tests the previous lifecycle revision.
+The new projection assertions require their own hosted verification.

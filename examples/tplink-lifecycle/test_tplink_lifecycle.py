@@ -7,11 +7,28 @@ from unittest.mock import AsyncMock, patch
 from importlib.metadata import version
 import pytest
 import pytest_socket
+from iot_fixturekit import build_fixture
+from iot_fixturekit.audit import audit_json
 from kasa.transports.xortransport import XorEncryption
 from homeassistant.components import tplink
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import Platform
 from pytest_homeassistant.common import MockConfigEntry
+
+RELAY_POLICY = {
+    "type": "object",
+    "fields": {"relay_state": {"type": "integer", "min": 0, "max": 1}},
+}
+
+
+def assert_projected_relay(coordinator, expected):
+    raw = coordinator.device.sys_info
+    assert raw["mac"] == "02:00:00:00:00:01"
+    assert raw["deviceId"] == "fixturekit-synthetic-plug"
+    fixture = build_fixture(raw, RELAY_POLICY, profile="synthetic-tplink-switch")
+    assert fixture["data"] == {"relay_state": expected}
+    assert not audit_json(fixture)
+
 
 class Peer(socketserver.StreamRequestHandler):
     def handle(self):
@@ -54,6 +71,7 @@ class Server(socketserver.ThreadingTCPServer):
 
 @pytest.mark.asyncio
 async def test_lifecycle(hass, socket_enabled):
+    assert version("iot-fixturekit") == "0.1.0a8"
     assert version("homeassistant") == "2026.12.0b6"
     assert version("pytest-homeassistant") == "2026.12.0b6"
     assert version("python-kasa") == "0.13.0"
@@ -74,22 +92,28 @@ async def test_lifecycle(hass, socket_enabled):
             entity="switch.fixturekit_synthetic_plug"
             assert hass.states.get(entity).state=="off"
             coordinator=entry.runtime_data.parent_coordinator
+            assert_projected_relay(coordinator, 0)
             with server.lock: server.relay=1
             await coordinator.async_refresh()
             await hass.async_block_till_done()
             assert hass.states.get(entity).state=="on"
+            assert_projected_relay(coordinator, 1)
             await hass.services.async_call("switch", "turn_off", {"entity_id":entity}, blocking=True)
             await coordinator.async_refresh()
             assert server.relay==0
+            assert_projected_relay(coordinator, 0)
             assert hass.states.get(entity).state=="off"
             with server.lock: server.fault=True
             await asyncio.wait_for(coordinator.async_refresh(), timeout=25)
             assert hass.states.get(entity).state=="unavailable"
+            assert not coordinator.last_update_success
+            assert_projected_relay(coordinator, 0)
             with server.lock:
                 server.fault=False
                 server.relay=1
             await coordinator.async_refresh()
             assert hass.states.get(entity).state=="on"
+            assert_projected_relay(coordinator, 1)
             assert await hass.config_entries.async_unload(entry.entry_id)
             await hass.async_block_till_done()
             assert entry.state is ConfigEntryState.NOT_LOADED

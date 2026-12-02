@@ -802,3 +802,18 @@ missing XML and skipped tests were rejected. Workflow policy 15/15
 passed. The research CI does not alter default Studio scopes, stable
 dependencies, publication or independent-review gates. Hosted research
 acceptance pending; beta HOLD.
+
+## Checkpoint 180: real integration fixture projection
+
+GitHub registered the manual research workflow and dispatch
+46894147211 at fa081e9 succeeded. Both jobs passed source-wheel
+build stages and were installing/auditing at inspection.
+Matching stable HA 2026.12 remained unpublished.
+The scoped lifecycle now uses the published FixtureKit Alpha 8
+to project actual Kasa sys_info obtained through the real TP-Link
+integration, retaining only relay_state and auditing the output.
+Checks cover baseline, external change, service write, cached
+state during unavailability and fresh recovery. Locked macOS
+test 1/1 passed in 6.38s. This extends the existing test, not
+the catalog or accepted platform claims. New projection hosted
+acceptance pending. No beta promotion.

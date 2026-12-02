@@ -103,3 +103,20 @@ The preparation script reproduced the exact installed scratch lock
 bytes; a tampered wheel was rejected before output creation.
 No default Studio or hosted CI changes. Stable upstream acceptance,
 cross-platform testing and independent evaluation remain open.
+
+## Checkpoint 179: manual research matrix
+
+The separate TP-Link lifecycle research workflow is restricted to
+manual dispatch on the FlyzDev/fixturekit main branch. It builds the
+three fixed archives, installs the hash-checked research environment,
+requires a complete zero-finding advisory inventory, and runs the
+single scoped lifecycle test on Linux/macOS. Evidence contains scratch
+lock bytes, unsigned build manifests, audit inventory and counts-only
+test results; no source archives, wheels or raw JUnit XML are uploaded.
+A failed, skipped or missing test is not accepted. This is research
+validation, not a promotion into the accepted Studio catalog.
+
+Local macOS preparation reproduced the previously installed scratch
+lock, the fixed JPEG download/build matched the earlier wheel digest,
+and the lifecycle passed in 6.40 seconds. The matching stable HA
+release remained unpublished at inspection. Hosted acceptance pending.

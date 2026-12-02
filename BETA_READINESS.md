@@ -789,3 +789,16 @@ No default Studio dependency changes or CI promotion. This remains a
 pre-release, switch-only research environment with mocked discovery and
 unrelated dependency startup, not cross-platform or independent
 acceptance. Stable upstream and independent review remain open.
+
+## Checkpoint 179: separate manual TP-Link research matrix
+
+The matching HA 2026.12 stable release was still unpublished at
+inspection. Added a main-branch-only manual Linux/macOS research
+workflow, fixed PyTurboJPEG download and counts-only lifecycle evidence.
+The local verified source download and build reproduced the earlier
+wheel digest and exact scratch lock; scoped switch lifecycle passed in
+6.40s with the existing locked beta environment. Nonzero exits,
+missing XML and skipped tests were rejected. Workflow policy 15/15
+passed. The research CI does not alter default Studio scopes, stable
+dependencies, publication or independent-review gates. Hosted research
+acceptance pending; beta HOLD.

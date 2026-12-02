@@ -1364,3 +1364,24 @@ The nested build/bootstrap is not fully hash locked; temporary build
 isolation dependencies are not represented by the installed inventory.
 No change to the published hook or publication workflow. New
 read-only release-check hosted acceptance pending. Beta HOLD.
+
+## Checkpoint 209: nested hook hosted acceptance
+
+At d8ad6cc all five triggered workflows completed successfully:
+release-check 46910336130, Core 46910333636, replay 46910333646,
+comparison 46910333754 and Pages 46910330374. Release-check job
+143563710875 logs confirm four inventory regression tests, all four
+actual pre-commit consumer contracts and the separate installed hook
+environment audit (2 packages, zero known findings). Audit-tool,
+release-build and release-test inventories covered 30, 31 and 15
+entries respectively, also with zero known findings. The combined
+78 entries count environments, not unique distributions. Candidate
+and audit evidence artifacts 15622325153 and 15622055305 were listed
+as retained and unexpired; their ZIP contents were not independently
+recomputed at this checkpoint. The previous rehearsal and all four
+other workflows at 03194fa are also successful.
+
+Independent issues #1 and #2 remain open with zero comments. The
+installed nested hook inventory does not establish hash-locked
+bootstrap or temporary build-isolation dependency coverage. No
+new publication, tag change, or gate waiver. Beta HOLD.

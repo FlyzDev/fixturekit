@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 208
+## Current decision — checkpoint 209
 
 **HOLD beta. Published Alpha 8 remains available.**
 
@@ -17,8 +17,8 @@
 | TP-Link real integration research | Scoped switch lifecycle and seven-observation trace passed Linux/macOS (46902518783); pre-release HA only |
 | Published switch consumer | Five source CI jobs and three exact published-wheel rehearsals passed (46903141907, 46903656086); portable export hosted acceptance passed (46904156841); public ZIP deployment verified; downloaded example 9/9 |
 | Audit tooling | uv/pip-audit transitive hash lock; hosted dependency matrix 8/8, TP-Link 2/2 and HA probe 2/2; standalone Climate audit-tool migration passed; subsequent Climate startup fix accepted in run 46907195679 (12/12) |
-| Release verification tooling | Separate build/test locks; hosted release-check 46898646001 passed; downloaded exact candidate and audit evidence verified |
-| Remaining engineering limitations | Native toolchain portability, initial bootstrap and nested hook environments, read-only publication verification rehearsal accepted (46909703960); nested hook audit hosted acceptance pending, stable/full integration acceptance and real assistive-technology review |
+| Release verification tooling | Separate build/test locks; hosted release-check 46910336130 passed, including real nested hook contracts and inventory audit; four inventories (78 package entries, zero known findings), evidence retained |
+| Remaining engineering limitations | Native toolchain portability, initial bootstrap and temporary nested hook build-isolation dependencies not fully hash locked; read-only publication rehearsal (46909703960) and installed nested hook audit (46910336130) accepted; stable/full integration acceptance and real assistive-technology review |
 
 The previous baseline and checkpoint entries below are historical,
 not competing current release decisions. Do not reopen the historical

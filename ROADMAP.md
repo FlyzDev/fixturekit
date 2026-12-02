@@ -223,7 +223,8 @@ these projects are already integrated or endorse FixtureKit.
 - [x] Verify hosted HA-network/Cosa upgrade; upgrade shared climate harness and reduce advisory findings to one dependency (Pillow).
 - [x] Standalone HA lab shared requirements upgrade (48 local tests); scan and rebuild Go proxy with 1.27.4, no known binary findings.
 - [x] Hosted climate/lab/proxy upgrades verified.
-- [ ] Resolve remaining Pillow constraint.
+- [x] Resolve the historical Pillow constraint for the tested official
+      HA 2026.11.3 harness (Pillow 13.0.0; checkpoint 165).
 - [x] Three hash-locked wheel-only Python environments, local clean scans and test acceptance; automated six-job audit matrix configured.
 - [x] Hosted six-job lock matrix passed; unified Kasa Energy and Kasa Network hash-locked execution implemented.
 - [x] Verified habluetooth source and hash-locked build tooling; local candidate wheel generated.
@@ -252,14 +253,18 @@ these projects are already integrated or endorse FixtureKit.
 - [x] Implement explicit experimental Studio HA candidate mode,
       without changing default execution.
 - [x] Hosted opt-in Studio execution and toolchain evidence passed.
-- [ ] Resolve remaining Pillow and independent acceptance gates.
+- [ ] Obtain independent acceptance; the historical Pillow gate is
+      closed for the tested official harness.
 
 - [x] Hash-lock the one-package HTTP Network scope and add Linux/macOS
       advisory jobs; real local report and integrity checks passed.
 - [x] Hosted opt-in and HTTP lock audit evidence passed.
-- [ ] Address Climate advisory and independent acceptance gates before beta.
+- [ ] Complete independent acceptance and remaining release gates before beta.
+- [x] Hosted read-only verification of the exact published Alpha 8 artifacts
+      (46909703960) and installed nested pre-commit environment advisory
+      coverage (46910336130); temporary build-isolation coverage remains open.
 
 ## Current priorities
 
-See [Beta acceptance worklist](BETA_WORKLIST.md) for the checkpoint 150
+See [Beta acceptance worklist](BETA_WORKLIST.md) for the current checkpoint's
 consolidated priorities, exact evidence and remaining release blockers.

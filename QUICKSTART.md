@@ -151,6 +151,39 @@ Select the profile for your fixture workflow; use generic for unsupported format
 a known synthetic MAC placeholder at one specific field (see examples/pilot).
 Do not copy real identifiers into policies.
 
+## Check fixtures before committing
+
+In your existing Git repository, install pre-commit in your activated
+Python environment:
+
+    python -m pip install pre-commit
+
+Merge the following hook into your existing `.pre-commit-config.yaml`
+(do not replace other hooks):
+
+```yaml
+repos:
+  - repo: https://github.com/FlyzDev/fixturekit
+    rev: v0.1.0a7
+    hooks:
+      - id: iot-fixture-audit
+```
+
+The first run downloads and installs the pinned hook in its own
+environment. Its default file selection covers supported text files
+under fixtures/ and golden/ directories. For a reviewed synthetic
+file already tracked or staged by Git, run:
+
+    pre-commit run iot-fixture-audit --files fixtures/synthetic.json
+
+Use the actual path to your reviewed fixture. A clean file passes;
+a finding or invalid JSON fails; a path outside the configured scope
+is skipped, not audited. Restrict the scope further if necessary.
+Review the result locally. If satisfied, use `pre-commit install`
+to enable the configured hooks for future commits, following your
+repository's existing hook conventions. Do not stage real sensitive
+diagnostics to test this workflow.
+
 ## Add a CI check
 
 Copy the [hash-pinned GitHub Actions template](examples/ci/README.md) to your

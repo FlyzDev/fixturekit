@@ -152,7 +152,10 @@ repos:
     rev: v0.1.0a7
     hooks:
       - id: iot-fixture-audit
-``` Restrict the file
+```
+
+See the [pre-commit quickstart](QUICKSTART.md#check-fixtures-before-committing)
+for installation, targeted execution and expected results. Restrict the file
 pattern to reviewed fixture directories; use separate hooks with
 `args: [--profile, tuya]` where appropriate. No findings is not a privacy
 guarantee, and a hook is not a substitute for human review.

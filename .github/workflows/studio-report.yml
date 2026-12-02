@@ -47,3 +47,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s examples/studio -v
+      - name: Demonstrate verified summary with explicitly authored inputs
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, str(Path.cwd()))
+          from examples.studio.github_summary import main
+          target = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          for title, directory in (
+              ("Historical passing demonstration (not this run)", "docs/studio-demo"),
+              ("Authored failure demonstration (not execution evidence)", "docs/studio-attention-demo"),
+          ):
+              with target.open("a", encoding="utf-8", newline="\n") as f:
+                  f.write("# " + title + "\n")
+              assert main([directory]) == 0

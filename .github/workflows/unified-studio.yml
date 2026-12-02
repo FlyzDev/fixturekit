@@ -60,6 +60,9 @@ jobs:
           print("Unsupported native Windows climate execution rejected before output creation")
       - name: Execute explicitly selected supported catalog
         run: python -m examples.studio.run_all --scope ${{ matrix.scope }} --output-dir "${{ runner.temp }}/unified-studio"
+      - name: Publish verified Studio job summary
+        if: always()
+        run: python -m examples.studio.github_summary "${{ runner.temp }}/unified-studio/collection"
       - name: Verify complete report collection
         shell: python
         env:

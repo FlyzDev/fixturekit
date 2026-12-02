@@ -469,3 +469,17 @@ Exit 0 means the export succeeded, not that the supplied tests passed.
 Exit 2 means verification or writing failed. Review before sharing.
 The output is not execution provenance or a privacy certification.
 Older collections may require their original compatible viewer revision.
+
+### GitHub Actions job summary
+
+In GitHub Actions, after executing Studio, use a separate step with
+if: always() and:
+
+    python -m examples.studio.github_summary studio-run/collection
+
+The command appends verified Markdown to the runner-provided
+GITHUB_STEP_SUMMARY file. A missing or invalid collection appends a
+fixed unavailable notice and returns 2. A valid non-passing collection
+can be summarized successfully, but the execution step's failing exit
+status is preserved. Do not use summary success as a test verdict.
+No extra packages or write permissions to the repository are required.

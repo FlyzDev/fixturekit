@@ -2221,3 +2221,17 @@ from report status. Four new regressions, 139/139 local Studio tests
 passed. No schema, published Core, historical demo or dependency change.
 New hosted viewer acceptance pending; no automatic GitHub posting or
 independent user acceptance. Beta HOLD.
+
+## Checkpoint 266: GitHub Actions Studio job summaries
+
+Checkpoint 265 push confirmed; hosted viewer 46934854510 passed.
+Added Job Summary adapter with fixed unavailable notice and exit 2
+on missing/invalid collection, append-only behavior, and verified
+Markdown for both passing and non-passing collections. Unified
+Studio uses an always-run separate summary step without suppressing
+execution failures. Viewer CI demonstrates recorded and explicitly
+authored examples with separate provenance labels. Three new local
+regressions; 142/142 Studio tests and 17 workflow policies passed.
+No repository write permission, automatic issue/PR posting, schema
+or published Core change. Hosted acceptance of new integration pending.
+Beta HOLD.

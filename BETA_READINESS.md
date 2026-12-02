@@ -1468,3 +1468,20 @@ findings; 7/7 regressions passed. Prior invocation also passed actual
 macOS 3.13/3.14 installs (29 entries each, zero known findings).
 Fresh hosted acceptance of corrected invocation, including both
 Windows cases, remains open. No publication or gate waiver. Beta HOLD.
+
+## Checkpoint 215: corrected cross-platform bootstrap accepted
+
+At c70ca43 dependency audit 46926408358 completed 8/8 jobs:
+Linux 4/4, macOS 2/2 and Windows 2/2. Job logs confirm the real
+bootstrap pip wheel digest f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13
+in every job, with 238 audit-tool inventory entries and 106 target
+environment entries, zero known findings. Counts include repeated
+packages across environments. Local desktop-2080 Windows Python
+3.12.10 at the exact revision independently reproduced the first-party
+installation: 7/7 regressions, 30 installed packages and zero known
+findings. No host Python or package installation was changed.
+The corrected release-check 46926541184 and read-only published
+rehearsal 46926543267 were dispatched at c70ca43 and await acceptance.
+Independent issues #1 and #2 still have zero comments. Host trust
+and native toolchain provenance remain open. No publication or
+gate waiver. Beta HOLD.

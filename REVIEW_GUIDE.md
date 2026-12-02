@@ -55,7 +55,8 @@ scrollable tables and print preview. In the dashboard, Tab to a report
 link and press Enter; the named report section should receive focus.
 Tab to its table, use arrow keys to scroll hidden columns, and try
 Back to overview. Raw JSON is a separately labeled landing-page link. Record the browser, viewport and
-specific issue rather than a generic pass.
+specific issue rather than a generic pass. For a desktop keyboard or
+screen-reader review, use the separate [interactive review procedure](examples/studio/ACCESSIBILITY_REVIEW.md).
 
 ### Optional extension to B: execute the smaller Studio catalog
 
@@ -81,12 +82,14 @@ alpha. The [beta gate](BETA_READINESS.md) remains open.
 For integration authors who want to exercise actual device-library and
 Home Assistant code without a physical device, see the
 [TP-Link research pilot](examples/tplink-lifecycle/README.md).
-It uses a synthetic loopback plug, a separate pinned pre-release HA
-environment, and published FixtureKit Alpha 8 (historical research pin, not the current Core). On Linux/macOS, with Git,
-uv and a native compiler available, run from a current source checkout:
+The scoped stable pilot uses a synthetic loopback plug, Home Assistant
+2026.12.0 and published FixtureKit Alpha 9. Both Linux and macOS passed
+first-party hosted validation ([run 46953164577](https://github.com/FlyzDev/fixturekit/actions/runs/46953164577)).
+On Linux/macOS, with Git, uv and a native compiler available, run from
+a trusted current source checkout:
 
     python3.14 scripts/install_audit_tools.py --output-dir tplink-tools
-    PATH="$PWD/tplink-tools/env/bin:$PATH" tplink-tools/env/bin/python scripts/run_tplink_research.py --output-dir tplink-review
+    PATH="$PWD/tplink-tools/env/bin:$PATH" tplink-tools/env/bin/python scripts/run_tplink_research.py --stable --output-dir tplink-review
 
 The first command requires a trusted Python 3.14 interpreter and pip.
 It installs and audits the hash-locked tool environment; the second
@@ -94,9 +97,15 @@ uses that environment for the research runner.
 
 Use a new output directory. The runner builds three fixed source wheels,
 installs a fresh hash-checked environment, audits the installed
-dependencies and runs one switch lifecycle test. This is not a stable
-HA support claim. Discovery and unrelated platform startup are scoped
+dependencies and runs one switch lifecycle test with seven observations.
+This is scoped stable research, not general HA integration support.
+Discovery and unrelated platform startup are scoped
 out; no physical devices, media or actual diagnostics are needed.
+Verify the retained evidence from the same trusted checkout:
+
+    python scripts/verify_tplink_research.py tplink-review --stable --revision "$(git rev-parse HEAD)"
+
+The historical default pre-release research mode remains available.
 Inspect execution.json and lifecycle.json; note setup time, whether
 the projection preserves sufficient behavioral data, and whether this
 would replace manual fixture maintenance. Do not share raw logs, local

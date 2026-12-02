@@ -2871,3 +2871,12 @@ synthetic finding exit 1, documented projection and its negative
 checks passed. Offline retained-wheel install is not fresh PyPI
 network acceptance. No product code or published artifact changed.
 Independent review remains open. Beta HOLD.
+
+## Checkpoint 318: independent review entry points
+
+Confirmed main d87d5aa and private vulnerability reporting enabled
+via repository API. Corrected stale pre-release review instructions
+to explicit stable mode, linked the interactive accessibility review
+and expanded feedback template choices. Both review issues remain open
+with zero comments. No independent review, new release, repository
+settings change or redundant lifecycle execution. Beta HOLD.

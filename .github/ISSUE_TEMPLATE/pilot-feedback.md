@@ -13,7 +13,11 @@ assignees: ""
 - [ ] Published Core quickstart
 - [ ] Recorded Studio demo (no installation)
 - [ ] Portable offline switch replay
-- [ ] Live research or technical review
+- [ ] Mixed-profile audit or response replay starter
+- [ ] Tuya contributor helper
+- [ ] Studio desktop keyboard / accessibility
+- [ ] Stable TP-Link lifecycle research
+- [ ] Non-sensitive technical review
 
 See the [evaluation guide](https://github.com/FlyzDev/fixturekit/blob/main/REVIEW_GUIDE.md).
 Partial or negative feedback is welcome.

@@ -63,3 +63,43 @@ Upstream references:
 - https://github.com/home-assistant/core/blob/2026.12.0b6/homeassistant/components/stream/manifest.json
 - https://github.com/home-assistant/core/blob/2026.12.0b6/homeassistant/components/tplink/manifest.json
 - https://pypi.org/project/av/19.0.2/
+
+## Checkpoint 178: isolated hash candidate
+
+The matching stable 2026.12 release was not yet published at inspection.
+requirements-beta.in and requirements-beta.txt record the research
+pre-release dependency set, compiled with uv 0.13.12, Python 3.14.2,
+universal resolution and SHA-256 hashes. All 144 distinct version pairs
+were checked against PyPI metadata; only habluetooth 7.2.2, PyRIC
+0.1.6.3 and PyTurboJPEG 1.8.3 lacked non-yanked wheels.
+
+The fixed PyTurboJPEG source is 12,757 bytes, SHA-256
+c131591a3990cc57f45a8b2705d6261c25df913a19b1fe88de5e911dbe04a1d4.
+Its setup.py uses setuptools and declares numpy at runtime.
+Two local offline builds with the existing locked build tools and
+SOURCE_DATE_EPOCH=1704067200 yielded identical wheel SHA-256
+9909db17edda43a7d11a31723bf17326cbb5b71579dca525e3cecc3c27d55971.
+This is same-host reproducibility, not a portable build attestation.
+
+Research-only preparation, from a trusted checkout and Python 3.14.2+
+within 3.14 with uv 0.13.12 and the native build prerequisites:
+first produce a verified local HA probe with scripts/probe_ha_wheels.py.
+Obtain the exact PyTurboJPEG archive from PyPI and verify it with
+scripts/build_pyturbojpeg_wheel.py. Then run:
+
+    python scripts/build_pyturbojpeg_wheel.py /path/to/pyturbojpeg-1.8.3.tar.gz --output-dir jpeg-candidate
+    python scripts/prepare_tplink_candidate.py --ha-probe ha-probe --jpeg-build jpeg-candidate --output-dir tplink-candidate
+
+The preparation checks the three observed wheel digests, replaces only
+the three source hashes, retains unsigned build evidence and refuses an
+existing output directory. Only use trusted local build directories;
+this is not a sandbox. Do not redistribute any candidate wheels.
+The original source lock is not directly installable with wheel-only
+mode. In a separate research environment the resulting scratch lock
+was installed with required hashes and wheel-only mode, and the complete
+132-package inventory had zero known findings. The real scoped switch
+lifecycle passed in 7.53 seconds (five upstream deprecation warnings).
+The preparation script reproduced the exact installed scratch lock
+bytes; a tampered wheel was rejected before output creation.
+No default Studio or hosted CI changes. Stable upstream acceptance,
+cross-platform testing and independent evaluation remain open.

@@ -1,0 +1,7 @@
+pytest-homeassistant==2026.12.0b6
+python-kasa[speedups]==0.13.0
+av==19.0.2
+numpy==2.3.2
+PyTurboJPEG==1.8.3
+ha-ffmpeg==3.2.2
+iot-fixturekit==0.1.0a8

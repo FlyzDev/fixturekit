@@ -772,3 +772,20 @@ restricts platform forwarding to switches and mocks discovery and
 unrelated dependency startup. No default Studio or CI promotion.
 Wait for a compatible stable upstream release before acceptance.
 Independent review remains open; FixtureKit beta HOLD.
+
+## Checkpoint 178: isolated TP-Link research hash candidate
+
+Stable HA 2026.12 and matching official harness remained unpublished
+at inspection. The separate b6 research lock contains 144 distinct
+package/version pairs; PyPI metadata found three source-only packages.
+PyTurboJPEG 1.8.3 fixed archive verified, and two local offline builds
+with the existing locked build tools produced identical wheel hashes.
+Fresh macOS Python 3.14.7 hash-required wheel-only scratch installation
+and complete 132-package advisory inventory passed with zero known
+findings. Actual scoped TP-Link lifecycle 1/1 passed in 7.53s.
+Separate preparation helper reproduced the exact scratch lock bytes
+and rejected tampered wheel bytes; two preparation regressions passed.
+No default Studio dependency changes or CI promotion. This remains a
+pre-release, switch-only research environment with mocked discovery and
+unrelated dependency startup, not cross-platform or independent
+acceptance. Stable upstream and independent review remain open.

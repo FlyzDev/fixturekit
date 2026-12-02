@@ -1997,3 +1997,18 @@ experiment remains unvalidated. Prioritize meaningful second-consumer
 replay, independent feedback, real accessibility and build provenance
 rather than repeated successful checks or engine counts. No beta
 release or scope waiver. Beta HOLD.
+
+## Checkpoint 251: second-consumer ordered response replay
+
+Tapo 9a2a521288c9166f036e9eb5ec402676eb9b3f37 adds a strict
+ordered synthetic HTTP session double feeding the actual event
+response parser and integration event processing. Alpha 9 projects
+and audits successful event batches. Three new replay tests cover
+history suppression, HTTP 503 recovery, reordered and duplicate
+records, HTTP 401, malformed JSON, and unmatched or exhausted
+requests. Local fixture tests 8/8 and ordinary tests 20/20 passed;
+compileall passed. No added dependency or runtime change.
+This uses a mocked session and bus and existing extracted integration
+functions, not the production polling loop, live HTTP or login
+replay. Hosted acceptance and reusable adapter contract remain open.
+Beta HOLD.

@@ -537,3 +537,15 @@ coordination is claimed. Use trusted local directories and a single
 writer; an interrupted import can leave an incomplete directory that
 must be inspected locally before reuse. The list fails closed if a
 snapshot is invalid. The history is limited to 128 snapshots.
+
+To view saved snapshots in a standalone read-only HTML index:
+
+    python -m examples.studio.history --history studio-history view --output history.html
+
+Every snapshot is verified before generating the index. Rows are
+grouped by scope, with names, statuses, counts and manifest digests.
+Open the HTML locally; regenerate to reflect later imports. Use the
+displayed names with the existing compare command. The index has no
+scripts, remote assets or automatic baseline selection. Snapshot names
+are user-supplied; review them before sharing the index. The output
+file must be new and outside the history directory.

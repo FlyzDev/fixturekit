@@ -2295,3 +2295,15 @@ No automatic chronology or baseline promotion, concurrent writer
 coordination or sandbox guarantee. Interrupted imports can leave
 incomplete directories; listing fails closed. Hosted acceptance and
 independent workflow feedback pending. Beta HOLD.
+
+## Checkpoint 271: read-only history index
+
+Confirmed main 21d37b0 and hosted viewer 46935246215. Added offline
+HTML history index grouped by scope, displaying verified names,
+statuses, counts and manifest digests. Refuses overwrite and invalid
+snapshots before export. Three new local regressions; 157/157 Studio
+tests passed. Generated an index from two actual CI snapshots.
+No runtime changes, automatic baseline selection, interactive server
+or chronology claim. User-chosen snapshot names require review before
+sharing. Actual browser review and hosted acceptance of this index
+pending. Beta HOLD.

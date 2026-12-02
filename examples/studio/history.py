@@ -96,6 +96,8 @@ def main(argv=None):
     store.add_argument("name")
     store.add_argument("collection", type=Path)
     commands.add_parser("list")
+    view = commands.add_parser("view")
+    view.add_argument("--output", required=True, type=Path)
     diff = commands.add_parser("compare")
     diff.add_argument("baseline")
     diff.add_argument("current")
@@ -107,6 +109,11 @@ def main(argv=None):
             print(json.dumps(add(args.history, args.name, args.collection), indent=2))
         elif args.command == "list":
             print(json.dumps(list_snapshots(args.history), indent=2))
+        elif args.command == "view":
+            from .history_view import render as render_history
+            text = render_history(list_snapshots(args.history))
+            with args.output.open("xb") as f:
+                f.write(text.encode("utf-8"))
         else:
             result = compare(snapshot(args.history, args.baseline),
                              snapshot(args.history, args.current))

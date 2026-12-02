@@ -2587,3 +2587,15 @@ that existing upstream tests reject. Preserve upstream checks. Tuya
 contributor-side conversion prioritized; no measured maintainer time
 savings, no upstream changes or real data, no independent adoption.
 Existing P1/P2, Core and native candidate unchanged. Beta HOLD.
+
+## Checkpoint 293: Tuya contributor preparation helper
+
+Confirmed main 201b1da. Separate published-Alpha-9-based helper
+validates the four upstream exact media/alarm masks before exclusive
+output creation. Five regression tests passed, including 24 rejected
+mask variants, four accepted masks, invalid input, no overwrite and
+fixed non-disclosing diagnostics. Actual pinned Tuya create_device
+loaded the generated synthetic candidate. Masks are rejected rather
+than automatically rewritten; existing upstream tests and manual
+review remain necessary. No Core changes, upstream outreach, real
+data or independent acceptance. Beta HOLD.

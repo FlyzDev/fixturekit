@@ -55,6 +55,8 @@ not a complete scanner. Existing device-specific checks still matter.
 
 See [three concrete maintainer evaluations](examples/pilot/MAINTAINER_EVALUATIONS.md) for scoped Overkiz, PyISYox and Tuya examples. These are first-party rehearsals, not endorsements.
 
+For the prioritized Tuya contributor workflow, try the [single-command preparation helper](examples/tuya-contributor/README.md), which keeps the four existing upstream media/alarm mask requirements.
+
 ## 3. Compare against your existing workflow
 
 For one synthetic fixture or mock sequence, record the original test outcome,

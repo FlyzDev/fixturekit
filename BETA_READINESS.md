@@ -177,3 +177,12 @@ verified habluetooth 7.2.2 source, three hash-locked build tools with
 clean advisory scan and local macOS ARM64 wheel build. Full HA
 wheel-only install still fails at PyRIC 0.1.6.3. Candidate wheels
 are not distributed; no reproducible or sandboxed build guarantee.
+
+HA source-build pilot progressed: 124 package/version pairs inventoried,
+two source-only packages verified and built, both scratch HA environments
+installed with wheel-only/hash-required checks and scanned clean
+(108/109 distributions). HA coordinator 3/3, Cosa 19/19 unit and 12/12
+matrix tests passed. PyRIC two same-host timestamp-normalized builds
+matched; those exact final bytes have not yet undergone runtime tests.
+No runtime locks or binary redistribution accepted. Pillow, platform
+provenance, hosted locked HA validation and independent review remain open.

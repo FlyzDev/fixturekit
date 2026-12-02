@@ -65,4 +65,15 @@ It does not isolate the build backend from the operating system,
 lock the compiler or guarantee reproducibility. The output is not
 a signed attestation or an accepted runtime dependency. Do not
 publish it or replace a runtime lock with it without further review.
-PyRIC remains a separate source-only dependency blocker.
+PyRIC 0.1.6.3 is also source-only. A separate fixed-archive builder
+reuses the three hash-locked build tools:
+
+    python scripts/test_build_pyric_wheel.py
+    python scripts/build_pyric_wheel.py /path/to/PyRIC-0.1.6.3.tar.gz --output-dir pyric-candidate
+
+PyRIC uses a fixed SOURCE_DATE_EPOCH to avoid ZIP timestamp drift.
+Two local builds matched; both earlier candidate wheels enabled
+successful scratch HA installations. The final timestamp-normalized
+PyRIC wheel has not yet undergone runtime acceptance. No binary or
+HA runtime lock is distributed; cross-platform provenance and PyRIC
+redistribution/license review remain open.

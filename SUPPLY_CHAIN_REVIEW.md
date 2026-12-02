@@ -266,3 +266,31 @@ The checked-in pilot script repeated the local build and emitted the same
 wheel SHA-256 in a second scratch directory; two source-integrity tests
 and 107 Studio tests passed. This is a same-host observation, not
 cross-host reproducibility or signed provenance.
+
+## PyRIC source-build and full HA installation pilot
+
+A fresh PyPI release-file inventory checked 124 unique package/version
+pairs in both universal HA candidate locks. All requests succeeded.
+Only habluetooth 7.2.2 and PyRIC 0.1.6.3 had no published non-yanked
+wheel; the other 122 pairs had at least one wheel (not proof of
+compatibility with every platform). Verified the 870401-byte PyRIC
+source archive against the previously recorded SHA-256 and built it
+with the same three locked build tools. Both scratch HA candidate
+locks were updated with the two locally produced wheel hashes;
+fresh wheel-only, hash-required installs succeeded on macOS ARM64
+Python 3.14.7. pip-audit reported no advisories and no skipped packages
+in HA Network (108 distributions) or Cosa (109 distributions).
+HA coordinator 3/3, Cosa 19/19 unit tests and 12/12 compatibility cases
+passed in those exact scratch installations.
+
+PyRIC's first two candidate builds had identical contents in all 31 ZIP
+members, but different timestamps and whole-wheel hashes. The checked-in
+PyRIC builder now sets SOURCE_DATE_EPOCH=1704067200. Two fresh builds
+with separate temporary environments and directories produced the same
+SHA-256 8516af040907ee3a49b3edc835ba8304124904a4fc3bbe739c979b26f6ccff20.
+The installation tests above used the earlier candidate wheel, not this
+final timestamp-normalized artifact. No binary or runtime lock has been
+published. Same-host repeatability does not establish compiler or OS
+provenance, cross-host reproducibility or a sandbox. PyRIC source
+includes GPLv3 licensing; redistribution has not been approved.
+All eight hosted workflows from ab42975 completed successfully.

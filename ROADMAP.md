@@ -222,3 +222,9 @@ these projects are already integrated or endorse FixtureKit.
 - [x] Hosted six-job lock matrix passed; unified Kasa Energy and Kasa Network hash-locked execution implemented.
 - [x] Verified habluetooth source and hash-locked build tooling; local candidate wheel generated.
 - [ ] Inventory further source-only dependencies (PyRIC), establish build provenance, lock remaining Studio scopes and review independent security feedback.
+
+- [x] Inventory 124 HA candidate package/version pairs; build both
+      source-only dependencies and validate both scratch locked installs.
+- [x] PyRIC fixed-timestamp same-host wheel repeatability.
+- [ ] Validate exact final wheel bytes in runtime locks, establish
+      platform-specific build provenance and hosted acceptance.

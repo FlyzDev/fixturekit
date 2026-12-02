@@ -72,3 +72,32 @@ consumer acceptance tests before changing the historical pins. Audit the
 climate and replay environments separately; review host uv and build
 tools, then consider platform-specific locks and hash verification.
 Do not mark the beta dependency gate passed merely because CI passes.
+
+## Home Assistant upgrade acceptance
+
+The earlier findings above describe the historical 2025.12.5 environment.
+On 2026-12-02, PyPI listed Home Assistant 2026.11.3 (Python >=3.14.2).
+The Cosa and HA-network runners now select that version with Python 3.14;
+python-kasa remains 0.13.0. The isolated scheduled entity test initializes
+ConfigEntries and the device registry before loading the entity registry.
+
+The fresh macOS ARM64 Python 3.14.7 inventories were scanned with
+pip-audit 2.10.1, --disable-pip --no-deps:
+
+| Environment | Distributions | Packages with reported advisories | Exit |
+| --- | ---: | ---: | ---: |
+| HA-network | 109 | 0 | 0 |
+| Cosa | 110 | 0 | 0 |
+
+The HA-network three-case test and Cosa's 19 unit tests and 12-case
+matrix passed locally. The previous SHA-pinning changes passed all eight
+triggered hosted workflows. No publication workflow was invoked.
+These scans are point-in-time results, not proof of absence of defects.
+The climate, replay, Kasa-only, Go proxy, build tools, host uv and other
+transitive dependency inventories remain open. Existing historical demo
+files are preserved and do not attest to the new environment.
+
+The complete upgraded extended catalog passed 47/47 in one local execution
+(48.81 seconds including command setup); all eight collection files
+verified with the offline integrity command. Hosted upgrade acceptance
+remains open.

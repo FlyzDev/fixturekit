@@ -32,7 +32,7 @@ behavior. No physical writes are tested.
 
 ## Reproduce
 
-Use a disposable environment with Python 3.13 and Git. From the
+Use a disposable environment with Python 3.14 (at least 3.14.2) and Git. From the
 FixtureKit checkout, clone the public consumer into a new directory:
 
     git clone https://github.com/FlyzDev/cosa-ha.git cosa-comparison-upstream
@@ -41,7 +41,7 @@ FixtureKit checkout, clone the public consumer into a new directory:
 Check the exact revision before running. Install the optional dependencies
 in the disposable environment:
 
-    python -m pip install -r examples/diff/requirements.txt homeassistant==2025.12.5
+    python -m pip install -r examples/diff/requirements.txt homeassistant==2026.11.3
 
 On a POSIX shell, run from the FixtureKit repository root:
 
@@ -49,7 +49,7 @@ On a POSIX shell, run from the FixtureKit repository root:
 
 The local pilot was verified using the existing Python 3.14.7 lab
 environment with Home Assistant 2026.9.0, DeepDiff 9.2.1 and released
-FixtureKit 0.1.0a7. The hosted workflow targets Python 3.13 and the
+FixtureKit 0.1.0a7. The hosted workflow targets Python 3.14 and the
 consumer's replay Home Assistant version; hosted verification is separate.
 The consumer source is not vendored. Cosa is Apache-2.0.
 

@@ -96,7 +96,9 @@ class UnifiedTests(unittest.TestCase):
             self.assertNotIn("PYTHONPATH", run_all.environment())
             self.assertNotIn("VIRTUAL_ENV", run_all.environment())
         self.assertIn("3.14", run_all.invocation("climate-frozen"))
-        self.assertIn("homeassistant==2025.12.5", run_all.invocation("cosa"))
+        self.assertIn("homeassistant==2026.11.3", run_all.invocation("cosa"))
+        self.assertIn("3.14", run_all.invocation("cosa"))
+        self.assertIn("3.14", run_all.invocation("ha-network"))
         self.assertIn("python-kasa==0.13.0", run_all.invocation("kasa-energy"))
         with self.assertRaises(ValueError):
             run_all.invocation("unknown")
@@ -287,7 +289,7 @@ class UnifiedTests(unittest.TestCase):
         self.assertTrue(result["collection_complete"])
         self.assertEqual(json.loads((self.target / "collection/manifest.json").read_text())["totals"]["passed"], 3)
         self.assertNotIn("ha-network", run_all.SCOPES["all"])
-        self.assertIn("homeassistant==2025.12.5", run_all.invocation("ha-network"))
+        self.assertIn("homeassistant==2026.11.3", run_all.invocation("ha-network"))
 
     def test_extended_catalog_and_manifest(self):
         with patch.object(run_all, "execute", side_effect=self.report) as execute:

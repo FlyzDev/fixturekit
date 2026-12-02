@@ -128,3 +128,10 @@ An optional ha-network dependency inventory (134 distributions) produced
 advisory findings in 11 distributions; see SUPPLY_CHAIN_REVIEW.md.
 No production applicability or exploitability assessment is claimed.
 Update and re-audit optional environments before beta acceptance.
+
+Home Assistant upgrade: the new 2026.11.3 Python 3.14.7 environments
+for HA-network and Cosa returned no known advisories in pip-audit
+(109 and 110 installed distributions respectively), and local
+coordinator and consumer tests passed. This is partial dependency
+acceptance, not beta approval. Other environments and hosted upgrade
+validation remain open; see SUPPLY_CHAIN_REVIEW.md.

@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.config_entries import ConfigEntries
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.helpers.entity_platform import EntityPlatform
@@ -106,6 +107,9 @@ class CoordinatorNetworkTests(LoopbackProxyCase):
     async def scheduled_exercise(self):
         with tempfile.TemporaryDirectory(prefix="fixturekit-ha-scheduled-") as directory:
             hass = HomeAssistant(directory)
+            hass.config_entries = ConfigEntries(hass, {})
+            await hass.config_entries.async_initialize()
+            device_registry.async_setup(hass)
             await device_registry.async_load(hass)
             await entity_registry.async_load(hass)
             logger = logging.getLogger(__name__)

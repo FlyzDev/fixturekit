@@ -59,7 +59,7 @@ Then run the catalog:
     python3 -m examples.studio.run_all --output-dir studio-full-01
 
 The runner executes the two climate cases using Python 3.14 and the two
-consumer cases using separate Python 3.13 dependency environments. It uses
+consumer cases using separate dependency environments (Python 3.14 for Cosa, 3.13 for Kasa). It uses
 fixed commands and reviewed dependency pins, and clones the pinned public
 Cosa checkout into a temporary directory. Dependency setup and upstream
 fetches require internet access; no real device calls are involved.
@@ -295,7 +295,7 @@ retry observations; it is not part of the recorded demo or default scope:
     python3 -m examples.studio.run_all --scope kasa-network --output-dir studio-kasa-network
 
 The explicit `ha-network` scope uses the same proxy prerequisites with
-Python 3.13, Home Assistant 2025.12.5 and python-kasa 0.13.0:
+Python 3.14 (at least 3.14.2), Home Assistant 2026.11.3 and python-kasa 0.13.0:
 
     python3 -m examples.studio.run_all --scope ha-network --check
     python3 -m examples.studio.run_all --scope ha-network --output-dir studio-ha-network
@@ -341,9 +341,10 @@ Use trusted local directories without concurrent writers.
 
 ## Dependency safety
 
-The pinned historical Home Assistant test environments are experimental,
-not production recommendations. A first-party optional dependency scan
-returned advisory findings; see [supply-chain review](../../SUPPLY_CHAIN_REVIEW.md).
+Home Assistant test environments are experimental, not production
+recommendations. The historical environment returned advisory findings;
+Cosa and HA-network have since moved to 2026.11.3 with clean point-in-time
+scans. Other dependency environments remain under review; see [supply-chain review](../../SUPPLY_CHAIN_REVIEW.md).
 Use disposable synthetic loopback environments without real credentials
 or untrusted network exposure. Offline report inspection requires no
 optional dependencies.

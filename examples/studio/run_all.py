@@ -158,12 +158,13 @@ def invocation(identity):
                          "--with", "python-kasa==0.13.0",
                          "python", "examples/network-chaos/run_kasa_report.py"]
     if identity == "ha-network":
-        return prefix + ["3.13", "--with", "iot-fixturekit==0.1.0a7",
-                         "--with", "python-kasa==0.13.0", "--with", "homeassistant==2025.12.5",
+        return prefix + ["3.14", "--with", "iot-fixturekit==0.1.0a7",
+                         "--with", "python-kasa==0.13.0", "--with", "homeassistant==2026.11.3",
                          "python", "examples/ha-network/run_ha_report.py"]
     base = prefix + ["3.13", "--with-requirements", "examples/diff/requirements.txt"]
     if identity == "cosa":
-        return base + ["--with", "homeassistant==2025.12.5",
+        return prefix + ["3.14", "--with-requirements", "examples/diff/requirements.txt",
+                         "--with", "homeassistant==2026.11.3",
                        "python", "-m", "examples.diff.cosa.compatibility"]
     if identity == "kasa-energy":
         return base + ["--with", "python-kasa==0.13.0",

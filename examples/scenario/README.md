@@ -64,9 +64,22 @@ actual smart plug protocol are implemented.
 
     python -m examples.scenario.offline_regression --manifest examples/scenario/switch-custom.json
 
-This is a sequential regression example, not a time simulation, actual device
-parser acceptance, or a released Core command. The fixed manifest duration is
-not simulated here. The existing full HA lab remains separate. The optional
+### Advance a deterministic virtual clock
+
+    python -m examples.scenario.offline_regression --manifest examples/scenario/climate-timed.json
+
+Each custom manifest step may optionally specify integer `advance_ms`,
+from 0 to 120000, with a cumulative maximum of 600000 milliseconds.
+The replay clock starts at zero and advances before each observation.
+Trusted Python reader callbacks can inspect `session.monotonic_ms()`
+to test freshness and cache-expiry logic. The sample advances through
+0, 1000, 30000 and 31000 milliseconds without sleeping. Successful timed
+runs report `virtual_elapsed_ms`; existing untimed reports stay unchanged.
+
+This is a sequential regression example, not a real-time scheduler, actual device
+parser acceptance, or a released Core command. The existing bundled HA manifest duration is
+not simulated here. Virtual time does not change the host clock, simulate
+network latency automatically or execute asynchronous tasks. The existing full HA lab remains separate. The optional
 requirements reuse the reviewed comparison dependency hashes and published
 Alpha 10 wheel, with no changes to the existing locks or Core dependencies.
 

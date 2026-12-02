@@ -1,4 +1,4 @@
-"""Read-only inventory of the exact CP284 Windows prototype (no executable launch)."""
+"""Read-only inventory of the known Windows prototypes (no executable launch)."""
 import argparse
 from collections import Counter
 import hashlib
@@ -10,11 +10,15 @@ import zipfile
 EXPECTED = "ac8284325c1c02a296ef27ade3ae82a2d9acf8516a51cbad40497d89c3c1afcb"
 
 
+KNOWN = {EXPECTED, "e5bee2a499904cfb3bb9c4902832209eb27f105dd25438ba84142f04c7ad96e4"}
+
+
 def inventory(executable):
     from PyInstaller.archive.readers import CArchiveReader
     import pefile
     raw = executable.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != EXPECTED:
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest not in KNOWN:
         raise ValueError("prototype digest mismatch")
     archive = CArchiveReader(str(executable))
     records = []
@@ -44,7 +48,7 @@ def inventory(executable):
     with zipfile.ZipFile(io.BytesIO(archive.extract("base_library.zip"))) as z:
         standard = sorted(z.namelist())
     return {"schema_version": 1, "scope": "exact local prototype, not vulnerability attestation",
-            "executable_sha256": EXPECTED, "executable_bytes": len(raw),
+            "executable_sha256": digest, "executable_bytes": len(raw),
             "archive_types": dict(Counter(r["kind"] for r in records)),
             "archive": records, "native_binaries": binaries, "pyz_modules": modules,
             "base_library_members": standard,

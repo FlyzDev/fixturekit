@@ -2496,3 +2496,16 @@ Python 3.12.10 and OpenSSL 3.0.16 identified as outdated; only two
 outer archive notice candidates. Runtime upgrade and complete license
 review required before native release. Read-only inventory script and
 review notes retained. No binary or public archive changed. Beta HOLD.
+
+## Checkpoint 286: refreshed Windows runtime
+
+Confirmed main 25527a8. Official signed Python 3.14.10 installer
+verified against published SHA-256 and PSF Authenticode. Installed
+separately on desktop-2080 with no PATH changes; py launcher default
+changed to 3.14 by registration; existing python command remains 3.12.10.
+Reused seven hash-pinned wheels offline; pip check passed. Frozen self
+test and Tk GUI smoke passed. New windowed EXE SHA-256
+e5bee2a499904cfb3bb9c4902832209eb27f105dd25438ba84142f04c7ad96e4
+(12499729 bytes). Exact inventory confirms OpenSSL 3.5.9, zlib 1.3.2,
+Python 3.14, Tcl runtime 9.0.4. No complete advisory/license clearance,
+clean-host test or signing. Public P1/P2 and Core unchanged. Beta HOLD.

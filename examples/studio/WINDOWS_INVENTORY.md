@@ -39,3 +39,22 @@ https://mirror.openssl-library.org/post/2026-09-16-eol30/.
 Prioritize a supported, patched Windows Python runtime and repeat the
 native inventory rather than publishing this exact build. No claim of
 exploitability or comprehensive CVE coverage is made. Native release HOLD.
+
+## Checkpoint 286: refreshed runtime
+
+Official Python 3.14.10 x64 installer SHA-256
+92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965
+matched python.org release metadata; Authenticode Valid, Python Software
+Foundation. Separate per-user target directory, no PATH or file
+association changes requested. Existing python command remains 3.12.10;
+py launcher now defaults to registered 3.14.10. Seven existing build
+wheels installed offline with hashes; pip check and both frozen probes
+passed. New EXE 12499729 bytes, SHA-256
+e5bee2a499904cfb3bb9c4902832209eb27f105dd25438ba84142f04c7ad96e4.
+Inventory 42 outer entries, 157 PYZ modules, 155 base-library entries;
+18 DLL/PYD entries, including OpenSSL crypto/ssl 3.5.9.0, Python
+3.14.10150.1013, zlib 1.3.2.0, Tcl/Tk PE 9.0.2.4 (Tcl runtime 9.0.4),
+libtommath without PE version. Inventory JSON SHA-256
+006f8379e853f34afd4d433dcfd19573e39c8c6eb85811b05c946ac9f1068e05.
+Only outer LICENSE notice candidate; Tcl/Tk resources may be embedded
+in DLLs; complete notice and advisory review remains open. No public EXE.

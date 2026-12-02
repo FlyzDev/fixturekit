@@ -383,3 +383,15 @@ the experimental mode; report and collection schemas remain unchanged.
 A failed build or install cannot fall back to the unlocked path.
 This is not a sandbox, a fresh advisory scan or a signed attestation.
 Use only trusted disposable synthetic environments.
+
+### Child environment configuration
+
+Unified Studio removes inherited Python, uv and pip configuration
+variables (including custom uv indexes, cache settings and interpreter
+overrides), disables Python user-site packages and uv configuration
+discovery, and only adds the known Cosa source path where needed.
+The host environment is not modified. This is a deliberate fixed-catalog
+policy: custom uv mirror/cache/offline overrides are not supported by
+the unified runner. PATH, proxy/TLS, Git and remaining OS configuration
+are trusted. This is not an isolation or secret-removal boundary.
+Standalone scripts do not automatically apply this policy.

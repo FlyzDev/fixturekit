@@ -433,3 +433,38 @@ class UnifiedTests(unittest.TestCase):
                 self.assertTrue(ready.exists(), "descendant was not started")
                 time.sleep(1.6)
                 self.assertFalse(late.exists(), "descendant survived cleanup")
+
+    def test_environment_removes_ambient_package_and_python_overrides(self):
+        supplied = {"UV_NO_INDEX": "1", "UV_INDEX_URL": "https://invalid.example",
+                    "UV_CONFIG_FILE": "untrusted.toml", "UV_PYTHON": "missing",
+                    "UV_NO_CONFIG": "0", "UV_OFFLINE": "1", "PIP_TARGET": "elsewhere",
+                    "PIP_CONFIG_FILE": "untrusted.ini", "PYTHONUSERBASE": "elsewhere",
+                    "PYTHONNOUSERSITE": "0", "PYTHONPATH": "unwanted",
+                    "PYTHONSTARTUP": "unwanted", "PYTHONHOME": "unwanted",
+                    "VIRTUAL_ENV": "unwanted", "__PYVENV_LAUNCHER__": "unwanted",
+                    "uv_extra_index_url": "unwanted", "HTTPS_PROXY": "trusted-proxy",
+                    "FIXTUREKIT_TOXIPROXY": "/trusted/proxy"}
+        with patch.dict(run_all.os.environ, supplied):
+            before = dict(run_all.os.environ)
+            env = run_all.environment()
+            self.assertEqual(dict(run_all.os.environ), before)
+            for key in supplied:
+                if key not in ("UV_NO_CONFIG", "PYTHONNOUSERSITE", "HTTPS_PROXY", "FIXTUREKIT_TOXIPROXY"):
+                    self.assertNotIn(key, env)
+            self.assertEqual(env["UV_NO_CONFIG"], "1")
+            self.assertEqual(env["PYTHONNOUSERSITE"], "1")
+            self.assertEqual(env["HTTPS_PROXY"], "trusted-proxy")
+            self.assertEqual(env["FIXTUREKIT_TOXIPROXY"], "/trusted/proxy")
+            consumer = self.root / "consumer"
+            self.assertEqual(run_all.environment(consumer)["PYTHONPATH"],
+                             os.pathsep.join((str(run_all.ROOT), str(consumer))))
+
+    def test_actual_child_does_not_receive_python_or_uv_overrides(self):
+        with patch.dict(run_all.os.environ, {"UV_OFFLINE": "1", "PYTHONPATH": "unexpected",
+                                             "PYTHONNOUSERSITE": "0", "PIP_TARGET": "unexpected"}):
+            out = io.BytesIO()
+            code = run_all.command([sys.executable, "-c",
+                "import os,sys,json; print(json.dumps([os.getenv('UV_OFFLINE'),os.getenv('PYTHONPATH'),os.getenv('PIP_TARGET'),os.getenv('UV_NO_CONFIG'),sys.flags.no_user_site]))"],
+                self.root, run_all.environment(), out, 10)
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out.getvalue()), [None, None, None, "1", 1])

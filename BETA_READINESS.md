@@ -309,3 +309,18 @@ failed-group cleanup. This is not a sandbox or an independent review.
 The real locked Kasa Network scope also passed 5/5 with the updated
 runner; both collection files verified. Prior viewer/HA hosted checks
 were still running at inspection.
+
+## Ambient child configuration review (checkpoint 148)
+
+Studio child environments now filter ambient Python/uv/pip overrides
+case-insensitively, disable Python user-site and uv config discovery,
+and preserve only the explicit Cosa import path where needed. Parent
+environment remains unchanged. Two new regression tests passed
+(118 Studio tests total); a real locked HTTP Network run with conflicting
+uv offline/no-index/config/interpreter and pip target variables passed
+3/3 and both collection file checks. Previous print viewer and HA
+probe CI passed (46876426145 and 46876425955).
+Custom uv overrides are deliberately not supported in unified Studio.
+PATH, host/proxy/TLS/Git/OS settings and direct standalone invocation
+remain trusted, not sanitized. No claim of credential isolation or
+complete environment containment. Beta HOLD remains.

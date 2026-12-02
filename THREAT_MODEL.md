@@ -14,7 +14,8 @@ vulnerability assessment or privacy certification.
   Python objects with custom methods or concurrent mutation.
 - Studio reads completed synthetic reports or executes a fixed catalog.
   Its dependency installation, Git checkouts, interpreter, PATH, package
-  indexes, Git configuration and inherited environment are trusted.
+  indexes, Git configuration and remaining inherited environment are trusted.
+  Studio child commands discard ambient Python, uv and pip variables.
   Separate uv environments are dependency separation, not security sandboxes.
 - CI, release maintainers, GitHub artifact storage and PyPI publishing
   are separate trust boundaries. An artifact hash is an integrity check
@@ -101,3 +102,23 @@ Default HA and Climate dependency resolution remains outside the
 candidate lock path; Climate has the documented Pillow advisory gate.
 A clean advisory scan is point-in-time information, not proof of
 security. Keep all runs synthetic and disposable.
+
+## Ambient configuration boundary
+
+Studio constructs a separate environment for each child command,
+removing case-insensitive PYTHON*, UV_* and PIP_* variables, VIRTUAL_ENV
+and __PYVENV_LAUNCHER__. It enables PYTHONNOUSERSITE and UV_NO_CONFIG;
+only the fixed Cosa checkout path is added as PYTHONPATH when needed.
+This deliberately disables ambient uv mirror/cache/index and interpreter
+overrides and uv configuration discovery for the child commands. The
+parent environment is unchanged. A synthetic test exercised conflicting
+offline, no-index, config and interpreter variables against the real
+locked HTTP scope successfully.
+
+This is not general environment sanitization: PATH, proxy/TLS settings,
+Git configuration, compiler settings, system libraries and other host
+variables are still trusted. The already-started Python interpreter is
+not protected by this step, and independent scripts invoked directly
+do not inherit this policy automatically. It is not a secrets filter,
+credential isolation or network sandbox. Use a trusted shell, host,
+checkout and tools; do not use real device credentials.

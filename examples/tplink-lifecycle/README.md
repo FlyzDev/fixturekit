@@ -138,3 +138,22 @@ test, not five separate acceptance cases.
 Manual research run 46894147211 was dispatched on fa081e9 after the
 workflow became registered; it tests the previous lifecycle revision.
 The new projection assertions require their own hosted verification.
+
+## Checkpoint 181: first hosted research acceptance
+
+Manual run 46894147211 at fa081e9 passed both Linux and macOS
+jobs. Downloaded evidence was checked against the exact Git
+revision: original and scratch lock hashes match, and only the
+three fixed source digests were replaced. All 22 recorded HA
+toolchain input digests matched source. Both lifecycle summaries
+record one passed test, zero failures/errors/skips. Installed
+inventories had complete advisory coverage: Linux 129 packages,
+macOS 132, zero known findings on both. PyRIC and PyTurboJPEG
+observed wheel hashes match across the two hosted platforms and
+the previous local builds; native habluetooth hashes differ by
+platform. No wheel bytes were uploaded, so these are verified
+recorded digests, not independent wheel-byte verification.
+Second manual run 46894627362 at e403ba3 was dispatched for the
+new FixtureKit projection assertions; results remain pending.
+Stable HA 2026.12 and its official harness remain unpublished
+at inspection. No accepted Studio scope changes.

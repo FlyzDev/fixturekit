@@ -817,3 +817,19 @@ state during unavailability and fresh recovery. Locked macOS
 test 1/1 passed in 6.38s. This extends the existing test, not
 the catalog or accepted platform claims. New projection hosted
 acceptance pending. No beta promotion.
+
+## Checkpoint 181: hosted TP-Link research acceptance
+
+Manual run 46894147211 at fa081e9 passed both OS jobs.
+Downloaded six-file evidence bundles verified against exact Git
+source: original and scratch lock digests, three substitutions
+per OS, all 22 recorded toolchain input digests, counts-only
+lifecycle summaries and full audit coverage. Linux 129 packages,
+macOS 132, zero known findings. PyRIC and PyTurboJPEG observed
+wheel hashes matched both hosted platforms and prior local
+builds. Native habluetooth remains platform-specific. No wheel
+bytes uploaded; evidence is not independent build attestation.
+Dispatched run 46894627362 at e403ba3 for the new published
+FixtureKit projection checks. Stable HA 2026.12 not published
+at inspection; research beta environment remains separate.
+Independent reviews open; FixtureKit beta HOLD.

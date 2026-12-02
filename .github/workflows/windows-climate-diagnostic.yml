@@ -14,5 +14,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
+      - run: python -m unittest examples.scenario.test_diagnose_report -v
       - run: python -m pip install -r examples/scenario/requirements-lab.txt
       - run: python -m examples.scenario.diagnose_report

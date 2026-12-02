@@ -1924,3 +1924,17 @@ were still in progress. New Plugwise Alpha 9 hosted parser job
 in 46932755033 passed. Updated two active network README install
 pins, preserving historical evidence. No full platform acceptance
 until remaining jobs complete; no independent review. Beta HOLD.
+
+## Checkpoint 246: Alpha 9 unified platform acceptance
+
+Unified run 46932673019 at 9c24474 passed all three jobs. Downloaded
+macOS all artifact and reran offline collection verification (36/36,
+5/5 files); combined with previously downloaded Linux and Windows
+artifacts, 96/96 checks and 13/13 collection files verified locally.
+The supported platform gate is accepted for this revision, not a
+general guarantee or independent review. Optional comparison
+46932755033 passed all five jobs, including the migrated Plugwise
+parser. HA wheel probe 46932673122 and network chaos 46932673169
+were still running the extended catalog at inspection. Historical
+Alpha 8 demos and portable bundles remain unchanged. No new release.
+Native Windows Climate and independent review remain open. Beta HOLD.

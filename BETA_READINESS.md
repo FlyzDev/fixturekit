@@ -2696,3 +2696,16 @@ queued/in progress; hosted trigger acceptance not established. Added
 exact exclusion/PR/manual trigger assertions to existing policy test
 suite: 3/3, 18/18 workflow checks and publication rehearsal passed.
 No cancelled jobs or manual reruns. Actual savings open. Beta HOLD.
+
+## Checkpoint 303: Windows distribution difference verification
+
+Confirmed main d9c227b. Retained Windows output from run 46934170354
+compared to exact public Alpha 9, with both artifact pairs pinned.
+Both wheel RECORD tables validated every member digest and size;
+15/15 member names, 13 unchanged, METADATA CRLF-only and RECORD
+difference accounted for. Source 137/137 member names/types, 113
+unchanged files and three generated metadata CRLF-only differences.
+Reviewed Windows/Unix mode and wheel creator differences confirmed.
+Diagnostic script does not rewrite archives or waive reproduction
+gate. No new build, publication, or independent acceptance. Exact
+Windows bytes still differ. CI trigger acceptance remains open. Beta HOLD.

@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 302
+## Current decision — checkpoint 303
 
 **HOLD beta. Published Alpha 9 is available; historical Alpha 8 evidence remains revision-specific.**
 
@@ -22,7 +22,7 @@
 | TP-Link real integration research | Scoped switch lifecycle and seven-observation trace passed Linux/macOS (46902518783); pre-release HA only |
 | Published switch consumer | Five source CI jobs and three exact published-wheel rehearsals passed (46903141907, 46903656086); portable export hosted acceptance passed (46904156841); public ZIP deployment verified; downloaded example 9/9 |
 | Audit tooling | Alpha 9 ordinary lock audit 8/8, 106 package entries independently rechecked (46932673106); uv/pip-audit transitive hash lock; hosted dependency matrix 8/8, TP-Link 2/2 and HA probe 2/2; standalone Climate audit-tool migration passed; subsequent Climate startup fix accepted in run 46907195679 (12/12) |
-| Cross-host Core reproduction | Alpha 9 Linux/macOS exact wheel and canonical source archive (46934096962); Windows builds pass validation but content and bytes differ; diagnosed generated metadata, archive creator and permission differences (46934170354); exact Windows reproduction remains open |
+| Cross-host Core reproduction | Alpha 9 Linux/macOS exact wheel and canonical source archive (46934096962); Windows builds pass validation but content and bytes differ; diagnosed generated metadata, archive creator and permission differences (46934170354); exact Windows reproduction remains open; CP303 digest-pinned comparison verified both wheel RECORD tables, 13 unchanged wheel members and 113 unchanged source files, reviewed generated CRLF and permissions differences |
 | Release verification tooling | Separate build/test locks; hosted release-check 46910336130 passed, including real nested hook contracts and inventory audit; four inventories (78 package entries, zero known findings), evidence retained |
 | Remaining engineering limitations | Native toolchain portability and host Python/OS/TLS trust remain open; initial audit pip hash verified before execution; corrected direct-target installer accepted across all eight hosted audit jobs (46926408358) and local Windows 3.12; corrected release-check 46926541184 and published rehearsal 46926543267 accepted; nested hook backend restricted to a verified local wheel (hosted 46925597304 passed); exact embedded pip seed verification and version pin accepted (46925747737); installed pip payload comparison accepted (46925902571); read-only publication rehearsal (46909703960) and installed nested hook audit (46910336130) accepted; stable/full integration acceptance and real assistive-technology review |
 

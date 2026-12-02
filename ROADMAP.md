@@ -190,6 +190,8 @@ laboratory dependencies separate.
 - [x] Pinned python-kasa 0.13.0 IoT protocol/TCP transport: latency, timeout, disconnect and fresh-value recovery passed locally against a synthetic loopback peer.
 - [x] Kasa automatic retry recovery and exhaustion verified locally with real request counts; separate five-case Studio scope implemented.
 - [ ] Verify hosted Kasa transport report and application-level integration.
+- [x] Home Assistant DataUpdateCoordinator/CoordinatorEntity loopback timeout and disconnect recovery: 2/2 first-party macOS passes with a synthetic Kasa update adapter.
+- [ ] Verify hosted coordinator pilot; evaluate scheduled polling, state publication and actual integration lifecycle.
 - [ ] Manual Studio visual review.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose

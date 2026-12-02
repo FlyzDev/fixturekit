@@ -74,3 +74,10 @@ against a synthetic loopback peer (python-kasa 0.13.0), including a single
 automatic retry and retry exhaustion. A separate kasa-network Studio scope
 reports those five outcomes. Physical devices, Home Assistant availability
 and other transports are not covered; hosted report acceptance remains open.
+
+A separate Home Assistant 2025.12.5 coordinator pilot passed two local
+loopback fault scenarios on macOS. A synthetic update adapter maps Kasa
+transport failures to UpdateFailed; explicit refreshes verify availability,
+last-good-data retention, ordered listener notification and fresh recovery.
+This is not the bundled TP-Link integration or state registry acceptance;
+scheduled refresh and hosted validation remain open.

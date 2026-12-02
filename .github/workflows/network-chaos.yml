@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'examples/network-chaos/**'
+      - 'examples/ha-network/**'
       - '.github/workflows/network-chaos.yml'
       - 'examples/studio/**'
   pull_request:
     paths:
       - 'examples/network-chaos/**'
+      - 'examples/ha-network/**'
       - '.github/workflows/network-chaos.yml'
       - 'examples/studio/**'
   workflow_dispatch:
@@ -78,3 +80,8 @@ jobs:
           name: kasa-network-report
           path: ${{ runner.temp }}/kasa-network/
           if-no-files-found: error
+
+      - name: Test Home Assistant coordinator network lifecycle
+        run: |
+          export FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server"
+          uv run --no-project --python 3.13 --with homeassistant==2025.12.5 --with python-kasa==0.13.0 --with iot-fixturekit==0.1.0a7 python -m unittest discover -s examples/ha-network -v

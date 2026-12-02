@@ -1,0 +1,28 @@
+# Home Assistant coordinator network pilot
+
+This source-checkout experiment connects Home Assistant's real
+DataUpdateCoordinator and CoordinatorEntity availability property to the
+pinned python-kasa legacy TCP transport through Toxiproxy. The energy
+peer is synthetic and every network endpoint is loopback-only.
+
+Build the trusted pinned Toxiproxy executable following the
+[network pilot instructions](../network-chaos/README.md). On Linux or
+macOS, from the repository root:
+
+    export FIXTUREKIT_TOXIPROXY="/absolute/path/to/toxiproxy-server"
+    uv run --no-project --python 3.13 --with homeassistant==2025.12.5 --with python-kasa==0.13.0 --with iot-fixturekit==0.1.0a7 python -m unittest discover -s examples/ha-network -v
+
+For both a timeout and a disconnected proxy, the tests check:
+
+- Initial successful refresh with 12500 mW.
+- UpdateFailed and unavailable entity after the failed refresh.
+- Last good coordinator data retained while unavailable.
+- Same client and coordinator recover on the next explicit refresh,
+  with a fresh 25000 mW reading.
+- Listener receives the successful, unavailable, and recovered states in order.
+
+The update adapter is a small synthetic example, not Home Assistant's
+bundled TP-Link integration. No physical device, discovery, entity
+registry, state machine publication, scheduled polling or real installation
+is exercised. The test uses explicit refresh calls and retry_count=0.
+This pilot is separate from the fixed Studio report scopes.

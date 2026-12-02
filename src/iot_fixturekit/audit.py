@@ -228,6 +228,54 @@ def audit_json(data, profile="generic", *, policy=None):
     return sorted(findings, key=lambda f: f.rule)
 
 
+# HAR stores headers and cookies as name/value records, not JSON keys.
+_HAR_SENSITIVE_HEADERS = frozenset({
+    "authorization", "proxy-authorization", "cookie", "set-cookie", "x-api-key",
+})
+
+
+def _har_findings(data):
+    """Check recognized HAR request/response records after the bounded JSON audit.
+
+    This is not full HAR schema validation. Unrecognized shapes, bodies and
+    query strings remain outside these structural checks.
+    """
+    findings = set()
+    log = data.get("log") if isinstance(data, dict) else None
+    entries = log.get("entries") if isinstance(log, dict) else None
+    if not isinstance(entries, list):
+        return findings
+
+    def masked(value):
+        return isinstance(value, str) and value in PLACEHOLDERS
+
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        for side in ("request", "response"):
+            message = entry.get(side)
+            if not isinstance(message, dict):
+                continue
+            for field in ("headers", "cookies"):
+                if field not in message:
+                    continue
+                records = message[field]
+                if not isinstance(records, list):
+                    raise ValueError("invalid HAR record list")
+                for record in records:
+                    if not isinstance(record, dict):
+                        raise ValueError("invalid HAR record")
+                    if field == "headers":
+                        name = record.get("name")
+                        if not isinstance(name, str):
+                            raise ValueError("invalid HAR header name")
+                        if name.lower() in _HAR_SENSITIVE_HEADERS and not masked(record.get("value")):
+                            findings.add(Finding("har-sensitive-header", 0))
+                    elif not masked(record.get("value")):
+                        findings.add(Finding("har-unmasked-cookie", 0))
+    return findings
+
+
 def audit_file(path, profile="generic", *, policy=None):
     """Audit a bounded local file with the same rules for CLI and integrations."""
     path = Path(path)
@@ -243,7 +291,11 @@ def audit_file(path, profile="generic", *, policy=None):
             findings.add(Finding("plugwise-unmasked-field", 0))
         return sorted(findings, key=lambda f: (f.line, f.rule))
     if path.suffix.lower() in (".json", ".har"):
-        return audit_json(read_json(path), profile, policy=policy)
+        data = read_json(path)
+        findings = audit_json(data, profile, policy=policy)
+        if path.suffix.lower() == ".har":
+            return sorted(set(findings) | _har_findings(data), key=lambda f: f.rule)
+        return findings
     if profile != "generic" or policy is not None:
         raise ValueError("profile or policy requires JSON")
     raw = read_bounded_file(path, LIMIT)

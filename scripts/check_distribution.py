@@ -5,6 +5,9 @@ import zipfile
 from pathlib import Path
 
 REQUIRED_SOURCE = {
+    "THREAT_MODEL.md", "COMPATIBILITY.md", "BETA_READINESS.md",
+    "RESOURCE_MEASUREMENTS.md", "ROADMAP.md", "scripts/measure_resources.py",
+    "scripts/check_precommit.py", "tests/test_seeded_projection.py", "tests/test_failure_contract.py",
     "README.md", "pyproject.toml", "SECURITY.md", "LICENSE", "QUICKSTART.md", "CONTRIBUTING.md", ".pre-commit-hooks.yaml",
     "examples/synthetic-tuya-diagnostics.json", "tests/golden/cz_DemoPlug01.json",
     "scripts/survey_core.py", "scripts/map_dependencies.py", "scripts/check_distribution.py",

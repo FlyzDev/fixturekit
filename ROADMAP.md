@@ -27,8 +27,9 @@ No production device or cloud access is needed.
 - [ ] Expand malformed, oversized and deeply nested input regression tests.
 - [ ] Verify safe failure behavior across CLI, library, pytest and pre-commit.
       Cross-entry-point oversized-input rejection and audit error precedence
-      passed; broader review and actual hook invocation remain open.
+      passed; actual hook consumer checks passed. Broader mitigation review remains open.
 - [ ] Review distribution integrity, CI permissions and build reproducibility.
+      [Local archive and hook review](DISTRIBUTION_REVIEW.md) passed; reproducible build and hosted candidate checks remain open.
 - [x] Measure time, CPU and peak RSS on fixed representative synthetic fixtures
       ([measurements](RESOURCE_MEASUREMENTS.md)); worst-case bounds not established.
 

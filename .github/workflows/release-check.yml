@@ -33,5 +33,7 @@ jobs:
           "$RUNNER_TEMP/wheel-venv/bin/python" -m pip install dist/*.whl pytest pre-commit
           "$RUNNER_TEMP/wheel-venv/bin/python" -m pytest integration_tests -q
           "$RUNNER_TEMP/wheel-venv/bin/pre-commit" validate-manifest .pre-commit-hooks.yaml
+      - name: Exercise actual pre-commit hook
+        run: "$RUNNER_TEMP/wheel-venv/bin/python" scripts/check_precommit.py
       - name: Record checksums
         run: sha256sum dist/*

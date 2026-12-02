@@ -1433,3 +1433,21 @@ scripts are not attested. This is a post-execution comparison, not
 a pre-execution security boundary or whole-environment attestation.
 Hosted acceptance pending. Initial bootstrap and independent review
 remain open; no version change or publication. Beta HOLD.
+
+## Checkpoint 213: hash-verified initial audit pip
+
+Checkpoint 212 release-check 46925902571 completed successfully.
+The shared audit-tool installer no longer executes the ambient pip
+to install the audited environment. Host Python stdlib HTTPS fetches
+the exact universal pip wheel using PyPI version metadata; HTTPS hosts,
+redirects, response sizes, wheel digest and size are checked against
+the existing lock before running the wheel using isolated Python.
+The new venv remains unseeded and the full install requires wheel
+hashes. Ambient pip config is disabled and the index is explicit.
+Mac mini Python 3.12: 6/6 installer regressions, 16/16 workflow
+policies and actual 30-package installation/audit passed, zero known
+findings. The verified bootstrap wheel hash is
+f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13.
+Host Python, OS, TLS/proxy and runner remain trusted. No OS sandbox or
+independent review is established. Shared installer hosted acceptance
+pending. No release or version change. Beta HOLD.

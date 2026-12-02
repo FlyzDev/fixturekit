@@ -1,4 +1,4 @@
-"""Run reviewed synthetic climate regression scenarios without Home Assistant."""
+"""Run reviewed synthetic device regression scenarios without Home Assistant."""
 import argparse
 from collections import deque
 import json
@@ -22,6 +22,17 @@ class OrderedReplay:
     def __init__(self, frames, identity=REQUEST):
         self.frames = deque(frames)
         self.identity = identity
+        self._elapsed_ms = 0
+
+    def monotonic_ms(self):
+        """Deterministic elapsed time, independent of the host clock."""
+        return self._elapsed_ms
+
+    def advance(self, milliseconds):
+        if (type(milliseconds) is not int or not 0 <= milliseconds <= MAX_ADVANCE_MS
+                or self._elapsed_ms + milliseconds > MAX_ELAPSED_MS):
+            raise FixtureError("invalid virtual clock advance")
+        self._elapsed_ms += milliseconds
 
     def request(self, identity):
         if identity != self.identity or not self.frames:
@@ -80,6 +91,8 @@ def run_case(kind, reader=read_state):
 
 
 MAX_STEPS = 32
+MAX_ADVANCE_MS = 120_000
+MAX_ELAPSED_MS = 600_000
 
 
 def temperature(value):
@@ -126,9 +139,12 @@ def load_manifest(document):
     policy = {"type": "object", "fields": {
         field: {"type": "number", "min": bounds[0], "max": bounds[1]},
     }}
+    clock = OrderedReplay([])
     for step in steps:
-        if type(step) is not dict or set(step) != {"response", "expected"}:
+        if type(step) is not dict or set(step) not in (
+                {"response", "expected"}, {"response", "expected", "advance_ms"}):
             raise FixtureError("invalid offline step")
+        clock.advance(step.get("advance_ms", 0))
         response, state = step["response"], step["expected"]
         if type(response) is not dict or type(response.get("status")) is not int:
             raise FixtureError("invalid response")
@@ -166,7 +182,10 @@ def run_manifest(path, reader=None):
         identity, default_reader = (REQUEST, read_state) if device == "climate" else (SWITCH_REQUEST, read_switch)
         session = OrderedReplay(frames, identity)
         reader = default_reader if reader is None else reader
-        observed = [reader(session) for _ in expected]
+        observed = []
+        for step in document["steps"]:
+            session.advance(step.get("advance_ms", 0))
+            observed.append(reader(session))
         if session.frames:
             raise FixtureError("incomplete replay")
         stage = "comparison"
@@ -174,8 +193,11 @@ def run_manifest(path, reader=None):
         if differences:
             return {"kind": kind, "status": "fail", "stage": stage,
                     "differences": differences}
-        return {"kind": kind, "status": "pass", "observations": len(observed),
-                "differences": {}}
+        result = {"kind": kind, "status": "pass", "observations": len(observed),
+                  "differences": {}}
+        if any("advance_ms" in step for step in document["steps"]):
+            result["virtual_elapsed_ms"] = session.monotonic_ms()
+        return result
     except (FixtureError, ValueError, OSError, TypeError, KeyError, RecursionError):
         return {"kind": kind, "status": "error", "stage": stage}
 

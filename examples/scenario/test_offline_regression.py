@@ -138,6 +138,41 @@ class OfflineRegressionTests(unittest.TestCase):
         self.assertEqual(read_switch(session), {"status": "unavailable"})
         self.assertFalse(session.frames)
 
+    def test_virtual_clock_observations_and_stale_cache(self):
+        path = Path(__file__).with_name("climate-timed.json")
+        times = []
+        def record(session):
+            times.append(session.monotonic_ms())
+            return read_state(session)
+        result = run_manifest(path, record)
+        self.assertEqual(result, {"kind": "custom-climate", "status": "pass",
+                                  "observations": 4, "differences": {}, "virtual_elapsed_ms": 31000})
+        self.assertEqual(times, [0, 1000, 30000, 31000])
+        def stale(session):
+            state = read_state(session)
+            if state["status"] == "unavailable" and session.monotonic_ms() < 5000:
+                return {"status": "available", "temperature": 19}
+            return state
+        self.assertEqual(run_manifest(path, stale)["status"], "fail")
+
+    def test_virtual_clock_bounds_and_no_mutation_on_rejection(self):
+        session = OrderedReplay([])
+        for invalid in (-1, True, 1.5, 120001):
+            with self.assertRaises(FixtureError):
+                session.advance(invalid)
+        self.assertEqual(session.monotonic_ms(), 0)
+        for _ in range(5):
+            session.advance(120000)
+        with self.assertRaises(FixtureError):
+            session.advance(1)
+        self.assertEqual(session.monotonic_ms(), 600000)
+        step = {"response": {"status": 503}, "expected": {"status": "unavailable"}}
+        for invalid in (-1, True, 1.5, 120001):
+            with self.assertRaises(FixtureError):
+                load_manifest({"schema_version": 1, "steps": [dict(step, advance_ms=invalid)]})
+        with self.assertRaises(FixtureError):
+            load_manifest({"schema_version": 1, "steps": [dict(step, advance_ms=120000)] * 6})
+
     def test_cli_json(self):
         output = io.StringIO()
         with redirect_stdout(output):

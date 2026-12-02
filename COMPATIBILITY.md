@@ -89,3 +89,11 @@ characters, counting keys and string value occurrences, including repeated
 references. This is stricter than the published alpha library's per-string
 limit. Exceeding it is an invalid input, not a clean audit. This change
 is not yet included in a published package.
+
+The current source also bounds Tuya candidate UTF-8 serialization to 8 MiB
+including the final newline, for API and CLI callers. Over-limit candidates
+are rejected before file creation; CLI exit 2. Valid candidate formatting
+and independent API output are preserved. The Unified Runner bounds captured
+child stdout to 64 KiB; over-limit results record child-output-limit and
+read failures record child-output-read-failed. Neither produces a valid
+report or overall pass. These changes remain unpublished.

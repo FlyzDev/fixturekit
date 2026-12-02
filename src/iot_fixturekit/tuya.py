@@ -13,6 +13,7 @@ from .core import FixtureError
 CATEGORY = re.compile(r"[a-z][a-z0-9]{0,31}")
 PRODUCT = re.compile(r"[A-Za-z0-9]{1,64}")
 FORBIDDEN = ("id", "terminal_id", "home_assistant")
+MAX_CANDIDATE_BYTES = 8 * 1024 * 1024
 
 
 class AuditRejected(FixtureError):
@@ -23,7 +24,7 @@ class AuditRejected(FixtureError):
         super().__init__("candidate rejected by fixture audit")
 
 
-def convert_diagnostics(document):
+def _prepare_candidate(document):
     """Return (filename, candidate), without mutating input.
 
     Implements the documented Tuya fixture extraction rules. Unknown datapoints
@@ -32,9 +33,10 @@ def convert_diagnostics(document):
     """
     if not isinstance(document, dict) or not isinstance(document.get("data"), dict):
         raise FixtureError("expected diagnostics data object")
-    candidate = copy.deepcopy(document["data"])
-    for key in FORBIDDEN:
-        candidate.pop(key, None)
+    # Drop excluded fields before copying or traversing their contents.
+    # Audit the retained tree before making an independent API result.
+    candidate = {key: value for key, value in document["data"].items()
+                 if key not in FORBIDDEN}
     category = candidate.get("category")
     product = candidate.get("product_id")
     if not isinstance(category, str) or not CATEGORY.fullmatch(category):
@@ -45,13 +47,33 @@ def convert_diagnostics(document):
         if not isinstance(candidate["status"], dict):
             raise FixtureError("invalid status object")
         if "device_info" in candidate["status"]:
+            candidate["status"] = dict(candidate["status"])
             candidate["status"]["device_info"] = ""
     findings = audit_json(candidate, "tuya")
     if findings:
         raise AuditRejected(findings)
-    # Catch non-JSON and non-finite values before exposing the candidate.
-    json.dumps(candidate, allow_nan=False)
-    return f"{category}_{product}.json", candidate
+    return f"{category}_{product}.json", candidate, serialize_candidate(candidate)
+
+
+def serialize_candidate(candidate):
+    """Bound UTF-8 output, including the final newline, before creating a file."""
+    encoder = json.JSONEncoder(indent=2, ensure_ascii=False, allow_nan=False)
+    payload = bytearray()
+    for chunk in encoder.iterencode(candidate):
+        encoded = chunk.encode("utf-8")
+        if len(payload) + len(encoded) + 1 > MAX_CANDIDATE_BYTES:
+            raise FixtureError("candidate output exceeds size limit")
+        payload.extend(encoded)
+    if len(payload) + 1 > MAX_CANDIDATE_BYTES:
+        raise FixtureError("candidate output exceeds size limit")
+    payload.extend(b"\n")
+    return payload
+
+
+def convert_diagnostics(document):
+    """Return a bounded, independent review candidate; do not mutate input."""
+    filename, candidate, _ = _prepare_candidate(document)
+    return filename, copy.deepcopy(candidate)
 
 
 def main(argv=None):
@@ -60,8 +82,7 @@ def main(argv=None):
     parser.add_argument("--output-dir", required=True, help="existing local review directory")
     args = parser.parse_args(argv)
     try:
-        filename, candidate = convert_diagnostics(read_json(args.input))
-        payload = (json.dumps(candidate, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+        filename, _, payload = _prepare_candidate(read_json(args.input))
         target = Path(args.output_dir) / filename
         # Exclusive creation with restrictive permissions. Never replace existing files.
         import os

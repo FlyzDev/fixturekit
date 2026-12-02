@@ -4,6 +4,7 @@ import io
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -129,3 +130,42 @@ class UnifiedTests(unittest.TestCase):
         with patch.object(run_all, "command", side_effect=command):
             with self.assertRaisesRegex(run_all.ExecutionError, "^missing-or-invalid-report$"):
                 run_all.execute("kasa-energy", self.root)
+
+    def test_actual_child_output_exact_limit_and_exit(self):
+        with patch.object(run_all, "MAX_BYTES", 64):
+            out = io.BytesIO()
+            code = run_all.command([sys.executable, "-c",
+                                    "import sys; sys.stdout.buffer.write(b'x'*64); sys.exit(1)"],
+                                   self.root, run_all.environment(), out, 10)
+        self.assertEqual(code, 1)
+        self.assertEqual(out.getvalue(), b"x" * 64)
+
+    def test_actual_oversized_child_is_rejected_without_output(self):
+        with patch.object(run_all, "MAX_BYTES", 64):
+            out = io.BytesIO()
+            with self.assertRaisesRegex(run_all.ExecutionError, "^child-output-limit$"):
+                run_all.command([sys.executable, "-c",
+                                 "import sys; sys.stdout.buffer.write(b'x'*65)"],
+                                self.root, run_all.environment(), out, 10)
+        self.assertEqual(out.getvalue(), b"")
+
+    def test_actual_child_timeout_is_rejected_without_output(self):
+        out = io.BytesIO()
+        with self.assertRaises(subprocess.TimeoutExpired):
+            run_all.command([sys.executable, "-c",
+                             "import time; print('partial', flush=True); time.sleep(10)"],
+                            self.root, run_all.environment(), out, 0.2)
+        self.assertEqual(out.getvalue(), b"")
+
+    def test_output_limit_is_recorded_and_other_case_continues(self):
+        def execute(name, scratch):
+            if name == "cosa":
+                raise run_all.ExecutionError("child-output-limit")
+            return self.report(name, scratch)
+        with patch.object(run_all, "execute", side_effect=execute):
+            result = run_all.run("consumers", self.target)
+        self.assertEqual(result["status"], "error")
+        self.assertFalse(result["collection_complete"])
+        self.assertEqual(result["results"][0]["reason"], "child-output-limit")
+        self.assertEqual(result["results"][1]["status"], "pass")
+        self.assertFalse((self.target / "reports/cosa.json").exists())

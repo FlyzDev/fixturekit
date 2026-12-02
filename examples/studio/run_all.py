@@ -1,6 +1,9 @@
 """Execute the fixed Studio test catalog in separate uv environments."""
 import argparse
 import json
+import io
+import queue
+import threading
 import os
 from pathlib import Path
 import subprocess
@@ -10,7 +13,7 @@ import sys
 import tempfile
 
 from .collect_reports import SCOPES, EXIT, collect
-from .render_report import read_report
+from .render_report import MAX_BYTES, read_report
 
 ROOT = Path(__file__).resolve().parents[2]
 COSA_URL = "https://github.com/FlyzDev/cosa-ha.git"
@@ -50,9 +53,48 @@ def environment(consumer=None):
 
 
 def command(args, cwd, env, stdout, timeout):
-    return subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                          stdout=stdout, stderr=subprocess.DEVNULL,
-                          timeout=timeout, check=False).returncode
+    if stdout == subprocess.DEVNULL:
+        return subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                              stdout=stdout, stderr=subprocess.DEVNULL,
+                              timeout=timeout, check=False).returncode
+
+    # The pipe reader holds at most MAX_BYTES + 1 bytes and owns the pipe.
+    # A thread is used because Windows select() does not support pipe handles.
+    deadline = time.monotonic() + timeout
+    result = queue.Queue(maxsize=1)
+    child = subprocess.Popen(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+
+    def read():
+        try:
+            with child.stdout as pipe:
+                data = pipe.read(MAX_BYTES + 1)
+            result.put((data, None))
+        except (OSError, ValueError) as exc:
+            result.put((None, exc))
+
+    reader = threading.Thread(target=read, daemon=True)
+    try:
+        reader.start()
+        try:
+            data, error = result.get(timeout=max(0, deadline - time.monotonic()))
+        except queue.Empty:
+            raise subprocess.TimeoutExpired(args, timeout) from None
+        if error is not None:
+            raise ExecutionError("child-output-read-failed") from None
+        if len(data) > MAX_BYTES:
+            raise ExecutionError("child-output-limit")
+        code = child.wait(timeout=max(0, deadline - time.monotonic()))
+        stdout.write(data)
+        return code
+    finally:
+        if child.poll() is None:
+            child.kill()
+            child.wait(timeout=5)
+        # A descendant may still own a pipe handle. Never wait indefinitely
+        # for that reader; this is not process-tree isolation.
+        if reader.ident is not None:
+            reader.join(timeout=0.2)
 
 
 def prepare_cosa(directory):
@@ -61,10 +103,11 @@ def prepare_cosa(directory):
                  ["git", "-C", str(directory), "checkout", "--quiet", "--detach", COSA_REVISION]):
         if command(args, ROOT, env, subprocess.DEVNULL, 120):
             raise ExecutionError("consumer-setup-failed")
-    rev = subprocess.run(["git", "-C", str(directory), "rev-parse", "HEAD"],
-                         cwd=ROOT, env=env, capture_output=True, text=True,
-                         timeout=10, check=True)
-    if rev.stdout.strip() != COSA_REVISION:
+    rev = io.BytesIO()
+    if command(["git", "-C", str(directory), "rev-parse", "HEAD"],
+               ROOT, env, rev, 10):
+        raise ExecutionError("consumer-setup-failed")
+    if rev.getvalue().strip() != COSA_REVISION.encode("ascii"):
         raise ExecutionError("consumer-revision-mismatch")
 
 

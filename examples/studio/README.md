@@ -38,10 +38,15 @@ reports are preserved.
 The output directory must be new. Exit codes: 0 pass, 1 unexpected test
 behavior, 2 execution/report/collection error. Child stderr is not included
 in output. Incomplete observations record fixed reason codes, including
-child-timeout, consumer-setup-failed, consumer-revision-mismatch,
+child-timeout, child-output-limit, child-output-read-failed,
+consumer-setup-failed, consumer-revision-mismatch,
 missing-or-invalid-report, child-result-mismatch and execution-or-output-error.
 For detailed diagnosis use the individual example commands below.
-Each command has a timeout; these are separate dependency environments,
+Captured child stdout is limited to 64 KiB before writing any report.
+Oversized or timed-out children produce no validated report. Stderr is
+discarded. The direct child is terminated on timeout/overflow; descendants
+may retain handles or write their own files. Each command has a timeout;
+these are separate dependency environments,
 not OS security sandboxes, complete process-tree or resource isolation,
 or a guarantee of a fully locked transitive dependency graph. Only run
 trusted code and synthetic examples. Network Chaos is not part of this

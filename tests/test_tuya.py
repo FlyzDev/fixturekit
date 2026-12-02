@@ -115,3 +115,50 @@ class TuyaTests(unittest.TestCase):
     def test_cli_missing_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             self.assertEqual(self.invoke(EXAMPLE, Path(directory) / "missing")[0], 2)
+
+    def test_utf8_output_exact_boundary_and_newline(self):
+        from unittest.mock import patch
+        from iot_fixturekit.tuya import serialize_candidate
+        data = {"label": "ç"}
+        expected = (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        with patch("iot_fixturekit.tuya.MAX_CANDIDATE_BYTES", len(expected)):
+            self.assertEqual(serialize_candidate(data), expected)
+        with patch("iot_fixturekit.tuya.MAX_CANDIDATE_BYTES", len(expected) - 1):
+            with self.assertRaisesRegex(FixtureError, "output exceeds"):
+                serialize_candidate(data)
+
+    def test_output_limit_prevents_file_creation_and_api_result(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            with patch("iot_fixturekit.tuya.MAX_CANDIDATE_BYTES", 32):
+                with self.assertRaisesRegex(FixtureError, "output exceeds"):
+                    convert_diagnostics(sample())
+                code, stdout, stderr = self.invoke(EXAMPLE, directory)
+            self.assertEqual(code, 2)
+            self.assertEqual(stdout, "")
+            self.assertEqual(json.loads(stderr), {"status": "invalid-or-unwritable"})
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_excluded_fields_not_copied(self):
+        from unittest.mock import patch
+        source = sample()
+        ignored = []
+        ignored.append(ignored)
+        source["data"]["id"] = ignored
+        source["data"]["status"]["device_info"] = ignored
+        _, candidate = convert_diagnostics(source)
+        self.assertNotIn("id", candidate)
+        self.assertEqual(candidate["status"]["device_info"], "")
+        self.assertIs(source["data"]["id"], ignored)
+        self.assertIs(source["data"]["status"]["device_info"], ignored)
+
+    def test_retained_cycle_rejected_before_deepcopy(self):
+        from unittest.mock import patch
+        source = sample()
+        cycle = []
+        cycle.append(cycle)
+        source["data"]["custom_dp"] = cycle
+        with patch("iot_fixturekit.tuya.copy.deepcopy") as copy_fn:
+            with self.assertRaises(ValueError):
+                convert_diagnostics(source)
+            copy_fn.assert_not_called()

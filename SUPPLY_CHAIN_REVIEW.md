@@ -343,3 +343,28 @@ The local evidence-enabled probe completed successfully with Python 3.14.7,
 Apple clang 21.0.0, SDK 26.4 and uv 0.13.12. Linux candidate job completed
 successfully in run 46873792246; macOS integration was still running.
 Two evidence tests and 107 Studio regressions passed.
+
+## Opt-in candidate Studio execution
+
+Hosted run 46873792246 completed successfully on Linux and macOS.
+Downloaded evidence was rechecked locally: Linux HA Network 106 and
+Cosa 107 distributions, macOS 108 and 109, complete coverage and no
+reported advisories; both Cosa report matrices 12/12. PyRIC wheel
+SHA-256 matched across both hosted platforms and the local build.
+Native habluetooth wheel hashes differed between platforms and
+between the hosted and local macOS environments. No claim of
+cross-host native reproducibility is made.
+
+The Studio runner now offers explicit --ha-candidate for Cosa and
+HA Network on Linux/macOS. It builds the verified source-only
+dependencies in temporary directories, requires wheel hashes and
+uses the resulting interpreter without an unlocked fallback. Default
+behavior is unchanged. Execution summary identifies the option;
+collection schemas remain unchanged. The experimental build path is
+not a fresh advisory scan or independent attestation. Climate and
+native Windows HA candidate execution remain outside this option.
+
+The new CLI passed the local ha-network scope (3/3, two collection files)
+and consumers scope (24/24, three collection files), with the opt-in mode
+recorded in both execution summaries. Four new orchestration regressions
+passed (111 total Studio tests). Hosted opt-in verification is configured.

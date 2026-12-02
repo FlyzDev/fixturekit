@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'requirements/candidates/**'
+      - 'examples/studio/**'
       - 'requirements/locks/habluetooth-build.txt'
       - 'scripts/*build_habluetooth_wheel.py'
       - 'scripts/*build_pyric_wheel.py'
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - 'requirements/candidates/**'
+      - 'examples/studio/**'
       - 'requirements/locks/habluetooth-build.txt'
       - 'scripts/*build_habluetooth_wheel.py'
       - 'scripts/*build_pyric_wheel.py'
@@ -80,6 +82,13 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/cosa" rev-parse HEAD)" = 31f009a26f9fb556cd7de8e6a3b1716c8e1334a3
           PYTHONPATH="$PWD:$RUNNER_TEMP/cosa" candidate/cosa-env/bin/python -m unittest discover -s examples/diff/cosa -v
           PYTHONPATH="$PWD:$RUNNER_TEMP/cosa" candidate/cosa-env/bin/python -m examples.diff.cosa.compatibility > evidence/cosa-report.json
+      - name: Run opt-in Studio HA candidate scope
+        shell: bash
+        run: |
+          FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server" python -m examples.studio.run_all --scope ha-network --ha-candidate --output-dir candidate-studio
+          python -m examples.studio.verify_collection candidate-studio/collection
+          cp candidate-studio/execution.json evidence/ha-studio-execution.json
+          cp candidate-studio/collection/manifest.json evidence/ha-studio-manifest.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

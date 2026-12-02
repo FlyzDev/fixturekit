@@ -199,3 +199,9 @@ Toolchain observations and fixed input/output digests are now recorded
 separately. PyRIC license text reviewed; no redistribution authorization.
 Independent review issues #1 and #2 remain open without comments.
 Do not promote the candidate locks based on intermediate CI steps.
+
+Hosted HA candidate probe passed both Linux and macOS jobs
+(46873792246), with independently rechecked downloaded advisory
+inventories and both 12-case Cosa matrices. PyRIC hash matched across
+hosts, habluetooth native hashes differed. Experimental --ha-candidate
+Studio execution is opt-in; default behavior and beta HOLD remain.

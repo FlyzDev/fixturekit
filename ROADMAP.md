@@ -239,3 +239,10 @@ these projects are already integrated or endorse FixtureKit.
       digests in unsigned evidence; inspect source license notices.
 - [ ] Verify completed hosted candidate results and evidence, evaluate
       native Windows Cosa and decide default runtime promotion.
+
+- [x] Confirm first hosted HA candidate Linux/macOS matrix and
+      recheck downloaded audit/compatibility evidence.
+- [x] Implement explicit experimental Studio HA candidate mode,
+      without changing default execution.
+- [ ] Validate hosted opt-in Studio execution and newer toolchain evidence;
+      resolve remaining Pillow and independent acceptance gates.

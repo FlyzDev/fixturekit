@@ -24,6 +24,16 @@ LOCKED = {
 }
 
 
+HA_CANDIDATE = {
+    "cosa": ("-m", "examples.diff.cosa.compatibility"),
+    "ha-network": ("examples/ha-network/run_ha_report.py",),
+}
+HA_INPUTS = ("requirements/candidates/cosa.txt", "requirements/candidates/ha-network.txt",
+             "requirements/locks/habluetooth-build.txt", "scripts/probe_ha_wheels.py",
+             "scripts/build_habluetooth_wheel.py", "scripts/build_pyric_wheel.py",
+             "scripts/ha_probe_evidence.py")
+
+
 class ExecutionError(ValueError):
     """A fixed, non-sensitive diagnostic for an incomplete observation."""
 
@@ -45,7 +55,7 @@ def network_binary():
     return path
 
 
-def preflight(scope):
+def preflight(scope, *, ha_candidate=False):
     if scope not in SCOPES:
         raise ValueError("unknown scope")
     checks = []
@@ -55,6 +65,16 @@ def preflight(scope):
     required = []
     required.extend("requirements/locks/" + LOCKED[name][1]
                     for name in SCOPES[scope] if name in LOCKED)
+    if ha_candidate:
+        checks.append({"check": "ha-candidate-scope", "status": "pass" if
+                       any(name in HA_CANDIDATE for name in SCOPES[scope]) else "unsupported"})
+        checks.append({"check": "ha-candidate-platform", "status": "pass" if
+                       supports_native_network() else "unsupported"})
+        for tool in ("git", "cc"):
+            if tool == "git" and any(c["check"] == "git" for c in checks):
+                continue
+            checks.append({"check": tool, "status": "pass" if shutil.which(tool) else "missing"})
+        required.extend(HA_INPUTS)
     native_climate = supports_native_climate()
     if scope in ("all", "climate", "extended"):
         checks.append({"check": "native-climate-platform",
@@ -79,6 +99,8 @@ def preflight(scope):
         note += " Native Windows cannot run the pinned Home Assistant climate lab. Use --scope consumers on Windows, or run the full catalog on Linux/macOS."
     if scope in ("network", "kasa-network", "ha-network", "extended"):
         note += " Linux/macOS only. Set FIXTUREKIT_TOXIPROXY to the absolute path of a trusted pinned executable; preflight does not authenticate or execute it."
+    if ha_candidate:
+        note += " Experimental HA candidate mode: builds two verified source archives locally; not a sandbox or fresh advisory audit."
     return {"scope": scope, "status": "pass" if all(c["status"] == "pass" for c in checks)
             else "error", "checks": checks, "note": note}
 
@@ -169,11 +191,37 @@ def prepare_locked(identity, scratch):
     return python
 
 
+def prepare_ha_candidate(identity, scratch):
+    if not supports_native_network():
+        raise ExecutionError("ha-candidate-platform-unsupported")
+    if not all((ROOT / path).is_file() for path in HA_INPUTS):
+        raise ExecutionError("ha-candidate-input-missing")
+    candidate = scratch / "ha-candidate"
+    env = environment()
+    if command(["uv", "run", "--no-project", "--python", "3.14",
+                "python", "scripts/probe_ha_wheels.py", "--output-dir", str(candidate)],
+               ROOT, env, subprocess.DEVNULL, 900):
+        raise ExecutionError("ha-candidate-build-failed")
+    directory = scratch / "locked-env"
+    python = directory / "bin/python"
+    if command(["uv", "venv", "--python", "3.14", str(directory)],
+               ROOT, env, subprocess.DEVNULL, 120):
+        raise ExecutionError("locked-environment-failed")
+    if command(["uv", "pip", "sync", "--python", str(python), "--require-hashes",
+                "--only-binary", ":all:", "--find-links", str(candidate / "wheels"),
+                str(candidate / (identity + ".txt"))],
+               ROOT, env, subprocess.DEVNULL, 360):
+        raise ExecutionError("locked-install-failed")
+    return python
+
+
 def invocation(identity, python=None):
     if identity in LOCKED:
         if python is None:
             raise ValueError("locked interpreter required")
         return [str(python), *LOCKED[identity][2]]
+    if identity in HA_CANDIDATE and python is not None:
+        return [str(python), *HA_CANDIDATE[identity]]
     prefix = ["uv", "run", "--no-project", "--python"]
     if identity in SCOPES["climate"]:
         return prefix + ["3.14", "--with-requirements", "examples/scenario/requirements-lab.txt",
@@ -192,14 +240,17 @@ def invocation(identity, python=None):
     raise ValueError("unknown report identity")
 
 
-def execute(identity, scratch):
+def execute(identity, scratch, *, ha_candidate=False):
     consumer = None
     if identity == "cosa":
         consumer = scratch / "cosa-upstream"
         prepare_cosa(consumer)
     if identity in ("network-chaos", "kasa-network", "ha-network") and (not supports_native_network() or network_binary() is None):
         raise ExecutionError("network-prerequisite-missing")
-    python = prepare_locked(identity, scratch) if identity in LOCKED else None
+    if ha_candidate and identity in HA_CANDIDATE:
+        python = prepare_ha_candidate(identity, scratch)
+    else:
+        python = prepare_locked(identity, scratch) if identity in LOCKED else None
     path = scratch / "observation.json"
     with path.open("xb") as handle:
         code = command(invocation(identity, python), ROOT, environment(consumer), handle, 360)
@@ -213,7 +264,7 @@ def execute(identity, scratch):
     return report
 
 
-def run(scope, output_dir, *, progress=None):
+def run(scope, output_dir, *, progress=None, ha_candidate=False):
     if scope not in SCOPES:
         raise ValueError("unknown scope")
     output = Path(output_dir)
@@ -228,7 +279,10 @@ def run(scope, output_dir, *, progress=None):
         started = time.monotonic()
         try:
             with tempfile.TemporaryDirectory(prefix="fixturekit-unified-") as directory:
-                report = execute(identity, Path(directory))
+                if ha_candidate and identity in HA_CANDIDATE:
+                    report = execute(identity, Path(directory), ha_candidate=True)
+                else:
+                    report = execute(identity, Path(directory))
             path = reports / (identity + ".json")
             with path.open("x", encoding="utf-8") as handle:
                 json.dump(report, handle, indent=2, sort_keys=True)
@@ -259,6 +313,8 @@ def run(scope, output_dir, *, progress=None):
             status = "error"
     summary = {"schema_version": 1, "scope": scope, "status": status,
                "results": results, "collection_complete": collected}
+    if ha_candidate:
+        summary["ha_dependency_mode"] = "experimental-candidate"
     with (output / "execution.json").open("x", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2, sort_keys=True)
         handle.write("\n")
@@ -271,8 +327,9 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--check", action="store_true", help="Check local prerequisites without running tests")
     parser.add_argument("--quiet", action="store_true", help="Suppress progress on stderr")
+    parser.add_argument("--ha-candidate", action="store_true", help="Opt in to experimental hash-checked HA candidate builds (Linux/macOS)")
     args = parser.parse_args(argv)
-    checks = preflight(args.scope)
+    checks = preflight(args.scope, ha_candidate=args.ha_candidate)
     if args.check:
         if args.output_dir:
             parser.error("--check does not create an output directory")
@@ -281,6 +338,9 @@ def main(argv=None):
     if args.output_dir is None:
         parser.error("--output-dir is required for execution")
     if checks["status"] != "pass":
+        if args.ha_candidate and any(c["check"].startswith("ha-candidate-") and c["status"] != "pass" for c in checks["checks"]):
+            print("HA candidate mode requires Linux/macOS and a scope containing Cosa or HA Network.", file=sys.stderr)
+            return 2
         if args.scope in ("network", "kasa-network", "ha-network") and any(c["status"] == "unsupported" for c in checks["checks"]):
             print("Network scope is currently limited to Linux and macOS.", file=sys.stderr)
             return 2
@@ -292,7 +352,7 @@ def main(argv=None):
         return 2
     progress = None if args.quiet else lambda message: print(message, file=sys.stderr, flush=True)
     try:
-        summary = run(args.scope, args.output_dir, progress=progress)
+        summary = run(args.scope, args.output_dir, progress=progress, ha_candidate=True) if args.ha_candidate else run(args.scope, args.output_dir, progress=progress)
     except OutputDirectoryExists:
         print("Output directory already exists. Choose a new --output-dir; previous reports were preserved.", file=sys.stderr)
         return 2

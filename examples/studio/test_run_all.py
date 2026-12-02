@@ -365,3 +365,33 @@ class UnifiedTests(unittest.TestCase):
             result = run_all.preflight("consumers")
             self.assertEqual(result["status"], "error")
             self.assertIn({"check": "requirements", "status": "missing"}, result["checks"])
+
+    def test_ha_candidate_requires_explicit_supported_scope(self):
+        with patch.object(run_all.shutil, "which", return_value="tool"), patch.object(run_all, "supports_native_network", return_value=True):
+            self.assertEqual(run_all.preflight("consumers", ha_candidate=True)["status"], "pass")
+            self.assertEqual(run_all.preflight("climate", ha_candidate=True)["status"], "error")
+        with patch.object(run_all, "supports_native_network", return_value=False):
+            self.assertEqual(run_all.preflight("consumers", ha_candidate=True)["status"], "error")
+
+    def test_candidate_build_and_install_are_fixed(self):
+        with patch.object(run_all, "supports_native_network", return_value=True), patch.object(run_all, "command", return_value=0) as cmd:
+            python = run_all.prepare_ha_candidate("cosa", self.root)
+            args = [c.args[0] for c in cmd.call_args_list]
+            self.assertIn("scripts/probe_ha_wheels.py", args[0])
+            self.assertIn("--require-hashes", args[2])
+            self.assertIn("--only-binary", args[2])
+            self.assertEqual(args[2][-1], str(self.root / "ha-candidate/cosa.txt"))
+            self.assertEqual(run_all.invocation("cosa", python), [str(python), "-m", "examples.diff.cosa.compatibility"])
+
+    def test_candidate_build_failure_no_fallback(self):
+        with patch.object(run_all, "supports_native_network", return_value=True), patch.object(run_all, "command", return_value=1) as cmd:
+            with self.assertRaisesRegex(run_all.ExecutionError, "ha-candidate-build-failed"):
+                run_all.prepare_ha_candidate("cosa", self.root)
+            self.assertEqual(cmd.call_count, 1)
+
+    def test_opt_in_only_marks_ha_reports(self):
+        with patch.object(run_all, "execute", side_effect=lambda name, scratch, **kw: self.report(name, scratch)) as execute:
+            result = run_all.run("consumers", self.target, ha_candidate=True)
+        self.assertEqual(result["ha_dependency_mode"], "experimental-candidate")
+        self.assertEqual(execute.call_args_list[0].kwargs, {"ha_candidate": True})
+        self.assertEqual(execute.call_args_list[1].kwargs, {})

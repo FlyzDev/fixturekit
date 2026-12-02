@@ -361,3 +361,25 @@ directly. No unlocked fallback is allowed. Preflight checks the lock file
 exists but does not verify downloads. Climate, Cosa, HTTP network and
 HA-network still use their original dependency resolution. Advisory
 checks run separately in CI; a local test run is not a fresh security audit.
+
+### Experimental HA candidate execution
+
+On Linux/macOS only, use the explicit `--ha-candidate` option to build
+the two fixed source-only dependencies locally and install the resulting
+candidate locks for Cosa and HA Network, with required hashes and
+wheel-only installation. The default invocation remains unchanged.
+
+    python3 -m examples.studio.run_all --scope consumers --ha-candidate --check
+    python3 -m examples.studio.run_all --scope consumers --ha-candidate --output-dir candidate-consumers
+    python3 -m examples.studio.run_all --scope ha-network --ha-candidate --output-dir candidate-ha-network
+
+HA Network additionally needs the trusted proxy binary configured as
+above. The option also works with all and extended, but does not lock
+Climate or the HTTP network scope. Git, uv, a native compiler and the
+candidate source checkout are required. Preflight does not execute
+builds. Each selected HA report has its own temporary build and runtime
+environment, removed after execution. The execution summary identifies
+the experimental mode; report and collection schemas remain unchanged.
+A failed build or install cannot fall back to the unlocked path.
+This is not a sandbox, a fresh advisory scan or a signed attestation.
+Use only trusted disposable synthetic environments.

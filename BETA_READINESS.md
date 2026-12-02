@@ -641,3 +641,24 @@ Default execution remains unchanged: native compiler/build
 prerequisites and Windows compatibility need an explicit
 default-mode decision; extended candidate acceptance pending.
 Independent review and beta HOLD remain.
+
+## Checkpoint 172: retained per-run candidate build evidence
+
+Completed candidate run 46887926987 passed on both OSes; downloaded
+full Climate collections reverified locally, 24/24 checks and 6/6
+files. All six candidate audit inventories have exact coverage and
+zero known findings. The subsequent full extended locked candidate
+matrix 46888630639 was still running at inspection.
+
+Previously the shared build bundle was deleted without retaining
+the exact scratch locks used by the opt-in run. The runner now
+retains three bounded scratch lock files, wheel-manifests.json and
+unsigned toolchain-evidence.json under ha-candidate-evidence,
+after verifying the fixed output names and recorded SHA-256
+digests. It does not retain source archives or wheels. The evidence
+is separate from the report collection and is not attestation.
+Both candidate CI paths upload it when available. Local Studio
+124/124 and workflow policy 14/14 passed; retention also exercised
+against actual previously generated probe files. Fresh end-to-end
+hosted evidence acceptance pending. Default mode unchanged.
+Beta HOLD.

@@ -1,5 +1,6 @@
 """Execute the fixed Studio test catalog in separate uv environments."""
 import argparse
+import hashlib
 import json
 import io
 import queue
@@ -16,7 +17,7 @@ import tempfile
 from scripts.child_environment import child_environment
 
 from .collect_reports import SCOPES, EXIT, collect, create_output_directory, OutputDirectoryExists
-from .render_report import MAX_BYTES, read_report
+from .render_report import MAX_BYTES, read_report, read_bounded_file, unique_pairs
 
 ROOT = Path(__file__).resolve().parents[2]
 COSA_URL = "https://github.com/FlyzDev/cosa-ha.git"
@@ -232,10 +233,40 @@ def build_ha_candidate(candidate):
     return candidate
 
 
+CANDIDATE_EVIDENCE_FILES = ("ha-network.txt", "cosa.txt", "climate.txt", "wheel-manifests.json")
+
+
+def retain_candidate_evidence(candidate, output):
+    """Retain only fixed, bounded observations of this run's build."""
+    raw = read_bounded_file(candidate / "toolchain-evidence.json", MAX_BYTES)
+    evidence = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs)
+    if type(evidence) is not dict or evidence.get("status") != "observed-not-attested" or evidence.get("schema_version") != 1:
+        raise ValueError("invalid candidate evidence")
+    hashes = evidence["output_sha256"]
+    if type(hashes) is not dict or set(hashes) != set(CANDIDATE_EVIDENCE_FILES):
+        raise ValueError("unexpected candidate evidence files")
+    files = {}
+    for name in CANDIDATE_EVIDENCE_FILES:
+        data = read_bounded_file(candidate / name, 512 * 1024)
+        if hashlib.sha256(data).hexdigest() != hashes[name]:
+            raise ValueError("candidate evidence digest mismatch")
+        files[name] = data
+    files["toolchain-evidence.json"] = raw
+    with tempfile.TemporaryDirectory(prefix="evidence-", dir=output.parent) as directory:
+        staged = Path(directory) / "evidence"
+        staged.mkdir()
+        for name, data in files.items():
+            (staged / name).write_bytes(data)
+        if output.exists():
+            raise FileExistsError("candidate evidence already exists")
+        staged.rename(output)
+
+
 class CandidateBundle:
     """Reuse a successful build within one run, never a partial build."""
-    def __init__(self, root):
+    def __init__(self, root, evidence_output=None):
         self.root = root
+        self.evidence_output = evidence_output
         self.ready = None
 
     def get(self):
@@ -244,6 +275,8 @@ class CandidateBundle:
             # parent; only a successful probe is eligible for reuse.
             with tempfile.TemporaryDirectory(prefix="attempt-", dir=self.root) as attempt:
                 candidate = build_ha_candidate(Path(attempt) / "ha-candidate")
+                if self.evidence_output is not None:
+                    retain_candidate_evidence(candidate, self.evidence_output)
                 target = self.root / "verified-candidate"
                 candidate.rename(target)
                 self.ready = target
@@ -324,7 +357,7 @@ def run(scope, output_dir, *, progress=None, ha_candidate=False):
     reports.mkdir()
     if ha_candidate:
         with tempfile.TemporaryDirectory(prefix="fixturekit-ha-bundle-") as directory:
-            return _run_reports(scope, output, reports, progress, CandidateBundle(Path(directory)))
+            return _run_reports(scope, output, reports, progress, CandidateBundle(Path(directory), output / "ha-candidate-evidence"))
     return _run_reports(scope, output, reports, progress, None)
 
 

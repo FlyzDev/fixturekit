@@ -93,6 +93,9 @@ jobs:
             cp candidate-climate-studio/execution.json evidence/climate-studio-execution.json
             cat evidence/climate-studio-execution.json
           fi
+          if test -d candidate-climate-studio/ha-candidate-evidence; then
+            cp -R candidate-climate-studio/ha-candidate-evidence evidence/climate-studio-build
+          fi
           if test -d candidate-climate-studio/reports; then
             cp -R candidate-climate-studio/reports evidence/climate-studio-reports
           fi
@@ -126,6 +129,9 @@ jobs:
           if test -f candidate-studio/execution.json; then
             cp candidate-studio/execution.json evidence/extended-studio-execution.json
             cat evidence/extended-studio-execution.json
+          fi
+          if test -d candidate-studio/ha-candidate-evidence; then
+            cp -R candidate-studio/ha-candidate-evidence evidence/extended-studio-build
           fi
           if test -d candidate-studio/reports; then
             cp -R candidate-studio/reports evidence/extended-studio-reports

@@ -1,5 +1,6 @@
 """Orchestration checks without installing dependencies or contacting devices."""
 import json
+import hashlib
 import io
 import os
 import time
@@ -424,6 +425,30 @@ class UnifiedTests(unittest.TestCase):
         self.assertTrue(execute.call_args_list[0].kwargs["ha_candidate"])
         self.assertIsInstance(execute.call_args_list[0].kwargs["bundle"], run_all.CandidateBundle)
         self.assertEqual(execute.call_args_list[1].kwargs, {})
+
+    def test_candidate_evidence_is_fixed_and_verified_before_copy(self):
+        candidate = self.root / "candidate"
+        candidate.mkdir()
+        output = self.root / "evidence"
+        hashes = {}
+        for name in run_all.CANDIDATE_EVIDENCE_FILES:
+            raw = name.encode()
+            (candidate / name).write_bytes(raw)
+            hashes[name] = hashlib.sha256(raw).hexdigest()
+        evidence = {"schema_version": 1, "status": "observed-not-attested",
+                    "output_sha256": hashes}
+        (candidate / "toolchain-evidence.json").write_text(json.dumps(evidence))
+        (candidate / "unrelated.whl").touch()
+        (candidate / "climate.txt").write_text("tampered")
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            run_all.retain_candidate_evidence(candidate, output)
+        self.assertFalse(output.exists())
+        (candidate / "climate.txt").write_text("climate.txt")
+        run_all.retain_candidate_evidence(candidate, output)
+        self.assertEqual(set(p.name for p in output.iterdir()),
+                         set(run_all.CANDIDATE_EVIDENCE_FILES) | {"toolchain-evidence.json"})
+        with self.assertRaises(FileExistsError):
+            run_all.retain_candidate_evidence(candidate, output)
 
     def test_bundle_reuses_only_successful_build(self):
         root = self.root / "bundle"

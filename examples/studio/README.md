@@ -388,6 +388,11 @@ builds are removed and not reused. The shared bundle and all runtime
 environments are removed after execution. No cross-run cache is used. The execution summary identifies
 the experimental mode; report and collection schemas remain unchanged.
 A failed build or install cannot fall back to the unlocked path.
+A successful bundle retains its three exact scratch locks, wheel manifests
+and unsigned toolchain evidence under ha-candidate-evidence in the run
+output, after verifying their recorded digests. No wheel or source archive
+is retained there. This evidence is separate from the report collection
+manifest and does not attest the runtime or compiler.
 This is not a sandbox, a fresh advisory scan or a signed attestation.
 Use only trusted disposable synthetic environments.
 

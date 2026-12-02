@@ -1,15 +1,31 @@
 # Add FixtureKit to an existing GitHub Actions project
 
-Copy fixture-audit.yml into your own repository's .github/workflows directory.
+Copy fixture-audit.yml into your own repository's .github/workflows directory
+and audit_tree.py into scripts/audit_tree.py.
 It uses a hosted Ubuntu runner, read-only permissions, and the published PyPI alpha 8
 wheel pinned by SHA256. No secrets or device access are needed. Adjust the
 directory to a small, reviewed fixture tree and update the path filter.
-The example fails if no matching files exist. It audits JSON files only,
-without following directory symlinks, and never uploads fixture contents.
+The helper audits JSON files in one deterministic, relative-path-sorted
+invocation, preserving the installed audit's 0/1/2 exit status and global
+file ordinals. It never uploads fixture contents or prints file paths.
+It rejects empty selections, matching special files and file symlinks,
+and skips directory symlinks and supported junctions. It accepts at most
+4,096 matching files and 20,000 enumerated entries. These are selection
+limits, not an OS sandbox; use a trusted, reviewed tree without concurrent
+modifications. The helper works with Python 3.12 on the supported platforms.
+
+For a repository with separate profile directories, run the following in
+separate CI steps or jobs so an earlier failure does not hide another group:
+
+    python scripts/audit_tree.py tests/fixtures/general --profile generic
+    python scripts/audit_tree.py tests/fixtures/tuya --profile tuya
+    python scripts/audit_tree.py tests/fixtures/plugwise --profile plugwise
+
+Each group starts its own file ordinals at 1. The helper selects JSON
+(or XML for Plugwise), case-insensitively, and does not cover unlisted formats.
 
 Generic mode is the default. For Tuya, Overkiz, Kasa/Tapo or PyISYox JSON, choose the corresponding
-profile. For Plugwise XML, use a separate job with '*.xml' and --profile
-plugwise. Do not apply the same profile indiscriminately to mixed formats. The audit cannot
+profile. For Plugwise XML, use a separate job with --profile plugwise. Do not apply the same profile indiscriminately to mixed formats. The audit cannot
 replace existing redaction or human review. Run it locally before committing
 any fixture: CI is too late to prevent sensitive data entering Git history.
 

@@ -1,0 +1,67 @@
+"""Consumer helper tests against the installed package."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import audit_tree
+
+
+class TreeTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def run_tree(self, *args):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = audit_tree.main([str(self.root), *args])
+        return code, [json.loads(line) for line in output.getvalue().splitlines()]
+
+    def test_stable_order_and_error_precedence(self):
+        (self.root / "z.json").write_text("{}")
+        (self.root / "a.json").write_text("{")
+        (self.root / "middle.json").write_text('{"category":"cz","product_id":"Demo","status":{}}')
+        code, rows = self.run_tree("--profile", "tuya")
+        self.assertEqual(code, 2)
+        self.assertEqual(rows[0], {"file_index": 1, "error": "unreadable-or-invalid"})
+        self.assertEqual(rows[1], {"file_index": 2, "findings": []})
+        self.assertEqual(rows[2]["findings"][0]["rule"], "tuya-shape")
+
+    def test_empty_selection(self):
+        (self.root / "readme.txt").touch()
+        self.assertEqual(self.run_tree(), (2, [{"error": "invalid-or-empty-fixture-tree"}]))
+
+    def test_nested_files_and_case(self):
+        folder = self.root / "nested"
+        folder.mkdir()
+        (folder / "demo.JSON").write_text("{}")
+        self.assertEqual(self.run_tree(), (0, [{"file_index": 1, "findings": []}]))
+
+    def test_xml_profile(self):
+        (self.root / "demo.xml").write_text("<root/>")
+        (self.root / "ignored.json").write_text("{")
+        self.assertEqual(self.run_tree("--profile", "plugwise"), (0, [{"file_index": 1, "findings": []}]))
+
+    def test_selection_limit(self):
+        (self.root / "a.json").write_text("{}")
+        (self.root / "b.json").write_text("{}")
+        with patch.object(audit_tree, "MAX_FILES", 1):
+            self.assertEqual(self.run_tree()[0], 2)
+
+    def test_linked_candidate_rejected(self):
+        target = self.root / "target.txt"
+        target.write_text("{}")
+        try:
+            (self.root / "alias.json").symlink_to(target)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlink creation unavailable")
+        self.assertEqual(self.run_tree()[0], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

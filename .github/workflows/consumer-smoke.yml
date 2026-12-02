@@ -23,9 +23,8 @@ jobs:
         run: |
           mkdir -p tests/fixtures
           cp examples/synthetic-tuya-fixture.json tests/fixtures/synthetic.json
-          find tests/fixtures -type f -name '*.json' -print0 > "$RUNNER_TEMP/fixturekit-files"
-          test -s "$RUNNER_TEMP/fixturekit-files"
-          xargs -0 -r iot-fixture-audit --profile generic < "$RUNNER_TEMP/fixturekit-files"
+          python examples/ci/audit_tree.py tests/fixtures --profile generic
+          python examples/ci/test_audit_tree.py
       - name: Reject a synthetic credential without disclosing it
         shell: bash
         run: |

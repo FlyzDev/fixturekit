@@ -1504,3 +1504,20 @@ No runtime or published artifact changes. The proposed HAR experiment
 was not run: the local command was rejected by the local-tool policy.
 No detection coverage improvement is claimed. Independent reviews
 and remaining beta gates stay open. Beta HOLD.
+
+## Checkpoint 217: deterministic reviewed-tree consumer helper
+
+The existing CI starter used find/xargs, which can reset audit ordinals
+across command batches and collapse the original exit status. Added a
+copyable Python helper using the installed public audit entry point,
+sorted relative paths, explicit per-profile suffix selection, empty
+selection rejection and bounded file/entry counts. Directory links are
+skipped; matching special files and file links are rejected. No file
+paths or contents are emitted by the helper for normal results.
+Six local regressions passed against the exact hash-locked published
+Alpha 8 wheel on macOS, including mixed status precedence, deterministic
+ordinals, XML selection and file-link rejection. The example starter
+now uses this helper and pinned action SHAs; hosted source matrix and
+published smoke include its tests. New helper is source-checkout
+consumer tooling, not an installed Core command. Hosted acceptance
+pending. No package version or published artifact changes. Beta HOLD.

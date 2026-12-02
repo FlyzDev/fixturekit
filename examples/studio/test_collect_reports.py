@@ -82,6 +82,18 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(sentinel.read_text(), "existing")
         self.assertEqual(list(self.output.iterdir()), [sentinel])
 
+    def test_cli_existing_output_recovery(self):
+        self.output.mkdir()
+        sentinel = self.output / "keep.txt"
+        sentinel.write_text("previous")
+        args = ["--output-dir", str(self.output), *map(str, self.inputs(tuple(self.data)))]
+        with redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(collect_reports.main(args), 2)
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("Choose a new --output-dir", err.getvalue())
+        self.assertNotIn(str(self.root), err.getvalue())
+        self.assertEqual(sentinel.read_text(), "previous")
+
     def test_failure_and_error_retained(self):
         self.data["cosa"]["cases"][0]["matches_expected"] = False
         self.data["cosa"]["summary"]["matched"] = 11

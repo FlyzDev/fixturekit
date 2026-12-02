@@ -17,6 +17,20 @@ not a new test execution. Use `--scope consumers` or `--scope climate`
 to collect only those recorded reports. Choose a new output directory.
 On Windows, use the Python launcher or executable available on your PATH.
 
+## First live run (recommended)
+
+Start with the recorded demo above. For your first actual test run, use
+this smaller consumer catalog; the full catalog adds the climate labs.
+
+    python3 -m examples.studio.run_all --check --scope consumers
+    python3 -m examples.studio.run_all --scope consumers --output-dir studio-first-run
+
+Open `studio-first-run/collection/dashboard.html` after collection completes.
+If the output directory exists, pick a new name, such as studio-first-run-02.
+If collection is incomplete, inspect `execution.json` and the retained
+reports before retrying. The runner prints these next steps without exposing
+absolute paths; JSON stdout remains unchanged.
+
 ## Run the complete Studio catalog
 
 From a trusted FixtureKit source checkout, with Python 3.9+, Git and uv
@@ -67,6 +81,9 @@ catalog yet. A separate manual Unified Studio execution workflow can run
 the full catalog on GitHub; regular CI keeps its existing independent jobs.
 
 ## Run Studio
+
+Advanced: climate-only runner. For a first run, use the recommended consumer
+catalog above.
 
 List the reviewed bundled scenarios (no Lab dependencies required):
 

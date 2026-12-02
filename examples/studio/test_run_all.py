@@ -57,6 +57,33 @@ class UnifiedTests(unittest.TestCase):
             run_all.run("all", self.target)
         execute.assert_not_called()
 
+    def test_cli_existing_output_recovery_without_path_disclosure(self):
+        self.target.mkdir()
+        sentinel = self.target / "keep.txt"
+        sentinel.write_text("previous")
+        with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
+                patch.object(run_all, "execute") as execute, \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(run_all.main(["--output-dir", str(self.target), "--quiet"]), 2)
+        execute.assert_not_called()
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn("Choose a new --output-dir", err.getvalue())
+        self.assertNotIn(str(self.root), err.getvalue())
+        self.assertEqual(sentinel.read_text(), "previous")
+
+    def test_incomplete_run_cli_points_to_retained_reports_even_when_quiet(self):
+        def execute(name, scratch):
+            if name == "cosa":
+                raise run_all.ExecutionError("child-output-limit")
+            return self.report(name, scratch)
+        with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
+                patch.object(run_all, "execute", side_effect=execute), \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(run_all.main(["--scope", "consumers", "--quiet", "--output-dir", str(self.target)]), 2)
+        self.assertFalse(json.loads(out.getvalue())["collection_complete"])
+        self.assertIn("Inspect execution.json and retained reports", err.getvalue())
+        self.assertNotIn(str(self.root), err.getvalue())
+
     def test_fixed_scope_and_environment(self):
         with patch.dict(run_all.os.environ, {"PYTHONPATH": "unwanted", "VIRTUAL_ENV": "unwanted"}):
             self.assertNotIn("PYTHONPATH", run_all.environment())
@@ -114,6 +141,7 @@ class UnifiedTests(unittest.TestCase):
         self.assertEqual(json.loads(out.getvalue())["status"], "pass")
         self.assertIn("[1/2] cosa: starting", err.getvalue())
         self.assertIn("Collecting validated reports", err.getvalue())
+        self.assertIn("collection/dashboard.html", err.getvalue())
 
     def test_quiet_suppresses_progress(self):
         with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \

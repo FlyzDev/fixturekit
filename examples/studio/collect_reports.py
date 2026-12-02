@@ -16,6 +16,18 @@ EXIT = {"pass": 0, "fail": 1, "error": 2}
 DEMO = Path(__file__).resolve().parents[2] / "docs" / "studio-demo"
 
 
+
+class OutputDirectoryExists(FileExistsError):
+    """The initial output location already exists; no output was written."""
+
+
+def create_output_directory(path):
+    try:
+        path.mkdir(exist_ok=False)
+    except FileExistsError:
+        raise OutputDirectoryExists("output-directory-exists") from None
+
+
 def collect(paths, output_dir, scope="all"):
     if scope not in SCOPES:
         raise ValueError("unsupported collection scope")
@@ -55,7 +67,7 @@ def collect(paths, output_dir, scope="all"):
     }
     # Validate and render all input before creating any output. Never overwrite.
     output = Path(output_dir)
-    output.mkdir(exist_ok=False)
+    create_output_directory(output)
     for name, data in files.items():
         with (output / name).open("xb") as handle:
             handle.write(data)
@@ -81,6 +93,9 @@ def main(argv=None):
     paths = [DEMO / (name + ".json") for name in SCOPES[args.scope]] if args.demo else args.reports
     try:
         manifest = collect(paths, args.output_dir, args.scope)
+    except OutputDirectoryExists:
+        print("Output directory already exists. Choose a new --output-dir; previous reports were preserved.", file=sys.stderr)
+        return 2
     except (OSError, ValueError, TypeError, KeyError, RecursionError):
         print("Invalid or incomplete collection, or output error. A partial output directory may remain.",
               file=sys.stderr)

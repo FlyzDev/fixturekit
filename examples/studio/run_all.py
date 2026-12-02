@@ -12,7 +12,7 @@ import time
 import sys
 import tempfile
 
-from .collect_reports import SCOPES, EXIT, collect
+from .collect_reports import SCOPES, EXIT, collect, create_output_directory, OutputDirectoryExists
 from .render_report import MAX_BYTES, read_report
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -148,7 +148,7 @@ def run(scope, output_dir, *, progress=None):
     if scope not in SCOPES:
         raise ValueError("unknown scope")
     output = Path(output_dir)
-    output.mkdir(exist_ok=False)
+    create_output_directory(output)
     reports = output / "reports"
     reports.mkdir()
     results = []
@@ -218,9 +218,17 @@ def main(argv=None):
     progress = None if args.quiet else lambda message: print(message, file=sys.stderr, flush=True)
     try:
         summary = run(args.scope, args.output_dir, progress=progress)
-    except (OSError, ValueError, TypeError):
-        print("Unified execution or output failed.", file=sys.stderr)
+    except OutputDirectoryExists:
+        print("Output directory already exists. Choose a new --output-dir; previous reports were preserved.", file=sys.stderr)
         return 2
+    except (OSError, ValueError, TypeError):
+        print("Unified execution or output failed. Check the output location; a partial directory may remain.", file=sys.stderr)
+        return 2
+    if summary["collection_complete"]:
+        if progress:
+            progress("Dashboard ready: collection/dashboard.html inside your output directory.")
+    else:
+        print("Collection incomplete. Inspect execution.json and retained reports in your output directory; see Studio README.", file=sys.stderr)
     print(json.dumps(summary, indent=2))
     return EXIT[summary["status"]]
 

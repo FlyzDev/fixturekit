@@ -191,3 +191,18 @@ The runner ignores ambient PYTEST_* variables when invoking pytest
 for the fixed contract and integration tests. Contract plugin autoload
 is explicitly disabled; integration retains the pinned harness's plugin
 discovery. This protects catalog consistency, not execution isolation.
+
+### Opt-in step diagnostics (source checkout only)
+
+    python -m examples.scenario.step_diagnostics --manifest examples/scenario/climate-timed.json
+
+This separate experimental command reports 1-based step indices, virtual
+elapsed milliseconds, pass/fail/error/not-run states, and fixed reason codes.
+A mismatch in the fourth expectation produces `step: 4`, `elapsed_ms: 31000`,
+`reason: expectation-mismatch`, and category counts. Later steps are marked
+not-run if replay or comparison cannot continue. It checks that the trusted
+reader consumes exactly one frame per step. Reports omit raw snapshots,
+values, arbitrary exception text and input paths. Exit codes remain 0/1/2.
+This is not yet integrated into the graphical editor or Studio viewer and
+is not included in the immutable published P2 ZIP. Use the existing
+hash-pinned offline dependencies and reviewed synthetic manifests only.

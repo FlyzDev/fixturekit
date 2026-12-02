@@ -103,6 +103,11 @@ only the fixed synthetic reader, not user Python code, live devices or the
 HA lab. It is source-only; the historical Studio P1/P2 archives are unchanged.
 Headless model tests do not establish cross-platform GUI usability.
 
+For a minimal source bundle, see [Scenario Preview P1 instructions](PORTABLE.md).
+From a trusted source checkout, `python scripts/export_scenario_preview.py preview.zip`
+creates a deterministic ZIP without overwriting an existing file. This is a
+candidate export, not an additional PyPI version or an installer.
+
 ## Run the lab in one command
 
 Use Linux or macOS for the pinned Home Assistant lab. Native Windows is

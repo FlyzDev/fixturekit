@@ -5,6 +5,11 @@ on:
       - 'examples/scenario/offline_regression.py'
       - 'examples/scenario/test_offline_regression.py'
       - 'examples/scenario/editor.py'
+      - 'examples/scenario/test_editor_gui.py'
+      - 'examples/scenario/PORTABLE.md'
+      - 'scripts/export_scenario_preview.py'
+      - '.gitattributes'
+      - 'LICENSE'
       - 'examples/scenario/test_editor.py'
       - 'examples/scenario/requirements-offline.txt'
       - 'examples/scenario/scenario_contract.py'
@@ -18,6 +23,11 @@ on:
       - 'examples/scenario/offline_regression.py'
       - 'examples/scenario/test_offline_regression.py'
       - 'examples/scenario/editor.py'
+      - 'examples/scenario/test_editor_gui.py'
+      - 'examples/scenario/PORTABLE.md'
+      - 'scripts/export_scenario_preview.py'
+      - '.gitattributes'
+      - 'LICENSE'
       - 'examples/scenario/test_editor.py'
       - 'examples/scenario/requirements-offline.txt'
       - 'examples/scenario/scenario_contract.py'
@@ -50,3 +60,13 @@ jobs:
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/climate-custom.json
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/switch-custom.json
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/climate-timed.json
+      - name: Export standalone preview twice
+        run: |
+          python scripts/export_scenario_preview.py preview.zip
+          python scripts/export_scenario_preview.py preview-repeat.zip
+          python -c "from pathlib import Path; assert Path('preview.zip').read_bytes() == Path('preview-repeat.zip').read_bytes()"
+          python -c "import hashlib; from pathlib import Path; assert hashlib.sha256(Path('preview.zip').read_bytes()).hexdigest() == '5f5526174c47d7d9792a632841a9f1113e22f7dbbfc1bdeb3829b1c3d7bbca4e'"
+          python -m zipfile -e preview.zip preview-extracted
+      - name: Validate extracted preview independently of checkout
+        working-directory: preview-extracted
+        run: python -m unittest examples.scenario.test_offline_regression examples.scenario.test_editor -v

@@ -501,3 +501,13 @@ Exit 0 indicates successful comparison, not passing tests; exit 2
 indicates invalid inputs or output failure. Existing files are preserved.
 No history database, verified chronology, causality or execution provenance
 is implied. Review the output before sharing.
+
+For a standalone visual comparison, use:
+
+    python -m examples.studio.compare_collections baseline/collection current/collection --format html --output comparison.html
+
+Open the resulting HTML locally. The table shows baseline/current status,
+counts, transitions and links to changed observations. It has no scripts
+or remote assets and retains the same comparison limitations. An authored
+comparison is available from the public failure demo landing page; it
+is a separate presentation, not part of the collection manifest.

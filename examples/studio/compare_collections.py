@@ -96,12 +96,18 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("current", type=Path)
-    parser.add_argument("--format", choices=("markdown", "json"), default="markdown")
+    parser.add_argument("--format", choices=("markdown", "json", "html"), default="markdown")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     try:
         result = compare(args.baseline, args.current)
-        text = markdown(result) if args.format == "markdown" else json.dumps(result, indent=2) + "\n"
+        if args.format == "html":
+            from .comparison_view import render
+            text = render(result)
+        elif args.format == "json":
+            text = json.dumps(result, indent=2) + "\n"
+        else:
+            text = markdown(result)
         if args.output is None:
             print(text, end="")
         else:

@@ -2249,3 +2249,18 @@ error and one Cosa regression; reverse comparison distinguishes
 execution recovery and ordinary recovery. No chronology, causality,
 history storage or new published Core claim. Hosted acceptance pending.
 Beta HOLD.
+
+## Checkpoint 268: offline visual comparison
+
+Checkpoint 267 main push a30ba53 confirmed. Unified Studio
+46934932079 Linux/macOS jobs and job summaries passed; Windows was
+still executing at inspection. Added HTML comparison output with
+baseline/current counts, status transitions, links to changed
+observations, keyboard-focusable table and explicit interpretation
+limits. Authored public comparison is separate from the verified
+collection manifest and clearly labeled on the comparison itself.
+Three new local regressions; 149/149 Studio tests passed, including
+exact public comparison bytes, offline markup and CLI output.
+Historical recorded collections unchanged. Hosted viewer, public
+deployment and actual browser review of the new comparison pending.
+Beta HOLD.

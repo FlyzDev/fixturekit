@@ -8,17 +8,27 @@ assignees: ""
 
 **Workflow / project (optional)**
 
+**Evaluation route (choose any, or describe your own)**
+
+- [ ] Published Core quickstart
+- [ ] Recorded Studio demo (no installation)
+- [ ] Portable offline switch replay
+- [ ] Live research or technical review
+
+See the [evaluation guide](https://github.com/FlyzDev/fixturekit/blob/main/REVIEW_GUIDE.md).
+Partial or negative feedback is welcome.
+
 **What did you try?**
 
 **What did FixtureKit help with, or fail to do?**
 
 **Expected behavior and rule IDs (if applicable)**
 
-**Python and FixtureKit versions**
+**OS, Python and FixtureKit versions (or exact source revision)**
 
 **Minimal synthetic example**
 
 Please do not attach real device diagnostics, private identifiers or
 credentials. For a suspected vulnerability, follow SECURITY.md.
 
-**Optional: setup time / manual steps saved**
+**Optional: setup time / manual steps saved / would you use it again?**

@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 199
+## Current decision — checkpoint 200
 
 **HOLD beta. Published Alpha 8 remains available.**
 
@@ -12,7 +12,7 @@
 | Default Linux/macOS locked extended | 94/94 checks, 16/16 files, run 46889873359 |
 | Candidate build evidence | Four run bundles, 44 input and 16 output digest checks passed; unsigned observations |
 | Public pages | Alpha 8 deployed; 18/18 live files byte-identical to source |
-| Independent workflow and security review | OPEN; issues #1 and #2 have no comments |
+| Independent workflow and security review | OPEN; issues #1 and #2 have no comments; portable evaluation route added to #1 |
 | Windows HA | Consumer direct pins supported; native Climate and candidate builds unsupported |
 | TP-Link real integration research | Scoped switch lifecycle and seven-observation trace passed Linux/macOS (46902518783); pre-release HA only |
 | Published switch consumer | Five source CI jobs and three exact published-wheel rehearsals passed (46903141907, 46903656086); portable export hosted acceptance passed (46904156841); public ZIP deployment verified; downloaded example 9/9 |

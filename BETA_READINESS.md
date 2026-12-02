@@ -1174,3 +1174,24 @@ independent issues #1/#2 have no comments. A proposed synthetic
 HAR characterization was blocked by the local command policy and
 was not executed; no HAR finding or mitigation is claimed.
 Beta HOLD.
+
+## Checkpoint 200: reviewer discovery and current release gates
+
+Published Alpha 8 remains the current release. Stable HA and official
+harness remain 2026.11.3 at inspection; independent issues #1/#2 have
+zero comments. Previous commit Core, replay and Pages workflows
+passed; optional comparison pending at inspection. The public ZIP
+remains unchanged and matches its deterministic exporter.
+
+Added the verified portable evaluation path to the existing first-party
+pilot issue #1 (no new issue or comment), and improved the optional
+workflow feedback template. Corrected the stale public plain-text
+documentation index from Alpha 7 to Alpha 8 and linked the portable
+example and review guide. Ten public-demo tests and all 15 workflow
+policy checks passed. The viewer workflow now watches the index and
+download files. New hosted checks and live index deployment pending.
+No third-party outreach, independent feedback, new package publication,
+runtime changes or waiver. The local HAR command restriction remains
+respected. Beta HOLD. Remaining release decisions need actual external
+review or new upstream stable compatibility evidence; avoid repeating
+accepted work solely to increase checkpoint counts.

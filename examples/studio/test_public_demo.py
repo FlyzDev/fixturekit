@@ -32,6 +32,19 @@ class Links(HTMLParser):
 
 
 class PublicDemoTests(unittest.TestCase):
+    def test_public_documentation_index_version(self):
+        page = (ROOT.parent / "index.html").read_text(encoding="utf-8")
+        index = (ROOT.parent / "llms.txt").read_text(encoding="utf-8")
+        for link in ("https://pypi.org/project/iot-fixturekit/0.1.0a8/",
+                     "https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a8"):
+            self.assertIn(link, page)
+            self.assertIn(link, index)
+        self.assertIn("Published alpha 8", index)
+        self.assertNotIn("0.1.0a7", index)
+        self.assertIn("downloads/fixturekit-switch-replay-a8.zip", index)
+        self.assertIn("downloads/fixturekit-switch-replay-a8.zip", page)
+        self.assertTrue((ROOT.parent / "downloads/fixturekit-switch-replay-a8.zip").is_file())
+
     def test_exact_recorded_collection(self):
         names = [identity + ".json" for identity in SCOPES["all"]]
         expected = set(names + ["dashboard.html", "manifest.json", "index.html"])

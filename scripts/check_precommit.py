@@ -17,31 +17,53 @@ def run(args, cwd, env):
                           text=True, timeout=180, check=False)
 
 
-def setuptools_lock():
-    """Reuse the audited release-build lock, not a second independent pin."""
-    lines = (ROOT / "requirements/locks/release-build.txt").read_text(encoding="utf-8").splitlines()
-    matches = [i for i, line in enumerate(lines) if line.startswith("setuptools==")]
+def package_lock(lock_name, package):
+    """Extract one exact, unconditional pin from an existing audited lock."""
+    lines = (ROOT / f"requirements/locks/{lock_name}.txt").read_text(encoding="utf-8").splitlines()
+    matches = [i for i, line in enumerate(lines) if line.startswith(package + "==")]
     if len(matches) != 1:
-        raise ValueError("missing or ambiguous setuptools lock")
+        raise ValueError("missing or ambiguous package lock")
     i = matches[0]
-    first = re.fullmatch(r"setuptools==([0-9]+(?:\.[0-9]+)*) \\", lines[i])
+    first = re.fullmatch(re.escape(package) + r"==([0-9]+(?:\.[0-9]+)*) \\", lines[i])
     if not first:
-        raise ValueError("invalid setuptools lock")
+        raise ValueError("invalid package lock")
     block = [lines[i]]
     hashes = set()
     while block[-1].endswith("\\"):
         i += 1
         if i >= len(lines):
-            raise ValueError("incomplete setuptools lock")
+            raise ValueError("incomplete package lock")
         line = lines[i]
         match = re.fullmatch(r"    --hash=sha256:([0-9a-f]{64})(?: \\)?", line)
         if not match:
-            raise ValueError("invalid setuptools hash")
+            raise ValueError("invalid package hash")
         hashes.add(match[1])
         block.append(line)
     if not hashes:
-        raise ValueError("missing setuptools hashes")
+        raise ValueError("missing package hashes")
     return first[1], hashes, "\n".join(block) + "\n"
+
+
+def setuptools_lock():
+    return package_lock("release-build", "setuptools")
+
+
+def verify_seed_pip(embed):
+    version, hashes, _ = package_lock("audit-tools", "pip")
+    wheel = embed / f"pip-{version}-py3-none-any.whl"
+    if wheel.is_symlink() or not wheel.is_file():
+        raise ValueError("locked pip seed missing")
+    if wheel.stat().st_size > 16 * 1024 * 1024:
+        raise ValueError("oversized pip seed")
+    digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+    if digest not in hashes:
+        raise ValueError("pip seed hash mismatch")
+    return version, digest
+
+
+def virtualenv_seed_directory():
+    import virtualenv
+    return Path(virtualenv.__file__).parent / "seed/wheels/embed"
 
 
 def verify_wheelhouse(directory):
@@ -86,11 +108,15 @@ def prepare_wheelhouse(directory):
 def locked_hook_env(base, directory, root):
     directory = directory.resolve()
     digest = verify_wheelhouse(directory)
+    seed_version, seed_digest = verify_seed_pip(virtualenv_seed_directory())
     env = clean_pip_env(base)
     env.update(PIP_NO_INDEX="1", PIP_FIND_LINKS=directory.as_uri(),
                VIRTUALENV_NO_PERIODIC_UPDATE="1", VIRTUALENV_NO_DOWNLOAD="1",
+               VIRTUALENV_PIP=seed_version, VIRTUALENV_NO_SETUPTOOLS="1",
+               VIRTUALENV_CONFIG_FILE=os.devnull,
                VIRTUALENV_APP_DATA=str(root / "virtualenv-app-data"))
     print("Restricted hook build backend SHA256:", digest)
+    print("Verified pinned virtualenv pip seed:", seed_version, seed_digest)
     return env
 
 
@@ -152,10 +178,15 @@ def check(inventory_path=None, build_wheelhouse=None):
             if (result.returncode != expected_code or marker not in output
                     or "SYNTHETIC_MARKER" in output or "SYNTHETIC_OUTSIDE_SCOPE" in output):
                 raise ValueError("hook contract mismatch")
-        if inventory_path is not None:
+        if inventory_path is not None or build_wheelhouse is not None:
             inventory = hook_inventory(root / "cache", repo, env)
-            with inventory_path.open("x", encoding="utf-8") as handle:
-                handle.write(inventory)
+            if build_wheelhouse is not None:
+                pins = dict(line.split("==", 1) for line in inventory.splitlines())
+                if pins.get("pip") != env["VIRTUALENV_PIP"] or set(pins) != {"pip", "iot-fixturekit"}:
+                    raise ValueError("unexpected locked hook inventory")
+            if inventory_path is not None:
+                with inventory_path.open("x", encoding="utf-8") as handle:
+                    handle.write(inventory)
     print("Pre-commit consumer contracts PASS (4/4)")
 
 

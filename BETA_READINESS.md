@@ -1402,3 +1402,20 @@ Installed hook inventory still contains iot-fixturekit 0.1.0a8 and pip 26.3.
 This is restricted pip resolution, not an operating-system network sandbox
 or independent hash attestation of virtualenv's bundled seed pip. Hosted
 release-check acceptance pending. No publication or version change. Beta HOLD.
+
+## Checkpoint 211: verified virtualenv seed
+
+Checkpoint 210 release-check 46925597304 passed all steps including
+the restricted backend hook check and installed inventory audit.
+The hash-locked virtualenv 21.15.14 distribution contains multiple
+embedded seed wheels. The candidate now independently checks the exact
+pip 26.3 embedded wheel against the audit-tools lock before use, selects
+that exact version, disables setuptools seeding and virtualenv config,
+and rejects unexpected installed hook inventory entries. Mac mini:
+9/9 regressions and 4/4 actual hook contracts passed; installed
+iot-fixturekit 0.1.0a8 and pip 26.3 only. Seed SHA256:
+f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13.
+This verifies selected input wheel bytes and resulting package versions,
+not installed-file attestation or operating-system network isolation.
+Initial tooling bootstrap and independent review remain open.
+Hosted acceptance of this change pending; no publication. Beta HOLD.

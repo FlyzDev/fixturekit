@@ -77,7 +77,8 @@ class WheelhouseTests(unittest.TestCase):
             hook.verify_wheelhouse(self.house)
 
     def test_inherited_index_and_virtualenv_config_removed(self):
-        env = hook.locked_hook_env(
+        with patch.object(hook, "verify_seed_pip", return_value=("26.3", self.digest)), patch.object(hook, "virtualenv_seed_directory", return_value=self.root):
+            env = hook.locked_hook_env(
             {"PATH": "/test", "PIP_INDEX_URL": "https://example.invalid",
              "PIP_EXTRA_INDEX_URL": "https://example.invalid",
              "PIP_NO_BUILD_ISOLATION": "1", "VIRTUALENV_DOWNLOAD": "1",
@@ -89,7 +90,26 @@ class WheelhouseTests(unittest.TestCase):
         self.assertEqual(env["PIP_FIND_LINKS"], self.house.resolve().as_uri())
         self.assertEqual(env["PIP_CONFIG_FILE"], os.devnull)
         self.assertEqual(env["VIRTUALENV_NO_DOWNLOAD"], "1")
+        self.assertEqual(env["VIRTUALENV_PIP"], "26.3")
+        self.assertEqual(env["VIRTUALENV_NO_SETUPTOOLS"], "1")
         self.assertEqual(env["PRE_COMMIT_HOME"], "/cache")
+
+
+class SeedTests(unittest.TestCase):
+    def test_seed_digest_and_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            wheel = directory / "pip-26.3-py3-none-any.whl"
+            wheel.write_bytes(b"synthetic pip")
+            digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+            with patch.object(hook, "package_lock", return_value=("26.3", {digest}, "")):
+                self.assertEqual(hook.verify_seed_pip(directory), ("26.3", digest))
+                wheel.write_bytes(b"tampered")
+                with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                    hook.verify_seed_pip(directory)
+                wheel.unlink()
+                with self.assertRaisesRegex(ValueError, "missing"):
+                    hook.verify_seed_pip(directory)
 
 
 if __name__ == "__main__":

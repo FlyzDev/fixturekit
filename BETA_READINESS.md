@@ -2753,3 +2753,17 @@ Windows and Linux: 12/12 pairs passed. Linux execution is a local
 container, not a fresh hosted runner build or independent review.
 No release builder, published artifact or release workflow changed.
 Fresh-build integration remains open. Beta HOLD.
+
+## Checkpoint 307: fresh canonical build rehearsal
+
+Confirmed main b813dc3. New separate rehearsal reuses exact-source
+revision/reference checks and raw build validation, retains raw
+reproduction results, then normalizes output and requires exact public
+wheel and reviewed canonical source hashes. Strict twine and distribution
+checks rerun against normalized output. Fresh detached Alpha 9 checkout
+on Mac mini using previously prepared release-build lock environment:
+raw reproduction and normalized rehearsal PASS. New manual read-only
+three-platform workflow separate from original reproduction/publication.
+Hosted acceptance pending. This is Alpha 9-specific, not a generic
+future-version builder; no publication or release artifact changes.
+Beta HOLD.

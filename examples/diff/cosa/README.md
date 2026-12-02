@@ -79,3 +79,22 @@ The existing parser tests remain independent of this report producer.
 Render this completed report in the standard-library-only
 [Studio viewer](../../studio/README.md#view-compatibility-observations).
 The viewer can also combine it with the climate Lab reports.
+
+## Scenario runner consumer test
+
+The same pinned consumer and optional environment now exercise the shared
+scenario runner through the actual `api.parse_endpoint` function:
+
+    PYTHONPATH="$PWD:$PWD/cosa-comparison-upstream" python -m unittest discover -s examples/diff/cosa -p test_scenario_consumer.py -v
+
+A trusted test callback adapts the synthetic climate response to the existing
+reviewed Cosa fixture and policy, audits the projection, then calls the real
+parser. Four observations cover a 31-second virtual sequence, including
+integer-to-float normalization on recovery. Negative controls detect an
+incorrect recovery expectation and an intentionally stale snapshot; the
+consumer's narrower temperature policy still rejects out-of-range values.
+The callback maps synthetic 503 responses to unavailable; this does not test
+Cosa's actual transport, coordinator cache or received_at clock. The real
+parser's wall-clock timestamp is not asserted. No hardware, HTTP or credentials
+are used. The existing comparison job discovers these tests automatically.
+The released Scenario Preview P1 archive is unchanged.

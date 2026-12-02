@@ -64,6 +64,33 @@ class HarAuditTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     audit_file(self.path)
 
+    def test_malformed_recognized_envelopes_rejected(self):
+        for entries in (None, {}, [None], [{"request": None}],
+                        [{"response": []}]):
+            with self.subTest(entries=entries):
+                self.path.write_text(json.dumps({"log": {"entries": entries}}))
+                with self.assertRaises(ValueError):
+                    audit_file(self.path)
+
+    def test_malformed_record_names_and_ordinary_header_values(self):
+        for fields in ({"cookies": [{"value": ""}]},
+                       {"cookies": [{"name": 1, "value": ""}]},
+                       {"headers": [{"name": "", "value": ""}]},
+                       {"headers": [{"name": "Accept"}]},
+                       {"headers": [{"name": "Accept", "value": 7}]}):
+            with self.subTest(fields=fields):
+                self.write(request=fields)
+                with self.assertRaises(ValueError):
+                    audit_file(self.path)
+
+    def test_malformed_container_cli_fixed_error(self):
+        self.write(request={"headers": {"demo": "DEMO_VALUE"}})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(main([str(self.path)]), 2)
+        self.assertEqual(json.loads(out.getvalue()),
+                         {"file_index": 1, "error": "unreadable-or-invalid"})
+
     def test_multiple_entries_deduplicate_findings(self):
         entry = {"request": {"headers": [
             {"name": "Cookie", "value": "DEMO_VALUE"}]}}

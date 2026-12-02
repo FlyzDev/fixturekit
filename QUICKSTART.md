@@ -222,12 +222,14 @@ integration, not Studio. For the current experimental Studio runner,
 clone the trusted main-branch source separately from the release-tag
 checkout above. With Git and uv installed, run from that checkout:
 
-    python3 -m examples.studio.run_all --check
+    python3 -m examples.studio.run_all --check --scope consumers
     python3 -m examples.studio.run_all --scope consumers --output-dir studio-first-run
 
 Open `studio-first-run/collection/dashboard.html` after a successful run.
-The consumer scope performs 24 fixed synthetic observations; omit
-`--scope consumers` to run the full four-report catalog (36 checks).
+The consumer scope performs 24 fixed synthetic observations on Linux, macOS
+and native Windows. On Linux/macOS, omit `--scope consumers` to run the full
+four-report catalog (36 checks). The pinned Home Assistant climate lab needs
+Unix-only modules and is not supported on native Windows.
 Setup downloads public dependencies and pinned source; no real devices
 are required. Use a new output directory. See
 [Studio's instructions](examples/studio/README.md) for errors and limitations.

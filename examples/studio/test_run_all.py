@@ -64,7 +64,7 @@ class UnifiedTests(unittest.TestCase):
         with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
                 patch.object(run_all, "execute") as execute, \
                 redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
-            self.assertEqual(run_all.main(["--output-dir", str(self.target), "--quiet"]), 2)
+            self.assertEqual(run_all.main(["--scope", "consumers", "--output-dir", str(self.target), "--quiet"]), 2)
         execute.assert_not_called()
         self.assertEqual(out.getvalue(), "")
         self.assertIn("Choose a new --output-dir", err.getvalue())
@@ -120,15 +120,39 @@ class UnifiedTests(unittest.TestCase):
     def test_check_does_not_execute_or_create_output(self):
         with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
                 patch.object(run_all, "run") as run, redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(run_all.main(["--check"]), 0)
+            self.assertEqual(run_all.main(["--scope", "consumers", "--check"]), 0)
         run.assert_not_called()
         self.assertEqual(json.loads(out.getvalue())["status"], "pass")
         self.assertFalse(self.target.exists())
 
+    def test_native_windows_preflight_and_execution_do_not_claim_full_success(self):
+        with patch.object(run_all, "supports_native_climate", return_value=False), \
+                patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
+                patch.object(run_all, "run") as run:
+            for scope in ("all", "climate"):
+                with self.subTest(scope=scope), redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(run_all.main(["--check", "--scope", scope]), 2)
+                    data = json.loads(out.getvalue())
+                    self.assertEqual(data["status"], "error")
+                    self.assertIn({"check": "native-climate-platform", "status": "unsupported"}, data["checks"])
+                    self.assertIn("--scope consumers", data["note"])
+                with redirect_stderr(io.StringIO()) as err:
+                    self.assertEqual(run_all.main(["--scope", scope, "--output-dir", str(self.target)]), 2)
+                    self.assertIn("--scope consumers", err.getvalue())
+            self.assertEqual(run_all.preflight("consumers")["status"], "pass")
+            run.assert_not_called()
+            self.assertFalse(self.target.exists())
+
+    def test_posix_preflight_keeps_full_catalog_available(self):
+        with patch.object(run_all, "supports_native_climate", return_value=True), \
+                patch.object(run_all.shutil, "which", return_value="/synthetic/tool"):
+            for scope in ("all", "climate", "consumers"):
+                self.assertEqual(run_all.preflight(scope)["status"], "pass")
+
     def test_missing_tool_before_execution(self):
         with patch.object(run_all.shutil, "which", return_value=None), \
                 patch.object(run_all, "run") as run, redirect_stderr(io.StringIO()) as err:
-            self.assertEqual(run_all.main(["--output-dir", str(self.target)]), 2)
+            self.assertEqual(run_all.main(["--scope", "consumers", "--output-dir", str(self.target)]), 2)
         run.assert_not_called()
         self.assertIn("Missing prerequisites: git, uv", err.getvalue())
         self.assertFalse(self.target.exists())

@@ -24,6 +24,11 @@ class ExecutionError(ValueError):
     """A fixed, non-sensitive diagnostic for an incomplete observation."""
 
 
+def supports_native_climate():
+    # The pinned HA runner imports Unix-only fcntl and resource.
+    return sys.platform != "win32"
+
+
 def preflight(scope):
     if scope not in SCOPES:
         raise ValueError("unknown scope")
@@ -32,15 +37,20 @@ def preflight(scope):
         available = shutil.which(tool) is not None
         checks.append({"check": tool, "status": "pass" if available else "missing"})
     required = []
+    native_climate = supports_native_climate()
     if scope in ("all", "climate"):
+        checks.append({"check": "native-climate-platform",
+                       "status": "pass" if native_climate else "unsupported"})
         required.append("examples/scenario/requirements-lab.txt")
     if scope in ("all", "consumers"):
         required.append("examples/diff/requirements.txt")
     checks.append({"check": "requirements", "status": "pass" if all(
         (ROOT / path).is_file() for path in required) else "missing"})
+    note = "Local prerequisites only; Python downloads, dependency resolution and network access are not tested."
+    if scope in ("all", "climate") and not native_climate:
+        note += " Native Windows cannot run the pinned Home Assistant climate lab. Use --scope consumers on Windows, or run the full catalog on Linux/macOS."
     return {"scope": scope, "status": "pass" if all(c["status"] == "pass" for c in checks)
-            else "error", "checks": checks,
-            "note": "Local prerequisites only; Python downloads, dependency resolution and network access are not tested."}
+            else "error", "checks": checks, "note": note}
 
 
 def environment(consumer=None):
@@ -212,6 +222,9 @@ def main(argv=None):
     if args.output_dir is None:
         parser.error("--output-dir is required for execution")
     if checks["status"] != "pass":
+        if any(c["status"] == "unsupported" for c in checks["checks"]):
+            print("Native Windows cannot run the pinned Home Assistant climate lab. Use --scope consumers on Windows, or run the full catalog on Linux/macOS.", file=sys.stderr)
+            return 2
         missing = ", ".join(c["check"] for c in checks["checks"] if c["status"] != "pass")
         print(f"Missing prerequisites: {missing}. Run with --check; see Studio README.", file=sys.stderr)
         return 2

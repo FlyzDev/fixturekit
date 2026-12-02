@@ -22,6 +22,11 @@ requires a duration of 30–120 seconds and a temperature range of at least 2 de
 
 ## Run the lab in one command
 
+Use Linux or macOS for the pinned Home Assistant lab. Native Windows is
+not supported by this dependency combination (Unix-only imports); use
+the Studio consumer scope on native Windows instead. WSL has not been
+verified.
+
 With Git and [uv](https://docs.astral.sh/uv/) installed, run this from the
 FixtureKit repository root:
 

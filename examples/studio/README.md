@@ -31,6 +31,22 @@ If collection is incomplete, inspect `execution.json` and the retained
 reports before retrying. The runner prints these next steps without exposing
 absolute paths; JSON stdout remains unchanged.
 
+## Platform support
+
+The published Core, offline viewer and consumer scope have been exercised
+on Linux, macOS and Windows. The complete live catalog has passed on
+Linux and macOS. Native Windows is limited to the consumer scope for live
+execution: the pinned Home Assistant runner imports Unix-only fcntl and
+resource modules. A full Windows attempt produced 34 recorded passes and
+two climate integration errors, not a 36/36 pass.
+
+On native Windows, select `--scope consumers` explicitly for both preflight
+and execution. Full and climate preflight now return exit 2 before starting
+any child tests or creating output. For the climate lab use Linux/macOS.
+WSL may provide a Linux environment, but WSL has not been tested here.
+Completed climate JSON reports can still be viewed and collected on Windows.
+The original full Windows acceptance gate remains open.
+
 ## Run the complete Studio catalog
 
 From a trusted FixtureKit source checkout, with Python 3.9+, Git and uv
@@ -56,7 +72,8 @@ Open that dashboard locally in a browser. `execution.json` records the
 status of each selected observation and whether collection completed.
 Progress messages and elapsed case times go to stderr; stdout remains
 JSON for scripting. Use `--quiet` to suppress progress. The prerequisite
-check only checks tool availability and local requirement files; it does
+check checks tool availability, the known native Windows climate restriction
+and local requirement files; it does
 not test internet access or resolve dependencies.
 A missing or invalid report cannot produce an overall pass, and later
 observations still execute after a failed child. Valid test failure/error

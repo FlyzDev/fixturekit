@@ -8,6 +8,7 @@ Use a disposable branch and wholly synthetic data. Stop if the test adds no valu
 
 | Problem | Small experiment |
 | --- | --- |
+| HTTP fixture headers or cookies need a second check | [Three-outcome synthetic HAR trial](QUICKSTART.md#check-an-http-archive-without-a-live-device), using Alpha 10. |
 | Reviewed fixtures need a second check | Run the mixed-profile starter; adapt one group in a disposable branch. |
 | Response shapes drift | Add an explicit projection to one existing parser regression. |
 | Recovery is hard to reproduce | Try the response replay starter at your existing mock boundary. |

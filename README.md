@@ -32,6 +32,7 @@ Choose a workflow rather than installing every optional engine:
 | I want to... | Start here |
 | --- | --- |
 | Audit or project a small synthetic fixture | [Quickstart](QUICKSTART.md#choose-what-you-want-to-do) |
+| Prepare a Tuya test fixture | [Tuya contributor guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) |
 | Add fixture checks to CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
 | Replay failure and recovery in my tests | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |
 | Inspect Studio reports | [Recorded demo](https://flyzdev.github.io/fixturekit/studio-demo/) |

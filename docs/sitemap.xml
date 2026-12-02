@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://flyzdev.github.io/fixturekit/</loc></url><url><loc>https://flyzdev.github.io/fixturekit/studio-demo/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://flyzdev.github.io/fixturekit/</loc></url>
+  <url><loc>https://flyzdev.github.io/fixturekit/tuya-contributor/</loc></url>
+  <url><loc>https://flyzdev.github.io/fixturekit/studio-demo/</loc></url>
+  <url><loc>https://flyzdev.github.io/fixturekit/studio-extended-demo/</loc></url>
+  <url><loc>https://flyzdev.github.io/fixturekit/studio-attention-demo/</loc></url>
+</urlset>

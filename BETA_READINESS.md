@@ -2646,3 +2646,13 @@ limitations and a concrete local-script alternative. Decision is gated
 on genuine independent feedback; no upstream PR, issue or comment.
 Both existing FixtureKit review issues still had zero comments.
 No new binary, Core or archive change. Beta HOLD.
+
+## Checkpoint 298: discoverability
+
+Confirmed main 087358c and pilot issue update. Added a dedicated static
+Tuya contributor guide with descriptive title, canonical URL, metadata,
+synthetic instructions, evidence and limitations. Four local links and
+five sitemap targets verified; README, landing and llms links updated.
+Portable archive remains exact. No traffic tracking, fabricated ratings,
+upstream outreach, or search-ranking claim. Live Pages acceptance pending.
+No independent adoption. Beta HOLD.

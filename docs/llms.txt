@@ -36,3 +36,5 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Studio Desktop P2](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-desktop-p2.pyz) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-desktop-p2.pyz.sha256); optional Tk desktop, demo workspace and named snapshots; Python 3.9+, offline only)
 
 - [Tuya contributor starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip.sha256); Python 3.12, published Alpha 9, four additional upstream media/alarm mask checks, synthetic only)
+
+- [Tuya contributor guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) (synthetic-only workflow, source, checksum, three-platform results and voluntary feedback)

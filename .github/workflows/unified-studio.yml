@@ -67,6 +67,7 @@ jobs:
           count = 36 if scope == "all" else 24
           assert summary["status"] == "pass" and summary["collection_complete"] is True
           assert summary["scope"] == scope
+          assert summary["ha_dependency_mode"] == ("experimental-candidate" if scope == "all" else "direct-pins")
           assert [r["id"] for r in summary["results"]] == ids
           assert all(r["status"] == "pass" and r["report"] is True for r in summary["results"])
           collection = root / "collection"

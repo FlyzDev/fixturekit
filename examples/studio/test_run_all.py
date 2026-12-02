@@ -74,7 +74,7 @@ class UnifiedTests(unittest.TestCase):
         with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
                 patch.object(run_all, "execute") as execute, \
                 redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
-            self.assertEqual(run_all.main(["--scope", "consumers", "--output-dir", str(self.target), "--quiet"]), 2)
+            self.assertEqual(run_all.main(["--ha-direct", "--scope", "consumers", "--output-dir", str(self.target), "--quiet"]), 2)
         execute.assert_not_called()
         self.assertEqual(out.getvalue(), "")
         self.assertIn("Choose a new --output-dir", err.getvalue())
@@ -89,7 +89,7 @@ class UnifiedTests(unittest.TestCase):
         with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
                 patch.object(run_all, "execute", side_effect=execute), \
                 redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
-            self.assertEqual(run_all.main(["--scope", "consumers", "--quiet", "--output-dir", str(self.target)]), 2)
+            self.assertEqual(run_all.main(["--ha-direct", "--scope", "consumers", "--quiet", "--output-dir", str(self.target)]), 2)
         self.assertFalse(json.loads(out.getvalue())["collection_complete"])
         self.assertIn("Inspect execution.json and retained reports", err.getvalue())
         self.assertNotIn(str(self.root), err.getvalue())
@@ -164,7 +164,7 @@ class UnifiedTests(unittest.TestCase):
     def test_missing_tool_before_execution(self):
         with patch.object(run_all.shutil, "which", return_value=None), \
                 patch.object(run_all, "run") as run, redirect_stderr(io.StringIO()) as err:
-            self.assertEqual(run_all.main(["--scope", "consumers", "--output-dir", str(self.target)]), 2)
+            self.assertEqual(run_all.main(["--ha-direct", "--scope", "consumers", "--output-dir", str(self.target)]), 2)
         run.assert_not_called()
         self.assertIn("Missing prerequisites: git, uv", err.getvalue())
         self.assertFalse(self.target.exists())
@@ -173,7 +173,7 @@ class UnifiedTests(unittest.TestCase):
         with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
                 patch.object(run_all, "execute", side_effect=self.report), \
                 redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
-            self.assertEqual(run_all.main(["--scope", "consumers", "--output-dir", str(self.target)]), 0)
+            self.assertEqual(run_all.main(["--ha-direct", "--scope", "consumers", "--output-dir", str(self.target)]), 0)
         self.assertEqual(json.loads(out.getvalue())["status"], "pass")
         self.assertIn("[1/2] cosa: starting", err.getvalue())
         self.assertIn("Collecting validated reports", err.getvalue())
@@ -183,7 +183,7 @@ class UnifiedTests(unittest.TestCase):
         with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
                 patch.object(run_all, "execute", side_effect=self.report), \
                 redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
-            self.assertEqual(run_all.main(["--quiet", "--scope", "consumers", "--output-dir", str(self.target)]), 0)
+            self.assertEqual(run_all.main(["--ha-direct", "--quiet", "--scope", "consumers", "--output-dir", str(self.target)]), 0)
         self.assertEqual(json.loads(out.getvalue())["status"], "pass")
         self.assertEqual(err.getvalue(), "")
 
@@ -369,6 +369,30 @@ class UnifiedTests(unittest.TestCase):
             result = run_all.preflight("consumers")
             self.assertEqual(result["status"], "error")
             self.assertIn({"check": "requirements", "status": "missing"}, result["checks"])
+
+    def test_cli_default_policy_and_explicit_direct(self):
+        for platform, direct, expected in ((True, False, True), (True, True, False),
+                                           (False, False, False)):
+            with self.subTest(platform=platform, direct=direct), \
+                 patch.object(run_all, "supports_native_network", return_value=platform), \
+                 patch.object(run_all.shutil, "which", return_value="tool"), \
+                 patch.object(run_all, "run", return_value={"status": "pass", "collection_complete": True}) as run, \
+                 redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                args = ["--scope", "consumers", "--output-dir", str(self.target)]
+                if direct:
+                    args.append("--ha-direct")
+                self.assertEqual(run_all.main(args), 0)
+                self.assertEqual(run.call_args.kwargs.get("ha_candidate", False), expected)
+        self.assertFalse(run_all.default_ha_candidate("network"))
+
+    def test_default_lock_missing_compiler_fails_without_fallback(self):
+        with patch.object(run_all, "supports_native_network", return_value=True), \
+             patch.object(run_all.shutil, "which", side_effect=lambda tool: None if tool == "cc" else "tool"), \
+             patch.object(run_all, "run") as run, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(run_all.main(["--scope", "consumers", "--output-dir", str(self.target)]), 2)
+            self.assertIn("cc", err.getvalue())
+        run.assert_not_called()
+        self.assertFalse(self.target.exists())
 
     def test_ha_candidate_requires_explicit_supported_scope(self):
         with patch.object(run_all.shutil, "which", return_value="tool"), \

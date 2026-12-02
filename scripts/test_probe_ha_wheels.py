@@ -20,6 +20,16 @@ class CandidateLockTests(unittest.TestCase):
             self.assertNotIn(probe.hab.SOURCE_SHA256, patched)
             self.assertNotIn(probe.pyric.SOURCE_SHA256, patched)
 
+    def test_candidate_direct_pins_are_current(self):
+        for name in probe.DIRECT_INPUTS:
+            raw = (probe.ROOT / "requirements/candidates" / (name + ".txt")).read_text()
+            probe.check_direct_pins(name, raw)
+            with self.assertRaisesRegex(ValueError, "direct pins"):
+                probe.check_direct_pins(name, raw.replace("iot-fixturekit==0.1.0a8", "iot-fixturekit==0.1.0a7"))
+        raw = (probe.ROOT / "requirements/candidates/climate.txt").read_text()
+        with self.assertRaisesRegex(ValueError, "direct pins"):
+            probe.check_direct_pins("climate", raw.replace("pillow==13.0.0", "pillow==12.3.0"))
+
     def test_wrong_identity_or_missing_source_fails(self):
         raw = (probe.ROOT / "requirements/candidates/ha-network.txt").read_text()
         with self.assertRaises(ValueError):

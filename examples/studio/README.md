@@ -309,8 +309,8 @@ bundled TP-Link integration. The default all scope and demo remain unchanged.
 
 ## Extended catalog
 
-With the pinned Toxiproxy executable configured as above, Git and uv
-available, run all seven report identities (47 checks) on Linux/macOS:
+With the pinned Toxiproxy executable configured as above, Git, uv and
+a native compiler available, run all seven report identities (47 checks) on Linux/macOS:
 
     python3 -m examples.studio.run_all --scope extended --check
     python3 -m examples.studio.run_all --scope extended --output-dir studio-extended
@@ -360,15 +360,23 @@ Energy (Python 3.13) and Kasa Network (Python 3.12), installs the matching
 `--require-hashes --only-binary :all:`, then runs the prepared interpreter
 directly. No unlocked fallback is allowed. Preflight checks the lock file
 exists but does not verify downloads. The HTTP network scope also uses a dedicated one-package hash lock.
-Climate and the default Cosa/HA-network paths use their original resolution. Advisory
-checks run separately in CI; a local test run is not a fresh security audit.
+Advisory checks run separately in CI; a local test run is not a fresh security audit.
 
 ### Experimental HA candidate execution
 
-On Linux/macOS only, use the explicit `--ha-candidate` option to build
-the two fixed source-only dependencies locally and install the resulting
-candidate locks for Climate, Cosa and HA Network, with required hashes and
-wheel-only installation. The default invocation remains unchanged.
+On Linux/macOS, the CLI now selects the hash-checked candidate path by
+default for scopes containing Climate, Cosa or HA Network. It builds the
+two fixed source-only dependencies locally and installs the resulting
+candidate locks with required hashes and wheel-only installation. Native
+Windows consumers retain direct HA pins; native Windows Climate remains
+unsupported. The explicit `--ha-candidate` flag still requires the locked
+path, and `--ha-direct` explicitly selects the older direct-pin resolution
+without transitive hash locks. The selected mode appears in preflight and
+execution JSON. Programmatic run() and preflight() callers must still set
+ha_candidate=True explicitly.
+
+    python3 -m examples.studio.run_all --scope all --check
+    python3 -m examples.studio.run_all --scope consumers --ha-direct --check
 
     python3 -m examples.studio.run_all --scope climate --ha-candidate --check
     python3 -m examples.studio.run_all --scope climate --ha-candidate --output-dir candidate-climate
@@ -378,10 +386,10 @@ wheel-only installation. The default invocation remains unchanged.
 
 HA Network additionally needs the trusted proxy binary configured as
 above. The option also works with all and extended. Both Climate scenarios use
-the same candidate lock, with separate disposable environments. Direct
-and opt-in Climate checks passed hosted Linux/macOS; this remains an
-opt-in experiment. Git, uv, a native compiler and the candidate source
-checkout are required. Preflight does not execute builds. A successful
+the same candidate lock, with separate disposable environments. The full extended candidate catalog passed 47/47 on each hosted
+Linux/macOS platform. The default path remains experimental; compiler
+and SDK reproducibility and independent review are not established. Git,
+uv, a native compiler and the candidate source checkout are required. Preflight does not execute builds. A successful
 source-wheel build is reused only within the current run; each selected
 HA report has its own temporary runtime environment. Failed partial
 builds are removed and not reused. The shared bundle and all runtime

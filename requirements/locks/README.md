@@ -45,9 +45,12 @@ not the availability of those files or safety of their code.
 Local macOS ARM64 hash-checked installs and audits passed. Hosted Linux, Windows and macOS checks passed all six jobs
 (run 46871647919). The standalone
 Replay, Kasa Energy and initial Network Chaos CI installs use these locks.
-The unified Studio runner uses the Kasa Energy, Kasa Network and HTTP Network locks; the experimental HA option uses separately generated candidate locks. Climate is not hash-locked. HA Network and Cosa
-candidate locks failed the macOS wheel-only install for habluetooth 7.2.2;
-they are not included. Climate has an unresolved Pillow advisory gate.
+The unified Studio runner uses the Kasa Energy, Kasa Network and HTTP
+Network locks. The Linux/macOS CLI defaults to separate HA candidate
+locks for Climate, HA Network and Cosa, with two verified local source
+builds. Windows consumers use direct HA pins. The historical Pillow
+blocker has been remediated; the candidate locks are not ordinary
+portable wheel-only locks.
 The audit tooling's own transitive dependencies are not locked here.
 
 ## Experimental source-build pilot
@@ -108,5 +111,6 @@ examples/scenario/requirements-lab.txt with uv 0.13.12,
 builds with the HA/Cosa candidates. The probe writes three scratch
 locks, each with only those source hashes replaced by local wheel
 digests. macOS wheel-only hash installation, 129-package audit
-and both Climate scenarios passed. Linux/macOS hosted candidate
-acceptance is pending; the default Climate runner is unchanged.
+and both Climate scenarios passed. Linux/macOS hosted candidate acceptance subsequently passed, including
+47/47 extended checks on each OS. The CLI defaults to candidate mode
+on those platforms; new default-routing CI is pending.

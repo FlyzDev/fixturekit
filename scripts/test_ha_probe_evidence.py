@@ -16,7 +16,7 @@ class ToolchainEvidenceTests(unittest.TestCase):
             with patch.object(probe, "tool_version", return_value="test tool"):
                 value = probe.write_evidence(root)
             self.assertEqual(value["status"], "observed-not-attested")
-            self.assertEqual(len(value["input_sha256"]), 9)
+            self.assertEqual(len(value["input_sha256"]), 11)
             self.assertEqual(value["output_sha256"]["cosa.txt"],
                              hashlib.sha256(b"cosa.txt").hexdigest())
             self.assertTrue((root / "toolchain-evidence.json").is_file())

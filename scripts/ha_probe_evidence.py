@@ -29,7 +29,9 @@ def digest(path):
 
 
 def evidence(output):
-    inputs = ("requirements/candidates/ha-network.txt",
+    inputs = ("examples/scenario/requirements-lab.txt",
+              "examples/diff/requirements.txt",
+              "requirements/candidates/ha-network.txt",
               "requirements/candidates/cosa.txt",
               "requirements/candidates/climate.txt",
               "requirements/locks/habluetooth-build.txt",

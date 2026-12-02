@@ -662,3 +662,27 @@ Both candidate CI paths upload it when available. Local Studio
 against actual previously generated probe files. Fresh end-to-end
 hosted evidence acceptance pending. Default mode unchanged.
 Beta HOLD.
+
+## Checkpoint 173: Linux/macOS default locked Studio policy
+
+Hosted full extended candidate run 46888630639 at af2f7f4 passed
+both OS jobs. Downloaded full collections independently reverified
+locally: 94/94 extended checks, 16/16 files; separate Climate
+24/24 checks, 6/6 files. Six installed inventories have complete
+advisory coverage and zero known findings. This is first-party
+acceptance, not independent review.
+
+The CLI now defaults to the experimental hash-checked HA candidate
+mode on Linux/macOS when the scope contains HA reports. Windows
+consumers keep direct pins and Windows Climate remains unsupported.
+The explicit --ha-direct compatibility option is not a fallback;
+missing compiler, failed build or failed locked install remains an
+error. Preflight and execution disclose the selected dependency
+mode. Programmatic callers retain their explicit boolean behavior.
+Ordinary Kasa/HTTP locks are unchanged. The probe also rejects
+direct-pin drift before downloads and records the two requirement
+inputs in its unsigned build evidence. Local Studio 126/126,
+probe 3/3, evidence 2/2, policy 14/14 and actual default/direct
+preflight passed. New default-routing end-to-end CI pending.
+Native compiler/SDK portability and independent reviews remain
+open. No beta publication or default Windows lock claim.

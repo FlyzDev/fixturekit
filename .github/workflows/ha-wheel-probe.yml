@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'requirements/candidates/**'
+      - 'examples/scenario/requirements-lab.txt'
+      - 'examples/diff/requirements.txt'
       - 'examples/studio/**'
       - 'scripts/*child_environment.py'
       - 'requirements/locks/habluetooth-build.txt'
@@ -14,6 +16,8 @@ on:
   pull_request:
     paths:
       - 'requirements/candidates/**'
+      - 'examples/scenario/requirements-lab.txt'
+      - 'examples/diff/requirements.txt'
       - 'examples/studio/**'
       - 'scripts/*child_environment.py'
       - 'requirements/locks/habluetooth-build.txt'
@@ -121,11 +125,11 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/cosa" rev-parse HEAD)" = 31f009a26f9fb556cd7de8e6a3b1716c8e1334a3
           PYTHONPATH="$PWD:$RUNNER_TEMP/cosa" candidate/cosa-env/bin/python -m unittest discover -s examples/diff/cosa -v
           PYTHONPATH="$PWD:$RUNNER_TEMP/cosa" candidate/cosa-env/bin/python -m examples.diff.cosa.compatibility > evidence/cosa-report.json
-      - name: Run full extended Studio with HA candidate locks
+      - name: Run full extended Studio with default HA dependency policy
         shell: bash
         run: |
           code=0
-          FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server" python -m examples.studio.run_all --scope extended --ha-candidate --output-dir candidate-studio || code=$?
+          FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server" python -m examples.studio.run_all --scope extended --output-dir candidate-studio || code=$?
           if test -f candidate-studio/execution.json; then
             cp candidate-studio/execution.json evidence/extended-studio-execution.json
             cat evidence/extended-studio-execution.json
@@ -137,6 +141,7 @@ jobs:
             cp -R candidate-studio/reports evidence/extended-studio-reports
           fi
           if test "$code" -ne 0; then exit "$code"; fi
+          python -c 'import json; assert json.load(open("candidate-studio/execution.json"))["ha_dependency_mode"] == "experimental-candidate"'
           python -m examples.studio.verify_collection candidate-studio/collection
           cp -R candidate-studio/collection evidence/extended-studio-collection
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

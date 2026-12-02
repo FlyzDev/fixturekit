@@ -35,7 +35,8 @@ HA_CANDIDATE = {
     **{name: ("-m", "examples.scenario.run_lab", "--scenario", name)
        for name in SCOPES["climate"]},
 }
-HA_INPUTS = ("requirements/candidates/cosa.txt", "requirements/candidates/ha-network.txt",
+HA_INPUTS = ("examples/scenario/requirements-lab.txt", "examples/diff/requirements.txt",
+             "requirements/candidates/cosa.txt", "requirements/candidates/ha-network.txt",
              "requirements/candidates/climate.txt",
              "requirements/locks/habluetooth-build.txt", "scripts/probe_ha_wheels.py",
              "scripts/build_habluetooth_wheel.py", "scripts/build_pyric_wheel.py",
@@ -406,10 +407,16 @@ def _run_reports(scope, output, reports, progress, bundle):
                "results": results, "collection_complete": collected}
     if bundle is not None:
         summary["ha_dependency_mode"] = "experimental-candidate"
+    elif any(name in HA_CANDIDATE for name in SCOPES[scope]):
+        summary["ha_dependency_mode"] = "direct-pins"
     with (output / "execution.json").open("x", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2, sort_keys=True)
         handle.write("\n")
     return summary
+
+
+def default_ha_candidate(scope):
+    return supports_native_network() and any(name in HA_CANDIDATE for name in SCOPES[scope])
 
 
 def main(argv=None):
@@ -418,9 +425,14 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--check", action="store_true", help="Check local prerequisites without running tests")
     parser.add_argument("--quiet", action="store_true", help="Suppress progress on stderr")
-    parser.add_argument("--ha-candidate", action="store_true", help="Opt in to experimental hash-checked HA candidate builds (Linux/macOS)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ha-candidate", action="store_true", help="Require hash-checked HA candidate builds (default on Linux/macOS)")
+    mode.add_argument("--ha-direct", action="store_true", help="Explicitly use direct HA pins without transitive hash locks")
     args = parser.parse_args(argv)
-    checks = preflight(args.scope, ha_candidate=args.ha_candidate)
+    candidate = args.ha_candidate or (not args.ha_direct and default_ha_candidate(args.scope))
+    checks = preflight(args.scope, ha_candidate=candidate)
+    if any(name in HA_CANDIDATE for name in SCOPES[args.scope]):
+        checks["ha_dependency_mode"] = "experimental-candidate" if candidate else "direct-pins"
     if args.check:
         if args.output_dir:
             parser.error("--check does not create an output directory")
@@ -429,7 +441,7 @@ def main(argv=None):
     if args.output_dir is None:
         parser.error("--output-dir is required for execution")
     if checks["status"] != "pass":
-        if args.ha_candidate and any(c["check"].startswith("ha-candidate-") and c["status"] != "pass" for c in checks["checks"]):
+        if candidate and any(c["check"].startswith("ha-candidate-") and c["status"] != "pass" for c in checks["checks"]):
             print("HA candidate mode requires Linux/macOS and a scope containing Climate, Cosa or HA Network.", file=sys.stderr)
             return 2
         if args.scope in ("network", "kasa-network", "ha-network") and any(c["status"] == "unsupported" for c in checks["checks"]):
@@ -443,7 +455,7 @@ def main(argv=None):
         return 2
     progress = None if args.quiet else lambda message: print(message, file=sys.stderr, flush=True)
     try:
-        summary = run(args.scope, args.output_dir, progress=progress, ha_candidate=True) if args.ha_candidate else run(args.scope, args.output_dir, progress=progress)
+        summary = run(args.scope, args.output_dir, progress=progress, ha_candidate=True) if candidate else run(args.scope, args.output_dir, progress=progress)
     except OutputDirectoryExists:
         print("Output directory already exists. Choose a new --output-dir; previous reports were preserved.", file=sys.stderr)
         return 2

@@ -128,3 +128,15 @@ eight workflows at d3ea1f8. Supported unified matrix 46884849584:
 inventory replaces pip freeze to include bootstrap pip in future
 hosted coverage; validation pending. Full native Windows Climate,
 transitive locking and independent review remain open. Beta HOLD.
+
+## Current checkpoint 173: locked execution and remaining priorities
+
+The historical Climate Pillow gate is closed for the tested
+official harness. Full locked extended acceptance passed on Linux
+and macOS (46888630639), 94/94 checks and 16/16 files; six
+candidate inventories clean. CLI default switches to hash-checked
+HA candidates on Linux/macOS; Windows consumers retain direct
+pins, and native Windows Climate is unsupported. Explicit
+--ha-direct remains a compatibility choice, never a fallback.
+New default-routing CI is required. Independent reviews remain
+P0; avoid adding unrelated features or inflating test counts.

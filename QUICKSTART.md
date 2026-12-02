@@ -239,7 +239,8 @@ On Windows, use the Python launcher or executable available on your PATH.
 The published alpha wheel installs the core CLI and optional pytest
 integration, not Studio. For the current experimental Studio runner,
 clone the trusted main-branch source separately from the release-tag
-checkout above. With Git and uv installed, run from that checkout:
+checkout above. With Git and uv installed (and a native compiler for
+the default Linux/macOS HA candidate mode), run from that checkout:
 
     python3 -m examples.studio.run_all --check --scope consumers
     python3 -m examples.studio.run_all --scope consumers --output-dir studio-first-run

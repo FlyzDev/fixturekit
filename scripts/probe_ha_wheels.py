@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -19,6 +20,23 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (hab, pyric)
+
+
+DIRECT_INPUTS = {
+    "climate": ("examples/scenario/requirements-lab.txt", ("homeassistant==2026.11.3", "pillow==13.0.0")),
+    "cosa": ("examples/diff/requirements.txt", ("homeassistant==2026.11.3",)),
+    "ha-network": (None, ("iot-fixturekit==0.1.0a8", "python-kasa==0.13.0", "homeassistant==2026.11.3")),
+}
+
+
+def check_direct_pins(name, raw):
+    source, extra = DIRECT_INPUTS[name]
+    pins = (ROOT / source).read_text(encoding="utf-8").splitlines() if source else []
+    pins = [line.strip() for line in pins if line.strip() and not line.lstrip().startswith("#")]
+    pins.extend(extra)
+    locked = set(re.findall(r"^([a-zA-Z0-9_.-]+==[^\s;\\]+)\s+\\$", raw, re.M))
+    if not all(pin.lower() in locked for pin in pins):
+        raise ValueError("candidate direct pins do not match lock")
 
 
 def fetch_source(module, directory):
@@ -63,6 +81,11 @@ def main():
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 14) or sys.version_info < (3, 14, 2):
         parser.error("Python 3.14.2+ within 3.14 is required")
+    locks = {}
+    for name in DIRECT_INPUTS:
+        raw = (ROOT / "requirements/candidates" / (name + ".txt")).read_text(encoding="utf-8")
+        check_direct_pins(name, raw)
+        locks[name] = raw
     output = args.output_dir.resolve()
     output.mkdir(exist_ok=False)
     sources = output / "sources"
@@ -81,8 +104,7 @@ def main():
             raise ValueError("candidate wheel changed")
         shutil.copyfile(wheel, wheels / wheel.name)
         manifests[module.SOURCE_NAME] = data
-    for name in ("ha-network", "cosa", "climate"):
-        raw = (ROOT / "requirements/candidates" / (name + ".txt")).read_text(encoding="utf-8")
+    for name, raw in locks.items():
         (output / (name + ".txt")).write_text(patch_lock(raw, manifests), encoding="utf-8")
     (output / "wheel-manifests.json").write_text(json.dumps(manifests, indent=2) + "\n", encoding="utf-8")
     write_evidence(output)

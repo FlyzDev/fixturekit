@@ -81,6 +81,7 @@ def build_window(root, tk, ttk, dialogs, messages):
     root.geometry('850x610')
     root.minsize(650, 500)
     model = Editor()
+    saved_document = json.dumps(model.document(), sort_keys=True)
     frame = ttk.Frame(root, padding=16)
     frame.pack(fill='both', expand=True)
     frame.columnconfigure(0, weight=1)
@@ -143,8 +144,14 @@ def build_window(root, tk, ttk, dialogs, messages):
     def dirty():
         return tuple(v.get() for v in variables) != clean_fields
 
+    def unsaved():
+        # JSON preserves numeric representation (20 versus 20.0).
+        return json.dumps(model.document(), sort_keys=True) != saved_document
+
     def mark_fields(*args):
-        draft_status.set('Unapplied fields: Add, Update or Reset fields before Run/Save.' if dirty() else 'Fields match the current step.')
+        fields_message = ('Unapplied fields: Add, Update or Reset fields before Run/Save.'
+                          if dirty() else 'Fields match the current step.')
+        draft_status.set(fields_message + (' Unsaved scenario changes.' if unsaved() else ''))
         if dirty():
             show({})
             status.set('Result cleared. Apply or reset fields, then run again.')
@@ -235,22 +242,33 @@ def build_window(root, tk, ttk, dialogs, messages):
         if index is not None:
             refresh(model.move(index, delta))
 
+    def confirm_discard(title):
+        return not (dirty() or unsaved()) or messages.askyesno(
+            title, 'Discard unsaved scenario changes and unapplied fields?', parent=root)
+
     def new_file():
-        if (not model.steps and not dirty()) or messages.askyesno('New scenario', 'Discard current scenario and unapplied fields?', parent=root):
+        nonlocal saved_document
+        if confirm_discard('New scenario'):
             model.steps.clear()
+            saved_document = json.dumps(model.document(), sort_keys=True)
             refresh()
 
     def open_file():
+        nonlocal saved_document
         path = dialogs.askopenfilename(parent=root, filetypes=[('JSON manifest', '*.json')])
-        if path and ((not model.steps and not dirty()) or messages.askyesno('Replace scenario', 'Replace current scenario and unapplied fields?', parent=root)):
+        if path and confirm_discard('Replace scenario'):
             model.replace(read_json(Path(path)))
+            saved_document = json.dumps(model.document(), sort_keys=True)
             refresh(0)
 
     def save_file():
+        nonlocal saved_document
         require_applied()
         path = dialogs.asksaveasfilename(parent=root, defaultextension='.json', filetypes=[('New JSON manifest', '*.json')])
         if path:
             model.save(path)
+            saved_document = json.dumps(model.document(), sort_keys=True)
+            mark_fields()
             status.set('Saved new manifest. Existing files are never overwritten.')
 
     def run():
@@ -260,7 +278,7 @@ def build_window(root, tk, ttk, dialogs, messages):
         status.set('Regression result: ' + result['status'])
 
     def close_window():
-        if not dirty() or messages.askyesno('Close editor', 'Discard unapplied fields?', parent=root):
+        if confirm_discard('Close editor'):
             root.destroy()
 
     root.protocol('WM_DELETE_WINDOW', close_window)

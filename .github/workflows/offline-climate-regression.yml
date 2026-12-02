@@ -8,6 +8,8 @@ on:
       - 'examples/scenario/test_editor_gui.py'
       - 'examples/scenario/PORTABLE.md'
       - 'scripts/export_scenario_preview.py'
+      - 'docs/downloads/fixturekit-scenario-preview-p1.zip'
+      - 'docs/downloads/fixturekit-scenario-preview-p1.zip.sha256'
       - '.gitattributes'
       - 'LICENSE'
       - 'examples/scenario/test_editor.py'
@@ -26,6 +28,8 @@ on:
       - 'examples/scenario/test_editor_gui.py'
       - 'examples/scenario/PORTABLE.md'
       - 'scripts/export_scenario_preview.py'
+      - 'docs/downloads/fixturekit-scenario-preview-p1.zip'
+      - 'docs/downloads/fixturekit-scenario-preview-p1.zip.sha256'
       - '.gitattributes'
       - 'LICENSE'
       - 'examples/scenario/test_editor.py'
@@ -60,12 +64,14 @@ jobs:
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/climate-custom.json
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/switch-custom.json
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/climate-timed.json
-      - name: Export standalone preview twice
+      - name: Preserve historical P1 archive
+        run: python -c "import hashlib; from pathlib import Path; p = Path('docs/downloads/fixturekit-scenario-preview-p1.zip'); expected = '5f5526174c47d7d9792a632841a9f1113e22f7dbbfc1bdeb3829b1c3d7bbca4e'; assert hashlib.sha256(p.read_bytes()).hexdigest() == expected; assert p.with_suffix('.zip.sha256').read_text().split() == [expected, p.name]"
+      - name: Export current source preview twice
         run: |
           python scripts/export_scenario_preview.py preview.zip
           python scripts/export_scenario_preview.py preview-repeat.zip
           python -c "from pathlib import Path; assert Path('preview.zip').read_bytes() == Path('preview-repeat.zip').read_bytes()"
-          python -c "import hashlib; from pathlib import Path; assert hashlib.sha256(Path('preview.zip').read_bytes()).hexdigest() == '5f5526174c47d7d9792a632841a9f1113e22f7dbbfc1bdeb3829b1c3d7bbca4e'"
+          python -c "import hashlib; from pathlib import Path; assert hashlib.sha256(Path('preview.zip').read_bytes()).hexdigest() == '03d7d7f470beab91077f8891bd8ce10f449f49e133da2287adfbba6a60c763b9'"
           python -m zipfile -e preview.zip preview-extracted
       - name: Validate extracted preview independently of checkout
         working-directory: preview-extracted

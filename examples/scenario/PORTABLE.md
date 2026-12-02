@@ -1,6 +1,10 @@
-# FixtureKit Scenario Preview P1
+# FixtureKit Scenario Preview (source candidate)
 
 Experimental standalone source bundle for synthetic climate and switch regression tests.
+The historical P1 ZIP remains unchanged; its editor can close without warning
+when applied steps have not been saved. Save before closing P1. The current
+source candidate corrects that behavior.
+
 Uses the published FixtureKit Core 0.1.0a10 unchanged. Python 3.12 is required;
 Tk is optional for the editor. No Home Assistant, live hardware or network transport.
 
@@ -24,7 +28,7 @@ For a graphical desktop session with Tk:
 
 Choose a device, add steps with separate response and expected-state fields, then
 Run. Use Update to apply changes, or Reset fields to discard them. Save new never
-overwrites existing files. New/Open ask before replacing a scenario. Use only
+overwrites existing files. New/Open/Close ask before discarding unsaved scenario changes or unapplied fields. Use only
 reviewed synthetic manifests. Each scenario accepts 1–32 steps, optional integer
 virtual advances up to 120000 ms per step and 600000 ms total. No real clock changes,
 physical commands or arbitrary executable manifests. Exit 0 pass, 1 regression

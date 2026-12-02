@@ -98,12 +98,16 @@ Run to display the counts-only regression result using the same in-memory
 validation and execution path as the CLI. Save only reviewed synthetic data.
 Apply edited fields using Add or Update before Run or Save. Reset fields
 restores the selected step; selecting another step asks before discarding
-unapplied fields. New and Open ask before replacing a nonempty scenario. This editor executes
+unapplied fields. In the current source editor, New, Open and Close ask before discarding
+unsaved scenario changes or unapplied fields. A failed Save new does not
+mark the scenario saved. The historical published P1 editor does not protect
+applied unsaved steps when closing; save before closing P1. This editor executes
 only the fixed synthetic reader, not user Python code, live devices or the
 HA lab. It is source-only; the historical Studio P1/P2 archives are unchanged.
 Headless model tests do not establish cross-platform GUI usability.
 
-For a minimal source bundle, see [Scenario Preview P1 instructions](PORTABLE.md).
+For a minimal source bundle, see [source preview instructions](PORTABLE.md).
+The historical [published P1 ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip) remains unchanged.
 From a trusted source checkout, `python scripts/export_scenario_preview.py preview.zip`
 creates a deterministic ZIP without overwriting an existing file. This is a
 candidate export, not an additional PyPI version or an installer.

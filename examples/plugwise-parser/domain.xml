@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain_objects>
+  <gateway>
+    <short_id>abcdefgh</short_id>
+    <hostname>smile000000</hostname>
+  </gateway>
+  <appliance id="synthetic-heater-a">
+    <type>heater_central</type>
+    <name>Central heating boiler</name>
+  </appliance>
+  <appliance id="synthetic-heater-b">
+    <type>heater_central</type>
+    <name>Central heating boiler</name>
+    <actuator_functionalities><thermostat_functionality /></actuator_functionalities>
+  </appliance>
+  <measurements>
+    <measurement unit="kWh" type="energy">1250</measurement>
+    <measurement unit="%" type="battery">0.5</measurement>
+    <measurement unit="V" type="voltage">230.04</measurement>
+  </measurements>
+</domain_objects>

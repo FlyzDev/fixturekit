@@ -1708,3 +1708,20 @@ Consumer commit e1069dce9f53a4e508c921f65415aee439984876 pushed
 to FlyzDev/cosa-ha main. Hosted run 46929897215 pending.
 No physical device test, independent acceptance or new release.
 Beta HOLD.
+
+## Checkpoint 230: actual Plugwise parser-helper pilot
+
+Cosa hosted run 46929897215 passed both ordinary and replay jobs.
+A third consumer library pilot uses separately installed published
+plugwise 1.18.0 and hash-pinned FixtureKit Alpha 8. The authored XML
+sample tests actual heater selection and energy, battery and voltage
+formatting, plus strict normalized JSON projection. Seven local
+tests passed after correcting a test-only XML serialization API error.
+Reordering and alternate percentage representation preserve expected
+results; invalid placeholders fail audit independently of parser
+behavior; missing, out-of-policy and nonfinite measurements fail
+projection. Added an optional hash-locked wheel-only job; new hosted
+acceptance pending. No upstream bug or patch is claimed, and no full
+Plugwise integration, physical-device, dependency security or
+independent acceptance is established. No Core version or release
+change. Beta HOLD.

@@ -1,0 +1,26 @@
+# Offline Plugwise XML consumer pilot
+
+This independent-of-hardware example uses the published plugwise 1.18.0
+package (MIT) and FixtureKit Alpha 8. It exercises the actual
+check_heater_central and format_measure utility functions on an authored
+synthetic XML document, not a real device response or full integration.
+
+The XML audit verifies reviewed placeholders. The parser checks selection
+of the actuator-equipped heater and measurement normalization. FixtureKit
+then projects the normalized numbers into a strict synthetic JSON fixture.
+Privacy auditing and functional behavior are deliberately separate:
+an invalid short_id can leave the parser outcome unchanged while failing
+the XML audit. Missing, out-of-policy and nonfinite normalized measurements
+are rejected by the synthetic fixture policy, not necessarily by Plugwise.
+The numeric bounds are test conventions, not device specifications.
+
+Run in an isolated Python 3.13 environment from the repository root:
+
+    python -m pip install --require-hashes --only-binary=:all: -r examples/plugwise-parser/requirements.txt
+    python -m unittest discover -s examples/plugwise-parser -v
+
+No device, network calls during the tests, upstream changes or independent
+adoption are claimed. The separate optional dependency lock does not
+change Core runtime dependencies or the accepted Studio catalog. This
+pilot does not establish complete dependency security or actual device
+compatibility.

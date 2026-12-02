@@ -727,3 +727,29 @@ remaining gates, retaining the historical checkpoint trail.
 Independent review is not satisfied. Beta HOLD. Next engineering
 investigation: real bundled integration lifecycle using synthetic
 inputs, rather than another generic coordinator test.
+
+## Checkpoint 176: built-in TP-Link switch lifecycle feasibility
+
+An isolated macOS Python 3.14.7 experiment exercised the actual
+Home Assistant 2026.11.3 TP-Link config-entry setup, real Kasa
+Device.connect, legacy XOR loopback TCP, built-in switch entity,
+state publication, service invocation, disconnect/recovery and
+unload. The real manifest requires python-kasa[speedups]==0.12.0
+rather than the existing synthetic transport pilot's 0.13.0.
+One end-to-end test passed twice (6.36s and 6.72s). Unload leaves
+an unavailable restored registry state and no polling requests for
+six seconds. Discovery is mocked; only switch platform forwarding
+is exercised; unrelated network/media dependency startup is
+bypassed. No real device, camera, media or full integration
+acceptance is claimed.
+
+The actual config-flow imports media dependencies. In the exploratory
+installation uv reported HA's exact stream pin av==19.0.0 as yanked
+for a double-free during audio decoding with custom channel layouts.
+No media was decoded; the pilot environment is not accepted, locked
+or audited as a whole. Saved the research-only test and boundaries in
+examples/tplink-lifecycle, outside the Studio catalog and CI.
+Do not force an incompatible dependency upgrade; revisit when a
+compatible non-yanked upstream dependency set can be verified.
+Existing default HA candidate environments remain unchanged.
+Independent review remains open; beta HOLD.

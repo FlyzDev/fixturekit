@@ -2709,3 +2709,18 @@ Reviewed Windows/Unix mode and wheel creator differences confirmed.
 Diagnostic script does not rewrite archives or waive reproduction
 gate. No new build, publication, or independent acceptance. Exact
 Windows bytes still differ. CI trigger acceptance remains open. Beta HOLD.
+
+## Checkpoint 304: fixed-input canonical packaging experiment
+
+Confirmed main 2e84239. Added a separate digest-pinned diagnostic
+experiment accepting only the four retained Alpha 9 artifact pairs.
+Normalizes generated metadata CRLF, archive modes/owner/timestamps,
+and regenerates validated wheel RECORD. On Mac mini all four pairs
+converged to the exact published wheel SHA-256
+f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288
+and canonical source SHA-256
+928c590740cce655f22428154666e120bebe9f48b024a24cbee2dc3bae6e02ca.
+Repeated experiment matched bytes. This is single-host post-build
+normalization, not independent native Windows reproduction or a
+general release builder; compressor/host portability remains open.
+No published artifact or release workflow changed. Beta HOLD.

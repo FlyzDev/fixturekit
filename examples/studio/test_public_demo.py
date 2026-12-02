@@ -109,3 +109,26 @@ class PublicDemoTests(unittest.TestCase):
                 collect_reports.main(["--demo", "--scope", "network", "--output-dir", str(target)])
             self.assertEqual(caught.exception.code, 2)
             self.assertFalse(target.exists())
+
+    def test_extended_recorded_collection_and_disclosure(self):
+        root = ROOT.parent / "studio-extended-demo"
+        names = [identity + ".json" for identity in SCOPES["extended"]]
+        self.assertEqual({p.name for p in root.iterdir()},
+                         set(names + ["dashboard.html", "manifest.json", "index.html"]))
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "collection"
+            manifest = collect([root / name for name in names], target, "extended")
+            self.assertEqual(manifest["totals"],
+                             {"tests": 47, "passed": 47, "failed": 0, "skipped": 0})
+            for file in target.iterdir():
+                self.assertEqual(file.read_bytes(), (root / file.name).read_bytes())
+        page = (root / "index.html").read_text(encoding="utf-8")
+        parser = Links()
+        parser.feed(page)
+        self.assertFalse(parser.remote_assets)
+        self.assertEqual(len(parser.code_regions), 2)
+        for name in names + ["dashboard.html", "manifest.json"]:
+            self.assertIn(name, parser.links)
+        for label in ("47/47", "local macOS", "not a live result", "not execution provenance"):
+            self.assertIn(label, page)
+        self.assertIn("studio-extended-demo/", (ROOT.parent / "index.html").read_text())

@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "id": "latency",
+      "status": "pass"
+    },
+    {
+      "id": "read-timeout",
+      "status": "pass"
+    },
+    {
+      "id": "disconnect",
+      "status": "pass"
+    }
+  ],
+  "scenario": "network-chaos",
+  "schema_version": 1,
+  "status": "pass"
+}

@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "id": "latency",
+      "status": "pass"
+    },
+    {
+      "id": "read-timeout",
+      "status": "pass"
+    },
+    {
+      "id": "disconnect",
+      "status": "pass"
+    },
+    {
+      "id": "retry-recovery",
+      "status": "pass"
+    },
+    {
+      "id": "retry-exhausted",
+      "status": "pass"
+    }
+  ],
+  "scenario": "kasa-network",
+  "schema_version": 1,
+  "status": "pass"
+}

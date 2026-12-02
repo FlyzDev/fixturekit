@@ -93,3 +93,9 @@ across seven reports, all eight collection file hashes verified). It requires
 the pinned loopback proxy executable in addition to existing prerequisites.
 The default 36-check catalog and recorded demo remain unchanged. Hosted
 extended acceptance and independent review are still open.
+
+A separate extended public demo preserves the seven reports from the local
+47-check run (not hosted CI provenance). All nine collection files reproduce
+byte-for-byte, and the landing page and dashboard passed headless Chrome
+page-width checks at 1440, 390 and 320 CSS px after fixing an inline path wrap.
+This does not replace manual visual or independent review.

@@ -1,0 +1,127 @@
+{
+  "cases": [
+    {
+      "case": "unit-rename",
+      "differences": {
+        "dictionary_item_added": 4,
+        "dictionary_item_removed": 4
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "accept"
+    },
+    {
+      "case": "legacy-measurement",
+      "differences": {
+        "values_changed": 1
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "accept"
+    },
+    {
+      "case": "scaled-measurement",
+      "differences": {
+        "values_changed": 1
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "accept"
+    },
+    {
+      "case": "numeric-representation",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "accept"
+    },
+    {
+      "case": "missing-current",
+      "differences": {
+        "dictionary_item_removed": 1
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "reject"
+    },
+    {
+      "case": "null-current",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "reject"
+    },
+    {
+      "case": "legacy-string",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "normalization": "invalid",
+      "projection": "not-run"
+    },
+    {
+      "case": "scaled-string",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "normalization": "error",
+      "projection": "not-run"
+    },
+    {
+      "case": "legacy-boolean",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "normalization": "invalid",
+      "projection": "not-run"
+    },
+    {
+      "case": "out-of-policy-range",
+      "differences": {
+        "values_changed": 1
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "reject"
+    },
+    {
+      "case": "extra-field",
+      "differences": {
+        "dictionary_item_added": 1
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "accept"
+    },
+    {
+      "case": "conflicting-units",
+      "differences": {
+        "dictionary_item_added": 1
+      },
+      "matches_expected": true,
+      "normalization": "normalized",
+      "projection": "accept"
+    }
+  ],
+  "consumer": "kasa-energy",
+  "schema_version": 1,
+  "status": "pass",
+  "summary": {
+    "cases": 12,
+    "conversion_errors": 1,
+    "invalid": 2,
+    "matched": 12,
+    "normalized": 9,
+    "projection_filtered": 0,
+    "projection_not_run": 3,
+    "projection_rejected": 3
+  },
+  "version": "0.13.0"
+}

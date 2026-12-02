@@ -227,3 +227,22 @@ not their historical evidence. Published alpha 7 remains unchanged.
 **Decision: HOLD beta.** Prioritize observed acceptance issues and
 upstream dependency resolution instead of increasing scenario counts.
 Do not publish a new version or modify the immutable alpha release.
+
+## First-party onboarding rehearsal (checkpoint 144)
+
+A new macOS ARM64 directory and Python 3.9.6 venv installed the
+published alpha wheel from the public index with required hashes.
+Installation elapsed 1.482 seconds (excluding venv creation); the
+versioned shallow source clone took 2.237 seconds. Observed audit
+exit 0/1/2, four bundled profile audits, Tuya conversion/re-audit,
+and overwrite rejection all passed. The recorded 36-check collection
+and extended 47-check collection verified offline. A new no-checkout
+minimal Tuya conversion was also executed successfully using only
+the installed commands; it preserved synthetic switch state. Quickstart
+now documents that shorter path and portable directory creation.
+No release artifact was modified. This is first-party rehearsal, not
+independent user acceptance.
+
+The eight-job lock audit (46874932595) and the prior hosted opt-in HA
+probe (46874668609) both completed successfully. Review issues #1 and #2
+remain open without comments. Beta HOLD is unchanged.

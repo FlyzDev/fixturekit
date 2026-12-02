@@ -42,6 +42,24 @@ printed. The file-creation commands refuse to replace existing files;
 use a fresh directory on a second attempt. No Git, uv or Home Assistant
 required for this first check.
 
+## Try Tuya conversion without cloning
+
+In the same new directory and installed environment, create a minimal
+synthetic diagnostic and a new output directory:
+
+    python -c "import json; f=open('fixturekit-tuya-demo.json','x',encoding='utf-8'); json.dump({'data':{'category':'cz','product_id':'DemoPlug01','online':True,'status':{'switch_1':True},'function':{},'status_range':{}}},f); f.close()"
+    python -c "from pathlib import Path; Path('fixturekit-review').mkdir()"
+    iot-fixture-tuya fixturekit-tuya-demo.json --output-dir fixturekit-review
+    iot-fixture-audit --profile tuya fixturekit-review/cz_DemoPlug01.json
+
+On PowerShell without activation, use the environment's Python executable
+and the full paths to `iot-fixture-tuya.exe` and
+`iot-fixture-audit.exe` under `.venv\Scripts` instead of the bare commands. The audit should report no findings.
+Open the generated JSON: the synthetic switch state is preserved.
+The converter reports `candidate-written` with `manual_review_required`;
+a second conversion into the same directory returns exit 2 rather than
+overwriting the candidate. Review every field before sharing real data.
+
 ## Continue with bundled examples
 
 To try projection and conversion on the versioned synthetic fixtures,
@@ -53,6 +71,7 @@ clone the public source at the release tag:
 Keep using the environment where you installed Alpha 7. On Windows,
 if using explicit executable paths, point to that environment's original
 location after changing directories, or activate the environment first.
+The detached-HEAD notice from cloning a release tag is expected.
 The immutable Alpha 7 archives/tag contain some earlier Alpha 6 documentation;
 use the current [quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md)
 for the corrected install version. The release artifacts are not replaced.
@@ -97,7 +116,7 @@ existing redactors, not replace them. Plugwise is XML-only.
 
 ## Convert a synthetic diagnostic
 
-    mkdir -p raw/review
+    python -c "from pathlib import Path; Path('raw/review').mkdir(parents=True, exist_ok=True)"
     iot-fixture-tuya examples/synthetic-tuya-diagnostics.json --output-dir raw/review
     iot-fixture-audit --profile tuya raw/review/cz_DemoPlug01.json
 

@@ -23,7 +23,7 @@ include examples/pilot/OVERKIZ.md
 
 include CHANGELOG.md
 
-include examples/ci/fixture-audit.yml examples/ci/README.md examples/ci/audit_tree.py examples/ci/test_audit_tree.py
+include examples/ci/fixture-audit.yml examples/ci/README.md examples/ci/audit_tree.py examples/ci/test_audit_tree.py examples/ci/audit_groups.py examples/ci/test_audit_groups.py
 
 include CODE_OF_CONDUCT.md
 

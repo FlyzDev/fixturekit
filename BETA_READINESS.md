@@ -1595,3 +1595,19 @@ synthetic Shelly-style example failed without its reviewed policy
 and passed with it. No new Core exemptions or package publication.
 New hosted acceptance pending. Independent review issues remain
 without comments; Beta HOLD.
+
+## Checkpoint 223: configured multi-profile consumer audits
+
+Checkpoint 222 source matrix 46928279942 (5/5) and published
+consumer smoke 46928277188 (7/7) passed. Added audit_groups.py
+as optional consumer tooling with a versioned configuration,
+disjoint reviewed roots, per-group profiles and exact placeholder
+policies. All selections are preflighted before any audit.
+Valid groups run through the same published Alpha 8 audit library,
+with ordered per-group summaries and aggregate exit precedence.
+Local published-wheel regressions: 10/10 group checks plus 24/24
+tree checks. Source and published CI now execute both suites.
+Configured public group IDs appear in reports; paths and matched
+values do not. No aggregate JUnit or Markdown exporter added.
+New hosted acceptance pending. No version or publication changes.
+Independent acceptance remains open. Beta HOLD.

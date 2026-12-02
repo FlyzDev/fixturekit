@@ -32,6 +32,7 @@ jobs:
       - run: python -m pip install '.[pytest]' pre-commit
       - run: python -m pytest integration_tests -q
       - run: python examples/ci/test_audit_tree.py
+      - run: python examples/ci/test_audit_groups.py
       - name: Check offline research evidence regressions
         run: python scripts/test_verify_tplink_research.py
       - name: Check portable public download bytes

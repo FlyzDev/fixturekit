@@ -95,3 +95,41 @@ to every selected file; no wildcard, credential or global exemptions
 are added. Invalid policies stop the scan with exit 2. Listing and
 Plugwise XML modes do not accept policies. Use a separate tree and
 policy for each reviewed fixture convention.
+
+
+## Multiple reviewed fixture groups
+
+Copy audit_groups.py beside audit_tree.py into scripts/. Create a
+reviewed fixturekit.json configuration at the repository root:
+
+```json
+{
+  "schema_version": 1,
+  "groups": [
+    {"id": "general", "root": "fixtures/general", "profile": "generic"},
+    {"id": "tuya", "root": "fixtures/tuya", "profile": "tuya"},
+    {"id": "shelly", "root": "fixtures/shelly", "profile": "generic",
+     "policy": "policies/shelly.json"}
+  ]
+}
+```
+
+    python scripts/audit_groups.py fixturekit.json
+
+Paths are relative to the configuration directory, not the working
+directory. Adapt them to existing reviewed fixtures. Only forward-slash
+relative paths are accepted; parent traversal, linked path components,
+overlapping roots and duplicate group identities are rejected. The
+configuration and referenced policies must not be selected fixtures.
+The helper accepts at most 16 groups and 4096 selected files overall.
+All groups are preflighted before auditing. An invalid configuration,
+policy or selection aborts with a fixed error; otherwise every group
+runs even if an earlier file has findings or is invalid.
+
+The versioned JSON report contains aggregate totals and ordered group
+summaries. Exit codes retain 0/1/2 precedence. Group IDs appear in
+reports, so use public, non-sensitive labels. This helper does not
+emit fixture paths or values. For JUnit, Actions Markdown or local
+file-index mapping, use audit_tree.py on individual groups.
+This is an optional source-checkout helper, not an installed command
+or a filesystem sandbox. Use a trusted configuration and tree.

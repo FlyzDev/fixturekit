@@ -52,7 +52,7 @@ def environment(consumer=None):
     return env
 
 
-def command(args, cwd, env, stdout, timeout):
+def command(args, cwd, env, stdout, timeout, *, merge_stderr=False):
     if stdout == subprocess.DEVNULL:
         return subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
                               stdout=stdout, stderr=subprocess.DEVNULL,
@@ -63,7 +63,7 @@ def command(args, cwd, env, stdout, timeout):
     deadline = time.monotonic() + timeout
     result = queue.Queue(maxsize=1)
     child = subprocess.Popen(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT if merge_stderr else subprocess.DEVNULL)
 
     def read():
         try:

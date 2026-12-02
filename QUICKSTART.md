@@ -119,7 +119,28 @@ diagnostics or private paths.
 
 ## Add a check to your own tests
 
-After installing the optional pytest extra:
+In your activated project environment, install the published optional pytest extra:
+
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a7"
+
+The plugin is discovered automatically. For a standalone synthetic trial,
+save this as `test_fixture.py` in a new empty directory (no checkout required):
+
+```python
+import json
+
+def test_device_fixture(iot_fixture_check, tmp_path):
+    path = tmp_path / "synthetic.json"
+    path.write_text(json.dumps({"temperature": 21}), encoding="utf-8")
+    iot_fixture_check(path)
+```
+
+Run `python -m pytest -q test_fixture.py`; expect one passing test.
+Replacing the synthetic payload with `{"password": "SYNTHETIC_ONLY"}`
+should fail with `fixture audit findings: sensitive-field`. Do not use
+real credentials or pytest options that expose local variables.
+
+For your own existing reviewed fixture:
 
 ```python
 def test_device_fixture(iot_fixture_check):

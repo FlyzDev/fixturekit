@@ -4,6 +4,7 @@ import json
 from contextlib import redirect_stdout
 from pathlib import Path
 import tempfile
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -57,6 +58,7 @@ class DiagnosticTests(unittest.TestCase):
 
     def test_diagnostic_does_not_override_acceptance_status(self):
         original = diagnostic.run_lab.test_result
+        original_command = diagnostic.run_lab.run_command
         for status, code in (("pass", 0), ("fail", 1), ("error", 2)):
             with self.subTest(status=status), patch.object(
                 diagnostic.run_lab, "execute", return_value={"status": status}
@@ -65,6 +67,34 @@ class DiagnosticTests(unittest.TestCase):
                 execute.assert_called_once_with("climate-recovery")
                 self.assertEqual(json.loads(stdout.getvalue())["scenario"]["status"], status)
                 self.assertIs(diagnostic.run_lab.test_result, original)
+                self.assertIs(diagnostic.run_lab.run_command, original_command)
+
+
+    def test_bounded_merged_child_output(self):
+        out = io.BytesIO()
+        code = diagnostic.run_all.command(
+            [sys.executable, "-c", "import sys; print('ok'); print('error', file=sys.stderr)"],
+            self.path.parent, None, out, 10, merge_stderr=True)
+        self.assertEqual(code, 0)
+        self.assertIn(b"ok", out.getvalue())
+        self.assertIn(b"error", out.getvalue())
+
+    def test_capture_outputs_only_fixed_categories(self):
+        def execute(_scenario):
+            def child(args, cwd, env, output, timeout, **kw):
+                self.assertTrue(kw["merge_stderr"])
+                output.write(b"Detected non stopped instances PRIVATE_MARKER")
+                return 1
+            with patch.object(diagnostic.run_all, "command", side_effect=child):
+                code = diagnostic.run_lab.run_command([sys.executable, "-m", "pytest"],
+                                                      self.path.parent, 10)
+                self.assertEqual(code, 1)
+            return {"status": "error"}
+        with patch.object(diagnostic.run_lab, "execute", side_effect=execute), redirect_stdout(io.StringIO()) as stdout:
+            self.assertEqual(diagnostic.main(), 2)
+        result = json.loads(stdout.getvalue())
+        self.assertEqual(result["commands"][0]["categories"], ["Detected non stopped instances"])
+        self.assertNotIn("PRIVATE_MARKER", stdout.getvalue())
 
 
 if __name__ == "__main__":

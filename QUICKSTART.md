@@ -89,6 +89,9 @@ expected behavior, rule IDs, Python version, and a minimal synthetic sample.
 Do not attach actual device diagnostics or private identifiers. For a suspected
 security issue, follow SECURITY.md rather than a public issue.
 
+See the [independent evaluation guide](REVIEW_GUIDE.md) for optional
+workflow, Studio and technical review paths.
+
 Useful pilot feedback: setup time, number of manual operations avoided,
 false positives, missed checks, and whether the existing tests still pass.
 

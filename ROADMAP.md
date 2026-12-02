@@ -83,6 +83,8 @@ to increase usage metrics.
 - [ ] Test published examples across supported CI environments.
 - [ ] Improve actionable errors without disclosing input contents.
 - [ ] Invite independent technical and security review.
+      [Evaluation guide](REVIEW_GUIDE.md) and public review issues are available;
+      genuine external review is still pending.
 
 **Exit criteria:** stages 1–4 complete, repeatable setup, clear limitations,
 no known unresolved critical/high-severity findings and a defined independent
@@ -146,7 +148,8 @@ laboratory dependencies separate.
 - [x] Dashboard navigation cards, failure prioritization, expected-outcome
       details and responsive/print stylesheet; structural regressions passed.
 - [x] Recorded public Studio demo verified over HTTP; dependency-free local
-      demo collection from a source checkout.
+      demo collection from a source checkout; offline viewer matrix passed
+      on Linux, Windows and macOS.
 - [ ] Complete browser visual review of the redesigned dashboard and beta readiness.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture

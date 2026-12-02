@@ -195,7 +195,8 @@ laboratory dependencies separate.
 - [x] Explicit ha-network Studio scope: three real coordinator cases passed locally; JSON, offline dashboard and manifest hashes verified.
 - [x] Opt-in extended Studio catalog: all seven report identities passed locally (47/47 checks), with eight collection file hashes verified.
 - [x] Separate recorded extended demo prepared from the local 47-check run; byte reproduction and desktop/mobile browser checks passed.
-- [ ] Verify live extended demo deployment, hosted extended catalog and actual bundled integration lifecycle.
+- [x] Live extended demo deployment: all ten hosted files matched the checkout bytes.
+- [ ] Verify hosted extended catalog and actual bundled integration lifecycle.
 - [ ] Manual Studio visual review.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose

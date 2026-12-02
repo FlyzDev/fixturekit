@@ -99,3 +99,9 @@ A separate extended public demo preserves the seven reports from the local
 byte-for-byte, and the landing page and dashboard passed headless Chrome
 page-width checks at 1440, 390 and 320 CSS px after fixing an inline path wrap.
 This does not replace manual visual or independent review.
+
+Extended demo deployment verified over HTTPS: all ten files matched
+the source bytes. Initial Windows viewer CI (46867540424) failed one
+byte-comparison test because the new HTML directory lacked a Git LF rule;
+478f515 corrected the rule and all 93 tests passed in a fresh autocrlf=true
+checkout on macOS. Native Windows CI revalidation remains open.

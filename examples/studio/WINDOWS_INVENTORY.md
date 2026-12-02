@@ -78,3 +78,25 @@ Frozen self-test and Tk GUI smoke both passed. The build still lacks
 redistribution clearance for the VC runtime, full static dependency
 provenance and notice review, native advisory review and signing.
 This is not a complete legal assessment; public native release HOLD.
+
+## Checkpoint 288: exact executable security observations
+
+CP287 SHA-256 remained unchanged. Inventory SHA-256
+cb2aef7880775e8818e066dd6a2c3286ad4c2ace559695ffe129842c9f9f932f.
+60 outer entries, 157 PYZ modules and 155 base-library entries.
+Compared with CP286: 18 notice files added, none removed, all 18
+native binary records exact, all PYZ module names unchanged. The only
+changed common outer member was base_library.zip; all 155 decompressed
+member bytes and reviewed metadata (timestamps, compression type/size,
+CRC, attributes, creator and flags) matched. Member ordering and header
+offsets differ, so exact executable reproduction is not established.
+PE x64 GUI subsystem; DllCharacteristics 0xc160 includes ASLR, DEP,
+high entropy VA and CFG flags. These are header observations, not a
+comprehensive mitigation validation. Manifest requests asInvoker and
+uiAccess=false. Windows Defender service, antivirus and real-time
+protection enabled, signatures 1.463.572.0. Custom scan command for
+the exact EXE completed; no matching new detections in the queried
+window, and the EXE hash remained exact. This is not an independent
+malware analysis or assurance of safety. Authenticode NotSigned.
+Native advisory coverage, license clearance, clean-host acceptance
+and signing remain open. No new native public distribution.

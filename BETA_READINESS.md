@@ -2524,3 +2524,16 @@ Microsoft VC runtime redistribution and complete third-party/static
 component provenance, native security review, signing and clean host
 acceptance remain open. No public native distribution. P1/P2 and Core
 unchanged. Beta HOLD.
+
+## Checkpoint 288: native security observations
+
+Confirmed main ecb3ac7. CP287 exact inventory compared with CP286:
+18 notice files added, zero removed, 18 native binary records exact.
+Only base_library.zip changed among common outer entries; all 155
+member contents matched, ordering/offsets differ. PE x64 GUI, ASLR,
+DEP, high entropy VA and CFG flags, asInvoker/uiAccess=false verified.
+Defender custom scan command completed with no matching new detections
+reported, signatures 1.463.572.0, realtime protection enabled; hash
+unchanged. These observations do not constitute full native security
+clearance. Authenticode NotSigned; independent review, native advisories,
+redistribution clearance and clean-host test remain open. Beta HOLD.

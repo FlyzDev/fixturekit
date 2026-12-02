@@ -134,7 +134,7 @@ def report_section(report, index=1):
     return f"""<section id="run-{index}" class="report-section">
 <div class="hero"><h2>Run {index} · {scenario_label}</h2><span class="state {overall}">{overall.upper()}</span></div>
 <div class="metrics">{metric_cards(counts)}</div>
-<div class="lab-table" tabindex="0" role="region" aria-label="Run {index} execution stages"><table><thead><tr><th scope="col">Stage</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="lab-table" tabindex="0" role="region" aria-label="Run {index} execution stages"><table aria-label="Run {index} execution stages"><thead><tr><th scope="col">Stage</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>"""
 
 

@@ -16,6 +16,7 @@ class Markup(HTMLParser):
         self.remote = []
         self.tags = []
         self.regions = []
+        self.table_labels = []
         self.column_headers = 0
 
     def handle_starttag(self, tag, attrs):
@@ -23,6 +24,8 @@ class Markup(HTMLParser):
         a = dict(attrs)
         if a.get("role") == "region":
             self.regions.append(a)
+        if tag == "table":
+            self.table_labels.append(a.get("aria-label"))
         if tag == "th" and a.get("scope") == "col":
             self.column_headers += 1
         if "id" in a:
@@ -56,6 +59,8 @@ class DashboardLayoutTests(unittest.TestCase):
         labels = [region.get("aria-label") for region in markup.regions]
         self.assertEqual(len(labels), 4)
         self.assertEqual(len(set(labels)), 4)
+        self.assertEqual(markup.table_labels, labels)
+        self.assertTrue(all(markup.table_labels))
         self.assertTrue(all(region.get("tabindex") == "0" for region in markup.regions))
         self.assertEqual(markup.column_headers, 16)
         self.assertEqual(markup.links.count("#top"), 5)

@@ -108,5 +108,5 @@ def section(report, index, metric_cards):
 <p>Consumer revision <code>{REVISION[:7]}</code> · {summary["projection_filtered"]} filtered case(s)</p>
 <p>Expected rejection is a successful observation, not a failed test. A mismatch may also indicate an unexpected normalized value.</p>
 <div class="metrics">{metrics}</div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Run {index} Cosa compatibility matrix"><table><thead><tr><th scope="col">Case</th><th scope="col">Difference</th><th scope="col">Parser</th><th scope="col">Policy</th><th scope="col">Expectation</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Run {index} Cosa compatibility matrix"><table aria-label="Run {index} Cosa compatibility matrix"><thead><tr><th scope="col">Case</th><th scope="col">Difference</th><th scope="col">Parser</th><th scope="col">Policy</th><th scope="col">Expectation</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>"""

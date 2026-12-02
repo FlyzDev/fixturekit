@@ -2891,3 +2891,14 @@ Automatic security updates remain disabled; deliberate hash-lock review
 retained. Both pinned review issues remain open with zero comments.
 Documented settings and limitations in SECURITY.md. No release, CI
 permission or dependency changes. Independent review open; Beta HOLD.
+
+## Checkpoint 329: dependency graph visibility
+
+Confirmed main 56de0c1 and Core Tests 46957417674 success.
+GitHub SBOM: 235 rows, 227 unique versioned PyPI pairs. Compared
+normalized PyPI names and exact versions to 14 tracked hash locks
+(9 ordinary, 3 candidate, 2 TP-Link research): all 223 unique
+locked pairs present, none missing. Aggregate graph visibility only;
+not manifest-level attribution, installed bytes, native coverage or
+completed advisory evaluation. Existing explicit inventory audits
+remain required. No dependency, CI or settings changes. Beta HOLD.

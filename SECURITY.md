@@ -23,6 +23,11 @@ regenerated and tested deliberately.
 
 The API returned no open secret or dependency alerts at that inspection;
 initial scan completion and full dependency coverage were not established.
+At checkpoint 329, the GitHub SBOM contained all 223 unique exact
+PyPI name/version pairs across 14 ordinary, candidate and TP-Link
+research lock files. This confirms aggregate version visibility at that
+inspection, not per-manifest attribution, artifact hash verification,
+native dependency coverage or completion of advisory evaluation.
 Absence of alerts is not evidence that every secret or vulnerability
 would be detected. Review the current [repository security dashboard](https://github.com/FlyzDev/fixturekit/security)
 for live status.

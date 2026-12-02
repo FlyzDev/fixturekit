@@ -1907,3 +1907,20 @@ ordinary dependency audit 46932673106 was 7/8 successful with one
 pending at inspection; unified 46932673019, candidate probe
 46932673122 and scenario runs remained in progress. Do not infer
 their acceptance. Beta HOLD.
+
+## Checkpoint 245: Alpha 9 platform and audit evidence
+
+At 9c24474 the ordinary locked audit 46932673106 passed 8/8.
+Downloaded all eight target inventories and advisory reports;
+strictly reassessed complete coverage, exact Alpha 9 version and
+zero known findings across 106 package entries (including repeated
+distributions across environments). Unified run 46932673019:
+Linux all 36/36 and Windows consumers 24/24 passed; downloaded and
+independently reverified all eight collection files across both
+artifacts. macOS all remained pending at inspection. Shared
+climate scenarios 46932673115 and standalone HA lab 46932673230
+passed. HA wheel probe 46932673122 and network chaos 46932673169
+were still in progress. New Plugwise Alpha 9 hosted parser job
+in 46932755033 passed. Updated two active network README install
+pins, preserving historical evidence. No full platform acceptance
+until remaining jobs complete; no independent review. Beta HOLD.

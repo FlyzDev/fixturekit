@@ -25,7 +25,7 @@ Verify that the revision is `ff428b0e2c46af894c55711c2a3e427fce6b1ef2`.
 Then build the binary from that checkout:
 
     (cd toxiproxy-pilot && go build -trimpath -o ../toxiproxy-server ./cmd/server)
-    python -m pip install iot-fixturekit==0.1.0a8 python-kasa==0.13.0
+    python -m pip install iot-fixturekit==0.1.0a9 python-kasa==0.13.0
     FIXTUREKIT_TOXIPROXY="$PWD/toxiproxy-server" python -m unittest discover -s examples/network-chaos -v
 
 The test starts and stops its own proxy subprocess and synthetic HTTP

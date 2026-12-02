@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "steps": [
+    {"response": {"status": 200, "temperature": 19}, "expected": {"status": "available", "temperature": 19}},
+    {"response": {"status": 503}, "expected": {"status": "unavailable"}},
+    {"response": {"status": 503}, "expected": {"status": "unavailable"}},
+    {"response": {"status": 200, "temperature": 23}, "expected": {"status": "available", "temperature": 23}}
+  ]
+}

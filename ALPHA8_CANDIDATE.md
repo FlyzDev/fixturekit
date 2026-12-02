@@ -30,3 +30,17 @@ pre-commit manifest validation passed. Metadata version 0.1.0a8;
 only optional pytest extra, no mandatory runtime dependencies.
 These measurements precede this documentation commit; final
 revision-specific candidate checks remain required.
+
+## Hosted acceptance at d276a67
+
+Read-only release check 46881137578 passed distribution verification,
+197 source tests, 19 installed integration tests, actual pre-commit
+consumer checks (4/4) and checksum recording. Core platform matrix
+46881136426 passed all five Python/OS jobs. Hosted checksums for that
+revision are available in the run log. That workflow did not retain the
+distribution bytes, so they cannot be retrieved for local byte
+verification. The updated read-only workflow retains the exact checked
+wheel and normalized sdist, SHA256SUMS and SOURCE_REVISION for seven
+days. No publication credentials or release creation are involved.
+A fresh check of the resulting revision is required before choosing
+release bytes. Published Alpha 7 and the beta HOLD are unchanged.

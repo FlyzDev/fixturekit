@@ -42,4 +42,14 @@ jobs:
         run: |
           "$RUNNER_TEMP/wheel-venv/bin/python" scripts/check_precommit.py
       - name: Record checksums
-        run: sha256sum dist/*
+        run: |
+          (cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS)
+          cat dist/SHA256SUMS
+          printf '%s\n' "$GITHUB_SHA" > dist/SOURCE_REVISION
+      - name: Retain checked candidate for independent byte verification
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: checked-release-candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

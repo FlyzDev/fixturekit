@@ -439,3 +439,14 @@ source archive bytes; strict distribution and Twine validation,
 197 source tests and 19 installed integration tests passed.
 Final revision-specific read-only CI and hook checks remain required.
 No release authorization or beta gate waiver. HOLD beta.
+
+## Checkpoint 157: Alpha 8 hosted acceptance
+
+Read-only release check 46881137578 at d276a67 passed, including
+197 source tests, 19 installed integration tests and actual hook
+consumer 4/4. Five-job Core matrix 46881136426 passed. The prior
+release-check workflow logged hashes but did not retain the tested
+artifacts; it now retains the exact checked distribution pair with
+checksums and source revision for subsequent byte verification.
+No release has been created, and no publishing workflow was invoked.
+Alpha release and beta readiness are separate decisions.

@@ -266,3 +266,7 @@ remain to be evaluated.
 Run viewer regression tests:
 
     python3 -m unittest discover -s examples/studio -v
+
+The optional [loopback network pilot](../network-chaos/README.md) can emit a
+separate three-case JSON report for the offline viewer. It is not included in
+collection scopes, the unified runner, or the recorded 36-check demo.

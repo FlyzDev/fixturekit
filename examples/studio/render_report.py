@@ -7,10 +7,11 @@ import sys
 
 if __package__:
     from . import compatibility_view as compatibility
-    from . import kasa_view
+    from . import kasa_view, chaos_view
 else:
     import compatibility_view as compatibility
     import kasa_view
+    import chaos_view
 
 MAX_BYTES = 65536
 MAX_REPORTS = 32
@@ -83,17 +84,27 @@ def consumer_view(report):
     return COMPATIBILITY_VIEWS[name]
 
 
+def is_chaos(report):
+    return type(report) is dict and report.get("scenario") == chaos_view.IDENTITY
+
+
 def validate_any(report):
+    if is_chaos(report):
+        return chaos_view.validate(report)
     if type(report) is dict and "consumer" in report:
         return consumer_view(report).validate(report)
     return validate(report)
 
 
 def report_title(report):
+    if is_chaos(report):
+        return chaos_view.TITLE
     return consumer_view(report).TITLE if "consumer" in report else SCENARIOS[report["scenario"]]
 
 
 def report_counts(report):
+    if is_chaos(report):
+        return chaos_view.counts(report)
     if "consumer" in report:
         return consumer_view(report).counts(report)
     return {k: sum(s.get(k, 0) for s in report["stages"])
@@ -109,6 +120,8 @@ def read_report(path):
 
 
 def report_section(report, index=1):
+    if is_chaos(report):
+        return chaos_view.section(report, index, metric_cards)
     if "consumer" in report:
         return consumer_view(report).section(report, index, metric_cards)
     validate(report)
@@ -160,7 +173,7 @@ def render_many(reports):
         title = report_title(reports[0])
         intro = "Report schema v1 · synthetic observations · no live devices" if "consumer" in reports[0] else "Report schema v1 · synthetic scenario · no live devices"
         navigation = ""
-        sections = sections.replace(f"Run 1 · {title}", "Compatibility matrix" if "consumer" in reports[0] else "Execution stages", 1)
+        sections = sections.replace(f"Run 1 · {title}", "Fault checks" if is_chaos(reports[0]) else "Compatibility matrix" if "consumer" in reports[0] else "Execution stages", 1)
         # Single-report metrics appear only once.
         sections = sections.replace(f'<div class="metrics">{metrics}</div>', "", 1)
     else:
@@ -170,7 +183,7 @@ def render_many(reports):
         for index, report in enumerate(reports, 1):
             stats = report_counts(report)
             status = report["status"]
-            label = "Compatibility" if "consumer" in report else "Virtual device lab"
+            label = "Loopback pilot" if is_chaos(report) else "Compatibility" if "consumer" in report else "Virtual device lab"
             cards.append(
                 f'<li class="run-card"><span class="run-meta">{label}</span>'
                 f'<a href="#run-{index}">Run {index} · {report_title(report)}</a>'

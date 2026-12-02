@@ -25,7 +25,7 @@ Verify that the revision is `ff428b0e2c46af894c55711c2a3e427fce6b1ef2`.
 Then build the binary from that checkout:
 
     (cd toxiproxy-pilot && go build -trimpath -o ../toxiproxy-server ./cmd/server)
-    python -m pip install iot-fixturekit==0.1.0a6
+    python -m pip install iot-fixturekit==0.1.0a7
     FIXTUREKIT_TOXIPROXY="$PWD/toxiproxy-server" python -m unittest discover -s examples/network-chaos -v
 
 The test starts and stops its own proxy subprocess and synthetic HTTP
@@ -42,3 +42,16 @@ not that binary version string, identifies the evaluated release.
 The pilot currently uses Python's HTTP client, not a production integration.
 Timing is a fault assertion, not a performance benchmark. Studio scenario
 integration and real consumer resilience testing remain separate steps.
+
+## Optional Studio report
+
+From the repository root, with the trusted pinned binary and released package installed:
+
+    FIXTUREKIT_TOXIPROXY="$PWD/toxiproxy-server" python examples/network-chaos/run_report.py > network-chaos.json
+    python -m examples.studio.render_report network-chaos.json > chaos-dashboard.html
+
+The report contains only three fixed case identifiers and pass/fail/error outcomes;
+no raw payloads, paths, ports, tokens, or tracebacks are serialized. The runner
+returns 0/1/2 for pass/fail/error respectively. The offline viewer can combine
+this report with other reports supplied explicitly. The unified runner, collection
+scopes and 36-check recorded demo do not include this optional pilot.

@@ -16,8 +16,8 @@ first-party testing, not independent certification.
   dependency/source downloads. Rendering completed reports is offline.
 - **Excluded:** live device access, arbitrary scripts/captures, universal
   firmware compatibility, GUI control service, passive capture, and the
-  unfinished Studio Network Chaos integration. The separate loopback
-  pilot is not part of the unified runner.
+  unfinished unified Studio Network Chaos execution. The optional loopback
+  pilot has a separate report reader and producer, not part of the unified runner.
 
 The proposed scope does not change the existing roadmap exit criteria.
 Do not label this baseline beta or stable until those gates are met.

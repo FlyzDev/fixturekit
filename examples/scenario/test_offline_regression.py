@@ -1,11 +1,13 @@
 """Acceptance for the small offline climate regression prototype."""
 from contextlib import redirect_stdout
 import io
+from pathlib import Path
+import tempfile
 import json
 import unittest
 
 from examples.scenario.offline_regression import (KINDS, REQUEST, OrderedReplay,
-                                                   main, read_state, run_case)
+                                                   load_manifest, main, read_state, run_case, run_manifest)
 from examples.replay.replay_contract import fault_frame
 from iot_fixturekit import FixtureError
 
@@ -45,6 +47,65 @@ class OfflineRegressionTests(unittest.TestCase):
     def test_incomplete_replay_rejected(self):
         result = run_case("climate-recovery", lambda session: {"status": "unavailable"})
         self.assertEqual(result, {"kind": "climate-recovery", "status": "error", "stage": "replay"})
+
+    def test_custom_manifest(self):
+        path = Path(__file__).with_name("climate-custom.json")
+        self.assertEqual(run_manifest(path), {"kind": "custom-climate", "status": "pass",
+                                              "observations": 4, "differences": {}})
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(main(["--manifest", str(path)]), 0)
+        self.assertEqual(json.loads(output.getvalue())["scenarios"][0]["observations"], 4)
+
+    def test_manifest_independent_expectations_detect_drift(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "private-name.json"
+            document = {"schema_version": 1, "steps": [
+                {"response": {"status": 200, "temperature": 19},
+                 "expected": {"status": "available", "temperature": 20}}]}
+            path.write_text(json.dumps(document), encoding="utf-8")
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(main(["--manifest", str(path)]), 1)
+            report = json.loads(output.getvalue())
+            self.assertEqual(report["scenarios"][0]["differences"], {"values_changed": 1})
+            self.assertNotIn("private-name", output.getvalue())
+            self.assertNotIn("temperature", output.getvalue())
+
+    def test_manifest_rejects_unknown_fields_invalid_types_and_limits(self):
+        step = {"response": {"status": 503}, "expected": {"status": "unavailable"}}
+        invalid = [
+            {"schema_version": True, "steps": [step]},
+            {"schema_version": 1, "steps": []},
+            {"schema_version": 1, "steps": [step] * 33},
+            {"schema_version": 1, "steps": [step], "command": "demo"},
+        ]
+        for response, expected in [
+            ({"status": 200, "temperature": True}, step["expected"]),
+            ({"status": 200, "temperature": 101}, step["expected"]),
+            ({"status": 503, "temperature": 20}, step["expected"]),
+            ({"status": 401}, step["expected"]),
+            ({"status": 503, "url": "demo"}, step["expected"]),
+            (step["response"], {"status": "unavailable", "temperature": 20}),
+            (step["response"], {"status": "available", "temperature": float("nan")}),
+        ]:
+            invalid.append({"schema_version": 1, "steps": [{"response": response, "expected": expected}]})
+        for document in invalid:
+            with self.assertRaises(FixtureError):
+                load_manifest(document)
+        self.assertEqual(len(load_manifest({"schema_version": 1, "steps": [step] * 32})[0]), 32)
+
+    def test_manifest_invalid_json_and_missing_file_are_fixed_errors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "private-name.json"
+            expected = {"kind": "custom-climate", "status": "error", "stage": "manifest"}
+            self.assertEqual(run_manifest(path), expected)
+            path.write_text('{"schema_version":1,"schema_version":1,"steps":[]}', encoding="utf-8")
+            self.assertEqual(run_manifest(path), expected)
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(main(["--manifest", str(path)]), 2)
+            self.assertNotIn("private-name", output.getvalue())
 
     def test_cli_json(self):
         output = io.StringIO()

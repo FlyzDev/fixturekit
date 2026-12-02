@@ -40,6 +40,22 @@ stays frozen after recovery. Exit 0 means passed, 1 comparison failure, 2
 execution or contract error. Installation requires package access; execution
 requires no device, network service or Home Assistant installation.
 
+### Define a reviewed synthetic climate sequence
+
+    python -m examples.scenario.offline_regression --manifest examples/scenario/climate-custom.json
+
+The version-1 manifest accepts one to 32 sequential steps, each with an
+independent `response` and `expected` object. Responses are either status
+200 with a finite numeric `temperature` (-50 to 100), or status 503 with
+no other fields. Expected states are `available` with temperature, or
+`unavailable` without temperature. Unknown fields, versions and invalid
+values are rejected. Responses and expectations need not agree: a mismatch
+is a regression failure, not an invalid manifest. All requests still use the
+same fixed synthetic climate identity. No commands, URLs, imports, captures,
+credentials or network calls can be specified by the manifest. Use only
+reviewed synthetic files. Reports contain no input paths or values.
+The bundled scenarios and their earlier manifest format are unchanged.
+
 This is a sequential regression example, not a time simulation, actual device
 parser acceptance, or a released Core command. The fixed manifest duration is
 not simulated here. The existing full HA lab remains separate. The optional

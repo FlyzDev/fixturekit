@@ -41,3 +41,4 @@ jobs:
       - run: python -m pip check
       - run: python -m unittest examples.scenario.test_offline_regression -v
       - run: python -m examples.scenario.offline_regression
+      - run: python -m examples.scenario.offline_regression --manifest examples/scenario/climate-custom.json

@@ -44,3 +44,38 @@ wheel and normalized sdist, SHA256SUMS and SOURCE_REVISION for seven
 days. No publication credentials or release creation are involved.
 A fresh check of the resulting revision is required before choosing
 release bytes. Published Alpha 7 and the beta HOLD are unchanged.
+
+## Final candidate acceptance — checkpoint 158
+
+Technical alpha release decision: GO for the exact checked artifacts,
+not for a rebuild from a later documentation commit.
+
+- Candidate source: a631a6d9f47b27a8def1c6e4beca60a83cc57a8f
+- Read-only candidate run: https://github.com/FlyzDev/fixturekit/actions/runs/46881372951
+- Supported Core matrix: https://github.com/FlyzDev/fixturekit/actions/runs/46881371697 (five jobs passed)
+- Optional comparison, offline replay and Pages checks passed.
+- Actual hook consumer checks 4/4 passed on the candidate revision.
+- Downloaded checked-release-candidate artifact locally; verified
+  SOURCE_REVISION, both SHA256SUMS entries, nine runtime module bytes
+  against the exact Git revision, distribution contents, extracted
+  source tests 197/197 and clean installed wheel tests 19/19.
+- SHA-256:
+
+```text
+34c47a53d4d35b8614db7ab9f4af8c180c9fc3f9f588f2e9c3c30e6f2b2293ab  iot_fixturekit-0.1.0a8-py3-none-any.whl
+a2fa4dcff0d1f59453a21b250da0c6a6148ffc12852ef9dc5ec58e64de9b3b23  iot_fixturekit-0.1.0a8.tar.gz
+```
+
+The retained CI artifact expires after seven days. The verified
+local copy is retained separately. Do not substitute a rebuilt
+package or use this documentation revision as the candidate tag.
+Release metadata and documentation in the checked archives reflect
+the source at build time, not this later acceptance record.
+
+Publication is a separate operation: create the prerelease/tag at the
+exact candidate revision, attach the checked bytes, verify downloads,
+and use a manually approved hash-pinned Alpha 8 publication workflow.
+The existing Alpha 7 publication workflow still targets Alpha 7.
+No tag, release, publication or dependency-pin promotion was performed
+during this assessment. The independent review and Climate advisory
+gates remain open; beta HOLD.

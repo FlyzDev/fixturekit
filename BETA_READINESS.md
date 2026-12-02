@@ -450,3 +450,14 @@ artifacts; it now retains the exact checked distribution pair with
 checksums and source revision for subsequent byte verification.
 No release has been created, and no publishing workflow was invoked.
 Alpha release and beta readiness are separate decisions.
+
+## Checkpoint 158: exact Alpha 8 candidate accepted
+
+Technical GO for Alpha 8 candidate a631a6d, with retained artifact
+run 46881372951 and five-job Core matrix 46881371697 passing.
+Both downloaded hashes and all nine runtime source bytes independently
+recomputed locally; source 197/197, installed wheel 19/19, hosted
+actual hook 4/4. See ALPHA8_CANDIDATE.md for exact hashes and
+publication boundaries. Alpha 7 remains the public release.
+Independent review issues #1 and #2 still have no comments.
+Beta HOLD; the alpha candidate acceptance is not a beta waiver.

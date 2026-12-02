@@ -1,9 +1,14 @@
-"""Offline HTML viewer for the bundled Lab v1 report. No network or scripts."""
+"""Offline HTML viewer for the bundled Lab and compatibility v1 reports. No network or scripts."""
 import argparse
 import html
 import json
 from pathlib import Path
 import sys
+
+if __package__:
+    from . import compatibility_view as compatibility
+else:
+    import compatibility_view as compatibility
 
 MAX_BYTES = 65536
 MAX_REPORTS = 32
@@ -66,15 +71,34 @@ def validate(report):
     return report
 
 
+def validate_any(report):
+    if type(report) is dict and "consumer" in report:
+        return compatibility.validate(report)
+    return validate(report)
+
+
+def report_title(report):
+    return compatibility.TITLE if "consumer" in report else SCENARIOS[report["scenario"]]
+
+
+def report_counts(report):
+    if "consumer" in report:
+        return compatibility.counts(report)
+    return {k: sum(s.get(k, 0) for s in report["stages"])
+            for k in ("tests", "passed", "failed", "skipped")}
+
+
 def read_report(path):
     with Path(path).open("rb") as handle:
         raw = handle.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError("report too large")
-    return validate(json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs))
+    return validate_any(json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs))
 
 
 def report_section(report, index=1):
+    if "consumer" in report:
+        return compatibility.section(report, index, metric_cards)
     validate(report)
     by_name = {stage["name"]: stage for stage in report["stages"]}
     counts = {k: sum(s.get(k, 0) for s in report["stages"])
@@ -111,31 +135,31 @@ def render_many(reports):
     if type(reports) is not list or not 1 <= len(reports) <= MAX_REPORTS:
         raise ValueError("invalid report collection size")
     for report in reports:
-        validate(report)
-    counts = {key: sum(stage.get(key, 0) for report in reports for stage in report["stages"])
+        validate_any(report)
+    counts = {key: sum(report_counts(report)[key] for report in reports)
               for key in ("tests", "passed", "failed", "skipped")}
     statuses = [report["status"] for report in reports]
     overall = "error" if "error" in statuses else "fail" if "fail" in statuses else "pass"
     sections = "".join(report_section(report, index) for index, report in enumerate(reports, 1))
     metrics = metric_cards(counts)
     if len(reports) == 1:
-        title = SCENARIOS[reports[0]["scenario"]]
-        intro = "Report schema v1 · synthetic scenario · no live devices"
+        title = report_title(reports[0])
+        intro = "Report schema v1 · synthetic observations · no live devices" if "consumer" in reports[0] else "Report schema v1 · synthetic scenario · no live devices"
         navigation = ""
-        sections = sections.replace(f"Run 1 · {title}", "Execution stages", 1)
+        sections = sections.replace(f"Run 1 · {title}", "Compatibility matrix" if "consumer" in reports[0] else "Execution stages", 1)
         # Single-report metrics appear only once.
         sections = sections.replace(f'<div class="metrics">{metrics}</div>', "", 1)
     else:
-        title = "Scenario reports"
+        title = "Studio reports" if any("consumer" in report for report in reports) else "Scenario reports"
         intro = f'{len(reports)} supplied reports · {statuses.count("pass")} passed · {statuses.count("fail")} failed · {statuses.count("error")} errors'
         navigation = '<nav aria-label="Report navigation"><h2>Runs</h2><ol>' + "".join(
-            f'<li><a href="#run-{index}">Run {index} · {SCENARIOS[report["scenario"]]}</a> <span class="state {report["status"]}">{report["status"].upper()}</span></li>'
+            f'<li><a href="#run-{index}">Run {index} · {report_title(report)}</a> <span class="state {report["status"]}">{report["status"].upper()}</span></li>'
             for index, report in enumerate(reports, 1)
         ) + '</ol><p>Runs follow input order, not verified chronological order. Repeated reports count separately.</p></nav>'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>FixtureKit Studio · Lab report</title>
+<title>FixtureKit Studio · Local reports</title>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;background:#10151b;color:#e8edf2;font:15px system-ui,sans-serif;line-height:1.5}}
 main{{max-width:960px;margin:auto;padding:48px 24px}}header{{border-bottom:1px solid #33404d;padding-bottom:24px}}
@@ -148,6 +172,7 @@ table{{width:100%;border-collapse:collapse;text-align:left;background:#17202a}}t
 thead th{{font-size:12px;color:#adbac8;text-transform:uppercase;letter-spacing:1px}}tbody th{{font-weight:600}}
 .state{{font-weight:700;font-size:12px;letter-spacing:.8px;white-space:nowrap}}.pass{{color:#86dfb0}}.fail,.error{{color:#ffb1a8}}.not-run{{color:#adbac8}}
 nav ol{{padding-left:24px}}nav li{{margin:8px 0}}a{{color:#a9cef9}}a:focus-visible{{outline:2px solid #a9cef9;outline-offset:3px}}.report-section{{margin-top:32px;scroll-margin-top:12px}}.report-section h2{{margin:0 0 12px}}
+ .table-scroll{{overflow-x:auto;max-width:100%}}.table-scroll table{{min-width:570px}}.table-scroll:focus-visible{{outline:2px solid #a9cef9}}
 footer{{margin-top:32px;color:#adbac8;font-size:13px}}@media(max-width:600px){{main{{padding:24px 12px}}.metrics{{grid-template-columns:repeat(2,1fr)}}th,td{{padding:8px}}h1{{font-size:28px}}}}
 </style></head><body><main><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
 <div class="hero"><h1>{title}</h1><span class="state {overall}">{overall.upper()}</span></div>
@@ -170,7 +195,7 @@ def main(argv=None):
             raise ValueError("too many reports")
         print(render_many([read_report(path) for path in args.report]))
     except (OSError, ValueError, TypeError, RecursionError):
-        print("Invalid or unsupported Lab report.", file=sys.stderr)
+        print("Invalid or unsupported Studio report.", file=sys.stderr)
         return 2
     return 0
 

@@ -117,7 +117,9 @@ laboratory dependencies separate.
 - [x] Hosted consumer comparison passed.
 - [x] Fixed Cosa compatibility report: observed diff counts, parser and
       projection outcomes, reviewed expectation matching and CLI exit status.
-- [ ] Verify hosted report and design a bounded read-only report viewer.
+- [x] Hosted Cosa JSON report verified.
+- [x] Bounded offline compatibility viewer and mixed Lab dashboard.
+- [ ] Verify hosted HTML artifact and evaluate a second consumer.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
       ([example](examples/ha-lab/README.md)); hosted verification passed.

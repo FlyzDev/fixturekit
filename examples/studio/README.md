@@ -39,6 +39,29 @@ produce a useful report. Render it separately:
 
     python3 examples/studio/render_report.py lab-report.json > lab-report.html
 
+## View compatibility observations
+
+Render a completed [Cosa compatibility matrix](../diff/cosa/README.md#generate-a-compatibility-report)
+without installing the consumer, Home Assistant, or DeepDiff:
+
+    python3 examples/studio/render_report.py compatibility.json > compatibility.html
+
+The viewer accepts only the fixed Cosa v1 case vocabulary and pinned
+consumer revision. It validates the case order, allowed categories,
+bounded integer counts, summary totals and expectation-match flags.
+An expected rejection is not a failed test. A mismatch can also be a
+normalized-value assertion failure. The report does not establish
+provenance, device safety or general firmware compatibility.
+
+Combine the compatibility matrix with existing Lab reports:
+
+    python3 examples/studio/render_report.py recovery.json frozen.json compatibility.json > dashboard.html
+
+In mixed dashboards, aggregate test counts include compatibility cases;
+passed means an observed case matched its reviewed expectation. The
+compatibility matrix has a separate horizontally scrollable table for
+narrow screens. No client-side scripts or remote assets are required.
+
 ## Compare multiple reports
 
 Supply two or more existing reports (up to 32, each limited to 64 KiB):
@@ -56,7 +79,7 @@ passed/failed/skipped counts, and the status of each expected stage,
 including stages that did not run. Use fresh output filenames to avoid
 overwriting previous reports.
 
-The viewer accepts only the current synthetic climate-recovery and climate-frozen schemas
+The viewer accepts only the bundled climate-recovery, climate-frozen and Cosa compatibility v1 schemas
 and checks version, exact fields, stage order, counts and consistency.
 Malformed, oversized, duplicate-key or incomplete success reports are
 rejected; the viewer returns exit code 2 and no HTML on invalid input.

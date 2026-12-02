@@ -75,3 +75,7 @@ privacy guarantee. Use a fresh output filename; shell redirection itself
 can overwrite a file.
 
 The existing parser tests remain independent of this report producer.
+
+Render this completed report in the standard-library-only
+[Studio viewer](../../studio/README.md#view-compatibility-observations).
+The viewer can also combine it with the climate Lab reports.

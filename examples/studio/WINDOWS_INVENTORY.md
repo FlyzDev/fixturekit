@@ -100,3 +100,16 @@ window, and the EXE hash remained exact. This is not an independent
 malware analysis or assurance of safety. Authenticode NotSigned.
 Native advisory coverage, license clearance, clean-host acceptance
 and signing remain open. No new native public distribution.
+
+## Checkpoint 289: local native review bundle
+
+The exact CP287 EXE, CP288 inventory, 18 pinned notice files,
+README and canonical manifest are packaged in a 22-member ZIP.
+Exporter/verifier: scripts/export_studio_windows_review.py.
+Two builds from identical input matched byte-for-byte on desktop-2080;
+modified README content was rejected. Archive 12801731 bytes, SHA-256
+dddd215924107c6c4c1e539389ee7ccb34a5e7c39e6bc224dd797caed64faf0e.
+Manifest explicitly holds native publication, binds known source and
+evidence revisions and records all member hashes. This demonstrates
+repeatability of the review ZIP, not reproducibility of the EXE itself.
+Local unsigned evidence only; no public release or legal/security clearance.

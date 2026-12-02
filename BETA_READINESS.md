@@ -2537,3 +2537,16 @@ reported, signatures 1.463.572.0, realtime protection enabled; hash
 unchanged. These observations do not constitute full native security
 clearance. Authenticode NotSigned; independent review, native advisories,
 redistribution clearance and clean-host test remain open. Beta HOLD.
+
+## Checkpoint 289: local native review bundle
+
+Confirmed main 873cf32. Created deterministic 22-member local review
+ZIP from the pinned CP287 EXE, CP288 inventory, 18 notice files,
+README and canonical HOLD manifest. 12801731 bytes, SHA-256
+dddd215924107c6c4c1e539389ee7ccb34a5e7c39e6bc224dd797caed64faf0e.
+Two actual Windows exports matched; independent verifier rejected
+a modified README. Initial negative-test shell wrapper failed due
+PowerShell stderr/quoting handling; direct Python assertion then
+passed. EXE reproducibility, native advisory review, redistribution
+clearance, signing, clean-host and independent acceptance remain
+open. No public EXE or review ZIP; P1/P2 and Core unchanged. Beta HOLD.

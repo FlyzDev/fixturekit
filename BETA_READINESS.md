@@ -2912,3 +2912,13 @@ Actions permissions with automatic PR approval disabled. No PR or
 required-check mandate added. Normal push remains allowed by policy;
 no destructive push attempted. Existing release and independent
 review gates remain unchanged. Beta HOLD.
+
+## Checkpoint 333: release protection
+
+Confirmed main 8b8e39f, normal fast-forward push and Core Tests
+46958301693 success. CP332 active tag ruleset 28600832 protects v*
+against updates/deletion without bypass actors. CP333 immutable releases
+enabled and verified via API. Future releases require complete assets
+before publishing; existing nine alphas are not retroactively immutable.
+A9 asset digest metadata matches recorded values. No tag, asset,
+dependency or release changes; no new publication rehearsal. Beta HOLD.

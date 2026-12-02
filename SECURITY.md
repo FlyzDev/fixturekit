@@ -40,6 +40,15 @@ by this ruleset. Default Actions workflow permissions are read-only,
 and Actions cannot approve pull requests. These settings are
 defense-in-depth, not independent review or release attestation.
 
+Version tags matching v* are protected by active ruleset 28600832:
+updates and deletion are prohibited, with no configured bypass actors.
+New tag creation remains permitted. GitHub immutable releases were
+enabled at checkpoint 333 for future publications. Prepare a draft,
+attach and verify all assets, then publish. Existing Alpha 1–9 release
+assets are not retroactively immutable; retain exact published hashes
+and never replace those artifacts. Alpha 9 asset digest metadata
+matches the recorded release at this inspection.
+
 ## Security boundaries
 
 FixtureKit performs local projection and heuristic fixture checks. It is

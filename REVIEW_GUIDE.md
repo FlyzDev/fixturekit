@@ -82,7 +82,12 @@ It uses a synthetic loopback plug, a separate pinned pre-release HA
 environment, and published FixtureKit Alpha 8. On Linux/macOS, with Git,
 uv and a native compiler available, run from a current source checkout:
 
-    uv run --no-project --python 3.14 --with uv==0.13.12 --with pip-audit==2.10.1 python scripts/run_tplink_research.py --output-dir tplink-review
+    python3.14 scripts/install_audit_tools.py --output-dir tplink-tools
+    PATH="$PWD/tplink-tools/env/bin:$PATH" tplink-tools/env/bin/python scripts/run_tplink_research.py --output-dir tplink-review
+
+The first command requires a trusted Python 3.14 interpreter and pip.
+It installs and audits the hash-locked tool environment; the second
+uses that environment for the research runner.
 
 Use a new output directory. The runner builds three fixed source wheels,
 installs a fresh hash-checked environment, audits the installed

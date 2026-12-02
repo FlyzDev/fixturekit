@@ -1158,3 +1158,19 @@ the resolved historical Pillow gate from current independent-review
 and pre-release HA limitations. Public deployment and new hosted
 byte check pending; no package publication, stable HA promotion or
 independent feedback inferred. Beta HOLD.
+
+## Checkpoint 199: public portable acceptance and reviewer entry point
+
+Pages run 46904845298 at 397792c passed. The live landing page,
+portable ZIP and checksum matched the repository bytes. Downloaded
+ZIP SHA-256 f64396f036bb5c1b5de15d8f3ff416c24265cd5a9513065105dfbe7d284e8d9a
+verified; extracted example passed 9/9 tests with published Alpha 8.
+All five Core platform jobs passed the deterministic archive
+comparison; all three Studio viewer jobs passed. Roadmap records
+the observed consumer result, not independent adoption. Advanced
+review instructions use the audited hash-locked research bootstrap.
+Stable HA and official harness remain 2026.11.3 at inspection;
+independent issues #1/#2 have no comments. A proposed synthetic
+HAR characterization was blocked by the local command policy and
+was not executed; no HAR finding or mitigation is claimed.
+Beta HOLD.

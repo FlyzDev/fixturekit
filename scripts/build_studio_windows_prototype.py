@@ -133,11 +133,17 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--windowed", action="store_true", help="Build experimental GUI subsystem variant")
+    parser.add_argument("--notices-dir", type=Path, help="Verified draft third-party notice bundle")
     args = parser.parse_args()
     if sys.platform != "win32" or platform.machine().upper() not in ("AMD64", "X86_64"):
         parser.error("Windows x64 only")
     if hashlib.sha256(args.archive.read_bytes()).hexdigest() != P2_SHA256:
         parser.error("P2 archive digest mismatch")
+    extra_data = []
+    if args.notices_dir is not None:
+        from collect_studio_windows_notices import validate
+        validate(args.notices_dir)
+        extra_data = ["--add-data", str(args.notices_dir.resolve()) + ";third_party_notices"]
     output = args.output.resolve()
     output.mkdir(exist_ok=False)
     source = output / "source"
@@ -163,7 +169,7 @@ def main():
         "--specpath", str(output), "--paths", str(source),
         "--add-data", str(source / "docs") + ";docs",
         "--add-data", str(source / "LICENSE") + ";.",
-        str(launcher),
+        *extra_data, str(launcher),
     ], cwd=source, check=True)
     executable = output / "dist" / (name + ".exe")
     print("EXE", executable.stat().st_size, hashlib.sha256(executable.read_bytes()).hexdigest())

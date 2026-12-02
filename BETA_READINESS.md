@@ -2509,3 +2509,18 @@ e5bee2a499904cfb3bb9c4902832209eb27f105dd25438ba84142f04c7ad96e4
 (12499729 bytes). Exact inventory confirms OpenSSL 3.5.9, zlib 1.3.2,
 Python 3.14, Tcl runtime 9.0.4. No complete advisory/license clearance,
 clean-host test or signing. Public P1/P2 and Core unchanged. Beta HOLD.
+
+## Checkpoint 287: embedded draft notices
+
+Confirmed main cf17d73. Added exact-hash collector/validator for 16
+license texts and two review/manifest files, using the installed
+CPython/PyInstaller licenses and CPython's pinned source dependencies.
+Separate optional native build flag validates the bundle before use.
+Actual Windows 2080 build 12569382 bytes SHA-256
+61ef5153ae1550712e538ee9dcaa9def0eac4277c14d16d99023fc2d0c1292d1;
+18/18 embedded notice files byte-exact; frozen self and GUI probes PASS.
+Manifest SHA-256 8b9c74778c1647cd339ab4f01723fc222ee0f03b9e37fc50c97afb8b762e147c.
+Microsoft VC runtime redistribution and complete third-party/static
+component provenance, native security review, signing and clean host
+acceptance remain open. No public native distribution. P1/P2 and Core
+unchanged. Beta HOLD.

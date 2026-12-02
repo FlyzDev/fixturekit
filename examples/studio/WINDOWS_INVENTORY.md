@@ -58,3 +58,23 @@ libtommath without PE version. Inventory JSON SHA-256
 006f8379e853f34afd4d433dcfd19573e39c8c6eb85811b05c946ac9f1068e05.
 Only outer LICENSE notice candidate; Tcl/Tk resources may be embedded
 in DLLs; complete notice and advisory review remains open. No public EXE.
+
+## Checkpoint 287: pinned draft notices
+
+The exact installed Python 3.14.10 and PyInstaller 6.22.3 license
+files and 14 license texts from the CPython v3.14.10 source-dependency
+revisions are pinned by SHA-256 in scripts/collect_studio_windows_notices.py.
+Runtime Tcl and Tk both report 9.0.4, OpenSSL 3.5.9, mpdecimal 4.0.0;
+Python zlib reports 1.3.1.zlib-ng, distinct from the native zlib1.dll
+file version 1.3.2.0. Source dependency list: https://github.com/python/cpython/blob/v3.14.10/PCbuild/get_externals.bat.
+The collection has 16 license texts, REVIEW.txt and manifest.json.
+Manifest SHA-256 8b9c74778c1647cd339ab4f01723fc222ee0f03b9e37fc50c97afb8b762e147c.
+Use the exact Windows build environment to run the collector with
+a new output directory; then pass --notices-dir to the existing
+build script. All 18 embedded files were compared byte-for-byte with
+the verified draft bundle. Native EXE 12569382 bytes, SHA-256
+61ef5153ae1550712e538ee9dcaa9def0eac4277c14d16d99023fc2d0c1292d1.
+Frozen self-test and Tk GUI smoke both passed. The build still lacks
+redistribution clearance for the VC runtime, full static dependency
+provenance and notice review, native advisory review and signing.
+This is not a complete legal assessment; public native release HOLD.

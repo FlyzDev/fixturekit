@@ -10,7 +10,7 @@ import zipfile
 EXPECTED = "ac8284325c1c02a296ef27ade3ae82a2d9acf8516a51cbad40497d89c3c1afcb"
 
 
-KNOWN = {EXPECTED, "e5bee2a499904cfb3bb9c4902832209eb27f105dd25438ba84142f04c7ad96e4"}
+KNOWN = {EXPECTED, "e5bee2a499904cfb3bb9c4902832209eb27f105dd25438ba84142f04c7ad96e4", "61ef5153ae1550712e538ee9dcaa9def0eac4277c14d16d99023fc2d0c1292d1"}
 
 
 def inventory(executable):

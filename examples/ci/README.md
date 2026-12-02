@@ -174,6 +174,10 @@ The historical Alpha 8 ZIP and checksum remain unchanged. The exporter defaults 
 
 ## Separate HAR-only audit (Alpha 10)
 
+This optional source-checkout example was added after the immutable
+Alpha 10 release. Obtain all three helper/workflow files from the same
+trusted repository revision; they are not installed Core commands.
+
 For reviewed HTTP archive fixtures, copy `fixture-audit-har.yml` into
 `.github/workflows/`, and copy `audit_har_tree.py` and `audit_tree.py`
 into `scripts/`. Keep the original JSON/XML jobs unchanged. The new job

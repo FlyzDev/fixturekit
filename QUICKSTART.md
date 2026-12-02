@@ -10,6 +10,7 @@ a local review candidate. No account, cloud service or device access required.
 | --- | --- |
 | Check an existing fixture | [First audit](#first-check-without-a-source-checkout) |
 | Check reviewed HTTP archive records | [Synthetic HAR trial](#check-an-http-archive-without-a-live-device) |
+| Check a reviewed HAR directory in CI | [HAR-only CI example](examples/ci/README.md#separate-har-only-audit-alpha-10) |
 | Turn a response into a small regression fixture | [First projection](#project-a-synthetic-response-without-cloning) |
 | Check several fixture formats in CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
 | Test failure and recovery without a device | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |
@@ -105,6 +106,15 @@ not detect these particular name/value credential records structurally.
 This is a narrow regression check, not HAR sanitization. Keep existing
 redactors and review query parameters, bodies, URLs and arbitrary headers.
 Never use real captures in a shared trial.
+
+For a reviewed HAR-only directory in an existing repository, use the
+[separate CI example](examples/ci/README.md#separate-har-only-audit-alpha-10).
+It installs the exact published Alpha 10 wheel with its SHA-256 pin,
+selects .har files case-insensitively and emits aggregate JSON counts,
+with optional GitHub summary and JUnit XML. The three copyable files
+are in the current source repository, not in the immutable Alpha 10
+tag or installed package. Keep JSON/XML jobs and existing redaction
+unchanged; run locally before committing any reviewed fixture.
 
 ## Project a synthetic response without cloning
 

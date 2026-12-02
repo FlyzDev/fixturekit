@@ -35,11 +35,16 @@ class PublicDemoTests(unittest.TestCase):
     def test_public_documentation_index_version(self):
         page = (ROOT.parent / "index.html").read_text(encoding="utf-8")
         index = (ROOT.parent / "llms.txt").read_text(encoding="utf-8")
-        for link in ("https://pypi.org/project/iot-fixturekit/0.1.0a9/",
-                     "https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a9"):
+        # Published version, deliberately separate from an unreleased pyproject version.
+        published = "0.1.0a10"
+        self.assertEqual(index, (ROOT.parent.parent / "llms.txt").read_text(encoding="utf-8"))
+        self.assertIn(f'"softwareVersion": "{published}"', page)
+        self.assertIn(f"pip install iot-fixturekit=={published}", page)
+        for link in (f"https://pypi.org/project/iot-fixturekit/{published}/",
+                     f"https://github.com/FlyzDev/fixturekit/releases/tag/v{published}"):
             self.assertIn(link, page)
             self.assertIn(link, index)
-        self.assertIn("Published alpha 9", index)
+        self.assertIn("Published alpha 10", index)
         self.assertNotIn("0.1.0a7", index)
         self.assertIn("downloads/fixturekit-mixed-starter-a9.zip", index)
         self.assertIn("downloads/fixturekit-mixed-starter-a9.zip", page)

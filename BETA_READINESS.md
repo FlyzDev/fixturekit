@@ -1982,3 +1982,18 @@ four clean groups, exit 0. Removing the Shelly policy returned
 one MAC finding, three clean groups and exit 1; restored config.
 This is a first-party public-path rehearsal, not independent
 adoption. No new package release. Beta HOLD.
+
+## Checkpoint 250: maturity assessment and current review entry points
+
+Consolidated current Alpha 9 acceptance and unresolved gates in the
+roadmap. Updated existing first-party GitHub issues #1 and #2 to
+Alpha 9, exact release revision, current evaluation guide and public
+mixed-profile starter, preserving historical replay/demo options.
+Verified both issue edits; both still have zero comments. No external
+outreach, independent review, security certification or adoption
+claimed. Distinguish accepted supported platform scope from stable
+TP-Link lifecycle and native Windows Climate research. The HAR
+experiment remains unvalidated. Prioritize meaningful second-consumer
+replay, independent feedback, real accessibility and build provenance
+rather than repeated successful checks or engine counts. No beta
+release or scope waiver. Beta HOLD.

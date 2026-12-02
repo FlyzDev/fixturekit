@@ -266,5 +266,27 @@ these projects are already integrated or endorse FixtureKit.
 
 ## Current priorities
 
+Checkpoint 250 assessment (2026-12-02): published Alpha 9 Core,
+exact public artifact verification, supported Studio matrix, extended
+Linux/macOS catalog and the public mixed-profile starter are accepted
+within their tested scopes. Cosa and Tapo first-party regression and
+replay work and the Plugwise helper example demonstrate practical
+consumer workflows. They do not demonstrate external adoption.
+
+Next engineering priorities are a concrete remaining consumer replay
+contract (a second actual consumer, distinct from the Cosa HTTP replay),
+release/distribution reproducibility and real accessibility review.
+Keep the pre-release TP-Link research scope separate from stable HA;
+reassess stable upstream support before promotion. The structured HAR
+experiment was blocked at checkpoint 216 and remains unvalidated;
+do not treat it as a completed mitigation. Avoid adding engines or
+rerunning successful suites without a demonstrated reason.
+
+Independent review and newcomer feedback remain required. Issues #1
+and #2 now target Alpha 9 and the public starter, not a superseded
+release. Do not infer independent acceptance from first-party tests or
+issue publication. Beta HOLD; no numerical completion percentage
+or release date is established.
+
 See [Beta acceptance worklist](BETA_WORKLIST.md) for the current checkpoint's
 consolidated priorities, exact evidence and remaining release blockers.

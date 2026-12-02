@@ -1,6 +1,8 @@
 """Orchestration checks without installing dependencies or contacting devices."""
 import json
 import io
+import os
+import time
 from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 import subprocess
@@ -396,3 +398,38 @@ class UnifiedTests(unittest.TestCase):
         self.assertEqual(result["ha_dependency_mode"], "experimental-candidate")
         self.assertEqual(execute.call_args_list[0].kwargs, {"ha_candidate": True})
         self.assertEqual(execute.call_args_list[1].kwargs, {})
+
+    @unittest.skipUnless(os.name == "posix", "POSIX process-group cleanup")
+    def test_failed_command_stops_descendants(self):
+        # A short-lived synthetic descendant writes a marker only if it
+        # survives cleanup. Test both captured output and quiet setup.
+        for mode in ("pipe-timeout", "quiet-timeout", "overflow", "nonzero"):
+            with self.subTest(mode=mode):
+                ready = self.root / (mode + "-ready")
+                late = self.root / (mode + "-late")
+                worker = ("import pathlib,time; pathlib.Path(%r).touch(); "
+                          "time.sleep(1.5); pathlib.Path(%r).touch()") % (str(ready), str(late))
+                parent = ("import subprocess,sys,time,pathlib; "
+                          "subprocess.Popen([sys.executable,'-c',%r]); "
+                          "p=pathlib.Path(%r); "
+                          "exec('while not p.exists(): time.sleep(0.01)'); ") % (worker, str(ready))
+                if mode == "pipe-timeout":
+                    parent += "sys.exit(0)"  # descendant retains stdout
+                elif mode == "quiet-timeout":
+                    parent += "time.sleep(4)"
+                elif mode == "overflow":
+                    parent += "sys.stdout.buffer.write(b'x'*65); sys.stdout.flush(); time.sleep(4)"
+                else:
+                    parent += "sys.exit(1)"
+                output = subprocess.DEVNULL if mode in ("quiet-timeout", "nonzero") else io.BytesIO()
+                args = [sys.executable, "-c", parent]
+                with patch.object(run_all, "MAX_BYTES", 64):
+                    if mode == "nonzero":
+                        self.assertEqual(run_all.command(args, self.root, run_all.environment(), output, 1), 1)
+                    else:
+                        expected = run_all.ExecutionError if mode == "overflow" else subprocess.TimeoutExpired
+                        with self.assertRaises(expected):
+                            run_all.command(args, self.root, run_all.environment(), output, 0.8)
+                self.assertTrue(ready.exists(), "descendant was not started")
+                time.sleep(1.6)
+                self.assertFalse(late.exists(), "descendant survived cleanup")

@@ -89,8 +89,9 @@ locked-environment-failed, locked-install-failed and execution-or-output-error.
 For detailed diagnosis use the individual example commands below.
 Captured child stdout is limited to 64 KiB before writing any report.
 Oversized or timed-out children produce no validated report. Stderr is
-discarded. The direct child is terminated on timeout/overflow; descendants
-may retain handles or write their own files. Each command has a timeout;
+discarded. On POSIX, failed commands terminate their process group (including
+quiet setup commands); Windows terminates the direct child only.
+Detached descendants may retain handles or write their own files. Each command has a timeout;
 these are separate dependency environments,
 not OS security sandboxes, complete process-tree or resource isolation,
 or a guarantee of a fully locked transitive dependency graph. Only run

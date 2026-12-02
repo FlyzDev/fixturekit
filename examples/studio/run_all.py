@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import shutil
+import signal
 import time
 import sys
 import tempfile
@@ -115,18 +116,40 @@ def environment(consumer=None):
     return env
 
 
+def stop_failed_child(child):
+    # On POSIX every command owns a new session/process group. The direct
+    # child may already have exited while a descendant still owns stdout.
+    if os.name == "posix":
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    if child.poll() is None:
+        child.kill()
+        child.wait(timeout=5)
+
+
 def command(args, cwd, env, stdout, timeout, *, merge_stderr=False):
+    session = {"start_new_session": True} if os.name == "posix" else {}
     if stdout == subprocess.DEVNULL:
-        return subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                              stdout=stdout, stderr=subprocess.DEVNULL,
-                              timeout=timeout, check=False).returncode
+        child = subprocess.Popen(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                                 stdout=stdout, stderr=subprocess.DEVNULL, **session)
+        try:
+            code = child.wait(timeout=timeout)
+            if code:
+                stop_failed_child(child)
+            return code
+        except BaseException:
+            stop_failed_child(child)
+            raise
 
     # The pipe reader holds at most MAX_BYTES + 1 bytes and owns the pipe.
     # A thread is used because Windows select() does not support pipe handles.
     deadline = time.monotonic() + timeout
     result = queue.Queue(maxsize=1)
     child = subprocess.Popen(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT if merge_stderr else subprocess.DEVNULL)
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT if merge_stderr else subprocess.DEVNULL,
+                             **session)
 
     def read():
         try:
@@ -148,14 +171,16 @@ def command(args, cwd, env, stdout, timeout, *, merge_stderr=False):
         if len(data) > MAX_BYTES:
             raise ExecutionError("child-output-limit")
         code = child.wait(timeout=max(0, deadline - time.monotonic()))
+        if code:
+            stop_failed_child(child)
         stdout.write(data)
         return code
+    except BaseException:
+        stop_failed_child(child)
+        raise
     finally:
-        if child.poll() is None:
-            child.kill()
-            child.wait(timeout=5)
-        # A descendant may still own a pipe handle. Never wait indefinitely
-        # for that reader; this is not process-tree isolation.
+        # Windows or descendants that create their own sessions may still
+        # own handles. Never wait indefinitely; this is not a sandbox.
         if reader.ident is not None:
             reader.join(timeout=0.2)
 

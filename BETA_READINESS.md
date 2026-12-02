@@ -291,3 +291,21 @@ their table headers; no blank pages observed in the eight revised PDFs.
 These are first-party sampled print and emulated accessibility checks,
 not PDF/UA certification, real assistive-technology or native Windows
 high-contrast acceptance. Historical report bytes remain unchanged.
+
+## Runner cleanup boundary (checkpoint 147)
+
+A focused threat-model review found that the runner previously killed
+only the direct child when a command timed out or exceeded its output
+budget. POSIX commands now start in separate sessions and failed
+commands attempt process-group termination, including quiet setup
+commands and exited parents with descendants retaining stdout.
+Synthetic real-process regression exercises pipe timeout, quiet
+timeout, output overflow and nonzero exit: in all four cases an
+observed descendant starts but cannot write its delayed marker.
+Studio 116/116 local tests passed. Windows remains direct-child-only;
+detached descendants and successful commands are not covered by
+failed-group cleanup. This is not a sandbox or an independent review.
+
+The real locked Kasa Network scope also passed 5/5 with the updated
+runner; both collection files verified. Prior viewer/HA hosted checks
+were still running at inspection.

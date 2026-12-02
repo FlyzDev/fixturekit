@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import check_precommit as hook
@@ -110,6 +111,42 @@ class SeedTests(unittest.TestCase):
                 wheel.unlink()
                 with self.assertRaisesRegex(ValueError, "missing"):
                     hook.verify_seed_pip(directory)
+
+
+class InstalledSeedTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.site = self.root / "site"
+        self.site.mkdir()
+        self.wheel = self.root / "seed.whl"
+        files = {"pip/__init__.py": b"synthetic", "pip-26.3.dist-info/METADATA": b"metadata",
+                 "pip-26.3.dist-info/RECORD": b"wheel record"}
+        with zipfile.ZipFile(self.wheel, "w") as archive:
+            for name, content in files.items():
+                archive.writestr(name, content)
+                path = self.site / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(content)
+        (self.site / "pip-26.3.dist-info/RECORD").write_bytes(b"installed record")
+
+    def test_payload_matches_with_rewritten_record(self):
+        self.assertEqual(hook.verify_installed_pip(self.site, self.wheel, "26.3"), 2)
+
+    def test_changed_or_missing_payload_rejected(self):
+        path = self.site / "pip/__init__.py"
+        path.write_bytes(b"tampered!")
+        with self.assertRaisesRegex(ValueError, "payload mismatch"):
+            hook.verify_installed_pip(self.site, self.wheel, "26.3")
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, "payload mismatch"):
+            hook.verify_installed_pip(self.site, self.wheel, "26.3")
+
+    def test_extra_source_rejected(self):
+        (self.site / "pip/extra.py").touch()
+        with self.assertRaisesRegex(ValueError, "unexpected installed"):
+            hook.verify_installed_pip(self.site, self.wheel, "26.3")
 
 
 if __name__ == "__main__":

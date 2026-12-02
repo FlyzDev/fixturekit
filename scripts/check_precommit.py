@@ -4,10 +4,11 @@ import hashlib
 import json
 import os
 import re
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -64,6 +65,53 @@ def verify_seed_pip(embed):
 def virtualenv_seed_directory():
     import virtualenv
     return Path(virtualenv.__file__).parent / "seed/wheels/embed"
+
+
+def verify_installed_pip(site, wheel, version):
+    """Compare installed pip payload and immutable metadata with the verified seed."""
+    metadata = f"pip-{version}.dist-info"
+    expected = set()
+    with zipfile.ZipFile(wheel) as archive:
+        for member in archive.infolist():
+            path = PurePosixPath(member.filename)
+            if member.is_dir() or path.parts[0] not in ("pip", metadata):
+                continue
+            if path.parts[0] == metadata and path.name == "RECORD":
+                continue
+            if path.is_absolute() or ".." in path.parts or path in expected:
+                raise ValueError("invalid pip wheel member")
+            expected.add(path)
+            installed = site.joinpath(*path.parts)
+            if (not installed.is_file() or installed.is_symlink()
+                    or any(parent.is_symlink() for parent in installed.parents
+                           if parent != site and site in parent.parents)
+                    or installed.stat().st_size != member.file_size
+                    or installed.read_bytes() != archive.read(member)):
+                raise ValueError("installed pip payload mismatch")
+    if not expected or not any(path.parts[0] == "pip" for path in expected):
+        raise ValueError("empty pip wheel payload")
+    for path in (site / "pip").rglob("*"):
+        relative = PurePosixPath(path.relative_to(site).as_posix())
+        if path.is_symlink():
+            raise ValueError("unexpected pip symlink")
+        if path.is_file() and relative not in expected:
+            if path.suffix != ".pyc" or path.parent.name != "__pycache__":
+                raise ValueError("unexpected installed pip payload")
+    return len(expected)
+
+
+def verify_hook_pip(cache):
+    candidates = sorted(cache.glob("repo*/py_env-*"))
+    if len(candidates) != 1:
+        raise ValueError("unexpected hook environment count")
+    root = candidates[0]
+    sites = [root / "Lib/site-packages"] if sys.platform == "win32" else list(root.glob("lib/python*/site-packages"))
+    if len(sites) != 1 or not sites[0].is_dir():
+        raise ValueError("unexpected hook site-packages")
+    embed = virtualenv_seed_directory()
+    version, _ = verify_seed_pip(embed)
+    count = verify_installed_pip(sites[0], embed / f"pip-{version}-py3-none-any.whl", version)
+    print("Installed pip payload matches seed:", count, "files")
 
 
 def verify_wheelhouse(directory):
@@ -184,6 +232,7 @@ def check(inventory_path=None, build_wheelhouse=None):
                 pins = dict(line.split("==", 1) for line in inventory.splitlines())
                 if pins.get("pip") != env["VIRTUALENV_PIP"] or set(pins) != {"pip", "iot-fixturekit"}:
                     raise ValueError("unexpected locked hook inventory")
+                verify_hook_pip(root / "cache")
             if inventory_path is not None:
                 with inventory_path.open("x", encoding="utf-8") as handle:
                     handle.write(inventory)
@@ -204,6 +253,6 @@ if __name__ == "__main__":
             prepare_wheelhouse(args.prepare_wheelhouse)
         else:
             check(args.inventory, args.build_wheelhouse)
-    except (OSError, ValueError, subprocess.SubprocessError):
+    except (OSError, ValueError, zipfile.BadZipFile, subprocess.SubprocessError):
         print("Pre-commit consumer check failed.", file=sys.stderr)
         raise SystemExit(2)

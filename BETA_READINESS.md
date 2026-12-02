@@ -899,3 +899,20 @@ to distinguish accepted pre-release research from stable and
 full integration acceptance. Stable HA 2026.12 not published
 at inspection; independent review issues #1/#2 still have zero
 comments. No new catalog or publication claims. Beta HOLD.
+
+## Checkpoint 186: audit-tool transitive lock
+
+Stable HA 2026.12 and matching official harness still unpublished
+at inspection. Added a distinct universal hash lock for uv 0.13.12
+and pip-audit 2.10.1 including transitive dependencies. Fresh macOS
+wheel-only installs and exact inventory scans passed on Python
+3.12/3.13/3.14 (30/29/29 distributions, zero known findings).
+Actual isolated pip bootstrap on 3.12 also passed. The dependency
+audit, HA wheel probe and TP-Link research workflows now use the
+locked bootstrap, which requires a successful tool inventory audit
+before adding its environment to the subsequent step PATH. Separate
+inventory/advisory artifacts; no venv upload. Installer boundary
+regressions 2/2, policy 15/15. Hosted migration acceptance pending.
+This does not lock the initial pip/interpreter, native compiler,
+other release/test tooling or advisory service. Not independent
+security attestation. No Studio scope changes; beta HOLD.

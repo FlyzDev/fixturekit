@@ -51,7 +51,7 @@ locks for Climate, HA Network and Cosa, with two verified local source
 builds. Windows consumers use direct HA pins. The historical Pillow
 blocker has been remediated; the candidate locks are not ordinary
 portable wheel-only locks.
-The audit tooling's own transitive dependencies are not locked here.
+The audit tooling's own transitive dependencies were not locked at this historical checkpoint; see the audit-tools section below.
 
 ## Experimental source-build pilot
 
@@ -114,3 +114,28 @@ digests. macOS wheel-only hash installation, 129-package audit
 and both Climate scenarios passed. Linux/macOS hosted candidate acceptance subsequently passed, including
 47/47 extended checks on each OS. The CLI defaults to candidate mode
 on those platforms; new default-routing CI is pending.
+
+## Audit-tool bootstrap (checkpoint 186)
+
+audit-tools.in and audit-tools.txt pin uv 0.13.12, pip-audit 2.10.1
+and their transitive dependencies using uv universal resolution for
+Python 3.12+ and SHA-256 hashes. The tested interpreter series are
+3.12, 3.13 and 3.14. The lock is separate from runtime and native
+build locks.
+
+    python scripts/install_audit_tools.py --output-dir audit-tools
+
+With a trusted Python and pip bootstrap, this creates a fresh venv,
+installs hash-required wheels, records the complete installed
+inventory and requires an exact-coverage zero-finding advisory scan
+before exposing the tool environment. Existing output is rejected.
+On GitHub Actions, --github-path adds its bin/Scripts directory to
+subsequent steps only after the gate passes. The dependency-lock,
+HA wheel-probe and TP-Link research workflows use this bootstrap
+and retain inventory/advisory evidence separately, not the venv.
+Local macOS wheel-only installs and scans passed on all three
+Python series (30/29/29 packages); actual pip bootstrap on 3.12
+also passed. Hosted migration acceptance pending. The initial
+interpreter, pip bootstrap, native compiler, audit service and
+other release/test tool environments are not covered by this lock.
+A self-audit is not independent security attestation.

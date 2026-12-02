@@ -7,7 +7,9 @@ on:
       - 'examples/diff/requirements.txt'
       - 'examples/studio/**'
       - 'scripts/*child_environment.py'
+      - 'scripts/install_audit_tools.py'
       - 'requirements/locks/habluetooth-build.txt'
+      - 'requirements/locks/audit-tools.*'
       - 'scripts/*build_habluetooth_wheel.py'
       - 'scripts/*build_pyric_wheel.py'
       - 'scripts/*probe_ha_wheels.py'
@@ -20,7 +22,9 @@ on:
       - 'examples/diff/requirements.txt'
       - 'examples/studio/**'
       - 'scripts/*child_environment.py'
+      - 'scripts/install_audit_tools.py'
       - 'requirements/locks/habluetooth-build.txt'
+      - 'requirements/locks/audit-tools.*'
       - 'scripts/*build_habluetooth_wheel.py'
       - 'scripts/*build_pyric_wheel.py'
       - 'scripts/*probe_ha_wheels.py'
@@ -48,7 +52,18 @@ jobs:
         with:
           go-version: '1.27.4'
           cache: false
-      - run: python -m pip install uv==0.13.12 pip-audit==2.10.1
+      - run: python scripts/test_install_audit_tools.py
+      - name: Install and audit hash-locked audit tooling
+        run: python scripts/install_audit_tools.py --output-dir "${{ runner.temp }}/fixturekit-audit-tools" --github-path
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: audit-tools-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/fixturekit-audit-tools/inventory.txt
+            ${{ runner.temp }}/fixturekit-audit-tools/advisories.json
+          if-no-files-found: warn
+          retention-days: 7
       - name: Check fixed source and lock substitution
         run: |
           python scripts/test_child_environment.py

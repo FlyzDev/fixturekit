@@ -2044,3 +2044,17 @@ Tapo 20+8 tests passed, total 135. Existing HA deprecation warning
 remains. No runtime dependency or actual transport changes.
 New consumer hosted acceptance pending. Copies need deliberate
 synchronization; no independent adoption. Beta HOLD.
+
+## Checkpoint 254: offline replay helper provenance enforcement
+
+Cosa hosted migration 46933552331 passed both jobs; Tapo migration
+46933555126, 46933555053 and 46933555022 passed all three workflows.
+Added offline exact SHA256 regression in each consumer and explicit
+LF checkout convention for the helper, Cosa 85d0bca55652b0729299d94ecd01f711b499278c
+and Tapo dd85117a68746ae20e1957820b5ce2741d75ce22, both pushed.
+Both provenance tests passed, and isolated temporary copies with
+one appended newline failed with the intended fixed diagnostic.
+No runtime change, dependency, network check or automatic update.
+New hosted provenance acceptance pending. The digest is a local
+drift guard, not a signature or independent security attestation.
+Beta HOLD.

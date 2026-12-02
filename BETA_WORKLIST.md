@@ -1,7 +1,7 @@
-# Beta acceptance worklist — checkpoint 150
+# Beta acceptance worklist — current status and checkpoint 150 baseline
 
-Assessment baseline: cb1dca914071d0ee1ef03c7b744edaf963b417b3.
-Published Core remains 0.1.0a7 (tag commit
+Historical assessment baseline: cb1dca914071d0ee1ef03c7b744edaf963b417b3.
+At that assessment the published Core was 0.1.0a7 (tag commit
 c919b8e5651d73d7b2082d1f3d451b63cbe31b92). The 50 commits since
 the tag did not modify src/ or tests/. Studio remains source-checkout
 experimental tooling. This worklist prioritizes, but does not waive,
@@ -46,7 +46,7 @@ No scope reduction is approved by this assessment.
 
 ## Decision
 
-HOLD beta. Do not publish, change the version, move the release tag,
+HOLD beta. Do not publish a beta, move an existing release tag,
 or add unrelated engines just to accumulate tests. Next actionable
 engineering step: review the remaining Climate upstream compatibility
 gate and targeted public entry-point failure behavior. The published
@@ -63,3 +63,22 @@ fixed blocking special-file input paths in unreleased source.
 Current supported matrix evidence applies to its earlier revision;
 new Core CI is required. Continue with targeted parser/failure
 boundaries only when a concrete gap is identified.
+
+
+## Current Alpha 8 follow-up — checkpoint 162
+
+Published Core 0.1.0a8 is verified on GitHub and PyPI; release tag
+a631a6d9f47b27a8def1c6e4beca60a83cc57a8f. The targeted Core resource
+review delivered file and JSON limits and lower audit resource use.
+Local acceptance was 197 Core tests, 19 installed integration tests,
+and 47/47 extended Studio checks with migrated Alpha 8 pins.
+The earlier Alpha 7 platform evidence is historical. The new Alpha 8
+platform and optional HA candidate acceptance remain in progress.
+First attempts of consumer smoke, shared climate and locked dependency
+audit failed to resolve Alpha 8 on some hosted runners, although other
+runners resolved it. Logs show version-not-found errors, not test or
+hash failures. Failed jobs were rerun unchanged; consumer smoke passed
+on attempt 2. No pins or protections were relaxed.
+
+P0 remains independent review and the Climate Pillow advisory.
+Current platform acceptance needs completion at e356ce2.

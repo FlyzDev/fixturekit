@@ -481,3 +481,15 @@ Local extended execution with the migrated Alpha 8 pins also passed
 all seven reports, 47/47 checks, zero failures/skips and all eight
 collection-file integrity checks. This is the current local candidate
 evidence, not a replacement of the recorded Alpha 7 demos.
+
+## Checkpoint 162: hosted Alpha 8 migration follow-up
+
+At e356ce2, Tests, Studio viewer, replay and Pages succeeded.
+Initial shared climate (46883230755), consumer smoke (46883231516)
+and locked audit (46883230822) had hosted package resolution failures:
+some runners still listed only versions through Alpha 7. Six of
+eight locked audit jobs passed; two Ubuntu jobs could not resolve
+Alpha 8.
+Failed jobs were rerun on the same revision, with no dependency or
+hash changes. Consumer smoke succeeded on attempt 2. Remaining
+hosted acceptance pending; do not claim full migration acceptance.

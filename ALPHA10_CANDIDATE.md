@@ -1,4 +1,13 @@
-# Alpha 10 candidate — unreleased
+# Alpha 10 candidate and GitHub publication
+
+GitHub immutable prerelease v0.1.0a10 was published from exact candidate
+382dab331369102a706bba95b1e22ebd278c2427 on 2026-12-02 UTC. Release
+check 46972161895 and platform/replay/comparison/Pages CI passed.
+All four uploaded assets were downloaded and byte-verified before and
+after publication. PyPI publication remains pending; installed public
+PyPI version remains Alpha 9. Independent review open; beta HOLD.
+
+## Historical candidate scope and acceptance plan
 
 Published Core remains 0.1.0a9. This candidate adds scoped HAR credential
 header and cookie auditing, recognized malformed-container rejection and

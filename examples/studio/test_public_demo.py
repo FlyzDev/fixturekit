@@ -51,6 +51,24 @@ class PublicDemoTests(unittest.TestCase):
         self.assertIn("downloads/fixturekit-switch-replay-a8.zip", page)
         self.assertTrue((ROOT.parent / "downloads/fixturekit-switch-replay-a8.zip").is_file())
 
+    def test_landing_command_regions_are_explicitly_focusable(self):
+        for path in (ROOT.parent / "index.html",
+                     ROOT.parent / "tuya-contributor" / "index.html"):
+            with self.subTest(page=path.name, parent=path.parent.name):
+                page = path.read_text(encoding="utf-8")
+                parser = Links()
+                parser.feed(page)
+                self.assertEqual(len(parser.code_regions), 2)
+                labels = [r.get("aria-label") for r in parser.code_regions]
+                self.assertTrue(all(labels))
+                self.assertEqual(len(set(labels)), 2)
+                self.assertTrue(all(r.get("tabindex") == "0" and
+                                    r.get("role") == "region"
+                                    for r in parser.code_regions))
+                self.assertIn("pre:focus-visible", page)
+                self.assertIn("outline-color:Highlight", page)
+                self.assertIn("border:2px solid LinkText", page)
+
     def test_exact_recorded_collection(self):
         names = [identity + ".json" for identity in SCOPES["all"]]
         expected = set(names + ["dashboard.html", "manifest.json", "index.html"])

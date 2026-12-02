@@ -2780,3 +2780,17 @@ Alpha 9-specific canonical rehearsal accepted across hosted platforms.
 No generic future-version builder or publication change. Freeze
 further reproduction experiments until a concrete release candidate.
 Independent review remains open. Beta HOLD.
+
+## Checkpoint 309: public onboarding accessibility
+
+Confirmed main a4cf6c3. Chrome 158 headless inspection at 320px
+found four overflowing command blocks without explicit focus or labels
+on the landing and Tuya pages. Added named focusable regions, visible
+focus and forced-colors primary-link styling; corrected doubled Windows
+path separators in the guide. Both pages at 320/1280px passed keyboard
+focus/scroll where needed, AX region labels, page width and forced
+colors checks. Authored Studio dashboard AX tree exposed main, four
+tables and seven headings. Added structural regression. Historical
+Studio dashboards and portable packages unchanged. No actual screen
+reader user review or accessibility conformance claim. Pages pending.
+Beta HOLD.

@@ -22,6 +22,8 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 .note{border-left:3px solid var(--accent);padding:0 0 0 13px}
 .workflow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.workflow-grid a{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--panel)}.workflow-grid span{color:inherit;font-size:14px;font-weight:400}footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
 @media(prefers-color-scheme:dark){:root{--accent:#8adacf;--muted:#a9b9bb;--line:#405556;--panel:#213334}body{background:#142223;color:#e6efee}}
+pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(forced-colors:active){a:focus-visible,pre:focus-visible{outline-color:Highlight}.primary{border:2px solid LinkText;color:LinkText;background:Canvas;text-decoration:underline}}
 </style>
 </head>
 <body><main>
@@ -35,12 +37,12 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 <section><h2>Try the synthetic example</h2>
 <p>Verify the checksum, extract the ZIP into a new directory and inspect its contents. Use Python 3.12 in a disposable virtual environment. Installation needs package access; conversion runs locally.</p>
 <h3>Linux / macOS</h3>
-<pre><code>python3.12 -m venv .venv
+<pre tabindex="0" role="region" aria-label="Linux and macOS setup commands"><code>python3.12 -m venv .venv
 .venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r requirements.txt
 mkdir tuya-review
 .venv/bin/python prepare_tuya.py diagnostic.json --output-dir tuya-review</code></pre>
 <h3>Windows PowerShell</h3>
-<pre><code>py -3.12 -m venv .venv
+<pre tabindex="0" role="region" aria-label="Windows PowerShell setup commands"><code>py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: --no-deps -r requirements.txt
 mkdir tuya-review
 .\.venv\Scripts\python.exe prepare_tuya.py diagnostic.json --output-dir tuya-review</code></pre>

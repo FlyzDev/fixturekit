@@ -24,6 +24,8 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 .note{border-left:3px solid var(--accent);padding:0 0 0 13px}
 .workflow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.workflow-grid a{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--panel)}.workflow-grid span{color:inherit;font-size:14px;font-weight:400}footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
 @media(prefers-color-scheme:dark){:root{--accent:#8adacf;--muted:#a9b9bb;--line:#405556;--panel:#213334}body{background:#142223;color:#e6efee}}
+pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(forced-colors:active){a:focus-visible,pre:focus-visible{outline-color:Highlight}.primary{border:2px solid LinkText;color:LinkText;background:Canvas;text-decoration:underline}}
 </style>
 </head>
 <body><main>
@@ -44,10 +46,10 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 <p>Start with one workflow. Core and the current starter ZIPs require no Home Assistant installation.</p></section>
 <section><h2>Install the published package</h2>
 <p>Python 3.9+. Use a virtual environment. Available on PyPI.</p>
-<pre>python -m pip install iot-fixturekit==0.1.0a9</pre>
+<pre tabindex="0" role="region" aria-label="Package installation command">python -m pip install iot-fixturekit==0.1.0a9</pre>
 <p><a href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md">Five-minute quickstart and synthetic examples</a></p></section>
 <section><h2>Use in a test workflow</h2>
-<pre>iot-fixture-audit --profile tuya tests/fixtures/device.json</pre>
+<pre tabindex="0" role="region" aria-label="Fixture audit command">iot-fixture-audit --profile tuya tests/fixtures/device.json</pre>
 <p>Use generic checks, a Tuya profile, or opt-in Overkiz, Kasa/Tapo, PyISYox and Plugwise profiles. Add <a href="https://github.com/FlyzDev/fixturekit#pytest-integration">pytest</a> or <a href="https://github.com/FlyzDev/fixturekit#pre-commit-integration">pre-commit</a> to check reviewed local files.</p>
 <p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a9/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a9/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input, not upstream adoption.</p></section>
 <section><h2>Inspect Studio without installing anything</h2>

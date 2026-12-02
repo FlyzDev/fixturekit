@@ -2739,3 +2739,17 @@ This establishes two-host normalization of fixed retained artifacts,
 not a fresh native Windows build or generic release pipeline. Linux
 execution of the canonical experiment remains open. No published
 artifact or release workflow changed. Beta HOLD.
+
+## Checkpoint 306: Linux canonical packaging acceptance
+
+Confirmed main 4f06fd7. Executed the same fixed-input experiment in
+an existing local Linux ARM64 container on Mac mini, image ID
+sha256:ec421da2b74694e59ef0659e2bab1c3c2739d67a45f5a19487c092f560e5d6fd
+(Python 3.11.15, zlib 1.3.2). Network disabled, read-only root and input
+mounts, dropped capabilities; exclusive new output directory. Four
+artifact pairs converged and all eight output files directly matched
+CP304 Mac output. Combined fixed-input observations across macOS,
+Windows and Linux: 12/12 pairs passed. Linux execution is a local
+container, not a fresh hosted runner build or independent review.
+No release builder, published artifact or release workflow changed.
+Fresh-build integration remains open. Beta HOLD.

@@ -9,6 +9,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 from iot_fixturekit.audit import audit_file, main as audit_main
+from iot_fixturekit.cli import read_json
+from iot_fixturekit.policy import compile_policy
 
 MAX_FILES = 4096
 MAX_ENTRIES = 20000
@@ -48,13 +50,13 @@ def collect(root, suffix):
     return sorted(files, key=lambda p: p.relative_to(root).as_posix())
 
 
-def summarize(files, profile, outcomes=None):
+def summarize(files, profile, outcomes=None, policy=None):
     """Count outcomes without retaining input contents or per-file findings."""
     counts = {"clean": 0, "with_findings": 0, "invalid": 0}
     rules = Counter()
     for path in files:
         try:
-            findings = audit_file(path, profile)
+            findings = audit_file(path, profile, policy=policy)
         except (OSError, ValueError, TypeError, RecursionError):
             counts["invalid"] += 1
             if outcomes is not None:
@@ -115,7 +117,8 @@ def emit_summary(report, code, github_summary=False, junit=None, outcomes=None):
                      "Profile: " + report["profile"],
                      "Status: " + report["status"], ""]
             if "error" in report:
-                lines.append("Fixture selection invalid or empty.")
+                lines.append("Placeholder policy invalid." if report["error"] == "invalid-placeholder-policy"
+                             else "Fixture selection invalid or empty.")
             else:
                 lines.extend(["| Result | Files |", "| --- | ---: |",
                               "| Total | " + str(report["files"]) + " |",
@@ -144,13 +147,31 @@ def main(argv=None):
                         help="append aggregate counts to GITHUB_STEP_SUMMARY (requires --summary)")
     parser.add_argument("--junit", type=Path,
                         help="write new path-free JUnit XML file (requires --summary)")
+    parser.add_argument("--policy", type=Path,
+                        help="explicit reviewed JSON placeholder policy, shared by selected fixtures")
     args = parser.parse_args(argv)
+    if args.policy is not None and (args.list_only or args.profile == "plugwise"):
+        parser.error("--policy requires JSON audit mode")
     if args.junit is not None and not args.summary:
         parser.error("--junit requires --summary")
     if args.github_summary and not args.summary:
         parser.error("--github-summary requires --summary")
+    policy = None
+    if args.policy is not None:
+        try:
+            policy = read_json(args.policy)
+            compile_policy(policy)
+        except (OSError, ValueError, TypeError, RecursionError):
+            if args.summary:
+                return emit_summary({"schema_version": 1, "profile": args.profile,
+                                     "status": "error", "error": "invalid-placeholder-policy"},
+                                    2, args.github_summary, args.junit, [("error", ())])
+            print('{"error":"invalid-placeholder-policy"}')
+            return 2
     try:
         files = collect(args.root, ".xml" if args.profile == "plugwise" else ".json")
+        if args.policy is not None and args.policy.resolve() in {path.resolve() for path in files}:
+            raise ValueError("policy must be outside selected fixtures")
     except (OSError, ValueError):
         if args.summary:
             return emit_summary({"schema_version": 1, "profile": args.profile,
@@ -161,7 +182,7 @@ def main(argv=None):
         return 2
     if args.summary:
         outcomes = [] if args.junit is not None else None
-        code, report = summarize(files, args.profile, outcomes)
+        code, report = summarize(files, args.profile, outcomes, policy)
         return emit_summary(report, code, args.github_summary, args.junit, outcomes)
     if args.list_only:
         for index, path in enumerate(files, 1):
@@ -170,7 +191,10 @@ def main(argv=None):
         return 0
     # A single call preserves globally ordered ordinals and exit-code precedence.
     # The separator prevents a filename beginning with "-" becoming an option.
-    return audit_main(["--profile", args.profile, "--", *map(str, files)])
+    options = ["--profile", args.profile]
+    if args.policy is not None:
+        options.extend(["--policy", str(args.policy)])
+    return audit_main([*options, "--", *map(str, files)])
 
 
 if __name__ == "__main__":

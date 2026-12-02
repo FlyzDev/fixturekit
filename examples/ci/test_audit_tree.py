@@ -161,6 +161,47 @@ class TreeTests(unittest.TestCase):
             audit_tree.main([str(self.root), "--junit", str(self.root / "report.xml")])
         self.assertEqual(error.exception.code, 2)
 
+    def test_reviewed_placeholder_policy_matches_all_reports(self):
+        fixtures = self.root / "fixtures"
+        fixtures.mkdir()
+        sample = fixtures / "a.json"
+        sample.write_text('{"wifi":{"mac":"02:00:00:00:00:01"}}')
+        policy = self.root / "policy.json"
+        policy.write_text(json.dumps({"version": 1, "placeholders": [
+            {"path": ["wifi", "mac"], "rule": "mac", "value": "02:00:00:00:00:01"}]}))
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = audit_tree.main([str(fixtures), "--policy", str(policy)])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(output.getvalue())["findings"], [])
+        target = self.root / "report.xml"
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = audit_tree.main([str(fixtures), "--policy", str(policy), "--summary", "--junit", str(target)])
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(output.getvalue())["clean"], 1)
+        self.assertEqual(ET.parse(target).getroot().get("failures"), "0")
+
+    def test_invalid_policy_stops_before_selection(self):
+        policy = self.root / "bad.json"
+        policy.write_text('{"version":2,"placeholders":[]}')
+        with patch.object(audit_tree, "collect") as collect:
+            code, rows = self.run_tree("--policy", str(policy), "--summary")
+        collect.assert_not_called()
+        self.assertEqual(code, 2)
+        self.assertEqual(rows[0]["error"], "invalid-placeholder-policy")
+
+    def test_policy_inside_tree_is_rejected(self):
+        policy = self.root / "policy.json"
+        policy.write_text('{"version":1,"placeholders":[]}')
+        self.assertEqual(self.run_tree("--policy", str(policy))[0], 2)
+
+    def test_policy_rejected_for_xml_and_listing(self):
+        for args in (["--profile", "plugwise"], ["--list-only"]):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                audit_tree.main([str(self.root), "--policy", "policy.json", *args])
+            self.assertEqual(error.exception.code, 2)
+
     def test_empty_selection(self):
         (self.root / "readme.txt").touch()
         self.assertEqual(self.run_tree(), (2, [{"error": "invalid-or-empty-fixture-tree"}]))

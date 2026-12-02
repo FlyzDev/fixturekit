@@ -1577,3 +1577,21 @@ passing, three mac findings, zero invalid, and exit 1. Published
 smoke now validates and retains a synthetic XML artifact for
 seven days. New hosted acceptance pending; the helper is not an
 installed Core command. No new package release. Beta HOLD.
+
+## Checkpoint 222: accepted reporting and reviewed placeholder policies
+
+Checkpoint 221 source matrix 46928032262 (5/5) and published
+consumer smoke 46928032231 (7/7) passed. The JUnit artifact
+15631324617 was downloaded and independently parsed on Mac mini;
+the one-case XML was 194 bytes, SHA256
+43147fc386485edc878a915ee8aa32852629fed86ef03bb4b9af759fd8c8400d.
+This is first-party verification, not independent external review.
+
+The tree helper now supports the released exact-path JSON placeholder
+policy across ordinary and summary audit modes. Invalid policies
+stop before tree selection; policies inside the selected tree are
+rejected. Local published Alpha 8 regressions: 24/24. Existing
+synthetic Shelly-style example failed without its reviewed policy
+and passed with it. No new Core exemptions or package publication.
+New hosted acceptance pending. Independent review issues remain
+without comments; Beta HOLD.

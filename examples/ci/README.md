@@ -85,3 +85,13 @@ any fixture: CI is too late to prevent sensitive data entering Git history.
 
 The template is optional; pre-commit and pytest remain supported.
 See the project pilot issue for feedback on false positives and setup time.
+
+
+For reviewed synthetic placeholders shared across JSON fixtures, the
+helper also accepts --policy /path/to/reviewed-policy.json in default
+and summary audit modes. Keep the policy outside the selected fixture
+tree. The installed Alpha 8 exact-path MAC placeholder policy applies
+to every selected file; no wildcard, credential or global exemptions
+are added. Invalid policies stop the scan with exit 2. Listing and
+Plugwise XML modes do not accept policies. Use a separate tree and
+policy for each reviewed fixture convention.

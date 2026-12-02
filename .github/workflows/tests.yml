@@ -43,3 +43,4 @@ jobs:
         run: |
           python scripts/check_workflow_policy.py
           python scripts/test_workflow_policy.py
+          python scripts/test_publication_rehearsal.py

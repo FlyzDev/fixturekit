@@ -1325,3 +1325,19 @@ No fresh local tool installation or advisory scan for this rehearsal.
 The changed publication workflow has not been dispatched; no new
 publication or replacement of existing artifacts. Hosted acceptance
 of the verification migration remains open. Beta HOLD.
+
+## Checkpoint 207: read-only published-release rehearsal
+
+At 3970ca9 Core, replay and Pages passed; comparison pending at
+inspection. Stable HA and official harness remain 2026.11.3,
+independent issues #1/#2 zero comments.
+
+Added a separate manual verify-published-release workflow containing
+exactly the read-only verify-release job from publish-pypi.yml and
+no publish job, environment or OIDC permission. A regression checks
+the two verification jobs for structural equality and rejects drift;
+standard Core policy CI now runs it. All 16 workflow policy checks
+and the new regression passed locally. This permits hosted testing
+of the new verification tooling without requesting publication.
+Original publishing workflow unchanged. Rehearsal hosted acceptance
+pending. No new PyPI release, version or runtime changes. Beta HOLD.

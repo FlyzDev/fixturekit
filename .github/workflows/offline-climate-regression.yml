@@ -4,6 +4,8 @@ on:
     paths:
       - 'examples/scenario/offline_regression.py'
       - 'examples/scenario/test_offline_regression.py'
+      - 'examples/scenario/editor.py'
+      - 'examples/scenario/test_editor.py'
       - 'examples/scenario/requirements-offline.txt'
       - 'examples/scenario/scenario_contract.py'
       - 'examples/scenario/climate-*.json'
@@ -15,6 +17,8 @@ on:
     paths:
       - 'examples/scenario/offline_regression.py'
       - 'examples/scenario/test_offline_regression.py'
+      - 'examples/scenario/editor.py'
+      - 'examples/scenario/test_editor.py'
       - 'examples/scenario/requirements-offline.txt'
       - 'examples/scenario/scenario_contract.py'
       - 'examples/scenario/climate-*.json'
@@ -41,7 +45,7 @@ jobs:
       - run: |
           python -m pip install --require-hashes --only-binary=:all: -r examples/scenario/requirements-offline.txt
       - run: python -m pip check
-      - run: python -m unittest examples.scenario.test_offline_regression -v
+      - run: python -m unittest examples.scenario.test_offline_regression examples.scenario.test_editor -v
       - run: python -m examples.scenario.offline_regression
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/climate-custom.json
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/switch-custom.json

@@ -83,6 +83,24 @@ network latency automatically or execute asynchronous tasks. The existing full H
 requirements reuse the reviewed comparison dependency hashes and published
 Alpha 10 wheel, with no changes to the existing locks or Core dependencies.
 
+## Experimental Studio scenario editor
+
+With the optional offline requirements installed in Python 3.12 and Tk
+available in a graphical desktop session, run from the source checkout:
+
+    python -m examples.scenario.editor
+
+Choose climate or switch before adding steps. Edit independent HTTP response
+and expected-state fields, set virtual time advances, and use Add, Update,
+Remove or Move to change the sequence. Open an existing reviewed manifest,
+Save new to write a new JSON file (existing files are not overwritten), or
+Run to display the counts-only regression result using the same in-memory
+validation and execution path as the CLI. Save only reviewed synthetic data.
+New and Open ask before replacing a nonempty scenario. This editor executes
+only the fixed synthetic reader, not user Python code, live devices or the
+HA lab. It is source-only; the historical Studio P1/P2 archives are unchanged.
+Headless model tests do not establish cross-platform GUI usability.
+
 ## Run the lab in one command
 
 Use Linux or macOS for the pinned Home Assistant lab. Native Windows is

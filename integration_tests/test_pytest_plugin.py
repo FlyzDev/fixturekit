@@ -129,3 +129,33 @@ def test_oversized_input_rejected_without_filename(iot_fixture_check, tmp_path):
     with pytest.raises(pytest.fail.Exception, match="unreadable or invalid") as err:
         iot_fixture_check(path)
     assert str(path) not in str(err.value)
+
+
+def test_special_file_rejected_by_installed_plugin(tmp_path):
+    import os
+    import subprocess
+    import sys
+
+    if not hasattr(os, "mkfifo"):
+        pytest.skip("POSIX FIFO")
+    # Bound the real subprocess so a regression cannot hang CI.
+    code = """
+import os
+from pathlib import Path
+import pytest
+from iot_fixturekit.pytest_plugin import check_fixture
+root = Path.cwd()
+for suffix, profile in ((".json", "generic"), (".txt", "generic"), (".xml", "plugwise")):
+    path = root / ("synthetic-private-name" + suffix)
+    os.mkfifo(path)
+    with pytest.raises(pytest.fail.Exception, match="^fixture audit: unreadable or invalid input$"):
+        check_fixture(path, profile=profile)
+fixture = root / "regular.json"
+fixture.write_text("true")
+with pytest.raises(pytest.fail.Exception, match="^fixture audit: unreadable or invalid input$"):
+    check_fixture(fixture, policy_path=root / "synthetic-private-name.json")
+"""
+    result = subprocess.run([sys.executable, "-c", code], cwd=tmp_path,
+                            capture_output=True, text=True, timeout=10)
+    assert result.returncode == 0
+    assert result.stdout == result.stderr == ""

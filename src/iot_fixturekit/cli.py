@@ -2,9 +2,9 @@ import argparse
 import json
 import math
 import sys
-from pathlib import Path
 
 from .core import FixtureError, build_fixture
+from ._files import read_bounded_file
 
 MAX_OUTPUT_BYTES = 8 * 1024 * 1024
 
@@ -30,10 +30,10 @@ def _unique_object(pairs):
 
 
 def read_json(path):
-    with Path(path).open("rb") as handle:
-        raw = handle.read(8 * 1024 * 1024 + 1)
-    if len(raw) > 8 * 1024 * 1024:
-        raise FixtureError("input exceeds size limit")
+    try:
+        raw = read_bounded_file(path, 8 * 1024 * 1024)
+    except ValueError as exc:
+        raise FixtureError(str(exc)) from None
     return json.loads(raw, parse_constant=_reject_constant, parse_float=_finite_float,
                       object_pairs_hook=_unique_object)
 

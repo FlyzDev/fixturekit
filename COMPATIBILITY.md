@@ -104,3 +104,16 @@ report or overall pass. The runner remains source-checkout tooling.
 
 The opt-in extended scope collects the seven existing report identities
 (47 checks); it does not change the default all scope or demo.
+
+## Unreleased Core file-input hardening
+
+Current source rejects non-regular input files and final symbolic
+links across JSON projection/policy, audit and Tuya conversion.
+This also applies to the pytest adapter and audit-backed hooks.
+Use a regular local file rather than a FIFO, device, directory or
+final symlink. Existing fixed CLI invalid-input diagnostics and
+exit 2 are preserved; valid regular-file inputs retain their format.
+The 8 MiB input limit is unchanged. This is a deliberate tightening
+of the file contract in unreleased source, not behavior guaranteed
+by the published 0.1.0a7 wheel. Parent-path isolation and complete
+race resistance are not promised.

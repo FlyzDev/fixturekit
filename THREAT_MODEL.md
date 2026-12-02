@@ -134,3 +134,23 @@ case-insensitively before both pytest stages. Contract tests deliberately
 disable plugin autoload; integration tests retain the pinned harness's
 normal plugin discovery. This does not sandbox pytest plugins or the
 trusted upstream checkout. The caller's environment remains unchanged.
+
+## Core local-file boundary (checkpoint 152, unreleased source)
+
+Projection JSON/policy reads, JSON/text/XML audit, Tuya conversion
+and the pytest audit adapter now share a bounded regular-file reader.
+Directories, special files and final symlinks are rejected before
+opening; fstat checks the opened descriptor and size before reading,
+and the actual read remains bounded to the limit plus one byte.
+POSIX no-follow/nonblocking flags reduce final-component replacement
+risks. Windows has no equivalent portable no-follow guarantee.
+Parent directory links, hard links, network filesystem stalls and
+concurrent mutation are outside the trusted-directory contract.
+This is not a general filesystem sandbox.
+
+Seven real CLI subprocess trials rejected FIFOs without a writer,
+returned exit 2 within their timeout and disclosed no input paths.
+The installed-wheel pytest adapter also rejected JSON, text, XML
+and policy FIFOs. All 182 Core tests and 19 installed-wheel integration
+tests passed locally. The wheel was built in a scratch directory only;
+the existing published Alpha 7 artifacts and tag remain unchanged.

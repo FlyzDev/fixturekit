@@ -372,3 +372,16 @@ fresh local clones of the exact pinned upstream revision. The separate
 public clone trial was slow and its result was not yet confirmed.
 New hosted validation remains pending. Independent review and Pillow
 remain open; HOLD beta.
+
+## Checkpoint 152: Core local-file rejection
+
+Unreleased Core now rejects special files, directories and final
+symlinks and checks descriptor size before bounded reads. JSON,
+text, XML and policy paths share the helper. Seven subprocess FIFO
+cases passed with fixed diagnostics and no output candidate. Local
+Core 182/182 and scratch installed-wheel integration 19/19 passed;
+the pytest adapter rejected four FIFO variants. Windows and new
+hosted Core acceptance remain pending. Prior Climate/comparison CI
+passed (46878700280, 46878700550). No artifact published, version
+changed or release tag moved. Beta HOLD; Pillow and independent
+acceptance remain open.

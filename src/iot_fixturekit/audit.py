@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .cli import read_json
+from ._files import read_bounded_file
 from .policy import compile_policy
 from .plugwise import has_unmasked_field
 
@@ -196,10 +197,7 @@ def audit_file(path, profile="generic", *, policy=None):
     if profile == "plugwise":
         if path.suffix.lower() != ".xml" or policy is not None:
             raise ValueError("plugwise requires XML without JSON policy")
-        with path.open("rb") as handle:
-            raw = handle.read(LIMIT + 1)
-        if len(raw) > LIMIT:
-            raise ValueError("size limit")
+        raw = read_bounded_file(path, LIMIT)
         text = raw.decode("utf-8")
         # Validate XML before running generic checks.
         unmasked = has_unmasked_field(text)
@@ -211,10 +209,7 @@ def audit_file(path, profile="generic", *, policy=None):
         return audit_json(read_json(path), profile, policy=policy)
     if profile != "generic" or policy is not None:
         raise ValueError("profile or policy requires JSON")
-    with path.open("rb") as handle:
-        raw = handle.read(LIMIT + 1)
-    if len(raw) > LIMIT:
-        raise ValueError("size limit")
+    raw = read_bounded_file(path, LIMIT)
     return audit_text(raw.decode("utf-8"))
 
 

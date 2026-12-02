@@ -56,3 +56,10 @@ released test harness was found. Do not force incompatible pins.
 If no actionable failure or compatible upstream change exists, the
 independent review requirement is a real blocker, not a reason to
 generate more checkpoints. Keep the published alpha available.
+
+Checkpoint 152 follow-up: targeted Core resource review found and
+fixed blocking special-file input paths in unreleased source.
+182 Core and 19 installed-wheel integration tests passed locally.
+Current supported matrix evidence applies to its earlier revision;
+new Core CI is required. Continue with targeted parser/failure
+boundaries only when a concrete gap is identified.

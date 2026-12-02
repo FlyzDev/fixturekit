@@ -16,11 +16,14 @@ candidate passed 197 Core tests, 19 installed-wheel tests, four
 hook consumer checks and five hosted platform jobs. The archive
 retains some pre-publication documentation; use the current
 [Quickstart](QUICKSTART.md). Do not move the tag or replace files.
-Studio remains experimental source-checkout tooling; its recorded
-demos remain historical Alpha 7 evidence.
+Studio remains experimental source-checkout tooling; the public demos
+now contain verified historical Alpha 8 observations.
 
-**Beta remains HOLD.** Independent review and the optional Climate
-Pillow advisory remain open. No independent adoption is inferred.
+**Beta remains HOLD.** The historical Climate Pillow advisory was
+remediated with the official HA harness and Pillow 13.0.0. Independent
+review remains open; the TP-Link pilot is pre-release HA only. See
+[BETA_WORKLIST.md](BETA_WORKLIST.md) for current gates. No independent
+adoption is inferred.
 
 ## Historical Alpha 7 decision
 

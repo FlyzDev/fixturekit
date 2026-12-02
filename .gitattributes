@@ -9,3 +9,9 @@
 docs/studio-demo/*.html text eol=lf
 
 docs/studio-extended-demo/*.html text eol=lf
+
+# Deterministic portable example archives across checkout platforms.
+LICENSE text eol=lf
+requirements/locks/release-test.txt text eol=lf
+docs/downloads/*.zip binary
+docs/downloads/*.sha256 text eol=lf

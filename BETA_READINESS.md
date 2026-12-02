@@ -1138,3 +1138,23 @@ workflow policy 15/15. Linux CI exports the portable example as
 a seven-day artifact. New hosted artifact acceptance pending.
 No package or catalog changes, no fresh security audit of portable
 installation. Beta HOLD.
+
+## Checkpoint 198: portable export acceptance and public download
+
+Portable consumer smoke 46904156841 at 1a1097e passed all seven
+jobs. Downloaded six-file CI export matched the local export exactly;
+the downloaded example passed 9/9 tests against published Alpha 8.
+Stable HA and official harness remain 2026.11.3 at inspection;
+independent issues #1/#2 have no comments.
+
+Added a deterministic public portable ZIP with Apache-2.0 license
+(seven files), SHA-256 checksum and a CI byte-comparison check.
+Stored ZIP members have fixed timestamps and permissions; checkout
+line endings for the included license and lock are fixed. Archive
+extraction and 9/9 tests passed locally, exporter regressions 3/3,
+workflow policy 15/15. Public site and independent review guide
+link the example. Updated stale release-decision text to distinguish
+the resolved historical Pillow gate from current independent-review
+and pre-release HA limitations. Public deployment and new hosted
+byte check pending; no package publication, stable HA promotion or
+independent feedback inferred. Beta HOLD.

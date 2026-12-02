@@ -52,8 +52,10 @@ on Linux, macOS and Windows.
 
     python scripts/run_published_switch_consumer.py --export-only --output-dir portable-switch-example
 
-This creates a six-file example without installing anything. It can
+This creates a seven-file example (including the license) without installing anything. It can
 be copied to another machine without the source repository. Follow
 its included README to install the hash-locked dependencies and
 run the tests. The manual consumer smoke workflow publishes the
 portable example as a seven-day CI artifact from its Linux job.
+
+The public site also hosts a deterministic [portable ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip) and [checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip.sha256), checked against the current exporter by CI.

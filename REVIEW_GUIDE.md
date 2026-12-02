@@ -95,6 +95,17 @@ would replace manual fixture maintenance. Do not share raw logs, local
 paths, source archives or generated wheels. A failed run is useful
 feedback, not an accepted result.
 
+### E. Portable offline switch replay (no source checkout)
+
+Download the [portable synthetic example](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip)
+and its [SHA-256 checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip.sha256).
+Review the source and checksum before extracting. Follow the included
+README with Python 3.12; installation needs network access but the nine
+tests use only local synthetic observations. No Home Assistant is needed.
+Report setup time, whether the availability/cached-value distinction is
+useful, and whether it fits an existing pytest workflow. This is an
+example, not a general device emulator or independent acceptance.
+
 ## Report useful evidence
 
 For ordinary workflow feedback, use [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1).
@@ -105,7 +116,7 @@ identifiers, device diagnostics or private file paths.
 
 A minimal report can contain:
 
-- Evaluation A, B, C or D; exact version or source revision.
+- Evaluation A, B, C, D or E; exact version or source revision.
 - OS, Python version and browser if relevant.
 - Setup time, manual steps avoided, expected and observed behavior.
 - Reproduction command and reviewed synthetic sample, if needed.

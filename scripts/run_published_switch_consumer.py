@@ -32,7 +32,8 @@ def export(output):
     shutil.copyfile(ROOT / "scripts/tplink_trace.py", output / "scripts/tplink_trace.py")
     shutil.copyfile(ROOT / "requirements/locks/release-test.txt", output / "test-tools.txt")
     shutil.copyfile(sample / "PORTABLE.md", output / "README.md")
-    (output / "published.txt").write_text(WHEEL_PIN + "\n", encoding="ascii")
+    shutil.copyfile(ROOT / "LICENSE", output / "LICENSE")
+    (output / "published.txt").write_bytes((WHEEL_PIN + "\n").encode("ascii"))
     return output
 
 

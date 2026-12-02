@@ -12,7 +12,7 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             out = runner.export(Path(directory) / "export")
             actual = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
-            self.assertEqual(actual, {"README.md", "test-tools.txt", "published.txt",
+            self.assertEqual(actual, {"README.md", "LICENSE", "test-tools.txt", "published.txt",
                 "scripts/tplink_trace.py", "examples/tplink-replay/test_switch_replay.py",
                 "examples/tplink-replay/switch-trace.json"})
 

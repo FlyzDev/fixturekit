@@ -33,3 +33,5 @@ https://github.com/FlyzDev/fixturekit/tree/main/examples/tplink-replay
 
 This example is not sandboxed, and installation does not conduct
 a fresh advisory scan. The initial interpreter and pip are trusted.
+
+The example is distributed under Apache-2.0; see LICENSE.

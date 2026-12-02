@@ -11,7 +11,8 @@ No independent evaluation is claimed by the project yet.
 
 Use a new virtual environment and the [current quickstart](QUICKSTART.md).
 Install iot-fixturekit==0.1.0a9. Start with the no-checkout audit and
-intentional synthetic finding. The Quickstart now also includes a
+intentional synthetic finding. Try the no-checkout synthetic projection to
+verify the explicit policy preserves selected behavior. The Quickstart also includes a
 no-checkout synthetic Tuya conversion; try it before cloning anything.
 For the longer trial, clone v0.1.0a9 for its versioned examples. Audit
 the bundled synthetic Tuya fixture,

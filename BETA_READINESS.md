@@ -2126,3 +2126,23 @@ disposable hosted runners and retain member-level content/metadata
 differences and local rehearsal archives for diagnosis. Strict
 comparison criteria unchanged. No changes to published artifacts.
 Beta HOLD.
+
+## Checkpoint 260: newcomer product path
+
+Downloaded all three 46934170354 result bundles. Linux/macOS exact
+wheel and canonical source match repeated; Windows still differs.
+Only generated wheel METADATA/RECORD and three generated source
+metadata files differ in content; all 15 wheel creator fields, 14
+external attributes and all 137 canonical tar modes differ. This is
+an open build-reproduction limitation, not a failed install claim.
+Prioritize newcomer workflows over repeated reproduction experiments.
+
+Added goal-based entry paths to README, Quickstart and public landing
+page, and a no-checkout synthetic projection example with Alpha 9.
+Corrected stale Alpha 8 install-environment reference. Executed the
+exact documented snippet in an isolated directory using the published
+hash-verified Alpha 9 environment: expected output, audit, no overwrite
+and two invalid values passed. Added regression to manual published
+consumer smoke and front-door link assertions. No runtime/API or
+published package change. Public deployment, hosted regression and
+independent newcomer feedback remain open. Beta HOLD.

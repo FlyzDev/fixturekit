@@ -22,7 +22,7 @@ a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px soli
 .links{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0}.primary{display:inline-block;background:#16756b;color:white;border-radius:7px;padding:9px 15px;text-decoration:none;font-weight:650}
 pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:15px;overflow:auto;font:13px/1.65 ui-monospace,monospace}
 .note{border-left:3px solid var(--accent);padding:0 0 0 13px}
-footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
+.workflow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.workflow-grid a{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--panel)}.workflow-grid span{color:inherit;font-size:14px;font-weight:400}footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
 @media(prefers-color-scheme:dark){:root{--accent:#8adacf;--muted:#a9b9bb;--line:#405556;--panel:#213334}body{background:#142223;color:#e6efee}}
 </style>
 </head>
@@ -33,6 +33,14 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
 <p>IoT FixtureKit helps integration developers turn Tuya diagnostics into local fixture candidates and add heuristic checks to existing test workflows. It runs locally, without device credentials, a cloud account or telemetry.</p>
 <div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a9">Download alpha 9</a><a href="https://pypi.org/project/iot-fixturekit/0.1.0a9/">PyPI package</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/issues/1">Volunteer for a pilot</a></div>
 </header>
+<section aria-labelledby="choose-workflow"><h2 id="choose-workflow">Choose your first workflow</h2>
+<div class="workflow-grid">
+<a href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md#project-a-synthetic-response-without-cloning"><strong>Build a fixture</strong><span>Project a synthetic response into a small regression fixture.</span></a>
+<a href="downloads/fixturekit-mixed-starter-a9.zip"><strong>Audit fixtures in CI</strong><span>Four fixture groups and an adaptable CI workflow (ZIP).</span></a>
+<a href="downloads/fixturekit-response-replay-a9.zip"><strong>Replay failures offline</strong><span>Test a synthetic failure and recovery sequence (ZIP).</span></a>
+<a href="studio-demo/"><strong>Explore Studio reports</strong><span>Inspect a recorded dashboard. No installation.</span></a>
+</div>
+<p>Start with one workflow. Core and the two current starter ZIPs require no Home Assistant installation.</p></section>
 <section><h2>Install the published package</h2>
 <p>Python 3.9+. Use a virtual environment. Available on PyPI.</p>
 <pre>python -m pip install iot-fixturekit==0.1.0a9</pre>

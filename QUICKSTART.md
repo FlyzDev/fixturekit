@@ -4,6 +4,16 @@ This is an experimental developer utility, not a Home Assistant integration.
 It checks local test fixtures and can convert a Tuya diagnostics download into
 a local review candidate. No account, cloud service or device access required.
 
+## Choose what you want to do
+
+| Goal | Start here |
+| --- | --- |
+| Check an existing fixture | [First audit](#first-check-without-a-source-checkout) |
+| Turn a response into a small regression fixture | [First projection](#project-a-synthetic-response-without-cloning) |
+| Check several fixture formats in CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
+| Test failure and recovery without a device | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |
+| Explore results without installing anything | [Recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) |
+
 ## First check without a source checkout
 
 Use a new empty directory with Python 3.9+ installed. Create and activate
@@ -42,6 +52,49 @@ printed. The file-creation commands refuse to replace existing files;
 use a fresh directory on a second attempt. No Git, uv or Home Assistant
 required for this first check.
 
+## Project a synthetic response without cloning
+
+After installing Alpha 9 above, save the following as project_demo.py
+in the same new directory. This is a fully local example: the input is
+synthetic and the explicit policy retains only a boolean and bounded number.
+
+```python
+import json
+from pathlib import Path
+from iot_fixturekit import build_fixture
+from iot_fixturekit.audit import audit_json
+
+raw = {"on": True, "power_w": 42.5, "note": "synthetic extra field"}
+policy = {
+    "type": "object",
+    "fields": {
+        "on": {"type": "boolean"},
+        "power_w": {"type": "number", "min": 0, "max": 5000},
+    },
+}
+
+fixture = build_fixture(raw, policy, profile="demo")
+assert fixture["data"] == {"on": True, "power_w": 42.5}
+assert audit_json(fixture) == []
+with Path("projected-demo.json").open("x", encoding="utf-8") as output:
+    json.dump(fixture, output, indent=2)
+    output.write("\n")
+print("Synthetic fixture created; review projected-demo.json")
+```
+
+Run:
+
+    python project_demo.py
+    iot-fixture-audit projected-demo.json
+
+Expect exit 0 and a versioned fixture containing only the two selected
+fields. On Windows use the environment executables described above.
+The script refuses to overwrite an existing output. Try a fresh directory
+with power_w set to -1 or "42.5": projection rejects the invalid value
+instead of coercing it. In your own regression test, adapt the policy and
+assert the behavior you intend to preserve. Never treat a clean audit as
+permission to share real device diagnostics.
+
 ## Try Tuya conversion without cloning
 
 In the same new directory and installed environment, create a minimal
@@ -68,7 +121,7 @@ clone the public source at the release tag:
     git clone --branch v0.1.0a9 https://github.com/FlyzDev/fixturekit.git
     cd fixturekit
 
-Keep using the environment where you installed Alpha 8. On Windows,
+Keep using the environment where you installed Alpha 9. On Windows,
 if using explicit executable paths, point to that environment's original
 location after changing directories, or activate the environment first.
 The detached-HEAD notice from cloning a release tag is expected.

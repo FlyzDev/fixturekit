@@ -27,6 +27,15 @@ Both distribution hashes match the published GitHub release.
 
 ## Start here
 
+Choose a workflow rather than installing every optional engine:
+
+| I want to... | Start here |
+| --- | --- |
+| Audit or project a small synthetic fixture | [Quickstart](QUICKSTART.md#choose-what-you-want-to-do) |
+| Add fixture checks to CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
+| Replay failure and recovery in my tests | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |
+| Inspect Studio reports | [Recorded demo](https://flyzdev.github.io/fixturekit/studio-demo/) |
+
 See the [current quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md) for a first audit without Git or uv, then the bundled consumer demo; see [CONTRIBUTING.md](CONTRIBUTING.md) for pilot feedback.
 Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run, not live results. The separate [extended demo](https://flyzdev.github.io/fixturekit/studio-extended-demo/) records 47 checks from a first-party Linux CI execution with hash-checked HA candidates, including optional network pilots.
 

@@ -18,6 +18,8 @@ jobs:
         run: |
           printf '%s\n' 'iot-fixturekit==0.1.0a9 --hash=sha256:f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288' > "$RUNNER_TEMP/fixturekit-requirements.txt"
           python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
+      - name: Exercise documented projection quickstart
+        run: python scripts/test_projection_quickstart.py
       - name: Audit reviewed JSON fixtures
         shell: bash
         run: |

@@ -1953,3 +1953,18 @@ workflow 46932673169 remained running at inspection. Updated
 independent evaluation guide to use current Alpha 9 Core while
 explicitly retaining historical Alpha 8 demos, research pins and
 portable bundles. No independent review is claimed. Beta HOLD.
+
+## Checkpoint 248: Alpha 9 portable reviewer starter
+
+Added version-selectable deterministic mixed-profile exports. Preserved
+the exact historical Alpha 8 ZIP and checksum. New Alpha 9 ZIP SHA256
+0cf49adcfbdc193073be4e01db1a9c81b9515ddbfba950cb4e36659b41bb3546.
+Both exports verified; four exporter tests passed. Extracted Alpha 9
+outside the checkout, created a clean Python 3.12.14 environment
+with no-cache hash-required wheel-only installation, audited four
+clean groups, and removed the Shelly policy in a disposable test:
+exit 1, three clean and one finding; restored configuration.
+Updated public index, review guide and download links; deployment
+and hosted acceptance remain pending. Historical switch replay and
+recorded demos unchanged. Network Chaos 46932673169 passed.
+No independent acceptance claimed. Beta HOLD.

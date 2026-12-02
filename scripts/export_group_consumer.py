@@ -21,10 +21,17 @@ SOURCES = {
         "fixtures/shelly/device.json", "policies/shelly.json")},
 }
 MAX_MEMBER = 256 * 1024
+PINS = {"a8": PIN, "a9": (
+    "iot-fixturekit==0.1.0a9 "
+    "--hash=sha256:f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288\n"
+)}
 
 
-def export(output):
-    members = {"requirements.txt": PIN.encode("ascii")}
+
+def export(output, version="a8"):
+    if version not in PINS:
+        raise ValueError("unsupported starter version")
+    members = {"requirements.txt": PINS[version].encode("ascii")}
     for name, source in SOURCES.items():
         info = source.lstat()
         if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_MEMBER:
@@ -32,6 +39,9 @@ def export(output):
         data = source.read_bytes()
         if len(data) > MAX_MEMBER:
             raise ValueError("starter member limit")
+        if version == "a9" and name in ("README.md", ".github/workflows/fixture-audit.yml"):
+            data = data.replace(b"Alpha 8", b"Alpha 9").replace(
+                PIN.strip().encode("ascii"), PINS["a9"].strip().encode("ascii"))
         members[name] = data
     with Path(output).open("xb") as handle, zipfile.ZipFile(handle, "w") as archive:
         for name, data in sorted(members.items()):
@@ -44,9 +54,10 @@ def export(output):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--version", choices=tuple(PINS), default="a8")
     args = parser.parse_args(argv)
     try:
-        export(args.output)
+        export(args.output, args.version)
     except (OSError, ValueError):
         parser.exit(2, "mixed-profile starter export failed\n")
 

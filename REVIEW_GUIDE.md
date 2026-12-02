@@ -114,9 +114,8 @@ example, not a general device emulator or independent acceptance.
 
 ### F. Portable mixed-profile audit (no source checkout)
 
-This preserved historical Alpha 8 bundle is a separate evaluation.
-Download the [mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip)
-and its [SHA-256 checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip.sha256).
+Download the [mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip)
+and its [SHA-256 checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip.sha256).
 Verify the checksum and review the scripts before running them in a
 new Python 3.12 virtual environment, following the included README.
 Installation needs network access; the audit needs only synthetic files.

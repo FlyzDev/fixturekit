@@ -1,15 +1,15 @@
 # IoT FixtureKit
 
-> Local-first, open-source Python CLI and library for Home Assistant and IoT integration test fixtures. Published alpha 8, Python 3.9+, Apache-2.0.
+> Local-first, open-source Python CLI and library for Home Assistant and IoT integration test fixtures. Published alpha 9, Python 3.9+, Apache-2.0.
 
-Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, heuristic sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Not an automatic anonymizer, comprehensive secret scanner or privacy guarantee. Review policies and use synthetic data. Alpha 8 adds bounded file and JSON processing and lower audit resource use.
+Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, heuristic sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Not an automatic anonymizer, comprehensive secret scanner or privacy guarantee. Review policies and use synthetic data. Alpha 8 added bounded file and JSON processing and lower audit resource use. Alpha 9 improves enum projection efficiency.
 
 ## Documentation
 
 - [Quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md)
 - [README and CLI usage](https://github.com/FlyzDev/fixturekit/blob/main/README.md)
-- [PyPI package](https://pypi.org/project/iot-fixturekit/0.1.0a8/)
-- [Versioned release](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a8)
+- [PyPI package](https://pypi.org/project/iot-fixturekit/0.1.0a9/)
+- [Versioned release](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a9)
 - [Mixed-event projection](https://github.com/FlyzDev/fixturekit/blob/main/examples/pilot/MIXED_EVENTS.md)
 - [Consumer CI template](https://github.com/FlyzDev/fixturekit/tree/main/examples/ci)
 - [Cosa first-party example](https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests)
@@ -21,4 +21,4 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Portable switch replay example](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip) (Python 3.12; nine local synthetic consumer checks, no Home Assistant)
 - [Independent evaluation guide](https://github.com/FlyzDev/fixturekit/blob/main/REVIEW_GUIDE.md) (independent feedback pending; beta HOLD)
 
-- [Portable mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip.sha256); four synthetic groups, Python 3.12, hash-pinned published Alpha 8)
+- [Portable mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip.sha256); four synthetic groups, Python 3.12, hash-pinned published Alpha 9)

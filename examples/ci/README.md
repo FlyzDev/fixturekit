@@ -157,7 +157,7 @@ using it; this example is not a claim of external integration adoption.
 
 ## Portable mixed-profile starter
 
-    python scripts/export_group_consumer.py mixed-starter.zip
+    python scripts/export_group_consumer.py mixed-starter.zip --version a9
 
 The exporter creates a new deterministic ZIP with a fixed twelve-file
 inventory, including the synthetic groups, both helpers, installation
@@ -168,4 +168,6 @@ and retains the ZIP as a seven-day artifact. Only the initial package
 installation needs network access. The archive is not a new PyPI
 release and does not include real device data.
 
-Public starter download: [ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip) and [SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip.sha256). CI compares the checked-in archive bytes with a fresh export.
+Alpha 9 starter download: [ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) and [SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip.sha256). CI compares the checked-in archive bytes with a fresh export.
+
+The historical Alpha 8 ZIP and checksum remain unchanged. The exporter defaults to Alpha 8 for the historical CI rehearsal; select --version a9 for the current bundle.

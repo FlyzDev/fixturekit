@@ -87,15 +87,18 @@ def test_result(path, returncode, expected):
 
 
 def run_tests(cwd, target, report_path, expected, *, contract=False):
-    # Preserve the pinned harness's normal plugin discovery for the
-    # integration test, but never allow ambient pytest selection/options
-    # or plugin overrides to change the fixed catalog.
+    # Initialize HA's httpx alias before importing pytest or its plugins.
+    # The fixed climate scenarios need the official harness, asyncio, socket and freezer fixtures.
     env = {name: value for name, value in os.environ.items()
            if not name.upper().startswith("PYTEST_")}
-    if contract:
-        env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    args = [sys.executable, "-m", "pytest"] if contract else [
+        sys.executable, "-c", "import homeassistant; import pytest; raise SystemExit(pytest.main())",
+        "-p", "pytest_homeassistant.bootstrap", "-p", "pytest_asyncio.plugin",
+        "-p", "pytest_socket", "-p", "pytest_freezer",
+    ]
     code = run_command(
-        [sys.executable, "-m", "pytest", target, "-q", "--junitxml", str(report_path)],
+        args + [target, "-q", "--junitxml", str(report_path)],
         cwd, 90, env,
     )
     return test_result(report_path, code, expected)

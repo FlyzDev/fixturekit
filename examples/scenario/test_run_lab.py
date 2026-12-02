@@ -101,7 +101,7 @@ class ReportTests(unittest.TestCase):
                      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
                      "pytest_addopts": "--maxfail=1",
                      "PATH": "trusted"}
-        with patch.dict(os.environ, overrides):
+        with patch.dict(os.environ, overrides, clear=True):
             original = dict(os.environ)
             for contract in (True, False):
                 with self.subTest(contract=contract), \
@@ -118,7 +118,12 @@ class ReportTests(unittest.TestCase):
                     self.assertNotIn("pytest_addopts", env)
                     self.assertNotIn("PYTEST_PLUGINS", env)
                     self.assertEqual(env.get("PYTEST_DISABLE_PLUGIN_AUTOLOAD"),
-                                     "1" if contract else None)
+                                     "1")
+                    if not contract:
+                        self.assertEqual(args[1], "-c")
+                        self.assertTrue(args[2].startswith("import homeassistant; import pytest;"))
+                        self.assertEqual([args[i+1] for i, a in enumerate(args) if a == "-p"],
+                                         ["pytest_homeassistant.bootstrap", "pytest_asyncio.plugin", "pytest_socket", "pytest_freezer"])
                     self.assertEqual(env["PATH"], "trusted")
                     self.assertEqual(dict(os.environ), original)
 

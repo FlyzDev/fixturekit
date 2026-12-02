@@ -100,6 +100,24 @@ class DiagnosticTests(unittest.TestCase):
         self.assertIn(b"ok", out.getvalue())
         self.assertIn(b"error", out.getvalue())
 
+    def test_ha_first_command_is_classified_as_pytest(self):
+        def execute(_scenario):
+            def child(args, cwd, env, output, timeout, **kw):
+                output.write(b"RuntimeError: alias_httpx PRIVATE_MARKER")
+                return 1
+            with patch.object(diagnostic.run_all, "command", side_effect=child):
+                diagnostic.run_lab.run_command(
+                    [sys.executable, "-c",
+                     "import homeassistant; import pytest; raise SystemExit(pytest.main())"],
+                    self.path.parent, 10)
+            return {"status": "error"}
+        with patch.object(diagnostic.run_lab, "execute", side_effect=execute), redirect_stdout(io.StringIO()) as stdout:
+            self.assertEqual(diagnostic.main(), 2)
+        report = json.loads(stdout.getvalue())
+        self.assertEqual(report["commands"][0]["kind"], "pytest")
+        self.assertEqual(report["commands"][0]["categories"], ["RuntimeError", "alias_httpx"])
+        self.assertNotIn("PRIVATE_MARKER", stdout.getvalue())
+
     def test_capture_outputs_only_fixed_categories(self):
         def execute(_scenario):
             def child(args, cwd, env, output, timeout, **kw):

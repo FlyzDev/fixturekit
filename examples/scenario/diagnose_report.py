@@ -18,7 +18,7 @@ TOKENS = (
     "socketpair", "AF_UNIX", "WindowsSelectorEventLoop", "WindowsProactorEventLoop",
     "Task was destroyed", "unclosed", "not supported",
     "Detected non stopped instances", "aborting test run", "INTERNALERROR",
-    "pytest.exit", "Fatal Python error", "ERROR collecting", "conftest",
+    "pytest.exit", "alias_httpx", "Fatal Python error", "ERROR collecting", "conftest",
     "Could not resolve host", "Connection timed out", "early EOF",
     "remote end hung up", "SSL certificate problem", "RPC failed",
 )
@@ -67,7 +67,9 @@ def main(argv=()):
     commands = []
 
     def observe_command(args, cwd, timeout, env=None):
-        if args[:3] == [sys.executable, "-m", "pytest"]:
+        if args[:3] == [sys.executable, "-m", "pytest"] or (
+                args[:2] == [sys.executable, "-c"] and len(args) > 2
+                and args[2] == "import homeassistant; import pytest; raise SystemExit(pytest.main())"):
             kind = "pytest"
         elif args[:2] == ["git", "clone"]:
             kind = "upstream-clone"

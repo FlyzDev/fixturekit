@@ -1218,3 +1218,26 @@ pending. No runtime locks, published package, or catalog changed.
 Not a fresh advisory scan, signed provenance or arbitrary PEP 508
 resolver. No attempt to bypass the previous HAR command restriction.
 Beta HOLD.
+
+## Checkpoint 202: standalone Climate startup regression
+
+At ab4674b all five Core jobs passed the new offline verifier
+regressions. Prior Shared Climate run 46905827652 at 4bf0e48
+failed both integration reports before valid JUnit was written.
+Both contract stages passed 5/5; diagnostics reproduced the
+failure with RuntimeError/SystemExit categories. The dependency
+inventory matches the previous accepted standalone run exactly.
+The exact hosted exception was not retained, so its root cause
+is not established. Local CPython 3.14 official harness reproduced
+the httpx alias startup hazard with respx-first imports; HA-first
+imports passed. Fixed the Climate runner to initialize HA first
+and load only official harness, asyncio, socket and freezer
+plugins; ambient autoload is disabled. First local trial without
+freezer failed; corrected plugin list passed both real Climate
+scenarios 12/12 using existing stable local environment.
+Runner tests 17/17; diagnostic now recognizes the new invocation
+and alias_httpx category without raw logs. Diagnostic tests 8/8,
+policy 15/15. Hosted acceptance pending; do not claim previous
+intermittent failure resolved until confirmed. Stable HA/harness
+still 2026.11.3, issues #1/#2 zero comments at inspection.
+No runtime lock, catalog or published package change. Beta HOLD.

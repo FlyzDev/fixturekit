@@ -2440,3 +2440,17 @@ and history display with stubbed dialogs. Tk/display required for GUI,
 offline CLI remains available without Tk. No native executable,
 live runner or independent GUI acceptance. Hosted acceptance and
 public download verification pending. Beta HOLD.
+
+## Checkpoint 282: Windows desktop and public P2
+
+Confirmed main a3a4e28, local 177/177 Studio tests and 17/17 workflow
+policies. Prior viewer 46938098733 passed. Downloaded exact P2 from
+commit-pinned GitHub on desktop-2080 while Pages deployment was
+pending; SHA-256 a094089f90fcdbb76823d9a23298dd9270441e328fee4a12c0e9413bd476edd2.
+Windows Python 3.12.10/Tk 8.6: help, both demos, comparison, actual
+Tk demo workspace, history and HTML export passed. Dialogs stubbed;
+no independent user or assistive-technology review. Public P2 became
+available; downloaded archive, sidecar, landing page and llms.txt all
+byte-matched. Clean Python 3.9.6 venv with no third-party distributions:
+demo and desktop help passed. Hosted P2 viewer acceptance pending.
+No native installer or live runner; P1 and Core unchanged. Beta HOLD.

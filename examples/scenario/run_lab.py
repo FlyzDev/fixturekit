@@ -76,6 +76,18 @@ def run_tests(cwd, target, report_path, expected, *, contract=False):
     return test_result(report_path, code, expected)
 
 
+def prepare_scenario(upstream, scenario):
+    if scenario not in CATALOG:
+        raise ValueError("unsupported scenario")
+    target = upstream / "tests" / "fixturekit_scenario"
+    target.mkdir()
+    (target / "__init__.py").touch()
+    for name in ("scenario_contract.py", scenario + ".json", "test_combined_scenario.py"):
+        shutil.copyfile(HERE / name, target / name)
+    shutil.copyfile(HERE.parent / "diff" / "compare.py", target / "compare.py")
+    return target
+
+
 def execute(scenario="climate-recovery"):
     if scenario not in CATALOG:
         raise ValueError("unsupported scenario")
@@ -113,12 +125,7 @@ def execute(scenario="climate-recovery"):
                 raise ValueError
             stage(active, status="pass")
             active = "integration"
-            target = upstream / "tests" / "fixturekit_scenario"
-            target.mkdir()
-            (target / "__init__.py").touch()
-            for name in ("scenario_contract.py", scenario + ".json",
-                         "test_combined_scenario.py"):
-                shutil.copyfile(HERE / name, target / name)
+            prepare_scenario(upstream, scenario)
             checked = run_tests(upstream, "tests/fixturekit_scenario/test_combined_scenario.py::" + entry.combined_test,
                                 root / "integration.xml", entry.integration_count)
             stage(active, **checked)

@@ -55,6 +55,24 @@ class ReportTests(unittest.TestCase):
             result = run_lab.execute("climate-frozen")
         self.assertEqual((result["scenario"], result["status"]), ("climate-frozen", "error"))
 
+    def test_shared_adapter_copied_with_each_scenario(self):
+        for scenario in run_lab.CATALOG:
+            with self.subTest(scenario=scenario):
+                root = Path(self.temp.name) / scenario
+                (root / "tests").mkdir(parents=True)
+                target = run_lab.prepare_scenario(root, scenario)
+                self.assertEqual({f.name for f in target.iterdir()},
+                                 {"__init__.py", "scenario_contract.py", scenario + ".json",
+                                  "test_combined_scenario.py", "compare.py"})
+                self.assertEqual((target / "compare.py").read_bytes(),
+                                 (run_lab.HERE.parent / "diff" / "compare.py").read_bytes())
+
+    def test_prepare_rejects_unknown_scenario_before_writing(self):
+        root = Path(self.temp.name)
+        with self.assertRaises(ValueError):
+            run_lab.prepare_scenario(root, "unknown")
+        self.assertFalse((root / "tests").exists())
+
     def test_environment_mismatch_fails_before_clone(self):
         with patch.object(run_lab, "version", return_value="unexpected"), \
              patch.object(run_lab, "run_command") as command:

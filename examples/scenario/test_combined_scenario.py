@@ -5,13 +5,13 @@ from unittest.mock import patch
 
 import aiohttp
 import vcr
-from deepdiff import DeepDiff
 from homeassistant.helpers import entity_registry as er
 from iot_fixturekit.cli import read_json
 from custom_components.hass_test_data_creator.const import DOMAIN
 from tests.conftest import create_devices, our_devices, state_of
 from tests.faults.test_faults import advance
 from .scenario_contract import load_scenario
+from .compare import compare_synthetic
 
 URL = "https://device.example.invalid/api/state"
 
@@ -89,17 +89,13 @@ async def run_scenario(hass, entry, freezer, tmp_path, kind):
         assert tape.all_played
     assert cassette.read_bytes() == original
     scenario.verify_timeline(replayed)
-    assert not DeepDiff(states, replayed, zip_ordered_iterables=True)
-    changes = DeepDiff(states[0], states[1], threshold_to_diff_deeper=0)
+    assert not compare_synthetic(states, replayed)
+    changes = compare_synthetic(states[0], states[1])
     if kind == "climate-frozen":
         assert not changes
-        recovered = DeepDiff(states[1], states[2], threshold_to_diff_deeper=0)
-        assert set(recovered) == {"values_changed"}
-        assert len(recovered["values_changed"]) == 1
+        assert compare_synthetic(states[1], states[2]) == {"values_changed": 1}
     else:
-        assert set(changes) == {"dictionary_item_removed", "values_changed"}
-        assert len(changes["dictionary_item_removed"]) == 1
-        assert len(changes["values_changed"]) == 1
+        assert changes == {"dictionary_item_removed": 1, "values_changed": 1}
 
 
 async def test_shared_climate_recovery(hass, entry, freezer, tmp_path):

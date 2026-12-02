@@ -62,12 +62,15 @@ From the FixtureKit repository root, with that virtual environment active:
     mkdir -p ha-lab-upstream/tests/fixturekit_scenario
     touch ha-lab-upstream/tests/fixturekit_scenario/__init__.py
     cp examples/scenario/scenario_contract.py examples/scenario/climate-recovery.json examples/scenario/climate-frozen.json examples/scenario/test_combined_scenario.py ha-lab-upstream/tests/fixturekit_scenario/
+    cp examples/diff/compare.py ha-lab-upstream/tests/fixturekit_scenario/
     cd ha-lab-upstream
     python -m pytest tests/fixturekit_scenario -q
 
 The combined test checks device/entity cleanup, replay ordering, cassette
-immutability and exact timeline equality; the expected fault removes the
-temperature field and changes the status. It uses a reserved synthetic
+immutability and exact timeline equality using the same bounded, counts-only
+[comparison adapter](../diff/README.md) as the standalone example. The
+unavailable fault removes the temperature field and changes the status;
+the frozen fault leaves the reading unchanged until recovery. It uses a reserved synthetic
 endpoint, disables recording and mocks normal socket-connect/DNS paths.
 This is not a general network sandbox. Do not use real account data or
 a production Home Assistant instance.

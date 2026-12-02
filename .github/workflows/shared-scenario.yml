@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'examples/scenario/**'
+      - 'examples/diff/compare.py'
       - 'examples/studio/**'
       - '.github/workflows/shared-scenario.yml'
   pull_request:
     paths:
       - 'examples/scenario/**'
+      - 'examples/diff/compare.py'
       - 'examples/studio/**'
       - '.github/workflows/shared-scenario.yml'
   workflow_dispatch:

@@ -316,3 +316,30 @@ lock. Hosted results, compiler/OS provenance, PyRIC license review,
 Climate Pillow and independent security review remain open.
 
 The complete local source-fetch/build/lock-substitution probe passed; both generated scratch locks matched the final runtime-tested lock bytes exactly.
+
+## Platform acceptance evidence
+
+The first Linux/macOS candidate run (46873792246) passed source builds
+and hash-required runtime installs/advisory scans on both platforms;
+integration acceptance was still running at the time of inspection.
+Do not promote the candidate runtime locks until final hosted results
+and retained evidence are checked. The probe now records a separate
+unsigned toolchain evidence JSON: checkout revision, OS release,
+architecture, Python version/ABI, uv version, compiler version and
+macOS SDK version, SHA-256 of seven fixed inputs and three outputs.
+These are observations from trusted local tools, not cryptographic
+attestations or a locked compiler/OS image. A local dirty checkout's
+revision alone is not proof of source identity; input hashes identify
+the actual selected files. No binary upload or publication is enabled.
+
+Source archive license review confirmed Apache-2.0 for habluetooth
+and GPLv3-or-later language in PyRIC's LICENSE, alongside additional
+redistribution text. No redistribution decision or legal compatibility
+determination is made here; local builds remain experimental.
+Independent review issues #1 and #2 are open with zero comments.
+Pillow and native Windows HA candidate acceptance remain open.
+
+The local evidence-enabled probe completed successfully with Python 3.14.7,
+Apple clang 21.0.0, SDK 26.4 and uv 0.13.12. Linux candidate job completed
+successfully in run 46873792246; macOS integration was still running.
+Two evidence tests and 107 Studio regressions passed.

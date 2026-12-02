@@ -10,6 +10,7 @@ import urllib.request
 
 import build_habluetooth_wheel as hab
 import build_pyric_wheel as pyric
+from ha_probe_evidence import write_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (hab, pyric)
@@ -78,7 +79,8 @@ def main():
     for name in ("ha-network", "cosa"):
         raw = (ROOT / "requirements/candidates" / (name + ".txt")).read_text(encoding="utf-8")
         (output / (name + ".txt")).write_text(patch_lock(raw, manifests), encoding="utf-8")
-    (output / "wheel-manifests.json").write_text(json.dumps(manifests, indent=2) + "\n")
+    (output / "wheel-manifests.json").write_text(json.dumps(manifests, indent=2) + "\n", encoding="utf-8")
+    write_evidence(output)
 
 
 if __name__ == "__main__":

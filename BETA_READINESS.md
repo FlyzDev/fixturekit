@@ -192,3 +192,10 @@ HA environments (108/109 clean scanned distributions; HA 3/3, Cosa
 19/19 and 12/12 matrix). Separate experimental Linux/macOS candidate
 build workflow configured; reports only, no wheel distribution. Not
 a default runtime lock or cross-host reproducibility guarantee.
+
+HA candidate acceptance: first hosted Linux/macOS build and install/audit
+steps passed; final integration status not yet confirmed at inspection.
+Toolchain observations and fixed input/output digests are now recorded
+separately. PyRIC license text reviewed; no redistribution authorization.
+Independent review issues #1 and #2 remain open without comments.
+Do not promote the candidate locks based on intermediate CI steps.

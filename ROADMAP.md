@@ -234,3 +234,8 @@ these projects are already integrated or endorse FixtureKit.
       candidate build/audit/test workflow without binary uploads.
 - [ ] Confirm hosted candidate workflow and platform provenance,
       then decide whether to accept default runtime locks.
+
+- [x] Record candidate toolchain version/ABI/SDK and fixed input/output
+      digests in unsigned evidence; inspect source license notices.
+- [ ] Verify completed hosted candidate results and evidence, evaluate
+      native Windows Cosa and decide default runtime promotion.

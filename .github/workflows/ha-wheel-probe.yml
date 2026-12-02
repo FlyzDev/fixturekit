@@ -7,6 +7,7 @@ on:
       - 'scripts/*build_habluetooth_wheel.py'
       - 'scripts/*build_pyric_wheel.py'
       - 'scripts/*probe_ha_wheels.py'
+      - 'scripts/*ha_probe_evidence.py'
       - '.github/workflows/ha-wheel-probe.yml'
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - 'scripts/*build_habluetooth_wheel.py'
       - 'scripts/*build_pyric_wheel.py'
       - 'scripts/*probe_ha_wheels.py'
+      - 'scripts/*ha_probe_evidence.py'
       - '.github/workflows/ha-wheel-probe.yml'
   workflow_dispatch:
 permissions:
@@ -44,6 +46,7 @@ jobs:
           python scripts/test_build_habluetooth_wheel.py
           python scripts/test_build_pyric_wheel.py
           python scripts/test_probe_ha_wheels.py
+          python scripts/test_ha_probe_evidence.py
       - name: Build local candidate wheels from verified archives
         run: python scripts/probe_ha_wheels.py --output-dir candidate
       - name: Install and audit candidate environments
@@ -51,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir evidence
-          cp candidate/wheel-manifests.json evidence/
+          cp candidate/wheel-manifests.json candidate/toolchain-evidence.json evidence/
           for name in ha-network cosa; do
             uv venv --python "$(command -v python)" "candidate/$name-env"
             uv pip sync --python "candidate/$name-env/bin/python" --require-hashes --only-binary :all: --find-links candidate/wheels "candidate/$name.txt"

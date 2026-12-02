@@ -10,3 +10,9 @@ dependencies and writes separate scratch requirements with the observed
 wheel hashes. See ../locks/README.md. No binary is included, and an
 observed wheel hash is not independent build attestation. The candidate
 probe is an experimental CI job, not the default Studio path.
+
+The probe also records toolchain-evidence.json with source revision,
+OS/architecture, Python ABI, uv/compiler versions, macOS SDK where
+applicable, and hashes of the fixed input files and generated locks.
+This unsigned observation does not attest to trusted toolchain
+provenance or qualify the candidate as a portable default.

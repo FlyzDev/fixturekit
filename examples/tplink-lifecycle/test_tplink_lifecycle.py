@@ -1,5 +1,7 @@
 import asyncio
 import json
+import os
+from pathlib import Path
 import socketserver
 import struct
 import threading
@@ -30,6 +32,7 @@ def assert_projected_relay(coordinator, expected):
     fixture = build_fixture(raw, RELAY_POLICY, profile="synthetic-tplink-switch")
     assert fixture["data"] == {"relay_state": expected}
     assert not audit_json(fixture)
+    return fixture
 
 
 class Peer(socketserver.StreamRequestHandler):
@@ -84,6 +87,13 @@ async def test_lifecycle(hass, socket_enabled):
     thread=threading.Thread(target=server.serve_forever,daemon=True); thread.start()
     entry=MockConfigEntry(domain="tplink",title="FixtureKit Synthetic Plug",unique_id="02:00:00:00:00:01",version=1,minor_version=5,data={"host":"127.0.0.1","port":server.server_address[1]})
     entry.add_to_hass(hass)
+    observations = []
+
+    def observe_projection(stage, coordinator, expected):
+        fixture = assert_projected_relay(coordinator, expected)
+        observations.append({"stage": stage, "state": hass.states.get(entity).state,
+                             "available": coordinator.last_update_success,
+                             "fixture": fixture})
     try:
         # Restrict pilot to switch, suppress discovery and unrelated media dependencies.
         hass.config.components.update({"network","ffmpeg","stream"})
@@ -94,28 +104,28 @@ async def test_lifecycle(hass, socket_enabled):
             entity="switch.fixturekit_synthetic_plug"
             assert hass.states.get(entity).state=="off"
             coordinator=entry.runtime_data.parent_coordinator
-            assert_projected_relay(coordinator, 0)
+            observe_projection("initial", coordinator, 0)
             with server.lock: server.relay=1
             await coordinator.async_refresh()
             await hass.async_block_till_done()
             assert hass.states.get(entity).state=="on"
-            assert_projected_relay(coordinator, 1)
+            observe_projection("external-on", coordinator, 1)
             await hass.services.async_call("switch", "turn_off", {"entity_id":entity}, blocking=True)
             await coordinator.async_refresh()
             assert server.relay==0
-            assert_projected_relay(coordinator, 0)
+            observe_projection("service-off", coordinator, 0)
             assert hass.states.get(entity).state=="off"
             with server.lock: server.fault=True
             await asyncio.wait_for(coordinator.async_refresh(), timeout=25)
             assert hass.states.get(entity).state=="unavailable"
             assert not coordinator.last_update_success
-            assert_projected_relay(coordinator, 0)
+            observe_projection("disconnected", coordinator, 0)
             with server.lock:
                 server.fault=False
                 server.relay=1
             await coordinator.async_refresh()
             assert hass.states.get(entity).state=="on"
-            assert_projected_relay(coordinator, 1)
+            observe_projection("recovered", coordinator, 1)
 
             # Change the synthetic device without calling async_refresh:
             # require an actual scheduled poll to publish the new state.
@@ -139,7 +149,7 @@ async def test_lifecycle(hass, socket_enabled):
                 await asyncio.wait_for(changed.wait(), timeout=20)
                 with server.lock:
                     assert server.requests > requests_before
-                assert_projected_relay(coordinator, 0)
+                observe_projection("polled-off", coordinator, 0)
             finally:
                 unsubscribe()
 
@@ -164,7 +174,7 @@ async def test_lifecycle(hass, socket_enabled):
             assert hass.states.get(entity).state == "on"
             reloaded = entry.runtime_data.parent_coordinator
             assert reloaded is not coordinator
-            assert_projected_relay(reloaded, 1)
+            observe_projection("reloaded-on", reloaded, 1)
             registered = registry.async_get(entity)
             assert registered is not None
             assert registered.unique_id == unique_id
@@ -173,6 +183,12 @@ async def test_lifecycle(hass, socket_enabled):
             await hass.async_block_till_done()
             assert entry.state is ConfigEntryState.NOT_LOADED
             assert hass.states.get(entity).state == "unavailable"
+            trace_path = os.environ.get("FIXTUREKIT_TPLINK_TRACE")
+            if trace_path:
+                with Path(trace_path).open("x", encoding="utf-8") as handle:
+                    json.dump({"schema_version": 1, "observations": observations},
+                              handle, indent=2, sort_keys=True)
+                    handle.write("\n")
     finally:
         if entry.state is ConfigEntryState.LOADED:
             with patch.object(tplink,"PLATFORMS",[Platform.SWITCH]):

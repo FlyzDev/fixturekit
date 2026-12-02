@@ -1065,3 +1065,21 @@ runner 5/5, verifier 9/9 and workflow policy 15/15 passed.
 Build/install/audit retain the trusted-host policy; no sandbox
 claim. New hosted acceptance pending. Stable HA 2026.12 and
 matching official harness unpublished at inspection. Beta HOLD.
+
+## Checkpoint 194: projected lifecycle trace
+
+Restricted loopback environment run 46901872960 at d57d6b4
+passed both OS jobs; downloaded eight-file bundles reverified
+in explicit legacy-eight mode. Stable HA 2026.12 and matching
+harness unpublished at inspection; independent issues #1/#2
+still zero comments. Added fixed synthetic switch trace output
+from the actual lifecycle projections: initial, external-on,
+service-off, disconnected cached relay, recovered, polled-off,
+reloaded-on. Actual existing locked macOS environment passed and
+emitted seven validated observations. Offline validation checks
+exact state, availability, integer relay and order. Manifest v2
+covers the trace and 16 source hashes; historical seven/eight-file
+modes remain explicit. Verifier 10/10, runner 5/5, policy 15/15
+passed. Fresh hosted v2 acceptance pending. No runtime dependency
+or Studio catalog changes. This is a scoped observation replay,
+not full device protocol emulation or signed attestation. Beta HOLD.

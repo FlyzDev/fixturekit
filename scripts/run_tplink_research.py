@@ -12,6 +12,7 @@ from audit_dependency_lock import INVENTORY, assess
 from child_environment import child_environment
 from summarize_tplink_trial import summarize
 from tplink_research_manifest import snapshot, write_manifest
+from tplink_trace import NAME as TRACE_NAME, load as load_trace
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "examples/tplink-lifecycle"
@@ -109,16 +110,20 @@ def run(output):
             junit = root / "result.xml"
             home = root / "test-home"
             home.mkdir()
+            trace = root / TRACE_NAME
+            test_env = lifecycle_environment(env, home)
+            test_env["FIXTUREKIT_TPLINK_TRACE"] = str(trace)
             try:
                 code = command(lifecycle_command(python, junit), 180,
                                cwd=PILOT, check=False,
-                               child_env=lifecycle_environment(env, home)).returncode
+                               child_env=test_env).returncode
             except subprocess.TimeoutExpired:
                 code = 124
             lifecycle = summarize(junit, code)
             (output / "lifecycle.json").write_text(json.dumps(lifecycle, indent=2) + "\n")
             if lifecycle["status"] != "pass":
                 return code or 2
+            (output / TRACE_NAME).write_bytes(load_trace(trace))
             result["status"] = "pass"
             return 0
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:

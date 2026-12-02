@@ -7,7 +7,7 @@ import subprocess
 from child_environment import child_environment
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_FILES = (
+LEGACY_SOURCE_FILES = (
     ".github/workflows/tplink-lifecycle-research.yml",
     "examples/tplink-lifecycle/requirements-beta.in",
     "examples/tplink-lifecycle/requirements-beta.txt",
@@ -24,8 +24,10 @@ SOURCE_FILES = (
     "scripts/tplink_research_manifest.py",
     "scripts/verify_tplink_research.py",
 )
-FILES = {"execution.json", "lifecycle.json", "inventory.txt", "advisories.json",
+SOURCE_FILES = LEGACY_SOURCE_FILES + ("scripts/tplink_trace.py",)
+LEGACY_FILES = {"execution.json", "lifecycle.json", "inventory.txt", "advisories.json",
          "build-evidence.json", "ha-toolchain-evidence.json", "tplink.txt"}
+FILES = LEGACY_FILES | {"switch-trace.json"}
 NAME = "research-manifest.json"
 
 
@@ -44,7 +46,7 @@ def snapshot():
 def write_manifest(output, initial):
     if snapshot() != initial:
         raise ValueError("research inputs changed during execution")
-    result = {"schema_version": 1, "status": "observed-not-attested",
+    result = {"schema_version": 2, "status": "observed-not-attested",
               **initial, "evidence_sha256": {
                   name: digest((output / name).read_bytes()) for name in sorted(FILES)}}
     with (output / NAME).open("x", encoding="utf-8") as handle:

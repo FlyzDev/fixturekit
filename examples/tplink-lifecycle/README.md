@@ -291,3 +291,21 @@ The preceding manifest run 46901275421 passed both Linux/macOS
 jobs. The downloaded eight-file bundles each passed offline
 verification against a60ad19, including all 15 pilot source
 hashes and 11 HA toolchain input hashes.
+
+## Checkpoint 194: projected switch trace
+
+Successful runs now retain switch-trace.json, seven observed states
+with FixtureKit's projected relay fixture and coordinator availability.
+The disconnected state retains relay=0 as cached data, not a fresh
+device reading. No raw device identity, address, timestamp or request
+payload is retained. Replay the fixed synthetic observations offline:
+
+    python scripts/tplink_trace.py /path/to/switch-trace.json
+
+This validates the exact seven observations and prints their state,
+relay value and freshness. It is not a general protocol replay engine.
+The version-2 research manifest binds nine total files (eight evidence
+files and the manifest) and 16 fixed pilot source hashes. Old eight-file
+manifest bundles require --legacy-eight; older seven-file bundles use
+--legacy-seven. The actual locked macOS lifecycle emitted the new
+trace and offline validation passed. Fresh hosted v2 acceptance pending.

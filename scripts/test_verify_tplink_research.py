@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import verify_tplink_research as verifier
 import tplink_research_manifest as manifest
+from tplink_trace import STAGES
 
 
 class EvidenceTests(unittest.TestCase):
@@ -48,8 +49,16 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(self.verify()["files_checked"], 7)
         self.assertFalse(self.verify()["attestation"])
 
+    def trace(self):
+        self.write("switch-trace.json", {"schema_version": 1, "observations": [
+            {"stage": stage, "state": state, "available": available,
+             "fixture": {"schema_version": 1, "profile": "synthetic-tplink-switch",
+                         "data": {"relay_state": relay}}}
+            for stage, state, available, relay in STAGES]})
+
     def manifest(self):
-        self.write(verifier.NAME, {"schema_version": 1, "status": "observed-not-attested",
+        self.trace()
+        self.write(verifier.NAME, {"schema_version": 2, "status": "observed-not-attested",
                    "revision": self.revision,
                    "source_sha256": {name: verifier.digest(self.source if name == verifier.LOCK else name.encode())
                                      for name in verifier.SOURCE_FILES},
@@ -60,7 +69,7 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inventory"):
             self.verify(legacy=False)
         self.manifest()
-        self.assertEqual(self.verify(legacy=False)["files_checked"], 8)
+        self.assertEqual(self.verify(legacy=False)["files_checked"], 9)
 
     def test_manifest_source_and_evidence_tampering(self):
         self.manifest()
@@ -82,12 +91,25 @@ class EvidenceTests(unittest.TestCase):
         self.assertFalse((self.root / verifier.NAME).exists())
 
     def test_manifest_writer_and_verifier(self):
+        self.trace()
         initial = {"revision": self.revision,
                    "source_sha256": {name: verifier.digest(self.source if name == verifier.LOCK else name.encode())
                                      for name in verifier.SOURCE_FILES}}
         with patch.object(manifest, "snapshot", return_value=initial):
             manifest.write_manifest(self.root, initial)
         self.assertEqual(self.verify(legacy=False)["pilot_source_digests"], len(verifier.SOURCE_FILES))
+
+    def test_trace_semantics_even_if_manifest_rehashed(self):
+        self.manifest()
+        path = self.root / "switch-trace.json"
+        data = json.loads(path.read_text())
+        data["observations"][3]["available"] = True
+        self.write(path.name, data)
+        m = json.loads((self.root / verifier.NAME).read_text())
+        m["evidence_sha256"][path.name] = verifier.digest(path.read_bytes())
+        self.write(verifier.NAME, m)
+        with self.assertRaisesRegex(ValueError, "observation"):
+            self.verify(legacy=False)
 
     def test_corruption(self):
         for name in ("tplink.txt", "lifecycle.json", "advisories.json", "ha-toolchain-evidence.json"):

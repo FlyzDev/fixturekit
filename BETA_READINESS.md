@@ -186,3 +186,9 @@ matrix tests passed. PyRIC two same-host timestamp-normalized builds
 matched; those exact final bytes have not yet undergone runtime tests.
 No runtime locks or binary redistribution accepted. Pillow, platform
 provenance, hosted locked HA validation and independent review remain open.
+
+Final timestamp-normalized PyRIC wheel accepted locally in both scratch
+HA environments (108/109 clean scanned distributions; HA 3/3, Cosa
+19/19 and 12/12 matrix). Separate experimental Linux/macOS candidate
+build workflow configured; reports only, no wheel distribution. Not
+a default runtime lock or cross-host reproducibility guarantee.

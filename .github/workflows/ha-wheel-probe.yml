@@ -1,0 +1,86 @@
+name: Experimental HA wheel provenance
+on:
+  push:
+    paths:
+      - 'requirements/candidates/**'
+      - 'requirements/locks/habluetooth-build.txt'
+      - 'scripts/*build_habluetooth_wheel.py'
+      - 'scripts/*build_pyric_wheel.py'
+      - 'scripts/*probe_ha_wheels.py'
+      - '.github/workflows/ha-wheel-probe.yml'
+  pull_request:
+    paths:
+      - 'requirements/candidates/**'
+      - 'requirements/locks/habluetooth-build.txt'
+      - 'scripts/*build_habluetooth_wheel.py'
+      - 'scripts/*build_pyric_wheel.py'
+      - 'scripts/*probe_ha_wheels.py'
+      - '.github/workflows/ha-wheel-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - run: python -m pip install uv==0.13.12 pip-audit==2.10.1
+      - name: Check fixed source and lock substitution
+        run: |
+          python scripts/test_build_habluetooth_wheel.py
+          python scripts/test_build_pyric_wheel.py
+          python scripts/test_probe_ha_wheels.py
+      - name: Build local candidate wheels from verified archives
+        run: python scripts/probe_ha_wheels.py --output-dir candidate
+      - name: Install and audit candidate environments
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          cp candidate/wheel-manifests.json evidence/
+          for name in ha-network cosa; do
+            uv venv --python "$(command -v python)" "candidate/$name-env"
+            uv pip sync --python "candidate/$name-env/bin/python" --require-hashes --only-binary :all: --find-links candidate/wheels "candidate/$name.txt"
+            "candidate/$name-env/bin/python" -c 'import importlib.metadata as m; print("\n".join(sorted(d.metadata["Name"]+"=="+d.version for d in m.distributions())))' > "evidence/$name-inventory.txt"
+            python -m pip_audit --disable-pip --no-deps -r "evidence/$name-inventory.txt" -f json -o "evidence/$name-audit.json" --timeout 15
+            PYTHONPATH=scripts python -c 'import sys,json,pathlib; from audit_dependency_lock import assess; root=pathlib.Path("evidence"); n=sys.argv[1]; result=assess((root/(n+"-inventory.txt")).read_text(),json.loads((root/(n+"-audit.json")).read_text())); assert result["affected"]==0; print(result)' "$name"
+          done
+      - name: Build fixed loopback proxy
+        shell: bash
+        run: |
+          git clone --depth 1 --branch v2.13.0 https://github.com/Shopify/toxiproxy.git "$RUNNER_TEMP/toxiproxy"
+          test "$(git -C "$RUNNER_TEMP/toxiproxy" rev-parse HEAD)" = ff428b0e2c46af894c55711c2a3e427fce6b1ef2
+          cd "$RUNNER_TEMP/toxiproxy"
+          go build -trimpath -o "$RUNNER_TEMP/toxiproxy-server" ./cmd/server
+          GOBIN="$RUNNER_TEMP/go-audit-bin" go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          "$RUNNER_TEMP/go-audit-bin/govulncheck" -mode=binary "$RUNNER_TEMP/toxiproxy-server"
+      - name: Test HA coordinator and pinned Cosa parser
+        shell: bash
+        run: |
+          FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server" candidate/ha-network-env/bin/python -m unittest discover -s examples/ha-network -v
+          git clone https://github.com/FlyzDev/cosa-ha.git "$RUNNER_TEMP/cosa"
+          git -C "$RUNNER_TEMP/cosa" checkout --detach 31f009a26f9fb556cd7de8e6a3b1716c8e1334a3
+          test "$(git -C "$RUNNER_TEMP/cosa" rev-parse HEAD)" = 31f009a26f9fb556cd7de8e6a3b1716c8e1334a3
+          PYTHONPATH="$PWD:$RUNNER_TEMP/cosa" candidate/cosa-env/bin/python -m unittest discover -s examples/diff/cosa -v
+          PYTHONPATH="$PWD:$RUNNER_TEMP/cosa" candidate/cosa-env/bin/python -m examples.diff.cosa.compatibility > evidence/cosa-report.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: ha-wheel-evidence-${{ matrix.os }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 7

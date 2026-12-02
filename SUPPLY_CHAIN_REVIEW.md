@@ -294,3 +294,25 @@ published. Same-host repeatability does not establish compiler or OS
 provenance, cross-host reproducibility or a sandbox. PyRIC source
 includes GPLv3 licensing; redistribution has not been approved.
 All eight hosted workflows from ab42975 completed successfully.
+
+## Final local candidate acceptance and platform probe
+
+The timestamp-normalized PyRIC wheel (SHA-256 8516af040907ee3a49b3edc835ba8304124904a4fc3bbe739c979b26f6ccff20)
+was installed in both fresh HA candidate environments with the verified
+habluetooth wheel and required hashes, wheel-only installation. Both
+point-in-time audits returned no known advisories, no skipped packages
+(108 HA Network and 109 Cosa distributions). HA coordinator 3/3, Cosa
+19/19 unit tests and 12/12 compatibility cases passed.
+
+Candidate requirements are stored separately under requirements/candidates.
+The fixed-source probe downloads only the reviewed archives, verifies
+size and digest, builds in disposable locked environments, and substitutes
+the two source digests with locally observed wheel digests. A Linux/macOS
+GitHub Actions pilot checks installation, exact advisory coverage, proxy
+binary scan and actual integration tests. Only manifests, inventories,
+advisory results and the Cosa report are uploaded; binaries are not.
+This is not a sandbox, signed attestation or accepted portable runtime
+lock. Hosted results, compiler/OS provenance, PyRIC license review,
+Climate Pillow and independent security review remain open.
+
+The complete local source-fetch/build/lock-substitution probe passed; both generated scratch locks matched the final runtime-tested lock bytes exactly.

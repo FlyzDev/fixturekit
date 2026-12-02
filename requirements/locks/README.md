@@ -73,7 +73,17 @@ reuses the three hash-locked build tools:
 
 PyRIC uses a fixed SOURCE_DATE_EPOCH to avoid ZIP timestamp drift.
 Two local builds matched; both earlier candidate wheels enabled
-successful scratch HA installations. The final timestamp-normalized
-PyRIC wheel has not yet undergone runtime acceptance. No binary or
-HA runtime lock is distributed; cross-platform provenance and PyRIC
-redistribution/license review remain open.
+successful scratch HA installations. The final timestamp-normalized PyRIC wheel also passed both scratch HA
+environment installations, advisory scans and runtime checks on macOS ARM64.
+The candidate input locks now reside in requirements/candidates, separately
+from accepted runtime locks. Run the experimental probe with Python 3.14.2+
+within 3.14, uv 0.13.12 and trusted build tools:
+
+    python scripts/probe_ha_wheels.py --output-dir ha-probe
+
+This downloads only the two fixed, verified source archives, builds local
+candidate wheels and replaces exactly their two source hashes in scratch
+locks. The Linux/macOS CI probe installs those scratch locks with wheel-only
+hash checks and audits/tests the result. It uploads only reports/manifests,
+not wheels. Hosted acceptance, cross-platform provenance and PyRIC license
+review remain open. No production use or redistribution is authorized.

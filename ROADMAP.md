@@ -228,3 +228,9 @@ these projects are already integrated or endorse FixtureKit.
 - [x] PyRIC fixed-timestamp same-host wheel repeatability.
 - [ ] Validate exact final wheel bytes in runtime locks, establish
       platform-specific build provenance and hosted acceptance.
+
+- [x] Validate final timestamp-normalized PyRIC wheel in both local
+      hash-checked HA candidate environments; configure Linux/macOS
+      candidate build/audit/test workflow without binary uploads.
+- [ ] Confirm hosted candidate workflow and platform provenance,
+      then decide whether to accept default runtime locks.

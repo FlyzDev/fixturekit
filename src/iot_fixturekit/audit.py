@@ -241,21 +241,26 @@ def _har_findings(data):
     query strings remain outside these structural checks.
     """
     findings = set()
+    # Preserve ordinary JSON auditing for files without a HAR entries path.
     log = data.get("log") if isinstance(data, dict) else None
-    entries = log.get("entries") if isinstance(log, dict) else None
-    if not isinstance(entries, list):
+    if not isinstance(log, dict) or "entries" not in log:
         return findings
+    entries = log["entries"]
+    if not isinstance(entries, list):
+        raise ValueError("invalid HAR entries")
 
     def masked(value):
         return isinstance(value, str) and value in PLACEHOLDERS
 
     for entry in entries:
         if not isinstance(entry, dict):
-            continue
+            raise ValueError("invalid HAR entry")
         for side in ("request", "response"):
-            message = entry.get(side)
-            if not isinstance(message, dict):
+            if side not in entry:
                 continue
+            message = entry[side]
+            if not isinstance(message, dict):
+                raise ValueError("invalid HAR message")
             for field in ("headers", "cookies"):
                 if field not in message:
                     continue
@@ -265,12 +270,15 @@ def _har_findings(data):
                 for record in records:
                     if not isinstance(record, dict):
                         raise ValueError("invalid HAR record")
+                    name = record.get("name")
+                    if not isinstance(name, str) or not name:
+                        raise ValueError("invalid HAR record name")
                     if field == "headers":
-                        name = record.get("name")
-                        if not isinstance(name, str):
-                            raise ValueError("invalid HAR header name")
-                        if name.lower() in _HAR_SENSITIVE_HEADERS and not masked(record.get("value")):
-                            findings.add(Finding("har-sensitive-header", 0))
+                        if name.lower() in _HAR_SENSITIVE_HEADERS:
+                            if not masked(record.get("value")):
+                                findings.add(Finding("har-sensitive-header", 0))
+                        elif not isinstance(record.get("value"), str):
+                            raise ValueError("invalid HAR header value")
                     elif not masked(record.get("value")):
                         findings.add(Finding("har-unmasked-cookie", 0))
     return findings

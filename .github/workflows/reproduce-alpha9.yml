@@ -12,6 +12,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
+      - name: Disable automatic checkout newline conversion
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -40,6 +42,9 @@ jobs:
         if: always()
         with:
           name: alpha9-reproduction-${{ matrix.os }}
-          path: reproduction/result.json
+          path: |
+            reproduction/result.json
+            reproduction/dist/
+            reproduction/canonical.tar.gz
           if-no-files-found: warn
           retention-days: 7

@@ -2112,3 +2112,17 @@ by policy validation and corrected to a block scalar before commit.
 Hosted Linux/macOS/Windows results and cross-host canonical digest
 comparison remain pending. No publication permissions or modifications
 to the released artifacts. Beta HOLD.
+
+## Checkpoint 259: hosted cross-platform results and Windows diagnostics
+
+Downloaded all three result artifacts from 46934096962. Linux x86_64
+Python 3.12.16/zlib 1.3 and macOS ARM64 Python 3.12.10/zlib 1.2.12
+matched the published wheel and canonical source SHA256
+928c590740cce655f22428154666e120bebe9f48b024a24cbee2dc3bae6e02ca.
+Windows Python 3.12.10/zlib 1.3.1 built valid distributions but failed
+wheel, source content and canonical source equality. Exact cause not
+yet established. Disable automatic checkout newline conversion on
+disposable hosted runners and retain member-level content/metadata
+differences and local rehearsal archives for diagnosis. Strict
+comparison criteria unchanged. No changes to published artifacts.
+Beta HOLD.

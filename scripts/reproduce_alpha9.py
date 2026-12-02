@@ -34,6 +34,27 @@ def inventory(path):
                 for member in archive if member.isfile()}
 
 
+def differences(actual, reference):
+    a, b = inventory(actual), inventory(reference)
+    return {"added": sorted(a.keys() - b.keys()),
+            "removed": sorted(b.keys() - a.keys()),
+            "changed": sorted(k for k in a.keys() & b.keys() if a[k] != b[k])}
+
+
+def metadata_differences(actual, reference):
+    if actual.suffix == ".whl":
+        fields = ("create_system", "external_attr", "date_time", "compress_type")
+        with zipfile.ZipFile(actual) as a, zipfile.ZipFile(reference) as b:
+            x, y = {m.filename: m for m in a.infolist()}, {m.filename: m for m in b.infolist()}
+    else:
+        fields = ("mode", "uid", "gid", "uname", "gname", "mtime", "type", "size")
+        with tarfile.open(actual) as a, tarfile.open(reference) as b:
+            x, y = {m.name: m for m in a.getmembers()}, {m.name: m for m in b.getmembers()}
+    return {field: sorted(k for k in x.keys() & y.keys()
+                          if getattr(x[k], field) != getattr(y[k], field))
+            for field in fields}
+
+
 def reproduce(source, reference, output):
     source, reference, output = (Path(p).resolve() for p in (source, reference, output))
     if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source,
@@ -65,6 +86,10 @@ def reproduce(source, reference, output):
         "wheel_sha256": sha256((dist / WHEEL).read_bytes()),
         "canonical_sha256": sha256(canonical.read_bytes()),
         "canonical_reference_sha256": sha256(canonical_reference.read_bytes()),
+        "wheel_member_differences": differences(dist / WHEEL, reference / WHEEL),
+        "source_member_differences": differences(dist / SDIST, reference / SDIST),
+        "wheel_metadata_differences": metadata_differences(dist / WHEEL, reference / WHEEL),
+        "canonical_metadata_differences": metadata_differences(canonical, canonical_reference),
         "wheel_exact": (dist / WHEEL).read_bytes() == (reference / WHEEL).read_bytes(),
         "source_files_equal": inventory(dist / SDIST) == inventory(reference / SDIST),
         "canonical_equal_on_host": canonical.read_bytes() == canonical_reference.read_bytes(),

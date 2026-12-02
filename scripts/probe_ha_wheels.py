@@ -12,6 +12,11 @@ import build_habluetooth_wheel as hab
 import build_pyric_wheel as pyric
 from ha_probe_evidence import write_evidence
 
+if __package__:
+    from .child_environment import child_environment
+else:
+    from child_environment import child_environment
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (hab, pyric)
 
@@ -69,7 +74,7 @@ def main():
         path = fetch_source(module, sources)
         build = output / script.removesuffix(".py")
         subprocess.run([sys.executable, str(ROOT / "scripts" / script), str(path),
-                        "--output-dir", str(build)], check=True, timeout=900)
+                        "--output-dir", str(build)], env=child_environment(), check=True, timeout=900)
         data = json.loads((build / "build-manifest.json").read_text())
         wheel = build / data["wheel"]
         if hashlib.sha256(wheel.read_bytes()).hexdigest() != data["wheel_sha256"]:

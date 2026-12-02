@@ -394,4 +394,6 @@ The host environment is not modified. This is a deliberate fixed-catalog
 policy: custom uv mirror/cache/offline overrides are not supported by
 the unified runner. PATH, proxy/TLS, Git and remaining OS configuration
 are trusted. This is not an isolation or secret-removal boundary.
-Standalone scripts do not automatically apply this policy.
+The standalone locked dependency audit, HA wheel builders, candidate
+probe and toolchain evidence subprocesses use the same policy. Other
+standalone commands and CI shell steps do not apply it automatically.

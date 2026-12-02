@@ -89,3 +89,10 @@ locks. The Linux/macOS CI probe installs those scratch locks with wheel-only
 hash checks and audits/tests the result. It uploads only reports/manifests,
 not wheels. Hosted acceptance, cross-platform provenance and PyRIC license
 review remain open. No production use or redistribution is authorized.
+
+The standalone locked audit and experimental source-wheel builders use
+the same child environment policy as unified Studio: ambient Python,
+uv and pip overrides are removed, Python user-site packages and uv
+configuration discovery are disabled. The parent interpreter and host
+PATH, Git, proxy/TLS, compiler and remaining OS configuration must
+still be trusted. This does not isolate credentials or sandbox builds.

@@ -118,7 +118,13 @@ locked HTTP scope successfully.
 This is not general environment sanitization: PATH, proxy/TLS settings,
 Git configuration, compiler settings, system libraries and other host
 variables are still trusted. The already-started Python interpreter is
-not protected by this step, and independent scripts invoked directly
-do not inherit this policy automatically. It is not a secrets filter,
+not protected by this step. The independent locked dependency audit,
+HA wheel builders, candidate probe and toolchain evidence subprocesses
+now use the same repository-only child environment helper. Other
+standalone commands and CI shell steps do not automatically apply it. It is not a secrets filter,
 credential isolation or network sandbox. Use a trusted shell, host,
 checkout and tools; do not use real device credentials.
+
+The shared environment helper is also hashed as an eighth fixed HA
+probe input. This records the selected policy bytes, not trusted
+execution of that policy or independent toolchain attestation.

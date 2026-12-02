@@ -7,13 +7,18 @@ import subprocess
 import sys
 import sysconfig
 
+if __package__:
+    from .child_environment import child_environment
+else:
+    from child_environment import child_environment
+
 ROOT = Path(__file__).resolve().parents[1]
 MAX_TEXT = 16384
 
 
 def tool_version(args):
     result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            check=True, timeout=15)
+                            env=child_environment(), check=True, timeout=15)
     if not result.stdout or len(result.stdout) > MAX_TEXT:
         raise ValueError("invalid tool version output")
     return result.stdout.decode("utf-8", errors="strict").strip()
@@ -30,7 +35,7 @@ def evidence(output):
               "scripts/build_habluetooth_wheel.py",
               "scripts/build_pyric_wheel.py",
               "scripts/probe_ha_wheels.py",
-              "scripts/ha_probe_evidence.py")
+              "scripts/ha_probe_evidence.py", "scripts/child_environment.py")
     revision = tool_version(["git", "-C", str(ROOT), "rev-parse", "HEAD"])
     compiler = tool_version(["cc", "--version"])
     result = {

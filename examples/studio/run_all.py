@@ -13,6 +13,8 @@ import time
 import sys
 import tempfile
 
+from scripts.child_environment import child_environment
+
 from .collect_reports import SCOPES, EXIT, collect, create_output_directory, OutputDirectoryExists
 from .render_report import MAX_BYTES, read_report
 
@@ -33,7 +35,7 @@ HA_CANDIDATE = {
 HA_INPUTS = ("requirements/candidates/cosa.txt", "requirements/candidates/ha-network.txt",
              "requirements/locks/habluetooth-build.txt", "scripts/probe_ha_wheels.py",
              "scripts/build_habluetooth_wheel.py", "scripts/build_pyric_wheel.py",
-             "scripts/ha_probe_evidence.py")
+             "scripts/ha_probe_evidence.py", "scripts/child_environment.py")
 
 
 class ExecutionError(ValueError):
@@ -108,14 +110,7 @@ def preflight(scope, *, ha_candidate=False):
 
 
 def environment(consumer=None):
-    # Fixed catalog commands must not pick up ambient Python/package
-    # manager overrides. Preserve PATH, proxy/TLS and OS settings: these
-    # remain part of the trusted host contract, not a security sandbox.
-    env = {name: value for name, value in os.environ.items()
-           if not name.upper().startswith(("PYTHON", "UV_", "PIP_"))
-           and name.upper() not in ("VIRTUAL_ENV", "__PYVENV_LAUNCHER__")}
-    env["PYTHONNOUSERSITE"] = "1"
-    env["UV_NO_CONFIG"] = "1"
+    env = child_environment()
     if consumer is not None:
         env["PYTHONPATH"] = os.pathsep.join((str(ROOT), str(consumer)))
     return env

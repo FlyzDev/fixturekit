@@ -7,6 +7,11 @@ import subprocess
 import sys
 import tempfile
 
+if __package__:
+    from .child_environment import child_environment
+else:
+    from child_environment import child_environment
+
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = {"network-chaos": (3, 12), "replay": (3, 12), "kasa-energy": (3, 13), "kasa-network": (3, 12)}
 DIRECT_INPUTS = {
@@ -80,18 +85,19 @@ def main():
     output.mkdir(exist_ok=False)
     with tempfile.TemporaryDirectory(prefix="fixturekit-locked-") as directory:
         env = Path(directory) / "env"
-        subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(env)], check=True)
+        clean_env = child_environment()
+        subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(env)], env=clean_env, check=True, timeout=120)
         python = env / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
         subprocess.run(["uv", "pip", "sync", "--python", str(python),
-                        "--require-hashes", "--only-binary", ":all:", str(lock)], check=True)
-        inventory = subprocess.check_output([str(python), "-c", INVENTORY], text=True)
+                        "--require-hashes", "--only-binary", ":all:", str(lock)], env=clean_env, check=True, timeout=360)
+        inventory = subprocess.check_output([str(python), "-c", INVENTORY], env=clean_env, text=True, timeout=30)
         inventory_entries(inventory)
         path = output / "inventory.txt"
         path.write_text(inventory, encoding="utf-8")
         report = output / "advisories.json"
         result = subprocess.run([sys.executable, "-m", "pip_audit", "--disable-pip",
                                  "--no-deps", "-r", str(path), "-f", "json", "-o", str(report),
-                                 "--timeout", "15"])
+                                 "--timeout", "15"], env=clean_env, timeout=360)
         if not report.is_file():
             raise RuntimeError("advisory scan did not produce a report")
         summary = assess(inventory, json.loads(report.read_text(encoding="utf-8")))

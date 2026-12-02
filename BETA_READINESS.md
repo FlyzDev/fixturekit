@@ -324,3 +324,23 @@ Custom uv overrides are deliberately not supported in unified Studio.
 PATH, host/proxy/TLS/Git/OS settings and direct standalone invocation
 remain trusted, not sanitized. No claim of credential isolation or
 complete environment containment. Beta HOLD remains.
+
+## Shared child environment policy (checkpoint 149)
+
+The runner, independent lock audit, source-wheel builder, candidate
+probe and toolchain evidence subprocesses now share one repository-only
+environment helper. The probe hashes that helper as its eighth fixed
+input. Standalone audit subprocess timeouts are explicit. Ambient
+Python/uv/pip overrides are filtered, but PATH, Git, proxy/TLS,
+compiler, parent interpreter and remaining OS settings remain trusted.
+
+Local tests: 118 Studio, 15 independent tool tests and 14 workflow
+policies passed. With intentionally conflicting uv offline/no-index/
+config/interpreter, pip target and Python import-path variables, a
+real one-package locked audit passed with no known advisories.
+The complete candidate probe also passed and produced both previously
+observed local wheel SHA-256 values; the eight-input evidence and
+wheel digests were checked. Prior network/HA probe and latest viewer
+CI results were successful (46876782267, 46876782107, 46877121955).
+New hosted validation is pending. No package or wheel was published.
+Beta HOLD remains.

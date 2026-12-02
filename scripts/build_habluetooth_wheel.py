@@ -2,11 +2,15 @@
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+
+if __package__:
+    from .child_environment import child_environment
+else:
+    from child_environment import child_environment
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_NAME = "habluetooth-7.2.2.tar.gz"
@@ -37,13 +41,14 @@ def build_candidate(raw, output, source_name, source_sha256, wheel_prefix, *, so
         source = temp / source_name
         source.write_bytes(raw)
         env = temp / "env"
-        subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(env)], check=True, timeout=120)
+        clean_env = child_environment()
+        subprocess.run([sys.executable, "-m", "venv", "--without-pip", str(env)], env=clean_env, check=True, timeout=120)
         python = env / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
         subprocess.run(["uv", "pip", "sync", "--python", str(python),
                         "--require-hashes", "--only-binary", ":all:",
                         str(ROOT / "requirements/locks/habluetooth-build.txt")],
-                       check=True, timeout=360)
-        build_env = os.environ.copy()
+                       env=clean_env, check=True, timeout=360)
+        build_env = clean_env.copy()
         if source_date_epoch is not None:
             build_env["SOURCE_DATE_EPOCH"] = str(source_date_epoch)
         subprocess.run(["uv", "build", "--wheel", "--offline", "--no-build-isolation",

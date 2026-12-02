@@ -5,12 +5,14 @@ on:
       - 'examples/scenario/**'
       - 'examples/diff/compare.py'
       - 'examples/studio/**'
+      - 'scripts/*child_environment.py'
       - '.github/workflows/shared-scenario.yml'
   pull_request:
     paths:
       - 'examples/scenario/**'
       - 'examples/diff/compare.py'
       - 'examples/studio/**'
+      - 'scripts/*child_environment.py'
       - '.github/workflows/shared-scenario.yml'
   workflow_dispatch:
 permissions:

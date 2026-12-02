@@ -509,3 +509,17 @@ Unsigned observations are not independent attestation.
 Current supported-platform acceptance closed at e356ce2.
 Existing independent review issues #1/#2 updated to Alpha 8;
 no comments or independent acceptance. Beta HOLD.
+
+## Checkpoint 164: official Climate harness candidate
+
+The official pytest-homeassistant 2026.11.3 supports HA 2026.11.3
+and Pillow 13.0.0. Normal resolution, 129-package complete local
+advisory scan with zero findings, 50 selected upstream/bridge/
+combined tests, 12 structured Climate checks and 17 runner
+regressions passed. The pinned upstream disposable checkout has
+only three verified test import changes; no simulation logic or
+assertions are changed. Shared Climate CI now requires an installed
+inventory audit with exact coverage. See SUPPLY_CHAIN_REVIEW.md.
+Local remediation of Pillow established; hosted closure pending.
+Independent review and full native Windows Climate remain open.
+Beta HOLD.

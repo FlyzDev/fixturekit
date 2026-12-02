@@ -104,3 +104,15 @@ updated in place for Alpha 8, preserving their independent-feedback
 purpose. Both remain open with no comments. Historical public demos
 are not relabeled. Beta remains HOLD: independent review and the
 Climate Pillow advisory are still open. No release gate waived.
+
+## Climate remediation candidate — checkpoint 164
+
+The old test harness compatibility dead end has a supported migration
+path: official pytest-homeassistant 2026.11.3 with HA 2026.11.3 and
+Pillow 13.0.0. Complete local audit of 129 distributions found no
+known advisories; 50 selected tests and 12 structured checks passed.
+The fixed helper adapts three verified import statements in the
+disposable pinned upstream tests. No forced dependency override.
+Await fresh hosted Climate audit, standalone lab and platform
+acceptance before closing the Pillow gate. Independent review
+remains a real blocker.

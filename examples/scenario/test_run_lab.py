@@ -123,5 +123,39 @@ class ReportTests(unittest.TestCase):
                     self.assertEqual(dict(os.environ), original)
 
 
+class HarnessMigrationTests(unittest.TestCase):
+    def test_verified_import_only_and_no_partial_preflight(self):
+        import hashlib
+        import migrate_harness as migration
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paths = [root / "a.py", root / "b.py"]
+            original = b"from pytest_homeassistant_custom_component.common import MockConfigEntry\n"
+            for path in paths:
+                path.write_bytes(original)
+            files = {p.name: hashlib.sha256(original).hexdigest() for p in paths}
+            rev = type("Result", (), {"stdout": migration.REVISION + "\n"})()
+            with patch.object(migration, "FILES", files), \
+                 patch.object(migration.subprocess, "run", return_value=rev):
+                paths[1].write_bytes(original + b"# unexpected")
+                with self.assertRaises(ValueError):
+                    migration.migrate(root)
+                self.assertEqual(paths[0].read_bytes(), original)
+                paths[1].write_bytes(original)
+                migration.migrate(root)
+                for path in paths:
+                    self.assertEqual(path.read_bytes(),
+                                     original.replace(migration.OLD, migration.NEW))
+                with self.assertRaises(ValueError):
+                    migration.migrate(root)
+
+    def test_wrong_revision_rejected(self):
+        import migrate_harness as migration
+        rev = type("Result", (), {"stdout": "unexpected\n"})()
+        with patch.object(migration.subprocess, "run", return_value=rev):
+            with self.assertRaisesRegex(ValueError, "unexpected upstream revision"):
+                migration.migrate(Path("."))
+
+
 if __name__ == "__main__":
     unittest.main()

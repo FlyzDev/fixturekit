@@ -50,9 +50,11 @@ Exit codes: 0 passed, 1 test failure/skip, 2 execution or report error.
 Reports include fixed stage names and test counts, not raw captures, paths
 or exception output. A missing, truncated or skipped test result does not
 count as a pass. To investigate a failure, use the manual steps below.
-The current scenario harness pins Home Assistant 2026.10.4 through
-pytest-homeassistant-custom-component 0.13.375. Its exact Pillow 12.3.0
-constraint still has advisory findings; see [supply-chain review](../../SUPPLY_CHAIN_REVIEW.md).
+The scenario harness uses the official pytest-homeassistant 2026.11.3,
+Home Assistant 2026.11.3 and its Pillow 13.0.0 dependency. The pinned
+upstream test checkout receives only three verified import namespace
+updates before execution; no simulation code or assertions are changed.
+See [supply-chain review](../../SUPPLY_CHAIN_REVIEW.md) for audit evidence.
 Use only disposable synthetic environments.
 The direct dependencies are pinned; the full transitive environment is
 not yet locked across platforms. This runs only the two bundled synthetic scenarios, not arbitrary
@@ -68,6 +70,7 @@ From the FixtureKit repository root, with that virtual environment active:
 
     python -m pip install -r examples/scenario/requirements-lab.txt
     python -m unittest discover -s examples/scenario -p 'test_*contract.py' -v
+    python examples/scenario/migrate_harness.py ha-lab-upstream
     mkdir -p ha-lab-upstream/tests/fixturekit_scenario
     touch ha-lab-upstream/tests/fixturekit_scenario/__init__.py
     cp examples/scenario/scenario_contract.py examples/scenario/climate-recovery.json examples/scenario/climate-frozen.json examples/scenario/test_combined_scenario.py ha-lab-upstream/tests/fixturekit_scenario/

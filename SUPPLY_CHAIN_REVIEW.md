@@ -381,3 +381,33 @@ single-package advisory inventory was clean. Two Linux/macOS lock
 audit jobs were added (eight total). Studio 111/111 and audit script
 4/4 regressions passed. Hosted toolchain-evidence run 46874216691
 completed successfully; the newer opt-in run remains pending.
+
+## Official Climate test harness — checkpoint 164
+
+The preceding 0.13.375/Pillow 12.3.0 findings are historical.
+Home Assistant now distributes its own pytest-homeassistant package:
+https://pypi.org/project/pytest-homeassistant/2026.11.3/ .
+Its metadata pins Home Assistant 2026.11.3, whose dependency is
+Pillow 13.0.0. Normal dependency resolution succeeded on macOS
+Python 3.14.7 with Alpha 8, without overriding a dependency.
+The public Alpha 8 wheel was supplied from its previously verified
+download because the older local uv index view was stale.
+
+The original upstream lab release remains v1.2.1 at
+a1576e495be9c84446c1b5864ce95d893f897c9e. The fixed migration helper
+checks the revision and SHA-256 of three selected test files before
+changing their single legacy import namespace. No upstream simulation
+code or assertions change. FixtureKit's own bridge import is updated.
+Both the standalone 48-case lab and two combined integration cases
+passed with only those three upstream import changes. The two
+structured climate runs also passed 12/12 using a local clone of
+the exact upstream revision. Only the clone source was substituted
+in the local structured-run trial; tests and version checks were real.
+
+Complete installed inventory audit (pip-audit 2.10.1): 129 packages,
+zero affected and no skipped entries. This is point-in-time evidence,
+not a guarantee of safety or an all-platform lock. Shared Climate CI
+now requires a fresh inventory audit, verifies its coverage and
+retains audit evidence before scenario execution. Hosted acceptance
+is pending; the prior Pillow gate is remediated locally but not
+closed until the new hosted checks pass.

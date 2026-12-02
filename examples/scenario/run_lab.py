@@ -12,15 +12,17 @@ import xml.etree.ElementTree as ET
 
 if __package__:
     from .catalog import CATALOG, public_catalog
+    from .migrate_harness import REVISION, migrate
 else:
     from catalog import CATALOG, public_catalog
+    from migrate_harness import REVISION, migrate
 
 HERE = Path(__file__).resolve().parent
 UPSTREAM = "https://github.com/stacknoise/hass-test-data-creator.git"
-REVISION = "a1576e495be9c84446c1b5864ce95d893f897c9e"
 VERSIONS = {
-    "homeassistant": "2026.10.4",
-    "pytest-homeassistant-custom-component": "0.13.375",
+    "homeassistant": "2026.11.3",
+    "pytest-homeassistant": "2026.11.3",
+    "Pillow": "13.0.0",
     "iot-fixturekit": "0.1.0a8",
     "vcrpy": "9.4.2",
     "deepdiff": "9.2.1",
@@ -146,6 +148,7 @@ def execute(scenario="climate-recovery"):
                                  capture_output=True, text=True, timeout=10, check=True)
             if rev.stdout.strip() != REVISION:
                 raise ValueError
+            migrate(upstream)
             stage(active, status="pass")
             active = "integration"
             prepare_scenario(upstream, scenario)

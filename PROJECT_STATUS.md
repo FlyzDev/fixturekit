@@ -1,4 +1,4 @@
-# FixtureKit — checkpoint 316 product and operational status
+# FixtureKit — checkpoint 342 product and operational status
 
 Assessment on 2026-12-02. Evidence is revision-specific; this is a first-party
 assessment, not independent acceptance or a security certification.
@@ -43,6 +43,20 @@ repeat accepted tests merely to accumulate checkpoints. Security fixes
 take precedence over the feature freeze when supported by evidence.
 Do not publish beta or change historical artifacts to claim progress.
 
+## Repository and publication protection
+
+CP325–335 enabled Secret Scanning, Push Protection, Dependabot Alerts
+and future immutable GitHub releases, with private vulnerability
+reporting already enabled. Main history and version tags have active
+rulesets 28600558 and 28600832. Normal fast-forward push was verified.
+The GitHub SBOM matched 223/223 exact PyPI pairs from 14 selected locks;
+this is aggregate visibility, not comprehensive native coverage or
+proof that advisory evaluation is complete. Existing release assets
+are preserved by policy and are not retroactively immutable. See
+[Security policy](SECURITY.md) and [future publication procedure](RELEASE_DECISION.md).
+Automatic dependency updates remain disabled; hash locks are reviewed
+deliberately. No independent security certification is claimed.
+
 ## Adoption and operational handoff
 
 The first alpha release was published 2026-12-01; Alpha 9 was published
@@ -68,7 +82,16 @@ pushes, with successful Core Tests and positive trigger controls.
 Freeze CI changes absent measured friction.
 See [current beta gates](BETA_WORKLIST.md) and [roadmap](ROADMAP.md).
 
-CP316: both independent evaluation issues remain open with zero
-comments; one star and zero forks. Independent evaluation, security
-review and interactive accessibility remain external gates. No new
-feature scope or release candidate is justified by these observations.
+CP339–340: a synthetic vacuum ENUM mismatch inspired by Tuya issue
+838 was retained by the published helper and accepted by the pinned
+upstream loader. Manual extraction gave byte-identical output. Actual
+device diagnostics and complete observed values are required upstream;
+no contribution was submitted. See [maintainer evaluations](examples/pilot/MAINTAINER_EVALUATIONS.md).
+Do not repeat this equivalence experiment or claim an adoption benefit.
+
+CP342: main 6368750, Core Tests 46961176213 successful, both evaluation
+issues still zero comments. Independent evaluation, security review
+and interactive accessibility remain external gates. No new candidate
+or feature scope justified. Resume on an actual finding, a documented
+user workflow problem, or a reviewer willing to evaluate the existing
+pilot. A real review may recommend keeping the simpler local approach.

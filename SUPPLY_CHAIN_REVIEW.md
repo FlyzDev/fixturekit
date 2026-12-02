@@ -134,3 +134,28 @@ The Go proxy binary inventory was inspected with go version -m
 15 module dependencies). Go advisory scanning remains open.
 Python scans are point-in-time observations, not complete lockfile
 or exploitability assessment. The climate dependency gate remains OPEN.
+
+## Climate harness upgrade
+
+The latest stable pytest-homeassistant-custom-component 0.13.375
+resolved with Home Assistant 2026.10.4. The candidate inventory
+contained 160 distributions (active metadata versions); pip-audit
+2.10.1 reported 42 distinct advisory IDs in one distribution, Pillow
+12.3.0, and no skipped packages. Compared to the previous 145-package
+inventory, four of the five previously flagged package names no
+longer had reported findings. These counts are not exploitability or
+severity measurements.
+
+Home Assistant 2026.10.4 declares Pillow==12.3.0. Adding Pillow==13.0.0
+to the requirements failed normal uv resolution. No dependency override,
+forced install or advisory suppression was used. The improved compatible
+harness is selected by the shared climate runner and its version gate;
+the remaining Pillow findings are an open beta dependency gate.
+The standalone historical upstream HA lab still uses upstream's own
+requirements; its environment is not remediated by this change.
+
+Local macOS checks passed: both climate scenarios (12/12), three
+collection file integrity checks, 14 runner regressions and 103 Studio
+regressions. The previous HA-network/Cosa upgrade passed all seven
+triggered hosted workflows. Hosted acceptance of this climate change
+remains open. Go advisory scanning and full environment locks remain open.

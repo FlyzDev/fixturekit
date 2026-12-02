@@ -1,4 +1,4 @@
-pytest-homeassistant-custom-component==0.13.363
+pytest-homeassistant-custom-component==0.13.375
 iot-fixturekit==0.1.0a7
 vcrpy==9.4.2
 deepdiff==9.2.1

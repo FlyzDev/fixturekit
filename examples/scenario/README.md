@@ -50,6 +50,10 @@ Exit codes: 0 passed, 1 test failure/skip, 2 execution or report error.
 Reports include fixed stage names and test counts, not raw captures, paths
 or exception output. A missing, truncated or skipped test result does not
 count as a pass. To investigate a failure, use the manual steps below.
+The current scenario harness pins Home Assistant 2026.10.4 through
+pytest-homeassistant-custom-component 0.13.375. Its exact Pillow 12.3.0
+constraint still has advisory findings; see [supply-chain review](../../SUPPLY_CHAIN_REVIEW.md).
+Use only disposable synthetic environments.
 The direct dependencies are pinned; the full transitive environment is
 not yet locked across platforms. This runs only the two bundled synthetic scenarios, not arbitrary
 user-provided scenario commands.
@@ -62,7 +66,7 @@ Use Python 3.14.2+ and a disposable checkout, following the
 
 From the FixtureKit repository root, with that virtual environment active:
 
-    python -m pip install -r ha-lab-upstream/requirements_test.txt iot-fixturekit==0.1.0a7 vcrpy==9.4.2 deepdiff==9.2.1 cachebox==6.2.11 orderly-set==5.5.0
+    python -m pip install -r examples/scenario/requirements-lab.txt
     python -m unittest discover -s examples/scenario -p 'test_*contract.py' -v
     mkdir -p ha-lab-upstream/tests/fixturekit_scenario
     touch ha-lab-upstream/tests/fixturekit_scenario/__init__.py

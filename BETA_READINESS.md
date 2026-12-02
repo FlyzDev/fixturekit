@@ -142,3 +142,11 @@ Climate (145) returned advisory findings in five packages; build/test
 tools (41) returned two IDs for uv 0.12.17. uv 0.13.12 individually
 scanned clean and replaces both CI runner pins. Climate remediation,
 Go advisory scanning, full locks and hosted validation remain open.
+
+Climate harness upgrade (0.13.375 / HA 2026.10.4): 12/12 local
+scenario checks, 14 runner tests and 103 Studio tests passed.
+The new 160-distribution scan reported 42 advisory IDs in Pillow
+12.3.0 only, down from five flagged packages. The normal resolver
+rejects Pillow 13.0.0 because of HA's exact constraint; no forced
+override was used. The dependency gate remains OPEN. The historical
+standalone upstream HA lab and Go proxy still require review.

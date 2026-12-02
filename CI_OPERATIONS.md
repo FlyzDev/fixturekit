@@ -47,3 +47,14 @@ everything except push triggers is equal. All 18 workflow-policy
 checks, negative policy tests and publication rehearsal passed locally.
 No claim of hosted trigger acceptance until observed on subsequent
 pushes. Keep release and dependency audit gates unchanged.
+
+## Checkpoint 302
+
+Main de1ee93 and Pages 46947143131 confirmed. The Actions queue still
+contained older revisions; no hosted trigger outcome for de1ee93 was
+observed at the time of inspection. Absence of a new run is not proof
+of a skip while delivery is delayed. Added a regression in the existing
+workflow-policy test suite to guard the exact exclusion lists and
+preserve PR/manual triggers. All three policy regression tests, all
+18 workflow checks and the publication rehearsal passed locally.
+No jobs cancelled or rerun. Actual savings remain unverified.

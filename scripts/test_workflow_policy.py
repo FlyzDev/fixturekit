@@ -23,6 +23,40 @@ class WorkflowPolicyTests(unittest.TestCase):
             with self.subTest(change=change):
                 self.reject("tests.yml", change)
 
+    def test_optional_push_exclusions_remain_narrow(self):
+        status_paths = {
+            "BETA_READINESS.md", "BETA_WORKLIST.md", "PROJECT_STATUS.md",
+            "ROADMAP.md", "PILOT.md", "REVIEW_GUIDE.md",
+            "examples/studio/WINDOWS_INVENTORY.md",
+            "examples/studio/WINDOWS_PROTOTYPE.md",
+        }
+        native_notes = {
+            "!examples/studio/WINDOWS_INVENTORY.md",
+            "!examples/studio/WINDOWS_PROTOTYPE.md",
+        }
+        for name in ("diff-example.yml", "replay-example.yml"):
+            with self.subTest(workflow=name):
+                triggers = yaml.safe_load(
+                    (Path(".github/workflows") / name).read_text()
+                )[True]
+                self.assertEqual(set(triggers["push"]), {"paths-ignore"})
+                self.assertEqual(set(triggers["push"]["paths-ignore"]), status_paths)
+                self.assertIsNone(triggers["pull_request"])
+                self.assertIsNone(triggers["workflow_dispatch"])
+        for name in ("ha-wheel-probe.yml", "network-chaos.yml",
+                     "shared-scenario.yml", "studio-report.yml"):
+            with self.subTest(workflow=name):
+                triggers = yaml.safe_load(
+                    (Path(".github/workflows") / name).read_text()
+                )[True]
+                self.assertEqual(set(triggers["push"]), {"paths"})
+                self.assertEqual(set(triggers["pull_request"]), {"paths"})
+                push = triggers["push"]["paths"]
+                self.assertEqual(set(push[-2:]), native_notes)
+                self.assertEqual(push[:-2], triggers["pull_request"]["paths"])
+                self.assertIn(".github/workflows/" + name, push[:-2])
+                self.assertIsNone(triggers["workflow_dispatch"])
+
     def test_reject_publication_gate_changes(self):
         for change in (
             lambda d: d[True].update({"push": None}),

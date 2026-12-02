@@ -2688,3 +2688,11 @@ confirmed all other fields unchanged; all 18 policy checks, negative
 policy tests and publication rehearsal passed. Main matrix, PR triggers,
 release and dependency audits unchanged. Hosted trigger observation
 pending; no new product acceptance or release claim. Beta HOLD.
+
+## Checkpoint 302: CI trigger regression guard
+
+Confirmed main de1ee93 and Pages 46947143131. Older revision runs still
+queued/in progress; hosted trigger acceptance not established. Added
+exact exclusion/PR/manual trigger assertions to existing policy test
+suite: 3/3, 18/18 workflow checks and publication rehearsal passed.
+No cancelled jobs or manual reruns. Actual savings open. Beta HOLD.

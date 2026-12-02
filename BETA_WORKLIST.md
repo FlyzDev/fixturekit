@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 188
+## Current decision — checkpoint 189
 
 **HOLD beta. Published Alpha 8 remains available.**
 
@@ -15,7 +15,7 @@
 | Independent workflow and security review | OPEN; issues #1 and #2 have no comments |
 | Windows HA | Consumer direct pins supported; native Climate and candidate builds unsupported |
 | TP-Link real integration research | Scoped switch lifecycle, projection, polling and reload passed via shared runner on Linux/macOS (46896796862); pre-release HA only |
-| Audit tooling | uv/pip-audit transitive hash lock; hosted dependency matrix 8/8 and TP-Link 2/2; HA probe final acceptance pending |
+| Audit tooling | uv/pip-audit transitive hash lock; hosted dependency matrix 8/8, TP-Link 2/2 and HA probe 2/2; standalone Climate audit-tool migration pending |
 | Release verification tooling | Separate build/test locks; hosted release-check 46898646001 passed; downloaded exact candidate and audit evidence verified |
 | Remaining engineering limitations | Native toolchain portability, initial bootstrap and nested hook/publishing tool environments, stable/full integration acceptance and real assistive-technology review |
 

@@ -960,3 +960,24 @@ regressions and two installer regressions passed. This checks exact
 direct pins, not all transitive semantics. No actual lock contents,
 published package, publishing workflow or catalog changed.
 Independent evaluation remains open. Beta HOLD.
+
+## Checkpoint 189: HA probe audit-tool acceptance
+
+HA wheel provenance run 46897967411 at 19127c2 passed both OS
+jobs. Downloaded evidence verifies 24/24 Climate and 94/94
+extended checks, 22/22 collection files, 44 input and 16 output
+digests from four run bundles. Two audit-tool and six runtime
+inventories have complete advisory coverage and zero known
+findings. Stable HA 2026.12 remains unpublished at inspection;
+independent issues #1/#2 still have zero comments.
+
+Migrated the remaining standalone Shared Climate audit to the
+separate locked installer without changing its runtime dependency
+resolution or interpreter on PATH. The new Python 3.14 local
+bootstrap and audit passed (29 tool packages, 129 existing
+stable Climate packages, zero known findings). The existing
+runtime was reused for this local audit only, not a fresh runtime
+installation or scenario rerun. Both tool and runtime audit
+evidence are retained; hosted migration pending. Direct pin
+regressions 3/3, installer 2/2 and policy 15/15 passed.
+No publication or catalog changes. Beta HOLD.

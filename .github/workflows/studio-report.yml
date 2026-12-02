@@ -17,6 +17,8 @@ on:
       - 'examples/scenario/run_lab.py'
       - 'examples/scenario/catalog.py'
       - '.github/workflows/studio-report.yml'
+      - '!examples/studio/WINDOWS_INVENTORY.md'
+      - '!examples/studio/WINDOWS_PROTOTYPE.md'
   pull_request:
     paths:
       - 'examples/studio/**'

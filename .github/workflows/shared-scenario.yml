@@ -12,6 +12,8 @@ on:
       - 'scripts/*check_tool_lock_inputs.py'
       - 'requirements/locks/audit-tools.*'
       - '.github/workflows/shared-scenario.yml'
+      - '!examples/studio/WINDOWS_INVENTORY.md'
+      - '!examples/studio/WINDOWS_PROTOTYPE.md'
   pull_request:
     paths:
       - 'examples/scenario/**'

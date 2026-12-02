@@ -17,6 +17,8 @@ on:
       - 'scripts/*probe_ha_wheels.py'
       - 'scripts/*ha_probe_evidence.py'
       - '.github/workflows/ha-wheel-probe.yml'
+      - '!examples/studio/WINDOWS_INVENTORY.md'
+      - '!examples/studio/WINDOWS_PROTOTYPE.md'
   pull_request:
     paths:
       - 'requirements/candidates/**'

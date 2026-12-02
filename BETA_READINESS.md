@@ -2677,3 +2677,14 @@ observation time to judge organic demand. Independent review and actual
 workflow feedback are P0; speculative feature expansion frozen. Next
 internal task is measured CI overhead reduction without weakening gates.
 No new release, outreach, or test acceptance claim. Beta HOLD.
+
+## Checkpoint 301: conservative CI trigger optimization
+
+Confirmed main b511c7a. Sampled 100 recent runs across 22 head revisions;
+8 completed optional runs potentially avoidable (1018 summed elapsed
+seconds, not runner minutes). Six push triggers narrowed only for
+explicit documentation paths. Parsed before/after YAML equality
+confirmed all other fields unchanged; all 18 policy checks, negative
+policy tests and publication rehearsal passed. Main matrix, PR triggers,
+release and dependency audits unchanged. Hosted trigger observation
+pending; no new product acceptance or release claim. Beta HOLD.

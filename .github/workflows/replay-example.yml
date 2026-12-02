@@ -1,6 +1,15 @@
 name: Offline replay example
 on:
   push:
+    paths-ignore:
+      - 'BETA_READINESS.md'
+      - 'BETA_WORKLIST.md'
+      - 'PROJECT_STATUS.md'
+      - 'ROADMAP.md'
+      - 'PILOT.md'
+      - 'REVIEW_GUIDE.md'
+      - 'examples/studio/WINDOWS_INVENTORY.md'
+      - 'examples/studio/WINDOWS_PROTOTYPE.md'
   pull_request:
   workflow_dispatch:
 permissions:

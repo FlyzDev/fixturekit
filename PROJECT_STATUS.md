@@ -60,6 +60,9 @@ If independent feedback does not arrive, do not turn that into a new
 feature backlog. Preserve the accepted artifacts and work only on
 demonstrated defects, material friction or an authorized review path.
 
-Next actionable internal task: inspect actual workflow trigger/run costs
-and identify avoidable duplicate CI executions without weakening gates.
+Checkpoint 301: [CI operations](CI_OPERATIONS.md) records a measured
+100-run sample and narrow push-only documentation exclusions in six
+optional workflows. Main matrix, PR tests and publication gates remain
+unchanged; hosted trigger acceptance pending. Next: verify observed
+trigger behavior without repeating accepted suites.
 See [current beta gates](BETA_WORKLIST.md) and [roadmap](ROADMAP.md).

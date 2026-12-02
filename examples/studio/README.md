@@ -338,3 +338,12 @@ directories or FIFOs. Report and manifest reads are capped at 64 KiB;
 verification also checks the canonical dashboard length. The verifier
 uses each report's captured bytes once rather than reading it again.
 Use trusted local directories without concurrent writers.
+
+## Dependency safety
+
+The pinned historical Home Assistant test environments are experimental,
+not production recommendations. A first-party optional dependency scan
+returned advisory findings; see [supply-chain review](../../SUPPLY_CHAIN_REVIEW.md).
+Use disposable synthetic loopback environments without real credentials
+or untrusted network exposure. Offline report inspection requires no
+optional dependencies.

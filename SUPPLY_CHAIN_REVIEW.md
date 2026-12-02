@@ -1,0 +1,74 @@
+# Supply-chain review — 2026-12-02
+
+First-party source review; not an independent audit or an assertion that
+all code paths are secure. Published Alpha 7 remains immutable.
+
+## Workflow controls
+
+All 47 direct external Action references in 12 checked-in workflows were
+resolved from their upstream v4/v5 tags or release/v1 branch and pinned to
+the full commit SHA. The setup-uv annotated tag was peeled to its commit.
+This does not authenticate upstream authors or pin nested actions, container
+images, hosted runner contents or downloaded Python dependencies.
+The network job now selects the same uv 0.12.17 as the unified runner;
+that version is a reproducibility pin, not a security endorsement.
+
+The repository reports read-only default workflow permissions and cannot
+approve pull requests via Actions. All checked-in workflows declare
+contents: read. Only the manual PyPI publish job receives id-token: write,
+after the verification job, in the pypi environment. The environment has
+required review and custom branch restrictions; self-review is allowed,
+so this is not independent two-person approval. No publication was invoked.
+
+The repository-only policy checker and its ten negative cases run in
+the existing Linux CI YAML-validation step. It rejects moving Action
+references, excessive permissions, persisted checkout credentials,
+pull_request_target and removed publication guards. This is a narrow
+repository policy check, not a general workflow security analyzer.
+
+## Optional dependency advisory scan — OPEN
+
+A fresh resolved Python 3.13 macOS environment for the optional
+ha-network experiment was inventoried using importlib.metadata.
+It selected Home Assistant 2025.12.5, python-kasa 0.13.0 and
+iot-fixturekit 0.1.0a7, with 134 installed distributions in total.
+pip-audit queried the package advisory service using that exact
+inventory (--disable-pip --no-deps). It returned exit 1, 228 advisory
+entries across 11 distributions, representing 154 distinct package/ID
+pairs after removing exact duplicate IDs per package. Aliases may
+still describe the same underlying issue; these are not 154 proven
+exploitable vulnerabilities in FixtureKit.
+
+| Distribution | Observed version |
+| --- | --- |
+| aiohttp | 3.13.2 |
+| cryptography | 46.0.2 |
+| homeassistant | 2025.12.5 |
+| litellm | 1.95.0 |
+| orjson | 3.11.3 |
+| pillow | 12.0.0 |
+| pyjwt | 2.10.1 |
+| pyopenssl | 25.3.0 |
+| requests | 2.32.5 |
+| uv | 0.9.6 (dependency inside the audited environment, not host runner) |
+| zeroconf | 0.148.0 |
+
+Reproduce the inventory in a disposable environment (resolution may vary
+by date and platform):
+
+    uv run --no-project --python 3.13 --with homeassistant==2025.12.5 --with python-kasa==0.13.0 --with iot-fixturekit==0.1.0a7 python -c 'import importlib.metadata as m; print("\n".join(sorted(d.metadata["Name"]+"=="+d.version for d in m.distributions())))' > ha-network-inventory.txt
+    uv run --no-project --python 3.12 --with pip-audit python -m pip_audit --disable-pip --no-deps -r ha-network-inventory.txt
+
+The published Core has no required runtime dependencies. This inventory
+is not an audit of every Core, CI, optional Studio or upstream dependency,
+and no exploitability assessment was performed. Do not expose the
+historical Home Assistant test environment to untrusted networks,
+real credentials or production installations. Use only disposable,
+trusted, synthetic loopback experiments.
+
+Next: evaluate a newer compatible Home Assistant/Python/Kasa environment
+in isolation, compare advisory inventories and rerun coordinator and
+consumer acceptance tests before changing the historical pins. Audit the
+climate and replay environments separately; review host uv and build
+tools, then consider platform-specific locks and hash verification.
+Do not mark the beta dependency gate passed merely because CI passes.

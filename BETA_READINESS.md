@@ -120,3 +120,11 @@ metadata, final symlink, POSIX FIFO and exact byte boundary cases.
 The 1 GiB sparse manifest was rejected before reading; representative
 measurements are recorded in RESOURCE_MEASUREMENTS.md. This is not
 a sandbox or independent security assessment.
+
+Supply-chain gate: **OPEN**. Direct Action references in all 12 workflows
+are SHA-pinned, and the policy checker passed 10 negative cases. The
+previous 103-test viewer matrix passed on three OSes (46868449434).
+An optional ha-network dependency inventory (134 distributions) produced
+advisory findings in 11 distributions; see SUPPLY_CHAIN_REVIEW.md.
+No production applicability or exploitability assessment is claimed.
+Update and re-audit optional environments before beta acceptance.

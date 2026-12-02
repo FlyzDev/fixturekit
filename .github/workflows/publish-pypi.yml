@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Download exact published alpha 7
@@ -36,7 +36,7 @@ jobs:
           "$RUNNER_TEMP/fixturekit-venv/bin/python" -m pip install dist/*.whl pytest
           cd "$RUNNER_TEMP/source/iot_fixturekit-0.1.0a7"
           "$RUNNER_TEMP/fixturekit-venv/bin/python" -m pytest integration_tests -q
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: distributions
           path: dist/
@@ -48,7 +48,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: distributions
           path: dist/
@@ -56,4 +56,4 @@ jobs:
         run: |
           cd dist
           printf '%s\n' '4b003641f38a2df8052d3d14da8826938e0297ed91b0043669f141f3d4539261  iot_fixturekit-0.1.0a7-py3-none-any.whl' 'cba1fd3fb07282318e70b764476f0dc55d96853a5ae3d24e5bed26b34031f7f1  iot_fixturekit-0.1.0a7.tar.gz' | sha256sum -c -
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

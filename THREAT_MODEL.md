@@ -73,3 +73,8 @@ size before reading, and bound the actual read. POSIX no-follow and
 nonblocking flags reduce final-component replacement risks; Windows lacks
 the same portable guarantee. Parent directory links and concurrent
 filesystem changes remain outside the trusted-directory contract.
+
+See [supply-chain review](SUPPLY_CHAIN_REVIEW.md) for direct Action SHA
+pins, workflow policy checks and the open optional dependency advisory
+gate. The historical Home Assistant environment is for trusted,
+disposable synthetic loopback tests only; no production exposure.

@@ -208,3 +208,11 @@ laboratory dependencies separate.
 Review exact licenses, notices, supported versions and security boundaries
 before bundling or redistribution. This list is a plan, not a claim that
 these projects are already integrated or endorse FixtureKit.
+
+## Supply-chain follow-up
+
+- [x] Pin direct GitHub Actions references and enforce repository permission
+      and publication policy checks.
+- [ ] Resolve and re-audit optional Home Assistant dependency advisories;
+      validate updated dependencies and remaining environments.
+- [ ] Review transitive locks, package hashes and independent security feedback.

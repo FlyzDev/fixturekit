@@ -33,3 +33,9 @@ jobs:
       - name: Run isolated lab scenarios
         run: |
           python -m examples.studio.run_studio --output-dir "$RUNNER_TEMP/fixturekit-studio-results"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: climate-scenario-reports
+          path: ${{ runner.temp }}/fixturekit-studio-results/
+          if-no-files-found: error
+          retention-days: 7

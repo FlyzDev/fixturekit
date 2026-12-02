@@ -75,3 +75,32 @@ jobs:
             ${{ runner.temp }}/kasa-compatibility.html
           if-no-files-found: error
           retention-days: 7
+
+  collect-consumers:
+    needs: [cosa-parser, kasa-energy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cosa-compatibility
+          path: ${{ runner.temp }}/cosa-report
+      - uses: actions/download-artifact@v4
+        with:
+          name: kasa-compatibility
+          path: ${{ runner.temp }}/kasa-report
+      - name: Collect existing consumer reports
+        run: |
+          python -m examples.studio.collect_reports --scope consumers --output-dir "$RUNNER_TEMP/consumer-collection" "$RUNNER_TEMP/cosa-report/cosa-compatibility.json" "$RUNNER_TEMP/kasa-report/kasa-compatibility.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consumer-collection
+          path: ${{ runner.temp }}/consumer-collection/
+          if-no-files-found: error
+          retention-days: 7

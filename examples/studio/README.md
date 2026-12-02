@@ -68,6 +68,35 @@ passed means an observed case matched its reviewed expectation. The
 compatibility matrix has a separate horizontally scrollable table for
 narrow screens. No client-side scripts or remote assets are required.
 
+## Collect completed reports in one directory
+
+The standard-library-only collector joins reports produced in separate
+environments without rerunning tests. The default scope requires exactly
+one of each of the four supported report identities:
+
+    python3 -m examples.studio.collect_reports --output-dir studio-collection recovery.json frozen.json compatibility.json kasa-compatibility.json
+
+Use `--scope consumers` for exactly the two compatibility reports, or
+`--scope climate` for exactly the two Lab reports. Input order does not
+matter; output order is fixed by the chosen scope. Missing, unexpected,
+duplicate or invalid reports are rejected before any output is created.
+
+The new directory contains canonical JSON reports, a combined HTML
+dashboard and a version-1 manifest with the scope, report identities,
+statuses, aggregate counts and SHA-256/byte lengths of the generated
+files. The manifest is written last. Output cannot overwrite an existing
+directory. I/O errors can leave partial files; do not treat such a
+directory as a successful collection. The hashes describe generated
+bytes, not original source bytes, authenticity or common run provenance.
+Supplied reports can come from different revisions or times.
+
+Exit codes: 0 all reports passed, 1 at least one failed and none errored,
+2 an error report or collection error. Valid failed/error reports are
+retained. A successful collection is not a new test run.
+Hosted comparison jobs collect their two successful consumer artifacts
+without installing or executing the consumer engines again; the climate
+workflow publishes its reports separately.
+
 ## Compare multiple reports
 
 Supply two or more existing reports (up to 32, each limited to 64 KiB):

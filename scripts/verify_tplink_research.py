@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from audit_dependency_lock import assess
+from audit_dependency_lock import assess, canonical, inventory_entries
 from child_environment import child_environment
 from tplink_research_manifest import FILES, NAME, SOURCE_FILES, LEGACY_FILES, LEGACY_SOURCE_FILES
 from tplink_trace import validate as validate_trace
@@ -62,6 +62,33 @@ def git_bytes(revision, name):
                                    env=child_environment(), timeout=15)
 
 
+def locked_inventory(raw, platform):
+    """Resolve only the fixed marker grammar used by this CPython pilot."""
+    if platform not in ("linux", "darwin"):
+        raise ValueError("unsupported research platform")
+    environment = {"sys_platform": platform, "implementation_name": "cpython"}
+    expected = {}
+    pattern = re.compile(r"([a-zA-Z0-9_.-]+)==([^\s;]+)(?: ; (sys_platform|implementation_name) (==|!=) '([a-zA-Z0-9_]+)')?")
+    for line in raw.decode("utf-8").splitlines():
+        if not line or line[0].isspace() or line.startswith("#"):
+            continue
+        if not line.endswith(" " + chr(92)):
+            raise ValueError("unexpected lock syntax")
+        match = pattern.fullmatch(line[:-2])
+        if not match:
+            raise ValueError("unsupported lock marker")
+        name, version, key, operator, value = match.groups()
+        if key and (environment[key] == value) != (operator == "=="):
+            continue
+        name = canonical(name)
+        if name in expected:
+            raise ValueError("duplicate active lock pin")
+        expected[name] = version
+    if not expected:
+        raise ValueError("empty active lock")
+    return expected
+
+
 def verify(directory, revision, *, legacy=False, legacy_eight=False):
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("expected full lowercase Git revision")
@@ -108,7 +135,10 @@ def verify(directory, revision, *, legacy=False, legacy_eight=False):
     for name in INPUTS:
         if tools["input_sha256"][name] != digest(git_bytes(revision, name)):
             raise ValueError("toolchain source digest mismatch")
-    audit = assess(files["inventory.txt"].decode("utf-8"), data("advisories.json"))
+    inventory = files["inventory.txt"].decode("utf-8")
+    if inventory_entries(inventory) != locked_inventory(scratch, tools["platform"]):
+        raise ValueError("installed inventory differs from active lock")
+    audit = assess(inventory, data("advisories.json"))
     if audit["affected"] != 0:
         raise ValueError("known dependency findings")
     life = data("lifecycle.json")
@@ -124,7 +154,7 @@ def verify(directory, revision, *, legacy=False, legacy_eight=False):
     return {"integrity": "pass", "scope": SCOPE, "revision": revision,
             "files_checked": len(expected_files), "legacy": legacy or legacy_eight,
             "pilot_source_digests": 0 if legacy else len(source_files), "source_substitutions": len(SOURCES),
-            "toolchain_input_digests": len(INPUTS), "audit": audit,
+            "toolchain_input_digests": len(INPUTS), "audit": audit, "active_lock_inventory": "pass",
             "lifecycle_tests": 1, "trace_observations": 0 if legacy or legacy_eight else 7, "attestation": False}
 
 

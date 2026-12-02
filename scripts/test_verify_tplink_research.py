@@ -16,7 +16,7 @@ class EvidenceTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.revision = "a" * 40
-        self.source = b"\n".join(("--hash=sha256:" + h).encode()
+        self.source = b"example==1.0 " + bytes([92, 10]) + b"\n".join(("    --hash=sha256:" + h).encode()
                                   for h in verifier.SOURCES.values())
         scratch = self.source
         wheels = {}
@@ -27,7 +27,7 @@ class EvidenceTests(unittest.TestCase):
         (self.root / "tplink.txt").write_bytes(scratch)
         self.write("build-evidence.json", {"original_lock_sha256": verifier.digest(self.source),
                    "scratch_lock_sha256": verifier.digest(scratch), "wheels": wheels})
-        self.write("ha-toolchain-evidence.json", {"revision": self.revision,
+        self.write("ha-toolchain-evidence.json", {"revision": self.revision, "platform": "linux",
                    "input_sha256": {name: verifier.digest(name.encode()) for name in verifier.INPUTS}})
         (self.root / "inventory.txt").write_text("example==1.0\n")
         self.write("advisories.json", {"dependencies": [{"name": "example", "version": "1.0", "vulns": []}]})
@@ -110,6 +110,24 @@ class EvidenceTests(unittest.TestCase):
         self.write(verifier.NAME, m)
         with self.assertRaisesRegex(ValueError, "observation"):
             self.verify(legacy=False)
+
+    def test_exact_lock_inventory(self):
+        lines = ["base==1", "linux-only==2 ; sys_platform == 'linux'",
+                 "mac-only==3 ; sys_platform == 'darwin'",
+                 "cpython-only==4 ; implementation_name != 'PyPy'"]
+        raw = (" " + chr(92) + "\n").join(lines) + " " + chr(92) + "\n"
+        self.assertEqual(verifier.locked_inventory(raw.encode(), "linux"),
+                         {"base": "1", "linux-only": "2", "cpython-only": "4"})
+        self.assertEqual(verifier.locked_inventory(raw.encode(), "darwin"),
+                         {"base": "1", "mac-only": "3", "cpython-only": "4"})
+        with self.assertRaisesRegex(ValueError, "unsupported lock marker"):
+            verifier.locked_inventory(("base==1 ; python_version == '3.14' " + chr(92)).encode(), "linux")
+
+    def test_audit_and_inventory_cannot_omit_locked_package(self):
+        (self.root / "inventory.txt").write_text("other==1.0\n")
+        self.write("advisories.json", {"dependencies": [{"name": "other", "version": "1.0", "vulns": []}]})
+        with self.assertRaisesRegex(ValueError, "active lock"):
+            self.verify()
 
     def test_corruption(self):
         for name in ("tplink.txt", "lifecycle.json", "advisories.json", "ha-toolchain-evidence.json"):

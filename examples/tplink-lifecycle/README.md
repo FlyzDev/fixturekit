@@ -311,3 +311,13 @@ manifest bundles require --legacy-eight; older seven-file bundles use
 trace and offline validation passed. Fresh hosted v2 acceptance pending.
 
 The [offline consumer example](../tplink-replay/README.md) demonstrates how to reuse the recorded trace with the published pytest hook, without installing Home Assistant.
+
+## Checkpoint 201: active lock inventory coverage
+
+Offline verification now checks exact installed package names and versions
+against the active platform requirements in the retained scratch lock,
+before checking the advisory report. The supported marker grammar is
+limited to the fixed CPython Linux/macOS research lock; other markers
+fail closed rather than being evaluated as arbitrary expressions.
+This is a check of recorded consistency, not proof of installed bytes,
+a fresh advisory scan or independent attestation.

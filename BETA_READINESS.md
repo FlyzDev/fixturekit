@@ -1195,3 +1195,26 @@ runtime changes or waiver. The local HAR command restriction remains
 respected. Beta HOLD. Remaining release decisions need actual external
 review or new upstream stable compatibility evidence; avoid repeating
 accepted work solely to increase checkpoint counts.
+
+## Checkpoint 201: exact active-lock inventory coverage
+
+Live plain-text documentation index matched the checkpoint 200
+source bytes. Core, replay, viewer and Pages checks passed at
+4bf0e48; other workflows were still running at inspection.
+Stable HA and official harness remain 2026.11.3; independent
+issues #1/#2 remain without comments.
+
+Closed a verifier coverage gap: matching an advisory report to
+its inventory alone did not prove that inventory included every
+active locked package. The offline verifier now derives the
+exact CPython Linux/macOS package/version set from the retained
+scratch lock, with a restricted, fail-closed marker grammar.
+Verified four real historical hosted bundles (two nine-file,
+two eight-file); Linux 129 and macOS 132 packages matched exactly.
+Twelve verifier regressions passed, including consistent-but-wrong
+inventory/report rejection and marker handling. Added the verifier
+regressions to the standard CI matrix. New hosted acceptance
+pending. No runtime locks, published package, or catalog changed.
+Not a fresh advisory scan, signed provenance or arbitrary PEP 508
+resolver. No attempt to bypass the previous HAR command restriction.
+Beta HOLD.

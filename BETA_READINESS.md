@@ -1451,3 +1451,20 @@ f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13.
 Host Python, OS, TLS/proxy and runner remain trusted. No OS sandbox or
 independent review is established. Shared installer hosted acceptance
 pending. No release or version change. Beta HOLD.
+
+## Checkpoint 214: Windows bootstrap invocation correction
+
+At d32e04b release-check 46926130486 and read-only published
+rehearsal 46926133184 passed. Dependency matrix 46926131159 had
+six Linux/macOS passes and two Windows failures (Python 3.12/3.13).
+Both Windows logs confirm correct bootstrap wheel hash and download
+resolution, then pip's Windows self-modification guard rejected the
+--python re-execution. No hash or advisory failure was observed.
+The fix invokes the verified wheel directly using the target unseeded
+venv Python, avoiding --python and retaining isolated execution,
+explicit index, hash checks and binary-only installs. Mac mini
+3.12 fixed implementation installed/audited 30 entries, zero known
+findings; 7/7 regressions passed. Prior invocation also passed actual
+macOS 3.13/3.14 installs (29 entries each, zero known findings).
+Fresh hosted acceptance of corrected invocation, including both
+Windows cases, remains open. No publication or gate waiver. Beta HOLD.

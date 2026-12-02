@@ -62,6 +62,15 @@ def fetch_bytes(url, host, limit):
     return data
 
 
+def bootstrap_install_command(python, wheel):
+    # Start in the target interpreter directly: pip --python re-executes
+    # its internal runner, triggering Windows pip self-modification protection.
+    return [str(python), "-I", "-c",
+            "import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module('pip',run_name='__main__')",
+            str(wheel), "install", "--index-url", "https://pypi.org/simple",
+            "--require-hashes", "--only-binary", ":all:", "-r", str(LOCK)]
+
+
 def install(output):
     if sys.version_info[:2] not in ((3, 12), (3, 13), (3, 14)):
         raise ValueError("Python 3.12, 3.13 or 3.14 required")
@@ -76,11 +85,8 @@ def install(output):
                    env=env, check=True, timeout=120)
     bindir = venv / ("Scripts" if sys.platform == "win32" else "bin")
     python = bindir / ("python.exe" if sys.platform == "win32" else "python")
-    subprocess.run([sys.executable, "-I", "-c",
-                    "import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module('pip',run_name='__main__')",
-                    str(wheel), "--python", str(python),
-                    "install", "--index-url", "https://pypi.org/simple", "--require-hashes", "--only-binary", ":all:",
-                    "-r", str(LOCK)], env=env, check=True, timeout=360)
+    subprocess.run(bootstrap_install_command(python, wheel), env=env,
+                   check=True, timeout=360)
     inventory = subprocess.check_output([str(python), "-c", INVENTORY],
                                         env=env, text=True, timeout=30)
     path = output / "inventory.txt"

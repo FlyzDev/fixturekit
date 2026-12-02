@@ -53,6 +53,16 @@ class BootstrapTests(unittest.TestCase):
     def metadata(self):
         return json.dumps({"urls": [self.item]}).encode()
 
+    def test_bootstrap_uses_target_interpreter_without_reexec(self):
+        target = self.root / "env/Scripts/python.exe"
+        wheel = self.root / self.item["filename"]
+        command = installer.bootstrap_install_command(target, wheel)
+        self.assertEqual(command[:3], [str(target), "-I", "-c"])
+        self.assertEqual(command[4:6], [str(wheel), "install"])
+        self.assertNotIn("--python", command)
+        self.assertIn("--require-hashes", command)
+        self.assertIn("--only-binary", command)
+
     def test_verified_wheel_written(self):
         with patch.object(installer, "fetch_bytes", side_effect=[self.metadata(), self.data]) as fetch:
             result = installer.bootstrap_pip(self.root)

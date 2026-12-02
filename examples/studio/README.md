@@ -316,3 +316,19 @@ The default all scope remains 36 checks. Extended also needs the climate
 lab dependencies and the optional network dependencies. The recorded demo
 does not contain network reports, so extended cannot be used with --demo.
 For offline collection, supply all seven reports with --scope extended.
+
+## Verify a saved collection
+
+From the same trusted viewer revision, check a collection without running
+tests, installing dependencies or writing to it:
+
+    python3 -m examples.studio.verify_collection studio-extended/collection
+    python3 -m examples.studio.verify_collection docs/studio-extended-demo
+
+The verifier reconstructs the canonical manifest and dashboard from the
+fixed report identities and compares all collection bytes. Exit 0 means
+integrity passed, not that the recorded tests passed: inspect report_status
+and totals separately. Exit 2 means verification failed. Additional
+unrelated files are not checked. Use trusted local directories and the
+matching viewer revision; this is not a signature, provenance check,
+security sandbox or independent validation of execution.

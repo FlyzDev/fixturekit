@@ -73,7 +73,7 @@ The optional Kasa transport pilot has five first-party macOS passes
 against a synthetic loopback peer (python-kasa 0.13.0), including a single
 automatic retry and retry exhaustion. A separate kasa-network Studio scope
 reports those five outcomes. Physical devices, Home Assistant availability
-and other transports are not covered; hosted report acceptance remains open.
+and other transports are not covered; hosted transport scope passed (46867175185).
 
 A separate Home Assistant 2025.12.5 coordinator pilot passed two local
 loopback fault scenarios on macOS. A synthetic update adapter maps Kasa
@@ -82,17 +82,17 @@ last-good-data retention, ordered listener notification and fresh recovery.
 A third local test uses a real EntityPlatform and temporary registries,
 observes scheduled refresh state_changed events and verifies that entity
 removal stops peer requests. This is not the bundled TP-Link integration
-or registry persistence acceptance; hosted validation remains open.
+or registry persistence acceptance; hosted coordinator scope passed (46867175185).
 
 The explicit ha-network Studio scope passed all three coordinator cases
 locally, with verified JSON, HTML and manifest hashes. The recorded demo
-and default 36-check scope are unchanged; hosted scope validation is open.
+and default 36-check scope are unchanged; hosted scope passed (46867175185).
 
 The opt-in extended Studio catalog passed locally on macOS (47/47 checks
 across seven reports, all eight collection file hashes verified). It requires
 the pinned loopback proxy executable in addition to existing prerequisites.
 The default 36-check catalog and recorded demo remain unchanged. Hosted
-extended acceptance and independent review are still open.
+extended acceptance passed (46867175185); independent review remains open.
 
 A separate extended public demo preserves the seven reports from the local
 47-check run (not hosted CI provenance). All nine collection files reproduce
@@ -104,4 +104,12 @@ Extended demo deployment verified over HTTPS: all ten files matched
 the source bytes. Initial Windows viewer CI (46867540424) failed one
 byte-comparison test because the new HTML directory lacked a Git LF rule;
 478f515 corrected the rule and all 93 tests passed in a fresh autocrlf=true
-checkout on macOS. Native Windows CI revalidation remains open.
+checkout on macOS. Native Windows CI revalidation passed on all three OSes (run 46867814752, 93 tests each).
+
+Hosted extended artifact downloaded from run 46867175185: all seven
+reports passed, 47/47 checks and all eight collection file hashes verified.
+The offline verify_collection command reconstructs canonical bytes and
+separates integrity from recorded test status; 98 local viewer tests passed.
+Independent workflow and technical review issues #1 and #2 had no comments
+at this checkpoint. Beta remains HOLD, including manual accessibility review,
+full native Windows climate portability and production integration acceptance.

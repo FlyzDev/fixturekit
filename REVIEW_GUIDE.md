@@ -31,7 +31,18 @@ If a source checkout and Python 3.9+ are available, run:
     python -m examples.studio.collect_reports --demo --output-dir studio-review
 
 Compare the generated dashboard with the recorded one. This does not
-execute engines or install optional dependencies.
+execute engines or install optional dependencies. The offline integrity
+verifier is also available:
+
+    python -m examples.studio.verify_collection studio-review
+
+The [extended recorded demo](https://flyzdev.github.io/fixturekit/studio-extended-demo/)
+shows 47 first-party local checks, including synthetic network pilots.
+Its recorded collection can be verified from the source checkout with:
+
+    python -m examples.studio.verify_collection docs/studio-extended-demo
+
+Integrity is not execution provenance or independent acceptance.
 
 For a visual/accessibility review, check the dashboard on a desktop and
 a narrow screen, keyboard navigation, visible focus, horizontally

@@ -32,7 +32,7 @@ def create_output_directory(path):
         raise OutputDirectoryExists("output-directory-exists") from None
 
 
-def collect(paths, output_dir, scope="all"):
+def build_collection(paths, scope="all"):
     if scope not in SCOPES:
         raise ValueError("unsupported collection scope")
     expected = SCOPES[scope]
@@ -69,6 +69,11 @@ def collect(paths, output_dir, scope="all"):
         "files": {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                   for name, data in files.items()},
     }
+    return files, manifest
+
+
+def collect(paths, output_dir, scope="all"):
+    files, manifest = build_collection(paths, scope)
     # Validate and render all input before creating any output. Never overwrite.
     output = Path(output_dir)
     create_output_directory(output)

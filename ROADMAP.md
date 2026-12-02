@@ -186,17 +186,20 @@ laboratory dependencies separate.
 - [x] Optional Studio network report producer and offline viewer: all three real loopback checks passed on macOS with pinned Toxiproxy and Python 3.12; schema and failure regressions passed.
 - [x] Hosted standalone Studio network report workflow passed (run 46864986044).
 - [x] Explicit network scope in unified runner and collector passed on macOS (3/3; manifest hashes verified).
-- [ ] Verify hosted unified network scope and artifact.
+- [x] Hosted unified network scope passed (run 46867175185).
 - [x] Pinned python-kasa 0.13.0 IoT protocol/TCP transport: latency, timeout, disconnect and fresh-value recovery passed locally against a synthetic loopback peer.
 - [x] Kasa automatic retry recovery and exhaustion verified locally with real request counts; separate five-case Studio scope implemented.
-- [ ] Verify hosted Kasa transport report and application-level integration.
+- [x] Hosted Kasa transport report passed (run 46867175185).
+- [ ] Actual bundled application integration acceptance.
 - [x] Home Assistant DataUpdateCoordinator/CoordinatorEntity loopback timeout and disconnect recovery: 2/2 first-party macOS passes with a synthetic Kasa update adapter.
 - [x] Local Home Assistant scheduled polling, state publication and entity unload: real EntityPlatform and state_changed events across a loopback timeout; no peer requests after removal.
 - [x] Explicit ha-network Studio scope: three real coordinator cases passed locally; JSON, offline dashboard and manifest hashes verified.
 - [x] Opt-in extended Studio catalog: all seven report identities passed locally (47/47 checks), with eight collection file hashes verified.
 - [x] Separate recorded extended demo prepared from the local 47-check run; byte reproduction and desktop/mobile browser checks passed.
 - [x] Live extended demo deployment: all ten hosted files matched the checkout bytes.
-- [ ] Verify hosted extended catalog and actual bundled integration lifecycle.
+- [x] Hosted extended catalog passed (run 46867175185); all seven reports and eight collection file hashes independently recomputed locally.
+- [x] Offline collection integrity verifier; tampering, missing files and failed-test status separation checked.
+- [ ] Actual bundled integration lifecycle acceptance.
 - [ ] Manual Studio visual review.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose

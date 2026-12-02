@@ -916,3 +916,21 @@ regressions 2/2, policy 15/15. Hosted migration acceptance pending.
 This does not lock the initial pip/interpreter, native compiler,
 other release/test tooling or advisory service. Not independent
 security attestation. No Studio scope changes; beta HOLD.
+
+## Checkpoint 187: release verification tool locks
+
+At 19127c2 the locked dependency audit matrix 46897967118 passed
+8/8 across Linux/macOS/Windows, and TP-Link research 46897968659
+passed 2/2. HA wheel provenance 46897967411 still running.
+Stable HA 2026.12 and matching harness remain unpublished.
+Added separate hash-required wheel-only release-build and
+release-test locks. Local macOS Python 3.12 exact inventory
+audits: 26/15 distributions, zero known findings. Fresh source
+snapshot build and strict Twine/distribution checks passed,
+197 Core and 19 installed integration tests passed, actual
+pre-commit consumer contracts 4/4 passed. The manual read-only
+release-check workflow uses locked audited tools and retains
+audit evidence. The real pre-commit hook's internal environment,
+initial bootstrap and publication workflow remain outside this
+change. No release publication or tag changes. Hosted release
+verification pending; beta HOLD.

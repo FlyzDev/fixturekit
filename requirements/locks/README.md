@@ -139,3 +139,19 @@ also passed. Hosted migration acceptance pending. The initial
 interpreter, pip bootstrap, native compiler, audit service and
 other release/test tool environments are not covered by this lock.
 A self-audit is not independent security attestation.
+
+## Release verification tooling (checkpoint 187)
+
+The release-build and release-test locks separately pin the build/Twine
+toolchain and pytest/pre-commit runner, including their transitive
+dependencies, with universal Python 3.12 resolution and hashes.
+The manual read-only release-check workflow installs and audits these
+environments before building. The newly built wheel is installed
+without dependency resolution. The genuine pre-commit consumer hook
+still creates its own environment; its internal bootstrap is not
+covered by the release-test lock. The separate publishing workflow
+and previously published Alpha 8 bytes are unchanged.
+Local macOS Python 3.12: build inventory 26, test inventory 15,
+zero known findings; distribution checks, 197 Core, 19 installed
+integration and four genuine pre-commit checks passed.
+Hosted release verification pending.

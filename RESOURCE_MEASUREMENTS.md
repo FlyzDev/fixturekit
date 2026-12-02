@@ -124,3 +124,21 @@ and input allocation.
 
 The dense case retained the exact email finding at line 2,000,001.
 These are sampled observations, not worst-case regex or CPU bounds.
+
+## JSON audit traversal (checkpoint 155, unreleased)
+
+Single-process observations, macOS ARM64 system Python 3.9.6,
+previous revision 99ed7a4 versus current source. Timings cover
+audit_json; peak RSS includes the input and interpreter.
+
+| Synthetic input | Before time / peak RSS | After time / peak RSS |
+| --- | --- | --- |
+| 199,999-item array including one synthetic email | 0.1511 s / 46.16 MiB | 0.1058 s / 15.88 MiB |
+| 60 array wrappers around 199,901 items | 0.2695 s / 162.70 MiB | 0.1703 s / 15.69 MiB |
+| 99,999-field object including one sensitive-field finding | 0.3040 s / 51.20 MiB | 0.2636 s / 28.69 MiB |
+| 10,000 two-field sensor objects | 0.0663 s / 17.33 MiB | 0.0639 s / 15.11 MiB |
+
+All four cases retained the same findings. The walker reserves pending
+sibling counts without allocating a path tuple for every sibling.
+The input tree itself is still resident. These are single-run
+observations, not guaranteed resource bounds.

@@ -127,7 +127,7 @@ def audit_json(data, profile="generic", *, policy=None):
         raise ValueError("unknown profile")
     findings = set()
     exceptions = compile_policy(policy) if policy is not None else frozenset()
-    stack = [((), data, False)]
+    pending = 1
     visited = 0
     remaining_text = MAX_JSON_TEXT_CHARS
 
@@ -139,18 +139,23 @@ def audit_json(data, profile="generic", *, policy=None):
         # Validate before profile-specific processing or lexical checks.
         value.encode("utf-8")
 
-    if isinstance(data, str):
-        charge_text(data)
-    while stack:
-        path, node, is_key = stack.pop()
+    def reserve(count):
+        nonlocal pending
+        if count > MAX_NODES - visited - pending:
+            raise ValueError("JSON audit complexity limit")
+        pending += count
+
+    def walk(path, node, is_key=False):
+        # Reserve siblings without allocating a path tuple for each one.
+        # Recursion is bounded by MAX_DEPTH; shared references are counted
+        # per occurrence, and cycles fail at the depth limit.
+        nonlocal pending, visited
+        pending -= 1
         visited += 1
         if visited > MAX_NODES or len(path) > MAX_DEPTH:
             raise ValueError("JSON audit complexity limit")
-        if len(stack) > MAX_NODES:
-            raise ValueError("JSON audit complexity limit")
         if isinstance(node, dict):
-            if len(node) > (MAX_NODES - visited - len(stack)) // 2:
-                raise ValueError("JSON audit complexity limit")
+            reserve(2 * len(node))
             for key, value in node.items():
                 if not isinstance(key, str):
                     raise ValueError("non-string JSON object key")
@@ -182,15 +187,19 @@ def audit_json(data, profile="generic", *, policy=None):
                         findings.add(Finding("kasa-unmasked-pairing", 0))
                 if _key(key) in SENSITIVE and value is not None and value not in PLACEHOLDERS:
                     findings.add(Finding("sensitive-field", 0))
-                stack.append((path + (key,), key, True))
-                stack.append((path + (key,), value, False))
+            # Match the former LIFO traversal order, including value
+            # before key and the original local preflight of all siblings.
+            for key, value in reversed(node.items()):
+                child_path = path + (key,)
+                walk(child_path, value)
+                walk(child_path, key, True)
         elif isinstance(node, list):
-            if len(node) > MAX_NODES - visited - len(stack):
-                raise ValueError("JSON audit complexity limit")
+            reserve(len(node))
             for item in node:
                 if isinstance(item, str):
                     charge_text(item)
-            stack.extend((path + (index,), item, False) for index, item in enumerate(node))
+            for index in range(len(node) - 1, -1, -1):
+                walk(path + (index,), node[index])
         elif isinstance(node, str):
             findings.update(
                 Finding(f.rule, 0) for f in audit_text(node)
@@ -200,6 +209,9 @@ def audit_json(data, profile="generic", *, policy=None):
             raise ValueError("non-finite JSON value")
         elif node is not None and type(node) not in (bool, int, float):
             raise ValueError("unsupported JSON value")
+    if isinstance(data, str):
+        charge_text(data)
+    walk((), data)
     if profile == "tuya":
         if not isinstance(data, dict):
             findings.add(Finding("tuya-shape", 0))

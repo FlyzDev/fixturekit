@@ -414,3 +414,17 @@ peak RSS fell from 160.42 to 18.25 MiB. See RESOURCE_MEASUREMENTS.md.
 No detection coverage expansion or worst-case resource guarantee
 claimed. New hosted CI remains pending; Alpha 7 artifacts untouched.
 Pillow and independent acceptance remain open. HOLD beta.
+
+## Checkpoint 155: JSON audit traversal
+
+Previous Core and comparison workflows passed (46880313823,
+46880313761). Unreleased JSON audit now reserves pending nodes
+numerically and traverses one child path at a time, preserving
+direct-child text preflight, occurrence counting and exact policy
+paths. Core 197/197 and installed-wheel integration 19/19 passed.
+A separate seeded comparison with the previous implementation
+matched 1,000 generated cases across JSON profiles. Four measured
+inputs retained the same findings; deep/wide peak RSS fell from
+162.70 to 15.69 MiB. See RESOURCE_MEASUREMENTS.md.
+No published artifact changed. New hosted CI remains pending.
+Pillow and independent acceptance remain open. HOLD beta.

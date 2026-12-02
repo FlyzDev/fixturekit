@@ -182,3 +182,10 @@ splitlines ordinals and skips regexes only when their necessary
 literal marker is absent. Patterns, exemptions and finding caps
 remain unchanged. The input string and one current line can still
 be resident; this is not a complete CPU or memory guarantee.
+
+Unreleased JSON audit traversal uses bounded recursive depth-first
+visits, reserving pending sibling counts rather than allocating
+all pending paths. It preserves occurrence-based node counts,
+direct-child text preflight, existing depth/text limits and LIFO
+visit order. Already-parsed values and trusted Python runtime
+settings remain part of the API boundary; this is not a sandbox.

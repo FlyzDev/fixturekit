@@ -114,3 +114,40 @@ class AuditResourcesTests(unittest.TestCase):
         with patch("iot_fixturekit.audit._lines") as lines:
             self.assertEqual(audit_text("\n" * 100000 + "ordinary"), [])
             lines.assert_not_called()
+
+    def test_walk_reserves_pending_siblings_at_exact_node_limit(self):
+        value = [[True, False], {"x": None}]
+        # root + two containers + two list values + object key and value
+        with patch("iot_fixturekit.audit.MAX_NODES", 7):
+            self.assertEqual(audit_json(value), [])
+        with patch("iot_fixturekit.audit.MAX_NODES", 6):
+            with self.assertRaisesRegex(ValueError, "complexity limit"):
+                audit_json(value)
+
+    def test_walk_checks_all_direct_text_before_scanning(self):
+        value = {"first": "abcdef", "last": "demo@demo.test"}
+        with patch("iot_fixturekit.audit.MAX_JSON_TEXT_CHARS", 20), \
+                patch("iot_fixturekit.audit.audit_text") as scan:
+            with self.assertRaisesRegex(ValueError, "text budget"):
+                audit_json(value)
+            scan.assert_not_called()
+
+    def test_deep_wide_tree_and_exact_path_exception(self):
+        value = [None] * 10000 + ["02:00:00:00:00:01"]
+        for _ in range(30):
+            value = [value]
+        policy = {"version": 1, "placeholders": [
+            {"path": [0] * 30 + [10000], "rule": "mac",
+             "value": "02:00:00:00:00:01"}]}
+        self.assertEqual(audit_json(value, policy=policy), [])
+        self.assertEqual({f.rule for f in audit_json(value)}, {"mac"})
+
+    def test_walk_depth_limit_and_repeated_occurrence(self):
+        with patch("iot_fixturekit.audit.MAX_DEPTH", 2):
+            self.assertEqual(audit_json([[True]]), [])
+            with self.assertRaisesRegex(ValueError, "complexity limit"):
+                audit_json([[[True]]])
+        shared = [None, None]
+        with patch("iot_fixturekit.audit.MAX_NODES", 6):
+            with self.assertRaisesRegex(ValueError, "complexity limit"):
+                audit_json([shared, shared])

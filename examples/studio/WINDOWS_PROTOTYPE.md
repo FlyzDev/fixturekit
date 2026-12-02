@@ -36,3 +36,18 @@ review, executable contents review, signing and clean-host testing
 are required before public native distribution. No antivirus bypass or
 security-setting changes are required or proposed. Do not publish the
 prototype as a supported release.
+
+## Windowed variant (checkpoint 284)
+
+Use a new output directory and append --windowed to the build command.
+The resulting FixtureKitStudio-P2-desktop.exe uses the Windows GUI
+subsystem and carries experimental product metadata (file version
+0.2.0.0, product version P2 experimental, not the Core version).
+The console variant remains available. Explicit probes can write a
+new local --diagnostic-file containing only PASS or ERROR. Existing
+files are not overwritten; no automatic telemetry or raw paths.
+On Windows, use Start-Process -Wait -PassThru for GUI exit codes.
+The windowed build measured 10,551,376 bytes, SHA-256
+ac8284325c1c02a296ef27ade3ae82a2d9acf8516a51cbad40497d89c3c1afcb.
+Both frozen probes passed. The product metadata and PE GUI subsystem
+were checked. Still unsigned and not publicly distributed.

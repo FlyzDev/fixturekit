@@ -2470,3 +2470,16 @@ stubbed. Authenticode NotSigned. Build recipe and wheel lock retained.
 No public EXE, independent advisory/license review, clean-host
 acceptance, reproducibility or signing claim. P1/P2 and Core unchanged.
 Beta HOLD.
+
+## Checkpoint 284: windowed Windows prototype
+
+Confirmed main 8aed8b6. Added opt-in windowed build, experimental
+Windows product metadata, fixed startup error message and explicit
+exclusive probe-result file (PASS/ERROR only). Built on desktop-2080
+using the existing reviewed wheel lock and exact P2 archive. GUI EXE
+10551376 bytes, SHA-256
+ac8284325c1c02a296ef27ade3ae82a2d9acf8516a51cbad40497d89c3c1afcb.
+PE subsystem 2 and product/file versions verified; self-test and
+actual Tk GUI smoke both passed. No public native distribution,
+clean-host or independent GUI review, code signing or complete license
+inventory. P1/P2 archives and published Core unchanged. Beta HOLD.

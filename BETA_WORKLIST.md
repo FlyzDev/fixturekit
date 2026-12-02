@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 283
+## Current decision — checkpoint 284
 
 **HOLD beta. Published Alpha 9 is available; historical Alpha 8 evidence remains revision-specific.**
 
@@ -15,7 +15,7 @@
 | Portable offline Studio | P1 public ZIP and SHA-256 byte-verified, 30 members; clean Python 3.9.6 without third-party packages, complete offline workflow and Chrome 320/1280px passed; hosted viewer 46935640597 and Pages 46935639877 accepted |
 | Single-file offline Studio | P1 ZipApp public byte verification 4/4, clean Python 3.9.6 with no third-party distributions, 12/12 materialized demo files exact; Pages 46936095589 accepted; viewer 46936225603 all three platforms passed |
 | Desktop Studio P2 | Public executable archive and checksum byte-verified; clean Python 3.9.6 CLI; actual Windows Python 3.12.10/Tk 8.6 and macOS Tk widget smoke passed; independent GUI review open |
-| Native Windows Studio prototype | Local unsigned x64 one-file EXE built and tested (workspace and actual Tk widgets); seven packaging wheel hashes verified; clean host, dependency/license review and signing pending; not publicly distributed |
+| Native Windows Studio prototype | Local unsigned x64 console and GUI one-file EXEs built and tested (workspace and actual Tk widgets, PE GUI subsystem and version metadata verified); seven packaging wheel hashes verified; clean host, dependency/license review and signing pending; not publicly distributed |
 | Shared response replay | Two first-party consumer migrations and digest guards accepted; public Alpha 9 portable starter verified (46933794958), 4/4 standalone tests |
 | Independent workflow and security review | OPEN; issues #1 and #2 updated to Alpha 9, current public starter and exact review revision; both have zero comments at checkpoint 250 |
 | Windows HA | Consumer direct pins supported; native Climate and candidate builds unsupported |

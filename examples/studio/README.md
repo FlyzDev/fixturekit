@@ -452,3 +452,20 @@ Each non-passing report now includes a suggested next step based on its
 validated status and category. This is fixed local guidance, not automatic
 repair, log analysis or a diagnosis of physical devices. A mismatch is
 not a reason to relax an expectation without reviewing intended behavior.
+
+### Share a reviewed Markdown summary
+
+From a trusted current source checkout:
+
+    python -m examples.studio.export_summary studio-run/collection --output summary.md
+
+Use the actual completed collection directory and a new output filename.
+Omit --output to print the summary to stdout. This verifies the exact
+collection bytes before exporting fixed report titles, statuses, counts,
+non-passing observations and suggested next steps. It uses the verified
+report bytes rather than reading the inputs again. It never posts to
+GitHub, includes raw logs or fixture values, or overwrites existing files.
+Exit 0 means the export succeeded, not that the supplied tests passed.
+Exit 2 means verification or writing failed. Review before sharing.
+The output is not execution provenance or a privacy certification.
+Older collections may require their original compatible viewer revision.

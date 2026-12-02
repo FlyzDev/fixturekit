@@ -8,7 +8,7 @@ from .collect_reports import SCOPES, build_collection
 from .render_report import MAX_BYTES, unique_pairs, read_bounded_file, parse_report
 
 
-def verify(directory):
+def verify_with_reports(directory):
     root = Path(directory)
     raw = read_bounded_file(root / "manifest.json", MAX_BYTES)
     supplied = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs)
@@ -32,8 +32,14 @@ def verify(directory):
         actual = observed[name] if name in observed else read_bounded_file(root / name, len(data))
         if actual != data:
             raise ValueError("collection bytes differ")
-    return {"integrity": "pass", "scope": scope, "report_status": manifest["status"],
-            "totals": manifest["totals"], "files_verified": len(files)}
+    result = {"integrity": "pass", "scope": scope, "report_status": manifest["status"],
+              "totals": manifest["totals"], "files_verified": len(files)}
+    # Use the same verified bytes, not a second filesystem read.
+    return result, [parse_report(observed[path.name]) for path in paths]
+
+
+def verify(directory):
+    return verify_with_reports(directory)[0]
 
 
 def main(argv=None):

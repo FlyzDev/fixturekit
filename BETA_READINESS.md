@@ -2208,3 +2208,16 @@ authored failure dashboard and its manifest; five-file integrity
 passed, historical passing snapshots unchanged. Corrected stale
 Studio Alpha 9 hosted-acceptance documentation. New hosted viewer
 and public authored-demo deployment remain pending. Beta HOLD.
+
+## Checkpoint 265: verified Markdown summary export
+
+Checkpoint 264 viewer matrix 46934755873 and Pages 46934754887 passed;
+push 7c91e79 confirmed. Added local Studio Markdown exporter using the
+same verified collection bytes and fixed report vocabulary. Includes
+counts, statuses, non-passing observations and next steps without raw
+logs, fixture values or local paths. Exclusive optional output; invalid
+or tampered collection fails before writing. Export success is separate
+from report status. Four new regressions, 139/139 local Studio tests
+passed. No schema, published Core, historical demo or dependency change.
+New hosted viewer acceptance pending; no automatic GitHub posting or
+independent user acceptance. Beta HOLD.

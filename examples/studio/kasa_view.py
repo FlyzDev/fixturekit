@@ -94,10 +94,11 @@ def section(report, index, metric_cards):
     metrics = metric_cards({"normalized": summary["normalized"], "invalid": summary["invalid"],
                             "conversion errors": summary["conversion_errors"],
                             "policy rejects": summary["projection_rejected"]})
-    return f"""<section id="run-{index}" class="report-section">
-<div class="hero"><h2>Run {index} · {TITLE}</h2><span class="state {report["status"]}">{report["status"].upper()}</span></div>
+    return f"""<section id="run-{index}" class="report-section" tabindex="-1" aria-labelledby="run-title-{index}">
+<div class="hero"><h2 id="run-title-{index}">Run {index} · {TITLE}</h2><span class="state {report["status"]}">{report["status"].upper()}</span></div>
 <p>python-kasa {VERSION} · {summary["projection_not_run"]} policy checks not run · {summary["projection_filtered"]} filtered</p>
 <p>Expected invalid values and conversion errors are matched observations, not successful device operations. A mismatch can indicate a normalized-value difference.</p>
 <div class="metrics">{metrics}</div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Run {index} Kasa energy compatibility matrix"><table aria-label="Run {index} Kasa energy compatibility matrix"><thead><tr><th scope="col">Case</th><th scope="col">Difference</th><th scope="col">Normalization</th><th scope="col">Policy</th><th scope="col">Expectation</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<p class="scroll-hint" id="scroll-hint-{index}">Scroll the table horizontally if columns are hidden. Keyboard: focus the table region, then use the arrow keys.</p>
+<div class="table-scroll" tabindex="0" aria-describedby="scroll-hint-{index}" role="region" aria-label="Run {index} Kasa energy compatibility matrix"><table aria-label="Run {index} Kasa energy compatibility matrix"><thead><tr><th scope="col">Case</th><th scope="col">Difference</th><th scope="col">Normalization</th><th scope="col">Policy</th><th scope="col">Expectation</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>"""

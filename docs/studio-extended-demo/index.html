@@ -15,7 +15,7 @@ header{border-bottom:1px solid var(--line);padding-bottom:24px}.kicker{color:var
 h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:12px 0}h2{font-size:23px;margin:30px 0 10px}p{color:var(--muted)}p code{overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
 .metric{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:10px}.metric strong{display:block;font-size:29px;font-variant-numeric:tabular-nums}
 .primary{display:inline-block;padding:10px 16px;background:var(--accent);color:#101419;font-weight:700;border-radius:8px;text-decoration:none}
-ul{padding-left:22px}li{margin:8px 0}pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;font:13px/1.7 ui-monospace,monospace}
+ul{padding-left:22px}li{margin:8px 0}.report-link{display:inline-block;min-height:24px;padding:2px 0}.raw-link{font-size:13px}pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 ui-monospace,monospace}
 footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 @media(max-width:480px){main{padding:20px 14px}.metrics{gap:7px}.metric{padding:10px}.metric strong{font-size:23px}.metric span{font-size:12px}}
 @media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#aaa;--text:#111;--muted:#333;--accent:#064a70;--ok:#12613c}main{max-width:none;padding:0}body{font-size:12px;line-height:1.45}h1{font-size:28px}h2{font-size:18px;break-after:avoid;margin:18px 0 8px}.metric,pre{break-inside:avoid}.primary{background:transparent;color:var(--accent);padding:0;text-decoration:underline}pre{overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;padding:8px}footer{margin-top:16px}}
@@ -30,17 +30,18 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-si
 <a class="primary" href="dashboard.html">Open the extended dashboard</a>
 </header>
 <section><h2>What you can inspect</h2>
-<ul><li><a href="climate-recovery.json">Climate recovery</a> (6 checks)</li>
-<li><a href="climate-frozen.json">Frozen sensor recovery</a> (6 checks)</li>
-<li><a href="cosa.json">Cosa compatibility</a> (12 checks)</li>
-<li><a href="kasa-energy.json">Kasa energy compatibility</a> (12 checks)</li>
-<li><a href="network-chaos.json">Synthetic HTTP loopback faults</a> (3 checks)</li>
-<li><a href="kasa-network.json">Kasa TCP transport and retry recovery</a> (5 checks)</li>
-<li><a href="ha-network.json">Home Assistant coordinator and entity recovery</a> (3 checks)</li></ul>
+<p>Open a report in the dashboard, or inspect its raw JSON separately.</p>
+<ul><li><a class="report-link" href="dashboard.html#run-1">Climate recovery</a> (<a class="raw-link" href="climate-recovery.json" aria-label="Climate recovery raw JSON">JSON</a>) (6 checks)</li>
+<li><a class="report-link" href="dashboard.html#run-2">Frozen sensor recovery</a> (<a class="raw-link" href="climate-frozen.json" aria-label="Frozen sensor recovery raw JSON">JSON</a>) (6 checks)</li>
+<li><a class="report-link" href="dashboard.html#run-3">Cosa compatibility</a> (<a class="raw-link" href="cosa.json" aria-label="Cosa compatibility raw JSON">JSON</a>) (12 checks)</li>
+<li><a class="report-link" href="dashboard.html#run-4">Kasa energy compatibility</a> (<a class="raw-link" href="kasa-energy.json" aria-label="Kasa energy compatibility raw JSON">JSON</a>) (12 checks)</li>
+<li><a class="report-link" href="dashboard.html#run-5">Synthetic HTTP loopback faults</a> (<a class="raw-link" href="network-chaos.json" aria-label="Synthetic HTTP loopback faults raw JSON">JSON</a>) (3 checks)</li>
+<li><a class="report-link" href="dashboard.html#run-6">Kasa TCP transport and retry recovery</a> (<a class="raw-link" href="kasa-network.json" aria-label="Kasa TCP transport and retry recovery raw JSON">JSON</a>) (5 checks)</li>
+<li><a class="report-link" href="dashboard.html#run-7">Home Assistant coordinator and entity recovery</a> (<a class="raw-link" href="ha-network.json" aria-label="Home Assistant coordinator and entity recovery raw JSON">JSON</a>) (3 checks)</li></ul>
 <p>Expected rejections may count as passed. The network tests use synthetic loopback peers, not physical devices. The Home Assistant pilot uses a synthetic update adapter, not the bundled TP-Link integration.</p></section>
 <section><h2>Recorded evidence</h2>
 <p>First-party local macOS run; extended execution code published in <a href="https://github.com/FlyzDev/fixturekit/commit/38e1b3f100069cc702290ee078f2275be0ba156a">38e1b3f</a>. <a href="manifest.json">Collection manifest and SHA-256 checksums</a>.</p>
-<p>This historical snapshot is not a live result, hosted CI evidence, independent review or device compatibility guarantee. The dashboard contains no JavaScript or remote assets. Checksums verify file integrity, not execution provenance.</p></section>
+<p>The historical report JSON files are unchanged; the dashboard and manifest may be regenerated with the current viewer. This historical snapshot is not a live result, hosted CI evidence, independent review or device compatibility guarantee. The dashboard contains no JavaScript or remote assets. Checksums verify file integrity, not execution provenance.</p></section>
 <section><h2>Re-create the dashboard offline</h2>
 <p>From a trusted source checkout, Python 3.9+ is sufficient to validate and re-render the recorded data:</p>
 <pre tabindex="0" role="region" aria-label="Commands to re-create the extended report">git clone https://github.com/FlyzDev/fixturekit.git

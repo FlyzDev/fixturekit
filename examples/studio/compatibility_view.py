@@ -103,10 +103,11 @@ def section(report, index, metric_cards):
     metrics = metric_cards({"cases": summary["cases"], "matched": summary["matched"],
                             "parser rejects": summary["parser_rejected"],
                             "policy rejects": summary["projection_rejected"]})
-    return f"""<section id="run-{index}" class="report-section">
-<div class="hero"><h2>Run {index} · {TITLE}</h2><span class="state {report["status"]}">{report["status"].upper()}</span></div>
+    return f"""<section id="run-{index}" class="report-section" tabindex="-1" aria-labelledby="run-title-{index}">
+<div class="hero"><h2 id="run-title-{index}">Run {index} · {TITLE}</h2><span class="state {report["status"]}">{report["status"].upper()}</span></div>
 <p>Consumer revision <code>{REVISION[:7]}</code> · {summary["projection_filtered"]} filtered case(s)</p>
 <p>Expected rejection is a successful observation, not a failed test. A mismatch may also indicate an unexpected normalized value.</p>
 <div class="metrics">{metrics}</div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Run {index} Cosa compatibility matrix"><table aria-label="Run {index} Cosa compatibility matrix"><thead><tr><th scope="col">Case</th><th scope="col">Difference</th><th scope="col">Parser</th><th scope="col">Policy</th><th scope="col">Expectation</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<p class="scroll-hint" id="scroll-hint-{index}">Scroll the table horizontally if columns are hidden. Keyboard: focus the table region, then use the arrow keys.</p>
+<div class="table-scroll" tabindex="0" aria-describedby="scroll-hint-{index}" role="region" aria-label="Run {index} Cosa compatibility matrix"><table aria-label="Run {index} Cosa compatibility matrix"><thead><tr><th scope="col">Case</th><th scope="col">Difference</th><th scope="col">Parser</th><th scope="col">Policy</th><th scope="col">Expectation</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>"""

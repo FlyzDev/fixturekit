@@ -97,3 +97,14 @@ class DashboardLayoutTests(unittest.TestCase):
         self.assertIn("execution error", output)
         self.assertIn("setup errors may leave cases unexecuted", output)
         self.assertNotIn("All supplied reports passed", output)
+
+    def test_fragment_focus_and_scroll_instructions(self):
+        output = render_many([climate_report(), cosa_report(), kasa_report()])
+        self.assertIn('<main id="top" tabindex="-1" aria-labelledby="overview-title">', output)
+        for i in (1, 2, 3):
+            self.assertIn(f'id="run-{i}" class="report-section" tabindex="-1" aria-labelledby="run-title-{i}"', output)
+            self.assertIn(f'<h2 id="run-title-{i}">', output)
+        for i in (2, 3):
+            self.assertIn(f'id="scroll-hint-{i}"', output)
+            self.assertIn(f'aria-describedby="scroll-hint-{i}"', output)
+        self.assertIn('min-height:24px', output)

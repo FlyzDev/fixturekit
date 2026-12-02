@@ -22,7 +22,7 @@ def report():
 class EnergyViewTests(unittest.TestCase):
     def test_standalone_and_mixed(self):
         output = render(report())
-        self.assertIn("<h1>Kasa energy compatibility</h1>", output)
+        self.assertIn("<h1 id=\"overview-title\">Kasa energy compatibility</h1>", output)
         self.assertEqual(output.count('class="state pass">MATCH'), 12)
         self.assertIn("1</strong><span>Conversion Errors", output)
         self.assertNotIn("<script", output)

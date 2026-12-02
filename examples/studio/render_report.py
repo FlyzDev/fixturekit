@@ -174,8 +174,8 @@ def report_section(report, index=1):
         rows.append(f'<tr><th scope="row">{LABELS[name]}</th><td><span class="state {status}">{status.upper()}</span></td><td>{html.escape(detail)}</td></tr>')
     overall = report["status"]
     scenario_label = SCENARIOS[report["scenario"]]
-    return f"""<section id="run-{index}" class="report-section">
-<div class="hero"><h2>Run {index} · {scenario_label}</h2><span class="state {overall}">{overall.upper()}</span></div>
+    return f"""<section id="run-{index}" class="report-section" tabindex="-1" aria-labelledby="run-title-{index}">
+<div class="hero"><h2 id="run-title-{index}">Run {index} · {scenario_label}</h2><span class="state {overall}">{overall.upper()}</span></div>
 <div class="metrics">{metric_cards(counts)}</div>
 <div class="lab-table" tabindex="0" role="region" aria-label="Run {index} execution stages"><table aria-label="Run {index} execution stages"><thead><tr><th scope="col">Stage</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>"""
@@ -251,21 +251,21 @@ p{{color:var(--muted);margin:8px 0}}.hero{{display:flex;align-items:center;justi
 .overview-note{{margin:18px 0 24px}}.overview-note p,.muted{{font-size:13px}}
 .run-grid{{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}}
 .run-card{{border:1px solid var(--line);border-radius:10px;padding:15px;background:var(--panel);display:grid;gap:8px;min-width:0}}
-.run-meta{{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}}.run-card a{{font-weight:650;overflow-wrap:anywhere}}
+.run-meta{{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}}.run-card a{{font-weight:650;overflow-wrap:anywhere;display:block;min-height:24px;padding-block:2px}}
 .run-bottom{{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}}
 .attention{{border:1px solid var(--line);border-left:4px solid var(--bad);padding:16px;margin:20px 0;border-radius:8px}}.attention ul{{margin-bottom:0}}
 table{{width:100%;border-collapse:collapse;text-align:left;background:var(--panel)}}th,td{{padding:13px;border-bottom:1px solid var(--line);vertical-align:top}}
 thead th{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}}tbody th{{font-weight:600}}tbody tr:nth-child(even){{background:#202832}}
 .state{{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.5px;white-space:nowrap}}.pass{{color:var(--ok)}}.fail,.error{{color:var(--bad)}}.not-run{{color:var(--muted)}}
-a{{color:var(--accent);text-underline-offset:3px}}a:focus-visible,.table-scroll:focus-visible,.lab-table:focus-visible{{outline:2px solid var(--accent);outline-offset:3px}}
+a{{color:var(--accent);text-underline-offset:3px}}a:focus-visible,.table-scroll:focus-visible,.lab-table:focus-visible,.report-section:focus-visible,main:focus-visible{{outline:2px solid var(--accent);outline-offset:3px}}
 .report-section{{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#151b22;scroll-margin-top:12px;min-width:0}}.report-section h2{{margin:0 0 8px;overflow-wrap:anywhere}}
 .expected{{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:5px;max-width:240px}}.lab-table{{overflow-x:auto;max-width:100%}}
 .report-section:target{{outline:2px solid var(--accent);outline-offset:3px}}.table-scroll{{overflow-x:auto;max-width:100%}}.table-scroll table{{min-width:570px}}
-footer{{margin-top:28px;color:var(--muted);font-size:13px}}.back-top{{display:inline-block;margin-top:16px}}
+footer{{margin-top:28px;color:var(--muted);font-size:13px}}.back-top{{display:inline-block;margin-top:16px;min-height:24px;padding:4px 0}}.scroll-hint{{font-size:13px}}
 @media(max-width:600px){{main{{padding:22px 12px}}.metrics{{grid-template-columns:repeat(2,minmax(0,1fr))}}.run-grid{{grid-template-columns:1fr}}.report-section{{padding:12px}}th,td{{padding:8px}}}}
-@media print{{:root{{color-scheme:light;--bg:#fff;--panel:#fff;--line:#ccc;--text:#111;--muted:#333;--accent:#064a70;--ok:#12613c;--bad:#9b2418}}body,.report-section,tbody tr:nth-child(even){{background:#fff}}main{{max-width:none;padding:0}}.run-card,.metric{{break-inside:avoid}}.report-section{{break-before:auto}}tr{{break-inside:avoid}}.table-scroll,.lab-table{{overflow:visible}}.table-scroll table{{min-width:0}}.back-top{{display:none}}}}
-</style></head><body><main id="top"><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
-<div class="hero"><h1>{title}</h1><span class="state {overall}">{overall.upper()}</span></div>
+@media print{{:root{{color-scheme:light;--bg:#fff;--panel:#fff;--line:#ccc;--text:#111;--muted:#333;--accent:#064a70;--ok:#12613c;--bad:#9b2418}}body,.report-section,tbody tr:nth-child(even){{background:#fff}}main{{max-width:none;padding:0}}.run-card,.metric{{break-inside:avoid}}.report-section{{break-before:auto}}tr{{break-inside:avoid}}.table-scroll,.lab-table{{overflow:visible}}.table-scroll table{{min-width:0}}.back-top,.scroll-hint{{display:none}}}}
+</style></head><body><main id="top" tabindex="-1" aria-labelledby="overview-title"><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
+<div class="hero"><h1 id="overview-title">{title}</h1><span class="state {overall}">{overall.upper()}</span></div>
 <p>{intro}</p></header>
 <div class="metrics">{metrics}</div>{overview}{navigation}{sections}
 <footer>Local rendering of supplied report data. This viewer does not run tests, verify report provenance, or contact a server. Expected rejections are matched observations, not device operations. <a class="back-top" href="#top">Back to overview</a></footer>

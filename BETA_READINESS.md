@@ -246,3 +246,27 @@ independent user acceptance.
 The eight-job lock audit (46874932595) and the prior hosted opt-in HA
 probe (46874668609) both completed successfully. Review issues #1 and #2
 remain open without comments. Beta HOLD is unchanged.
+
+## Visual and keyboard usability follow-up (checkpoint 145)
+
+Chrome 158 on macOS inspected the two live landing pages and two
+dashboards at 1440, 390 and 320 CSS px (12 views, no page-level
+horizontal overflow); all 66 sequential focus stops at 390 px showed
+visible outlines. Sampled screenshots were visually reviewed. Findings
+included small dashboard navigation targets, report links opening raw
+JSON without explicit labeling, and long horizontally scrolling command
+blocks (the extended offline command was 3084 CSS px wide).
+
+The viewer now uses named, programmatically focusable section targets
+and overview, larger standalone navigation links, and explicit
+keyboard scroll instructions on compatibility tables. Landing pages link
+directly to report sections, retain separately labeled raw JSON links,
+and wrap command text without changing command contents. The historical
+report JSON files are unchanged; only dashboard and manifest outputs
+were regenerated. Local Chrome recheck passed all 12 views, 77/77
+visible focus stops and zero command-block horizontal overflow. Both
+dashboards passed actual Tab/Enter navigation to Cosa, focus on its
+table, ArrowRight scrolling (40 px), accessible scroll description,
+return-to-overview and next Tab focus. Studio regressions: 113/113.
+This is sampled first-party visual and keyboard inspection, not a
+complete screen-reader, touch-device, print or WCAG evaluation.

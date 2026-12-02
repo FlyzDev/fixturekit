@@ -32,7 +32,7 @@ class StudioTests(unittest.TestCase):
 
     def test_frozen_report(self):
         data = {**report(), "scenario": "climate-frozen"}
-        self.assertIn("<h1>Frozen sensor recovery</h1>", render(data))
+        self.assertIn("<h1 id=\"overview-title\">Frozen sensor recovery</h1>", render(data))
 
     def test_unknown_scenario_rejected(self):
         with self.assertRaises(ValueError):
@@ -41,7 +41,7 @@ class StudioTests(unittest.TestCase):
     def test_multi_report_totals_and_navigation(self):
         frozen = {**report(), "scenario": "climate-frozen"}
         output = render_many([report(), frozen])
-        self.assertIn("<h1>Scenario reports</h1>", output)
+        self.assertIn("<h1 id=\"overview-title\">Scenario reports</h1>", output)
         self.assertIn("12</strong><span>Passed", output)
         self.assertIn('href="#run-1"', output)
         self.assertIn('href="#run-2"', output)
@@ -56,11 +56,11 @@ class StudioTests(unittest.TestCase):
         errored = {**report(), "status": "error", "stages": [
             {"name": "environment", "status": "error", "reason": "stage-execution-failed"}]}
         output = render_many([report(), failed, errored])
-        self.assertIn('<h1>Scenario reports</h1><span class="state error">ERROR', output)
+        self.assertIn('<h1 id="overview-title">Scenario reports</h1><span class="state error">ERROR', output)
         self.assertIn("3 supplied reports · 1 passed · 1 failed · 1 errors", output)
         self.assertIn("11</strong><span>Passed", output)
         self.assertIn("1</strong><span>Failed", output)
-        self.assertIn('<h1>Scenario reports</h1><span class="state fail">FAIL',
+        self.assertIn('<h1 id="overview-title">Scenario reports</h1><span class="state fail">FAIL',
                       render_many([report(), failed]))
 
     def test_repeated_runs_count_separately(self):

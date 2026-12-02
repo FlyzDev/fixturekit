@@ -132,3 +132,15 @@ class PublicDemoTests(unittest.TestCase):
         for label in ("47/47", "local macOS", "not a live result", "not execution provenance"):
             self.assertIn(label, page)
         self.assertIn("studio-extended-demo/", (ROOT.parent / "index.html").read_text())
+
+    def test_report_links_and_readable_command_blocks(self):
+        for demo, scope in (("studio-demo", "all"), ("studio-extended-demo", "extended")):
+            root = ROOT.parent / demo
+            page = (root / "index.html").read_text()
+            parser = Links()
+            parser.feed(page)
+            for i, identity in enumerate(SCOPES[scope], 1):
+                self.assertIn(f"dashboard.html#run-{i}", parser.links)
+                self.assertIn(identity + ".json", parser.links)
+            self.assertEqual(page.count('class="raw-link"'), len(SCOPES[scope]))
+            self.assertIn("white-space:pre-wrap;overflow-wrap:anywhere", page)

@@ -22,7 +22,7 @@ def report():
 class CompatibilityViewTests(unittest.TestCase):
     def test_render_actual_shape(self):
         output = render(report())
-        self.assertIn("<h1>Cosa compatibility</h1>", output)
+        self.assertIn("<h1 id=\"overview-title\">Cosa compatibility</h1>", output)
         self.assertIn("12</strong><span>Passed", output)
         self.assertIn("5</strong><span>Parser Rejects", output)
         self.assertIn("9</strong><span>Policy Rejects", output)
@@ -33,7 +33,7 @@ class CompatibilityViewTests(unittest.TestCase):
 
     def test_mixed_report_aggregation_and_navigation(self):
         output = render_many([climate_report(), report()])
-        self.assertIn("<h1>Studio reports</h1>", output)
+        self.assertIn("<h1 id=\"overview-title\">Studio reports</h1>", output)
         self.assertIn("18</strong><span>Passed", output)
         self.assertIn('href="#run-2">Run 2 · Cosa compatibility', output)
         self.assertIn('id="run-2"', output)

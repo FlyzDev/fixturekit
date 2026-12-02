@@ -68,8 +68,8 @@ def section(report, index, metric_cards):
     if is_ha:
         label = f"Run {index} Home Assistant coordinator checks"
         note = "Real Home Assistant coordinator and synthetic Kasa update adapter on loopback; not bundled TP-Link integration or physical device acceptance."
-    return f"""<section id="run-{index}" class="report-section">
-<div class="hero"><h2>Run {index} · {title}</h2><span class="state {status}">{status.upper()}</span></div>
+    return f"""<section id="run-{index}" class="report-section" tabindex="-1" aria-labelledby="run-title-{index}">
+<div class="hero"><h2 id="run-title-{index}">Run {index} · {title}</h2><span class="state {status}">{status.upper()}</span></div>
 <p>{note} Execution errors count as non-passing checks.</p>
 <div class="metrics">{metric_cards(counts(report))}</div>
 <div class="lab-table" tabindex="0" role="region" aria-label="{label}"><table aria-label="{label}"><thead><tr><th scope="col">Fault and recovery</th><th scope="col">Result</th></tr></thead><tbody>{rows}</tbody></table></div>

@@ -48,7 +48,10 @@ Integrity is not execution provenance or independent acceptance.
 
 For a visual/accessibility review, check the dashboard on a desktop and
 a narrow screen, keyboard navigation, visible focus, horizontally
-scrollable tables and print preview. Record the browser, viewport and
+scrollable tables and print preview. In the dashboard, Tab to a report
+link and press Enter; the named report section should receive focus.
+Tab to its table, use arrow keys to scroll hidden columns, and try
+Back to overview. Raw JSON is a separately labeled landing-page link. Record the browser, viewport and
 specific issue rather than a generic pass.
 
 ### Optional extension to B: execute the smaller Studio catalog

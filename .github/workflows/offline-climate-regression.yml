@@ -5,6 +5,10 @@ on:
       - 'examples/scenario/offline_regression.py'
       - 'examples/scenario/test_offline_regression.py'
       - 'examples/scenario/editor.py'
+      - 'examples/scenario/test_editor_gui.py'
+      - 'examples/scenario/PORTABLE.md'
+      - 'scripts/export_scenario_preview.py'
+      - 'LICENSE'
       - 'examples/scenario/test_editor.py'
       - 'examples/scenario/requirements-offline.txt'
       - 'examples/scenario/scenario_contract.py'
@@ -18,6 +22,10 @@ on:
       - 'examples/scenario/offline_regression.py'
       - 'examples/scenario/test_offline_regression.py'
       - 'examples/scenario/editor.py'
+      - 'examples/scenario/test_editor_gui.py'
+      - 'examples/scenario/PORTABLE.md'
+      - 'scripts/export_scenario_preview.py'
+      - 'LICENSE'
       - 'examples/scenario/test_editor.py'
       - 'examples/scenario/requirements-offline.txt'
       - 'examples/scenario/scenario_contract.py'
@@ -50,3 +58,12 @@ jobs:
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/climate-custom.json
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/switch-custom.json
       - run: python -m examples.scenario.offline_regression --manifest examples/scenario/climate-timed.json
+      - name: Export standalone preview twice
+        run: |
+          python scripts/export_scenario_preview.py preview.zip
+          python scripts/export_scenario_preview.py preview-repeat.zip
+          python -c "from pathlib import Path; assert Path('preview.zip').read_bytes() == Path('preview-repeat.zip').read_bytes()"
+          python -m zipfile -e preview.zip preview-extracted
+      - name: Validate extracted preview independently of checkout
+        working-directory: preview-extracted
+        run: python -m unittest examples.scenario.test_offline_regression examples.scenario.test_editor -v

@@ -1,4 +1,5 @@
 """Fixed synthetic climate diagnostic; emit counts and allowlisted categories only."""
+import argparse
 import json
 import io
 import subprocess
@@ -18,6 +19,8 @@ TOKENS = (
     "Task was destroyed", "unclosed", "not supported",
     "Detected non stopped instances", "aborting test run", "INTERNALERROR",
     "pytest.exit", "Fatal Python error", "ERROR collecting", "conftest",
+    "Could not resolve host", "Connection timed out", "early EOF",
+    "remote end hung up", "SSL certificate problem", "RPC failed",
 )
 
 
@@ -54,26 +57,33 @@ def inspect_report(path, code, expected):
             "categories": [token for token in TOKENS if token.lower() in text.lower()]}
 
 
-def main():
+def main(argv=()):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scenario", choices=run_lab.CATALOG, default="climate-recovery")
+    args = parser.parse_args(argv)
     original = run_lab.test_result
     original_command = run_lab.run_command
     observations = []
     commands = []
 
     def observe_command(args, cwd, timeout, env=None):
-        if args[:3] != [sys.executable, "-m", "pytest"]:
+        if args[:3] == [sys.executable, "-m", "pytest"]:
+            kind = "pytest"
+        elif args[:2] == ["git", "clone"]:
+            kind = "upstream-clone"
+        else:
             return original_command(args, cwd, timeout, env)
         out = io.BytesIO()
         try:
             code = run_all.command(args, cwd, env, out, timeout, merge_stderr=True)
         except run_all.ExecutionError as exc:
-            commands.append({"capture": str(exc)})
+            commands.append({"kind": kind, "capture": str(exc)})
             raise ValueError("diagnostic capture limit") from None
         except subprocess.TimeoutExpired:
-            commands.append({"capture": "child-timeout"})
+            commands.append({"kind": kind, "capture": "child-timeout"})
             raise
         text = out.getvalue().decode("utf-8", errors="replace").lower()
-        commands.append({"exit_code": code, "capture": "complete",
+        commands.append({"kind": kind, "exit_code": code, "capture": "complete",
                          "categories": [token for token in TOKENS if token.lower() in text]})
         return code
 
@@ -84,7 +94,7 @@ def main():
     run_lab.test_result = observe
     run_lab.run_command = observe_command
     try:
-        result = run_lab.execute("climate-recovery")
+        result = run_lab.execute(args.scenario)
     finally:
         run_lab.test_result = original
         run_lab.run_command = original_command
@@ -94,4 +104,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

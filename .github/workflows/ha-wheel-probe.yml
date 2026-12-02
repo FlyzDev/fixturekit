@@ -79,15 +79,26 @@ jobs:
             fi
           done
           if test "$code" -ne 0; then
-            candidate/climate-env/bin/python -m examples.scenario.diagnose_report > evidence/climate-diagnostic.json || true
+            for name in climate-recovery climate-frozen; do
+              candidate/climate-env/bin/python -m examples.scenario.diagnose_report --scenario "$name" > "evidence/$name-diagnostic.json" || true
+            done
           fi
           exit "$code"
       - name: Run opt-in Studio Climate candidate scope
         shell: bash
         run: |
-          python -m examples.studio.run_all --scope climate --ha-candidate --output-dir candidate-climate-studio
+          code=0
+          python -m examples.studio.run_all --scope climate --ha-candidate --output-dir candidate-climate-studio || code=$?
+          if test -f candidate-climate-studio/execution.json; then
+            cp candidate-climate-studio/execution.json evidence/climate-studio-execution.json
+            cat evidence/climate-studio-execution.json
+          fi
+          if test -d candidate-climate-studio/reports; then
+            cp -R candidate-climate-studio/reports evidence/climate-studio-reports
+          fi
+          if test "$code" -ne 0; then exit "$code"; fi
           python -m examples.studio.verify_collection candidate-climate-studio/collection
-          cp candidate-climate-studio/execution.json evidence/climate-studio-execution.json
+          cp -R candidate-climate-studio/collection evidence/climate-studio-collection
           cp candidate-climate-studio/collection/manifest.json evidence/climate-studio-manifest.json
       - name: Build fixed loopback proxy
         shell: bash

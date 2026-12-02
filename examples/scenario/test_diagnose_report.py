@@ -72,6 +72,25 @@ class DiagnosticTests(unittest.TestCase):
                 self.assertIs(diagnostic.run_lab.run_command, original_command)
 
 
+    def test_frozen_scenario_and_clone_categories(self):
+        def execute(scenario):
+            self.assertEqual(scenario, "climate-frozen")
+            def child(args, cwd, env, output, timeout, **kw):
+                output.write(b"fatal: RPC failed PRIVATE_MARKER")
+                return 128
+            with patch.object(diagnostic.run_all, "command", side_effect=child):
+                code = diagnostic.run_lab.run_command(["git", "clone", "PRIVATE_URL"],
+                                                       self.path.parent, 10)
+                self.assertEqual(code, 128)
+            return {"status": "error"}
+        with patch.object(diagnostic.run_lab, "execute", side_effect=execute), redirect_stdout(io.StringIO()) as stdout:
+            self.assertEqual(diagnostic.main(["--scenario", "climate-frozen"]), 2)
+        result = json.loads(stdout.getvalue())
+        self.assertEqual(result["commands"][0]["kind"], "upstream-clone")
+        self.assertEqual(result["commands"][0]["categories"], ["RPC failed"])
+        self.assertNotIn("PRIVATE_MARKER", stdout.getvalue())
+        self.assertNotIn("PRIVATE_URL", stdout.getvalue())
+
     def test_bounded_merged_child_output(self):
         out = io.BytesIO()
         code = diagnostic.run_all.command(

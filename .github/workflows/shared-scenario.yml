@@ -59,7 +59,10 @@ jobs:
             fi
           done
           if test "$code" -ne 0; then
-            python -m examples.scenario.diagnose_report > "$RUNNER_TEMP/fixturekit-studio-results/climate-diagnostic.json" || true
+            mkdir -p "$RUNNER_TEMP/fixturekit-studio-results"
+            for name in climate-recovery climate-frozen; do
+              python -m examples.scenario.diagnose_report --scenario "$name" > "$RUNNER_TEMP/fixturekit-studio-results/$name-diagnostic.json" || true
+            done
           fi
           exit "$code"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

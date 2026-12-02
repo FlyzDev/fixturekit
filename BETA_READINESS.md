@@ -599,3 +599,22 @@ retains available fixed scenario JSON and attempts the bounded
 diagnostic on failure, preserving the original nonzero status.
 Intermittent failure cause remains unconfirmed. Default execution
 is unchanged, no lock promotion or beta waiver.
+
+## Checkpoint 170: locked Climate hosted candidate acceptance
+
+Run 46886763239 at cfd517d completed successfully on Linux and
+macOS, including direct locked Climate and unified opt-in Climate.
+Downloaded manifests record 12/12 checks on each OS; all six
+candidate inventories have complete advisory coverage and zero
+known findings. Source input and wheel-manifest digests verified.
+The original intermittent Linux failure was not reproduced and its
+cause remains unknown. New diagnostics accept either fixed Climate
+scenario and classify bounded Git clone output as well as pytest
+output; raw output remains private. Both CI paths retain diagnostic
+reports for each scenario on failure, preserving the original exit
+status. Future candidate runs retain full verified Climate collections
+and partial report/summary evidence on execution failure, rather
+than only the manifest. Local diagnostic regressions 7/7, runner
+17/17 and workflow policy 14/14 passed. Default resolution remains
+unchanged until the repeated candidate acceptance is assessed.
+Beta HOLD; independent review remains open.

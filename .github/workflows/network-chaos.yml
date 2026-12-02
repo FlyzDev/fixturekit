@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: '1.27.1'
+          go-version: '1.27.4'
           cache: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
@@ -36,6 +36,10 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/toxiproxy" rev-parse HEAD)" = ff428b0e2c46af894c55711c2a3e427fce6b1ef2
           cd "$RUNNER_TEMP/toxiproxy"
           go build -trimpath -o "$RUNNER_TEMP/toxiproxy-server" ./cmd/server
+      - name: Scan compiled proxy for known Go vulnerabilities
+        run: |
+          GOBIN="$RUNNER_TEMP/go-audit-bin" go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          "$RUNNER_TEMP/go-audit-bin/govulncheck" -mode=binary "$RUNNER_TEMP/toxiproxy-server"
       - name: Install released FixtureKit and pinned Kasa client
         run: python -m pip install iot-fixturekit==0.1.0a7 python-kasa==0.13.0
       - name: Test synthetic loopback faults

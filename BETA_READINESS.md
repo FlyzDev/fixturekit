@@ -150,3 +150,10 @@ The new 160-distribution scan reported 42 advisory IDs in Pillow
 rejects Pillow 13.0.0 because of HA's exact constraint; no forced
 override was used. The dependency gate remains OPEN. The historical
 standalone upstream HA lab and Go proxy still require review.
+
+Go proxy review: original Go 1.27.1 binary had nine symbol-level
+advisory findings; same pinned Toxiproxy source rebuilt with Go
+1.27.4 scanned clean with govulncheck v1.10.0 binary mode. CI now
+checks the rebuilt binary before tests. Standalone HA lab passed
+48 local tests using the upgraded shared climate dependencies.
+Pillow remains an open dependency gate; hosted changes remain open.

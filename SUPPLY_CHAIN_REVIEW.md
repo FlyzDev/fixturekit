@@ -159,3 +159,29 @@ collection file integrity checks, 14 runner regressions and 103 Studio
 regressions. The previous HA-network/Cosa upgrade passed all seven
 triggered hosted workflows. Hosted acceptance of this climate change
 remains open. Go advisory scanning and full environment locks remain open.
+
+## Go proxy and standalone HA lab follow-up
+
+PyPI still lists pytest-homeassistant-custom-component 0.13.375 as
+the newest release (2026-10-25). It requires HA 2026.10.4, whereas HA
+2026.11.3 requires Pillow 13.0.0. No compatible released harness was
+found for that newer HA pin; no dependency override was attempted.
+
+The standalone upstream HA lab was exercised with the shared climate
+requirements, preserving upstream source revision a1576e495be9c84446c1b5864ce95d893f897c9e.
+All 48 selected tests passed. CI and reproduction instructions now use
+the same environment as the climate runner. Pillow remains an open
+dependency advisory gate in both experiments.
+
+govulncheck v1.10.0 binary mode scanned the pinned Toxiproxy v2.13.0
+binary built with Go 1.27.1 on macOS ARM64. Exit 3, nine standard
+library symbol-level findings, three additional package findings and
+two additional module findings. The same clean source revision was
+rebuilt separately with Go 1.27.4, without modifying the original
+binary or system Go installation. The replacement binary scan returned
+exit 0, no known vulnerabilities found. CI selects Go 1.27.4 and
+runs the pinned scanner before executing the proxy. Binary analysis
+does not establish absence of vulnerabilities or exploitability.
+
+Rebuilt Go 1.27.4 proxy passed the 10 network and report tests and
+three Home Assistant coordinator tests locally.

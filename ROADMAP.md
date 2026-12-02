@@ -216,5 +216,6 @@ these projects are already integrated or endorse FixtureKit.
 - [x] Upgrade HA-network and Cosa to Home Assistant 2026.11.3 / Python 3.14; local compatibility tests and two point-in-time advisory scans passed.
 - [x] Scan climate, replay, Kasa-only and tooling Python inventories; identify climate and uv findings; update CI uv pin.
 - [x] Verify hosted HA-network/Cosa upgrade; upgrade shared climate harness and reduce advisory findings to one dependency (Pillow).
-- [ ] Resolve remaining Pillow constraint, review standalone upstream lab, verify hosted climate upgrade and scan Go proxy.
+- [x] Standalone HA lab shared requirements upgrade (48 local tests); scan and rebuild Go proxy with 1.27.4, no known binary findings.
+- [ ] Resolve remaining Pillow constraint and verify hosted climate/lab/proxy upgrades.
 - [ ] Review transitive locks, package hashes and independent security feedback.

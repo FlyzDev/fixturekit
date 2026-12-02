@@ -8,7 +8,11 @@ FixtureKit projects a small explicitly selected test-state representation.
 
 Run only in a disposable test checkout, never against a production Home
 Assistant instance. Python 3.14.2+ is required by this upstream version.
-The upstream test dependencies select Home Assistant 2026.9.0.
+The original upstream test requirements select Home Assistant 2026.9.0.
+FixtureKit uses its shared climate requirements instead (Home Assistant
+2026.10.4 and pytest-homeassistant-custom-component 0.13.375).
+The remaining Pillow advisory findings are documented in
+[the supply-chain review](../../SUPPLY_CHAIN_REVIEW.md).
 
 From the FixtureKit repository root, in a new Python 3.14 virtual environment:
 
@@ -18,7 +22,7 @@ From the FixtureKit repository root, in a new Python 3.14 virtual environment:
 Verify that the printed revision is
 `a1576e495be9c84446c1b5864ce95d893f897c9e` before continuing.
 
-    python -m pip install -r ha-lab-upstream/requirements_test.txt iot-fixturekit==0.1.0a7
+    python -m pip install -r examples/scenario/requirements-lab.txt
     cp examples/ha-lab/test_fixturekit_lab.py ha-lab-upstream/tests/
     cd ha-lab-upstream
     python -m pytest tests/engine/test_signals.py tests/devices/test_lifecycle.py tests/faults/test_faults.py tests/test_fixturekit_lab.py -q

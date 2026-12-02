@@ -27,7 +27,8 @@ This reproduces a narrow finding from the historical first-party
 [Plugwise pilot](examples/pilot/PLUGWISE.md); it does not claim an upstream
 bug still exists. No Plugwise or Home Assistant installation is required.
 
-In a new virtual environment install the exact published version:
+[Create a new virtual environment](QUICKSTART.md#first-check-without-a-source-checkout)
+for your platform, then install the exact published version:
 
     python -m pip install iot-fixturekit==0.1.0a9
 

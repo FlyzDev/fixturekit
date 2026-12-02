@@ -2859,3 +2859,15 @@ stable research verifier/revision and explains one lifecycle test
 versus seven observations. No duplicate execution or inflated
 Studio totals. No new feature scope absent demonstrated need.
 Independent evaluation remains open. Beta HOLD.
+
+## Checkpoint 317: clean-shell quickstart correction
+
+Confirmed main 7c7babb. Mac mini clean shell has python3 (3.9.6)
+but no python before activation. Corrected Unix venv bootstrap in
+QUICKSTART and linked platform-specific setup from PILOT. Fresh
+Python 3.9.6 venv outside checkout installed exact retained published
+A9 wheel with required hash and no index. Positive audit exit 0,
+synthetic finding exit 1, documented projection and its negative
+checks passed. Offline retained-wheel install is not fresh PyPI
+network acceptance. No product code or published artifact changed.
+Independent review remains open. Beta HOLD.

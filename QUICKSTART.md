@@ -16,10 +16,10 @@ a local review candidate. No account, cloud service or device access required.
 
 ## First check without a source checkout
 
-Use a new empty directory with Python 3.9+ installed. Create and activate
-a virtual environment:
+Use a new empty directory with Python 3.9+ installed. On macOS/Linux,
+create and activate a virtual environment using the Python 3 executable:
 
-    python -m venv .venv
+    python3 -m venv .venv
     . .venv/bin/activate
 
 On Windows PowerShell, use the Python launcher (or `python` if the launcher is unavailable) and the environment's Python
@@ -131,13 +131,14 @@ for the corrected install version. The release artifacts are not replaced.
 
 ## Alternatively, install from source (skip the published-package install)
 
-From a checkout of https://github.com/FlyzDev/fixturekit:
+From a checkout of https://github.com/FlyzDev/fixturekit on macOS/Linux:
 
-    python -m venv .venv
+    python3 -m venv .venv
     . .venv/bin/activate
     python -m pip install '.[pytest]'
 
-Windows: activate with the appropriate script under .venv/Scripts.
+Windows: create the environment with py -m venv .venv and activate
+with the appropriate script under .venv/Scripts.
 Install the released package instead if you do not need a source checkout.
 
 ## First successful check

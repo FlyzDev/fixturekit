@@ -12,6 +12,7 @@ Use a disposable branch and wholly synthetic data. Stop if the test adds no valu
 | Reviewed fixtures need a second check | Run the mixed-profile starter; adapt one group in a disposable branch. |
 | Response shapes drift | Add an explicit projection to one existing parser regression. |
 | Recovery is hard to reproduce | Try the response replay starter at your existing mock boundary. |
+| Cache expiry or outage timing is hard to reproduce | [Try one virtual-time regression](#try-one-virtual-time-regression). |
 | CI reports are difficult to compare | Open the authored Studio comparison; no installation needed. |
 
 - [Mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip.sha256))
@@ -75,6 +76,21 @@ See [three concrete maintainer evaluations](examples/pilot/MAINTAINER_EVALUATION
 For the prioritized Tuya contributor workflow, download the [portable Tuya starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip.sha256)), or try the [single-command preparation helper](examples/tuya-contributor/README.md), which keeps the four existing upstream media/alarm mask requirements.
 
 [Tuya maintainer trial](examples/tuya-contributor/MAINTAINER_TRIAL.md): compare the helper with the current manual workflow and tell us whether the dependency is worthwhile.
+
+### Try one virtual-time regression
+
+Follow the [P2 quickstart](QUICKSTART.md#try-a-virtual-time-scenario-without-cloning)
+to run the bundled climate sequence, deliberately change one expectation and
+restore it. Compare this timeline with one hand-written test you already maintain:
+are the response and expectation fields easier to inspect, and does virtual
+time remove any sleeps or clock mocking? Record setup time and any steps saved
+or added. Keep your existing parser and transport tests.
+
+The [Cosa example](examples/diff/cosa/README.md) demonstrates a trusted Python
+callback with a real coordinator; the separate [first-party Cosa CI](https://github.com/FlyzDev/cosa-ha/tree/131ac9d2c2cdc2dc00611ad317783613389d9035/scenario_tests)
+uses the historical P1 runner. P2 corrects editor data-loss behavior; it does
+not replace actual device or HA entity lifecycle tests. No independent adoption
+is implied. Synthetic input only; no device credentials or raw captures.
 
 ## 3. Compare against your existing workflow
 

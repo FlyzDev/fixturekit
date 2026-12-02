@@ -2656,3 +2656,13 @@ five sitemap targets verified; README, landing and llms links updated.
 Portable archive remains exact. No traffic tracking, fabricated ratings,
 upstream outreach, or search-ranking claim. Live Pages acceptance pending.
 No independent adoption. Beta HOLD.
+
+## Checkpoint 299: public discovery acceptance
+
+Confirmed main 158bb2f and Pages run 46946129097 success. Public Tuya
+guide, landing, sitemap, llms.txt, ZIP and checksum all six byte-exact.
+Both added repository topics confirmed. Owner-visible aggregate GitHub
+traffic baseline recorded locally, not committed; attribution unknown
+and may include first-party CI or automation. Both review issues still
+zero comments. No independent adoption or search indexing claim.
+Core and all portable downloads unchanged. Beta HOLD.

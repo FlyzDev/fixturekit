@@ -1341,3 +1341,26 @@ and the new regression passed locally. This permits hosted testing
 of the new verification tooling without requesting publication.
 Original publishing workflow unchanged. Rehearsal hosted acceptance
 pending. No new PyPI release, version or runtime changes. Beta HOLD.
+
+## Checkpoint 208: publication rehearsal accepted; nested hook audit
+
+Read-only publication rehearsal 46909703960 at 03194fa passed.
+Downloaded exact Alpha 8 wheel and sdist hashes matched both
+published artifacts. Complete advisory inventories: 30 audit-tool,
+31 release-build, 15 release-test packages, zero known findings.
+No publish job ran. Core, replay and Pages passed; optional
+comparison pending at inspection. Stable HA/harness 2026.11.3;
+independent issues #1/#2 have no comments.
+
+The existing real pre-commit consumer check now optionally retains
+the single nested hook environment's distribution inventory before
+the disposable cache is removed. Actual local hook contracts 4/4
+passed; the nested environment contained iot-fixturekit 0.1.0a8
+and pip 26.3. Fresh advisory scan of those two installed packages
+passed with zero known findings. Four inventory boundary regressions
+passed. Release-check now requires the separate nested inventory
+audit and retains its evidence alongside other release tool audits.
+The nested build/bootstrap is not fully hash locked; temporary build
+isolation dependencies are not represented by the installed inventory.
+No change to the published hook or publication workflow. New
+read-only release-check hosted acceptance pending. Beta HOLD.

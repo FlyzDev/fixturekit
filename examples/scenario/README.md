@@ -96,7 +96,9 @@ Remove or Move to change the sequence. Open an existing reviewed manifest,
 Save new to write a new JSON file (existing files are not overwritten), or
 Run to display the counts-only regression result using the same in-memory
 validation and execution path as the CLI. Save only reviewed synthetic data.
-New and Open ask before replacing a nonempty scenario. This editor executes
+Apply edited fields using Add or Update before Run or Save. Reset fields
+restores the selected step; selecting another step asks before discarding
+unapplied fields. New and Open ask before replacing a nonempty scenario. This editor executes
 only the fixed synthetic reader, not user Python code, live devices or the
 HA lab. It is source-only; the historical Studio P1/P2 archives are unchanged.
 Headless model tests do not establish cross-platform GUI usability.

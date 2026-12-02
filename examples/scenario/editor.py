@@ -109,6 +109,10 @@ def build_window(root, tk, ttk, dialogs, messages):
     expected_value = tk.StringVar(value='20')
     advance = tk.StringVar(value='0')
     status = tk.StringVar(value='Add a step, or open a reviewed manifest.')
+    draft_status = tk.StringVar()
+    variables = (response, value, expected, expected_value, advance)
+    clean_fields = tuple(v.get() for v in variables)
+    form_index = None
     for i, (label, variable) in enumerate([('HTTP status', response), ('Response value', value), ('Expected status', expected), ('Expected temp.', expected_value), ('Advance (ms)', advance)]):
         ttk.Label(fields, text=label).grid(row=0, column=i, sticky='w', padx=3)
         if i in (0, 2):
@@ -124,6 +128,7 @@ def build_window(root, tk, ttk, dialogs, messages):
     report = tk.Text(frame, height=5, wrap='word', state='disabled')
     report.grid(row=6, sticky='ew')
     ttk.Label(frame, textvariable=status, wraplength=600).grid(row=7, sticky='w', pady=6)
+    ttk.Label(frame, textvariable=draft_status, wraplength=600).grid(row=8, sticky='w')
 
     def selected():
         items = tree.selection()
@@ -135,6 +140,35 @@ def build_window(root, tk, ttk, dialogs, messages):
         report.insert('1.0', json.dumps(result, indent=2, sort_keys=True))
         report.configure(state='disabled')
 
+    def dirty():
+        return tuple(v.get() for v in variables) != clean_fields
+
+    def mark_fields(*args):
+        draft_status.set('Unapplied fields: Add, Update or Reset fields before Run/Save.' if dirty() else 'Fields match the current step.')
+        if dirty():
+            show({})
+            status.set('Result cleared. Apply or reset fields, then run again.')
+
+    def reset_fields():
+        nonlocal clean_fields, form_index
+        form_index = selected()
+        if form_index is None:
+            values = ('200', '20' if model.device == 'climate' else '0',
+                      'available' if model.device == 'climate' else 'off', '20', '0')
+        else:
+            step = model.steps[form_index]
+            r, e = step['response'], step['expected']
+            values = (str(r['status']), str(r.get('temperature', r.get('relay_state', ''))),
+                      e['status'], str(e.get('temperature', '')), str(step.get('advance_ms', '')))
+        for variable, value_text in zip(variables, values):
+            variable.set(value_text)
+        clean_fields = tuple(v.get() for v in variables)
+        mark_fields()
+
+    def require_applied():
+        if dirty():
+            raise FixtureError('unapplied form fields')
+
     def refresh(index=None):
         device.set(model.device)
         selector.configure(state='disabled' if model.steps else 'readonly')
@@ -145,26 +179,28 @@ def build_window(root, tk, ttk, dialogs, messages):
         if index is not None and 0 <= index < len(model.steps):
             tree.selection_set(str(index))
             tree.see(str(index))
+        reset_fields()
         status.set(f'{len(model.steps)}/{MAX_STEPS} steps. Run to compare independent expectations.')
         show({})
 
     def pick(event=None):
         index = selected()
-        if index is None:
+        if index == form_index:
             return
-        step = model.steps[index]
-        r, e = step['response'], step['expected']
-        response.set(str(r['status']))
-        value.set(str(r.get('temperature', r.get('relay_state', ''))))
-        expected.set(e['status'])
-        expected_value.set(str(e.get('temperature', '')))
-        advance.set(str(step.get('advance_ms', '')))
+        if dirty() and not messages.askyesno('Discard fields', 'Discard unapplied fields?', parent=root):
+            if form_index is None:
+                tree.selection_remove(*tree.selection())
+            else:
+                tree.selection_set(str(form_index))
+            return
+        reset_fields()
 
     def set_device(event=None):
         if not model.steps:
+            if dirty() and not messages.askyesno('Change device', 'Discard unapplied fields?', parent=root):
+                device.set(model.device)
+                return
             model.device = device.get()
-            expected.set('available' if model.device == 'climate' else 'off')
-            value.set('20' if model.device == 'climate' else '0')
             refresh()
 
     def guarded(action):
@@ -187,42 +223,53 @@ def build_window(root, tk, ttk, dialogs, messages):
         edit(index)
 
     def remove():
+        require_applied()
         index = selected()
         if index is not None:
             model.remove(index)
             refresh(min(index, len(model.steps)-1))
 
     def move(delta):
+        require_applied()
         index = selected()
         if index is not None:
             refresh(model.move(index, delta))
 
     def new_file():
-        if not model.steps or messages.askyesno('New scenario', 'Discard current scenario?', parent=root):
+        if (not model.steps and not dirty()) or messages.askyesno('New scenario', 'Discard current scenario and unapplied fields?', parent=root):
             model.steps.clear()
-            set_device()
+            refresh()
 
     def open_file():
         path = dialogs.askopenfilename(parent=root, filetypes=[('JSON manifest', '*.json')])
-        if path and (not model.steps or messages.askyesno('Replace scenario', 'Replace current scenario?', parent=root)):
+        if path and ((not model.steps and not dirty()) or messages.askyesno('Replace scenario', 'Replace current scenario and unapplied fields?', parent=root)):
             model.replace(read_json(Path(path)))
             refresh(0)
 
     def save_file():
+        require_applied()
         path = dialogs.asksaveasfilename(parent=root, defaultextension='.json', filetypes=[('New JSON manifest', '*.json')])
         if path:
             model.save(path)
             status.set('Saved new manifest. Existing files are never overwritten.')
 
     def run():
+        require_applied()
         result = model.run()
         show(result)
         status.set('Regression result: ' + result['status'])
 
+    def close_window():
+        if not dirty() or messages.askyesno('Close editor', 'Discard unapplied fields?', parent=root):
+            root.destroy()
+
+    root.protocol('WM_DELETE_WINDOW', close_window)
     selector.bind('<<ComboboxSelected>>', set_device)
     tree.bind('<<TreeviewSelect>>', pick)
-    for parent, label, callback in [(top, 'New', new_file), (top, 'Open…', open_file), (top, 'Save new…', save_file), (top, 'Run', run), (actions, 'Add', lambda: edit(None)), (actions, 'Update', update), (actions, 'Remove', remove), (actions, 'Move up', lambda: move(-1)), (actions, 'Move down', lambda: move(1))]:
+    for parent, label, callback in [(top, 'New', new_file), (top, 'Open…', open_file), (top, 'Save new…', save_file), (top, 'Run', run), (actions, 'Add', lambda: edit(None)), (actions, 'Update', update), (actions, 'Remove', remove), (actions, 'Move up', lambda: move(-1)), (actions, 'Move down', lambda: move(1)), (actions, 'Reset fields', reset_fields)]:
         ttk.Button(parent, text=label, command=lambda cb=callback: guarded(cb)).pack(side='left', padx=3)
+    for variable in variables:
+        variable.trace_add('write', mark_fields)
     refresh()
     return model
 

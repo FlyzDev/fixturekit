@@ -707,3 +707,23 @@ were verified before updating provenance, not merely relabeled.
 Historical Alpha 7 snapshots remain in git history. 126 Studio
 regressions passed; public deployment verification pending.
 Independent issues #1/#2 still had zero comments. Beta HOLD.
+
+## Checkpoint 175: live Alpha 8 and default extended acceptance
+
+Pages run 46890552421 at 75f15b6 succeeded. Live HTTP bytes for the
+landing page and both complete public demo directories matched
+all 18 tracked files. The prior default-routing candidate run
+46889873359 at 43917a0 passed both OS jobs: default extended
+94/94, separate Climate 24/24, all 22 collection files reverified.
+Four actual run-build evidence bundles match all 44 recorded input
+and 16 output digests, including the direct requirement files.
+All six audited inventories had exact coverage and zero known
+findings. All ten workflows at 43917a0 succeeded.
+
+Issue #1 updated in place to reflect the real Alpha 8 hosted demos
+and platform dependency modes; issues #1/#2 still open with zero
+comments. BETA_WORKLIST now begins with the current decision and
+remaining gates, retaining the historical checkpoint trail.
+Independent review is not satisfied. Beta HOLD. Next engineering
+investigation: real bundled integration lifecycle using synthetic
+inputs, rather than another generic coordinator test.

@@ -1,5 +1,31 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
+## Current decision — checkpoint 175
+
+**HOLD beta. Published Alpha 8 remains available.**
+
+| Gate | Current status |
+| --- | --- |
+| Published Core | First-party release bytes and installation verified |
+| Climate Pillow | Historical blocker remediated; official HA harness, Pillow 13.0.0 |
+| Supported Studio matrix | 96/96 checks; 13/13 files, run 46889873850 |
+| Default Linux/macOS locked extended | 94/94 checks, 16/16 files, run 46889873359 |
+| Candidate build evidence | Four run bundles, 44 input and 16 output digest checks passed; unsigned observations |
+| Public pages | Alpha 8 deployed; 18/18 live files byte-identical to source |
+| Independent workflow and security review | OPEN; issues #1 and #2 have no comments |
+| Windows HA | Consumer direct pins supported; native Climate and candidate builds unsupported |
+| Remaining engineering limitations | Toolchain portability, tooling dependency locks, real integration lifecycle and real assistive-technology review |
+
+The previous baseline and checkpoint entries below are historical,
+not competing current release decisions. Do not reopen the historical
+Pillow gate absent new evidence. No independent feedback is inferred.
+Prioritize demonstrated consumer workflow gaps, or actual independent
+review findings. The next concrete engineering investigation is a
+real bundled integration lifecycle test using synthetic inputs rather
+than the existing synthetic coordinator adapter; establish feasibility
+before expanding the catalog. No beta publication or scope waiver.
+
+
 Historical assessment baseline: cb1dca914071d0ee1ef03c7b744edaf963b417b3.
 At that assessment the published Core was 0.1.0a7 (tag commit
 c919b8e5651d73d7b2082d1f3d451b63cbe31b92). The 50 commits since

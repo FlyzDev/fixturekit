@@ -1841,3 +1841,19 @@ verified. PyPI 0.1.0a9 version JSON returned 404 before dispatch.
 No existing release assets or environment protection changed.
 Consumer pins remain Alpha 8 pending exact public bytes, installation
 and advisory verification. Independent review open. Beta HOLD.
+
+## Checkpoint 241: Alpha 9 public publication
+
+Protected publication 46931992736 passed both jobs after authorized
+environment approval. Public project JSON reports Alpha 9 and both
+expected SHA256 digests. Downloaded public distribution bytes
+matched accepted CI files exactly; fresh Python 3.12.14 no-cache,
+hash-required wheel-only installation and 10,000-item enum smoke
+passed. Version-specific JSON initially still returned 404.
+Strict pip-audit assessment of original nested hook inventory
+(iot-fixturekit 0.1.0a9 and pip 26.3) passed complete coverage,
+2 packages, zero known findings. Updated current README, quickstart,
+changelog, compatibility and release decision. Existing consumer
+locks and public ZIPs remain historical Alpha 8 pending controlled
+migration. No prior file or tag replaced. Independent review open.
+Beta HOLD.

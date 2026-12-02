@@ -1,5 +1,26 @@
 # Release decision — 2026-12-02
 
+Alpha 9 is published on [GitHub](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a9)
+and [PyPI](https://pypi.org/project/iot-fixturekit/). The immutable
+tag points to 33f04e6a0abf74160ca6be573ce46a3d6f4d7ea9.
+Protected publication 46931992736 passed both jobs after authorized
+environment approval. Both PyPI file bytes match the accepted GitHub
+assets. Fresh no-cache hash-pinned installation from the public simple
+index on Python 3.12.14 and a 10,000-item enum projection passed.
+The project JSON listed Alpha 9; the version-specific JSON endpoint
+still returned 404 at initial inspection. Complete advisory assessment
+of the two recorded hook packages (Alpha 9 and pip 26.3) passed with
+zero known findings. This is not a security certification.
+
+Core technical acceptance: 199 source tests, 19 installed integration
+tests, five platform jobs and actual nested hook checks. Only enum
+membership preparation changed in runtime source; no mandatory
+dependency or fixture schema change. Existing Alpha 8 artifacts
+remain immutable. Historical consumer locks and portable ZIPs remain
+Alpha 8 until deliberately migrated. Beta HOLD; independent review open.
+
+## Historical Alpha 8 decision
+
 Alpha 8 is published on [GitHub](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a8)
 and [PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a8/).
 The immutable tag points to a631a6d9f47b27a8def1c6e4beca60a83cc57a8f.

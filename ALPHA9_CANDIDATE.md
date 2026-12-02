@@ -89,3 +89,17 @@ After completion, verify PyPI metadata, both exact artifact hashes,
 a fresh hash-locked installation, and complete published advisory
 coverage before migrating consumer pins or declaring publication.
 Beta HOLD.
+
+## Checkpoint 241: public release verified
+
+Authorized environment approval followed by successful publication
+46931992736 (2/2). PyPI project JSON reports 0.1.0a9. Downloaded
+wheel (25,277 bytes) and sdist (176,337 bytes) from public file URLs;
+both exactly match the accepted CI bytes and SHA256. Fresh no-cache,
+hash-required, wheel-only public simple-index installation passed
+on Python 3.12.14, including the 10,000-item enum smoke.
+The version-specific JSON endpoint initially returned 404 despite
+public project metadata and installation working. Strict assessment
+of the original nested hook inventory now covers both published
+Alpha 9 and pip 26.3, with zero known findings. No independent review
+or beta approval implied. Use RELEASE_DECISION.md for current status.

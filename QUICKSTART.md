@@ -16,11 +16,11 @@ On Windows PowerShell, use the Python launcher (or `python` if the launcher is u
 executable directly (activation is not required):
 
     py -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a8
+    .\.venv\Scripts\python.exe -m pip install iot-fixturekit==0.1.0a9
 
 On macOS/Linux, in the activated environment:
 
-    python -m pip install iot-fixturekit==0.1.0a8
+    python -m pip install iot-fixturekit==0.1.0a9
 
 Create a harmless synthetic file and audit it:
 
@@ -65,7 +65,7 @@ overwriting the candidate. Review every field before sharing real data.
 To try projection and conversion on the versioned synthetic fixtures,
 clone the public source at the release tag:
 
-    git clone --branch v0.1.0a8 https://github.com/FlyzDev/fixturekit.git
+    git clone --branch v0.1.0a9 https://github.com/FlyzDev/fixturekit.git
     cd fixturekit
 
 Keep using the environment where you installed Alpha 8. On Windows,
@@ -140,7 +140,7 @@ diagnostics or private paths.
 
 In your activated project environment, install the published optional pytest extra:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a8"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a9"
 
 The plugin is discovered automatically. For a standalone synthetic trial,
 save this as `test_fixture.py` in a new empty directory (no checkout required):
@@ -183,7 +183,7 @@ Merge the following hook into your existing `.pre-commit-config.yaml`
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a8
+    rev: v0.1.0a9
     hooks:
       - id: iot-fixture-audit
 ```
@@ -212,7 +212,7 @@ applying a device-specific profile to the entire fixture tree.
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a8
+    rev: v0.1.0a9
     hooks:
       - id: iot-fixture-audit
         alias: fixture-generic

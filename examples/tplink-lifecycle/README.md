@@ -309,3 +309,5 @@ files and the manifest) and 16 fixed pilot source hashes. Old eight-file
 manifest bundles require --legacy-eight; older seven-file bundles use
 --legacy-seven. The actual locked macOS lifecycle emitted the new
 trace and offline validation passed. Fresh hosted v2 acceptance pending.
+
+The [offline consumer example](../tplink-replay/README.md) demonstrates how to reuse the recorded trace with the published pytest hook, without installing Home Assistant.

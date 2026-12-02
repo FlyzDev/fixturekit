@@ -1083,3 +1083,21 @@ modes remain explicit. Verifier 10/10, runner 5/5, policy 15/15
 passed. Fresh hosted v2 acceptance pending. No runtime dependency
 or Studio catalog changes. This is a scoped observation replay,
 not full device protocol emulation or signed attestation. Beta HOLD.
+
+## Checkpoint 195: cross-platform trace and offline consumer
+
+TP-Link run 46902518783 at 989ebbf passed Linux/macOS. Downloaded
+nine-file bundles verified: 18 files, 32 pilot source and 22 HA
+toolchain input digests, six source substitutions, 14 observations.
+Runtime inventories 129/132, zero known findings. Both traces
+and the prior local macOS trace are byte-identical, SHA-256
+0469ef5118c31f76fb7e6be980df5a7b6c6b442ae9834abb8fd8e662a79be822.
+Added the observed synthetic trace and offline consumer example
+to the source checkout. Nine pytest checks passed against the
+exact published Alpha 8 wheel (hash checked before installation)
+without HA. The example audits the trace and exercises the mapping,
+cached-ON counterexample and invalid freshness rejection.
+Core CI now exercises the example; new hosted matrix pending.
+No general protocol replay or upstream endorsement claimed.
+Stable HA 2026.12 and official harness unpublished at inspection.
+No new runtime pins, catalog promotion or publication. Beta HOLD.

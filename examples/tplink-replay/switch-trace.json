@@ -1,0 +1,89 @@
+{
+  "observations": [
+    {
+      "available": true,
+      "fixture": {
+        "data": {
+          "relay_state": 0
+        },
+        "profile": "synthetic-tplink-switch",
+        "schema_version": 1
+      },
+      "stage": "initial",
+      "state": "off"
+    },
+    {
+      "available": true,
+      "fixture": {
+        "data": {
+          "relay_state": 1
+        },
+        "profile": "synthetic-tplink-switch",
+        "schema_version": 1
+      },
+      "stage": "external-on",
+      "state": "on"
+    },
+    {
+      "available": true,
+      "fixture": {
+        "data": {
+          "relay_state": 0
+        },
+        "profile": "synthetic-tplink-switch",
+        "schema_version": 1
+      },
+      "stage": "service-off",
+      "state": "off"
+    },
+    {
+      "available": false,
+      "fixture": {
+        "data": {
+          "relay_state": 0
+        },
+        "profile": "synthetic-tplink-switch",
+        "schema_version": 1
+      },
+      "stage": "disconnected",
+      "state": "unavailable"
+    },
+    {
+      "available": true,
+      "fixture": {
+        "data": {
+          "relay_state": 1
+        },
+        "profile": "synthetic-tplink-switch",
+        "schema_version": 1
+      },
+      "stage": "recovered",
+      "state": "on"
+    },
+    {
+      "available": true,
+      "fixture": {
+        "data": {
+          "relay_state": 0
+        },
+        "profile": "synthetic-tplink-switch",
+        "schema_version": 1
+      },
+      "stage": "polled-off",
+      "state": "off"
+    },
+    {
+      "available": true,
+      "fixture": {
+        "data": {
+          "relay_state": 1
+        },
+        "profile": "synthetic-tplink-switch",
+        "schema_version": 1
+      },
+      "stage": "reloaded-on",
+      "state": "on"
+    }
+  ],
+  "schema_version": 1
+}

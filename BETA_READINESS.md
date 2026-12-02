@@ -686,3 +686,24 @@ probe 3/3, evidence 2/2, policy 14/14 and actual default/direct
 preflight passed. New default-routing end-to-end CI pending.
 Native compiler/SDK portability and independent reviews remain
 open. No beta publication or default Windows lock claim.
+
+## Checkpoint 174: default policy acceptance and public demo refresh
+
+Hosted unified run 46889873850 at 43917a0 passed all three jobs:
+Linux/macOS 36/36 each in default hash-checked candidate mode,
+Windows consumers 24/24 in direct-pins mode. Downloaded collections
+reverified locally (96 checks, 13 files). Previous run 46889147216
+passed both OS jobs, extended 94/94 and separate Climate 24/24,
+22 collection files and 16 retained build-output digests verified
+against the exact run evidence; six inventory audits clean.
+
+The public landing page still pointed at Alpha 7. Updated it
+to the published Alpha 8 release, installation and metadata.
+The default and extended demo collections were verified and copied
+from the Linux jobs of 46889873850 and 46889147216 respectively.
+Canonical report/dashboard/manifest bytes are identical to the
+previous recorded collections; actual hosted Alpha 8 observations
+were verified before updating provenance, not merely relabeled.
+Historical Alpha 7 snapshots remain in git history. 126 Studio
+regressions passed; public deployment verification pending.
+Independent issues #1/#2 still had zero comments. Beta HOLD.

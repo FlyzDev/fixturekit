@@ -24,9 +24,9 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-si
 </head>
 <body><main>
 <a href="../">FixtureKit home</a> · <a href="../studio-demo/">Original 36-check demo</a>
-<header><p class="kicker">Studio / extended first-party local snapshot</p>
+<header><p class="kicker">Studio / extended first-party CI snapshot</p>
 <h1>Explore the extended test catalog.</h1>
-<p>Seven reports from a completed local macOS execution on December 2, 2026. No installation, account or device connection is needed to inspect this snapshot.</p>
+<p>Seven Alpha 8 reports from a completed Linux GitHub Actions execution on December 2, 2026. No installation, account or device connection is needed to inspect this snapshot.</p>
 <div class="metrics"><div class="metric"><strong style="color:var(--ok)">47/47</strong><span>Checks passed</span></div><div class="metric"><strong>7</strong><span>Reports</span></div><div class="metric"><strong>0</strong><span>Failed checks</span></div></div>
 <a class="primary" href="dashboard.html">Open the extended dashboard</a>
 </header>
@@ -41,8 +41,8 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-si
 <li><a class="report-link" href="dashboard.html#run-7">Home Assistant coordinator and entity recovery</a> (<a class="raw-link" href="ha-network.json" aria-label="Home Assistant coordinator and entity recovery raw JSON">JSON</a>) (3 checks)</li></ul>
 <p>Expected rejections may count as passed. The network tests use synthetic loopback peers, not physical devices. The Home Assistant pilot uses a synthetic update adapter, not the bundled TP-Link integration.</p></section>
 <section><h2>Recorded evidence</h2>
-<p>First-party local macOS run; extended execution code published in <a href="https://github.com/FlyzDev/fixturekit/commit/38e1b3f100069cc702290ee078f2275be0ba156a">38e1b3f</a>. <a href="manifest.json">Collection manifest and SHA-256 checksums</a>.</p>
-<p>The historical report JSON files are unchanged; the dashboard and manifest may be regenerated with the current viewer. This historical snapshot is not a live result, hosted CI evidence, independent review or device compatibility guarantee. The dashboard contains no JavaScript or remote assets. Checksums verify file integrity, not execution provenance.</p></section>
+<p>Source revision <code>0887074</code> · <a href="https://github.com/FlyzDev/fixturekit/actions/runs/46889147216">GitHub Actions run 46889147216</a> · Linux extended scope with explicit hash-checked HA candidate mode. <a href="manifest.json">Collection manifest and SHA-256 checksums</a>.</p>
+<p>All eight report/dashboard files and the canonical manifest were verified before copying. Earlier Alpha 7 snapshots remain in repository history. This historical snapshot is not a live result, independent review or device compatibility guarantee. The dashboard contains no JavaScript or remote assets. Checksums verify file integrity, not execution provenance.</p></section>
 <section><h2>Re-create the dashboard offline</h2>
 <p>From a trusted source checkout, Python 3.9+ is sufficient to validate and re-render the recorded data:</p>
 <pre tabindex="0" role="region" aria-label="Commands to re-create the extended report">git clone https://github.com/FlyzDev/fixturekit.git
@@ -50,7 +50,7 @@ cd fixturekit
 python -m examples.studio.collect_reports --scope extended --output-dir extended-local docs/studio-extended-demo/climate-recovery.json docs/studio-extended-demo/climate-frozen.json docs/studio-extended-demo/cosa.json docs/studio-extended-demo/kasa-energy.json docs/studio-extended-demo/network-chaos.json docs/studio-extended-demo/kasa-network.json docs/studio-extended-demo/ha-network.json</pre>
 <p>Open <code>extended-local/dashboard.html</code>. This does not execute tests.</p></section>
 <section><h2>Run the extended catalog yourself</h2>
-<p>On Linux/macOS, install Git and uv and build the trusted pinned Toxiproxy executable as described in the <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/network-chaos/README.md">network pilot instructions</a>. Then:</p>
+<p>On Linux/macOS, install Git, uv and a native compiler, and build the trusted pinned Toxiproxy executable as described in the <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/network-chaos/README.md">network pilot instructions</a>. Then:</p>
 <pre tabindex="0" role="region" aria-label="Commands to execute the extended catalog">export FIXTUREKIT_TOXIPROXY="/absolute/path/to/toxiproxy-server"
 python3 -m examples.studio.run_all --scope extended --check
 python3 -m examples.studio.run_all --scope extended --output-dir studio-extended</pre>

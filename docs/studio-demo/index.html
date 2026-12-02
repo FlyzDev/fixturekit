@@ -26,7 +26,7 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-si
 <a href="../">FixtureKit home</a>
 <header><p class="kicker">Studio / recorded first-party run</p>
 <h1>Inspect a real synthetic test run.</h1>
-<p>Four reports from a completed GitHub Actions execution, recorded on December 2, 2026. No installation, account or device connection is needed to inspect this snapshot.</p>
+<p>Four Alpha 8 reports from a completed Linux GitHub Actions execution, recorded on December 2, 2026. No installation, account or device connection is needed to inspect this snapshot.</p>
 <div class="metrics"><div class="metric"><strong style="color:var(--ok)">36/36</strong><span>Checks passed</span></div><div class="metric"><strong>4</strong><span>Reports</span></div><div class="metric"><strong>0</strong><span>Failed checks</span></div></div>
 <a class="primary" href="dashboard.html">Open the recorded dashboard</a>
 </header>
@@ -38,8 +38,8 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-si
 <li><a class="report-link" href="dashboard.html#run-4">Kasa energy compatibility</a> (<a class="raw-link" href="kasa-energy.json" aria-label="Kasa energy compatibility raw JSON">JSON</a>) — twelve expected normalization and projection observations.</li></ul>
 <p>Expected rejection and conversion-error cases can count as passed when the observed behavior matches the reviewed expectation.</p></section>
 <section><h2>Recorded evidence</h2>
-<p>Source revision <code>2f6b20f</code> · <a href="https://github.com/FlyzDev/fixturekit/actions/runs/46842599195">GitHub Actions run 46842599195</a> · <a href="manifest.json">Collection manifest and SHA-256 checksums</a>.</p>
-<p>The four schema-validated synthetic reports originally reproduced all six hosted collection files byte-for-byte. The dashboard and its manifest have since been regenerated with the current viewer; the four historical report files remain unchanged. This is a historical snapshot, not a live result, independent review or proof of universal device compatibility. The dashboard has no JavaScript or remote assets.</p></section>
+<p>Source revision <code>43917a0</code> · <a href="https://github.com/FlyzDev/fixturekit/actions/runs/46889873850">GitHub Actions run 46889873850</a> · <a href="manifest.json">Collection manifest and SHA-256 checksums</a>.</p>
+<p>The Alpha 8 collection was downloaded from the Linux all-scope job, which used the default hash-checked HA candidate mode. All five report/dashboard files and the canonical manifest were verified before copying. Earlier Alpha 7 snapshots remain in repository history. This is a historical snapshot, not a live result, independent review or proof of universal device compatibility. The dashboard has no JavaScript or remote assets.</p></section>
 <section><h2>Re-create this report locally</h2>
 <p>From a trusted source checkout, with Python 3.9+ only (no uv, Home Assistant or optional packages), re-collect the recorded reports:</p>
 <pre tabindex="0" role="region" aria-label="Commands to re-create the recorded report">git clone https://github.com/FlyzDev/fixturekit.git
@@ -47,7 +47,7 @@ cd fixturekit
 python -m examples.studio.collect_reports --demo --output-dir studio-demo-local</pre>
 <p>Open <code>studio-demo-local/dashboard.html</code>. This validates and renders existing data; it does not execute tests. Use a new output directory each time.</p></section>
 <section><h2>Run your own synthetic trial</h2>
-<p>Studio remains a source-checkout experiment, separate from the published alpha wheel. With Python, Git and uv installed:</p>
+<p>Studio remains a source-checkout experiment, separate from the published alpha wheel. With Python, Git and uv installed (and a native compiler on Linux/macOS):</p>
 <pre tabindex="0" role="region" aria-label="Commands to run a synthetic trial">git clone https://github.com/FlyzDev/fixturekit.git
 cd fixturekit
 python3 -m examples.studio.run_all --check --scope consumers

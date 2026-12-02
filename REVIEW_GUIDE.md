@@ -39,7 +39,7 @@ verifier is also available:
     python -m examples.studio.verify_collection studio-review
 
 The [extended recorded demo](https://flyzdev.github.io/fixturekit/studio-extended-demo/)
-shows 47 first-party local checks, including synthetic network pilots.
+shows 47 first-party hosted Linux checks, including synthetic network pilots.
 Its recorded collection can be verified from the source checkout with:
 
     python -m examples.studio.verify_collection docs/studio-extended-demo
@@ -56,7 +56,7 @@ specific issue rather than a generic pass.
 
 ### Optional extension to B: execute the smaller Studio catalog
 
-If you maintain IoT integration tests and have Git and uv installed, try
+If you maintain IoT integration tests and have Git, uv and (on Linux/macOS) a native compiler installed, try
 the actual consumer scope in the [Studio guide](examples/studio/README.md#first-live-run-recommended).
 Record setup separately from test execution. If setup fails, note the fixed
 reason code and whether the [recovery instructions](examples/studio/README.md#recover-from-an-incomplete-studio-run)

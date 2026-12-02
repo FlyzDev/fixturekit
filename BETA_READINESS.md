@@ -884,3 +884,18 @@ regressions 4/4 and workflow policy 15/15 passed. New hosted
 validation pending. Stable HA 2026.12 unpublished at inspection;
 independent issues #1/#2 remain open with no comments.
 No stable dependency changes or Studio promotion. Beta HOLD.
+
+## Checkpoint 185: shared runner acceptance and evaluation entry
+
+Corrected shared runner 46896796862 at 0fced56 passed both OS
+jobs. Downloaded fourteen evidence files and verified the exact
+lock digests, three substitutions per OS, 22 toolchain input
+digests, execution/lifecycle counts and complete advisory scans.
+Linux 129/macOS 132 distributions, zero known findings. The
+prior Linux plugin-order failure is resolved for this revision.
+Added the optional advanced research pilot to the project README
+and independent evaluation guide. Updated the current worklist
+to distinguish accepted pre-release research from stable and
+full integration acceptance. Stable HA 2026.12 not published
+at inspection; independent review issues #1/#2 still have zero
+comments. No new catalog or publication claims. Beta HOLD.

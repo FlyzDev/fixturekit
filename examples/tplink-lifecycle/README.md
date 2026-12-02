@@ -223,3 +223,17 @@ The real locked macOS lifecycle passed with this explicit
 bootstrap in 11.91s; four runner regressions and all 15 workflow
 policy checks passed. Linux correction requires hosted confirmation.
 No dependency pin changes. Stable HA 2026.12 still unpublished.
+
+## Checkpoint 185: shared runner hosted acceptance
+
+Run 46896796862 at 0fced56 passed both Linux/macOS jobs with
+deterministic pytest bootstrap. Downloaded all seven evidence
+files per platform. Verified exact source-lock and scratch-lock
+hashes, three source digest substitutions, all 22 recorded HA
+toolchain input digests, execution and lifecycle counts, and
+complete advisory coverage (Linux 129/macOS 132, zero known
+findings). The previous Linux startup regression is resolved
+for this tested revision. The main README and independent
+evaluation guide now link to this optional advanced research
+pilot. The matching stable HA 2026.12 release was not yet
+published at inspection; no Studio catalog promotion.

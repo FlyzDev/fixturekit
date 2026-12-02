@@ -39,6 +39,7 @@ these engines in two experimental workflows: unavailable/recovery and frozen sen
 Run the bundled lab with [one command](examples/scenario/README.md#run-the-lab-in-one-command) and get a structured JSON report.
 Run the four supported synthetic observations and generate a combined dashboard with the [Studio unified runner](examples/studio/README.md#run-the-complete-studio-catalog). Optional Studio setup fetches pinned public sources and dependencies; the core remains offline.
 For real loopback TCP faults, see the optional [Toxiproxy network chaos pilot](examples/network-chaos/README.md).
+For an actual bundled Home Assistant integration using a synthetic loopback plug, see the separate [TP-Link switch lifecycle research pilot](examples/tplink-lifecycle/README.md). It is restricted to Linux/macOS and a pinned pre-release Home Assistant environment; it is not part of the published Core or accepted Studio catalog.
 
 ## Run the synthetic demo
 

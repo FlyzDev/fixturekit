@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 175
+## Current decision — checkpoint 185
 
 **HOLD beta. Published Alpha 8 remains available.**
 
@@ -14,16 +14,19 @@
 | Public pages | Alpha 8 deployed; 18/18 live files byte-identical to source |
 | Independent workflow and security review | OPEN; issues #1 and #2 have no comments |
 | Windows HA | Consumer direct pins supported; native Climate and candidate builds unsupported |
-| Remaining engineering limitations | Toolchain portability, tooling dependency locks, real integration lifecycle and real assistive-technology review |
+| TP-Link real integration research | Scoped switch lifecycle, projection, polling and reload passed via shared runner on Linux/macOS (46896796862); pre-release HA only |
+| Remaining engineering limitations | Toolchain portability, tooling dependency locks, stable/full integration acceptance and real assistive-technology review |
 
 The previous baseline and checkpoint entries below are historical,
 not competing current release decisions. Do not reopen the historical
 Pillow gate absent new evidence. No independent feedback is inferred.
-Prioritize demonstrated consumer workflow gaps, or actual independent
-review findings. The next concrete engineering investigation is a
-real bundled integration lifecycle test using synthetic inputs rather
-than the existing synthetic coordinator adapter; establish feasibility
-before expanding the catalog. No beta publication or scope waiver.
+Prioritize demonstrated consumer workflow gaps or actual independent
+review findings. The real TP-Link switch research feasibility has been
+established with synthetic inputs; the pilot remains separate from the
+accepted Studio catalog. The shared runner is accepted for the tested pre-release revision.
+Reassess the upstream stable HA and official harness before any
+promotion. Do not repeat already accepted research merely to generate
+more checkpoints. No beta publication or scope waiver.
 
 
 Historical assessment baseline: cb1dca914071d0ee1ef03c7b744edaf963b417b3.

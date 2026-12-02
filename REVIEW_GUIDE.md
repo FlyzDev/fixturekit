@@ -73,6 +73,28 @@ whether selected fixture data is preserved. If testing source changes,
 use a disposable environment; do not confuse them with the published
 alpha. The [beta gate](BETA_READINESS.md) remains open.
 
+### D. Built-in TP-Link integration research (optional, advanced)
+
+For integration authors who want to exercise actual device-library and
+Home Assistant code without a physical device, see the
+[TP-Link research pilot](examples/tplink-lifecycle/README.md).
+It uses a synthetic loopback plug, a separate pinned pre-release HA
+environment, and published FixtureKit Alpha 8. On Linux/macOS, with Git,
+uv and a native compiler available, run from a current source checkout:
+
+    uv run --no-project --python 3.14 --with uv==0.13.12 --with pip-audit==2.10.1 python scripts/run_tplink_research.py --output-dir tplink-review
+
+Use a new output directory. The runner builds three fixed source wheels,
+installs a fresh hash-checked environment, audits the installed
+dependencies and runs one switch lifecycle test. This is not a stable
+HA support claim. Discovery and unrelated platform startup are scoped
+out; no physical devices, media or actual diagnostics are needed.
+Inspect execution.json and lifecycle.json; note setup time, whether
+the projection preserves sufficient behavioral data, and whether this
+would replace manual fixture maintenance. Do not share raw logs, local
+paths, source archives or generated wheels. A failed run is useful
+feedback, not an accepted result.
+
 ## Report useful evidence
 
 For ordinary workflow feedback, use [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1).
@@ -83,7 +105,7 @@ identifiers, device diagnostics or private file paths.
 
 A minimal report can contain:
 
-- Evaluation A, B or C; exact version or source revision.
+- Evaluation A, B, C or D; exact version or source revision.
 - OS, Python version and browser if relevant.
 - Setup time, manual steps avoided, expected and observed behavior.
 - Reproduction command and reviewed synthetic sample, if needed.

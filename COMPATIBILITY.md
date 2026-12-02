@@ -5,7 +5,7 @@ and intended change discipline, not a stable 1.0 compatibility promise.
 
 ## Core package
 
-The published package is `iot-fixturekit==0.1.0a7` (Python 3.9+).
+The published package is `iot-fixturekit==0.1.0a8` (Python 3.9+).
 Core public entry points are `FixtureError`, `project(value, rule)` and
 `build_fixture(value, policy, profile=...)` from `iot_fixturekit`.
 The last returns the v1 envelope with exactly `schema_version`, `profile`
@@ -105,7 +105,7 @@ report or overall pass. The runner remains source-checkout tooling.
 The opt-in extended scope collects the seven existing report identities
 (47 checks); it does not change the default all scope or demo.
 
-## Unreleased Core file-input hardening
+## Alpha 8 Core file-input hardening
 
 Current source rejects non-regular input files and final symbolic
 links across JSON projection/policy, audit and Tuya conversion.

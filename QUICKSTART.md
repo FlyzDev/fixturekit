@@ -203,6 +203,46 @@ to enable the configured hooks for future commits, following your
 repository's existing hook conventions. Do not stage real sensitive
 diagnostics to test this workflow.
 
+### Separate profiles in a mixed fixture repository
+
+The default hook uses the generic audit. If your project has distinct
+fixture formats, configure disjoint paths and profiles rather than
+applying a device-specific profile to the entire fixture tree.
+
+```yaml
+repos:
+  - repo: https://github.com/FlyzDev/fixturekit
+    rev: v0.1.0a8
+    hooks:
+      - id: iot-fixture-audit
+        alias: fixture-generic
+        name: Generic fixtures
+        files: '^tests/fixtures/general/.*\.json$'
+      - id: iot-fixture-audit
+        alias: fixture-tuya
+        name: Tuya fixtures
+        files: '^tests/fixtures/tuya/.*\.json$'
+        args: [--profile, tuya]
+      - id: iot-fixture-audit
+        alias: fixture-plugwise
+        name: Plugwise fixtures
+        files: '^tests/fixtures/plugwise/.*\.xml$'
+        args: [--profile, plugwise]
+```
+
+Adapt these paths to your reviewed fixtures. Explicit patterns replace
+the default selection for these hooks. Other directories are not covered
+by this example; do not assume an unlisted file was audited.
+
+    pre-commit run --all-files
+    pre-commit run fixture-tuya --files tests/fixtures/tuya/sample.json
+
+For a synthetic trial, use a general JSON sample, the checked-in Tuya
+fixture and the Plugwise sample from the profile table. An empty Tuya
+object fails the Tuya shape rule; the other two hooks skip that file
+when run against it alone. Aliases let you select the intended profile.
+A pass never certifies privacy.
+
 ## Add a CI check
 
 Copy the [hash-pinned GitHub Actions template](examples/ci/README.md) to your

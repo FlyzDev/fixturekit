@@ -1485,3 +1485,22 @@ rehearsal 46926543267 were dispatched at c70ca43 and await acceptance.
 Independent issues #1 and #2 still have zero comments. Host trust
 and native toolchain provenance remain open. No publication or
 gate waiver. Beta HOLD.
+
+## Checkpoint 216: corrected release verification and mixed-profile hook
+
+Both c70ca43 read-only verification runs passed:
+release-check 46926541184 and published rehearsal 46926543267.
+The bootstrap and nested hook acceptance sequence is complete for
+those revisions. Host and native toolchain trust remain separate
+limitations. The next focus is demonstrated consumer usefulness.
+
+A disposable synthetic consumer using the actual public v0.1.0a8 hook
+on macOS passed three disjoint generic, Tuya and Plugwise paths.
+An empty Tuya object failed with tuya-shape while unrelated hooks
+skipped it (four verified contracts). QUICKSTART now documents the
+three-profile configuration and explicit coverage boundaries. Current
+compatibility and consumer CI guides correct stale Alpha 7 labels.
+No runtime or published artifact changes. The proposed HAR experiment
+was not run: the local command was rejected by the local-tool policy.
+No detection coverage improvement is claimed. Independent reviews
+and remaining beta gates stay open. Beta HOLD.

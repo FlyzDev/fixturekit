@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 274
+## Current decision — checkpoint 275
 
 **HOLD beta. Published Alpha 9 is available; historical Alpha 8 evidence remains revision-specific.**
 
@@ -12,6 +12,7 @@
 | Default Linux/macOS locked extended | Alpha 9: 94/94 extended and 24/24 separate Climate checks; 22/22 collection files reverified, run 46932673122 at 9c24474; six HA inventories, 686 package entries, zero known findings |
 | Candidate build evidence | Four run bundles, 44 input and 16 output digest checks passed; unsigned observations |
 | Public pages | Alpha 9 mixed starter, checksum, landing page and llms.txt downloaded and byte-verified (46933102070); fresh public installation and positive/negative audit passed; historical Alpha 8 demos preserved |
+| Portable offline Studio | P1 public ZIP and SHA-256 byte-verified, 30 members; clean Python 3.9.6 without third-party packages, complete offline workflow and Chrome 320/1280px passed; hosted viewer 46935640597 and Pages 46935639877 accepted |
 | Shared response replay | Two first-party consumer migrations and digest guards accepted; public Alpha 9 portable starter verified (46933794958), 4/4 standalone tests |
 | Independent workflow and security review | OPEN; issues #1 and #2 updated to Alpha 9, current public starter and exact review revision; both have zero comments at checkpoint 250 |
 | Windows HA | Consumer direct pins supported; native Climate and candidate builds unsupported |

@@ -2342,3 +2342,21 @@ Published Core wheel unchanged. Public links and CI byte-check added.
 Archive is a first-party source-derived snapshot, not a PyPI package
 or beta release. Hosted acceptance and public download verification
 pending. Beta HOLD.
+
+## Checkpoint 275: public offline Studio acceptance
+
+Confirmed main 0b9e83e, hosted viewer 46935640597 and Pages
+46935639877. Downloaded ZIP, sidecar, landing page and llms.txt;
+all four byte-matched source. Verified SHA-256
+3f960079cfbdacbb69163e9cf46b418b09376dce6df5b7f8c0309e742deac966,
+142157 bytes, 30 regular members. Extracted outside checkout and
+created Python 3.9.6 venv without pip; no third-party distributions.
+Help, demo 36/36, collection integrity 5/5, summary, HTML comparison,
+two history imports, history index and browser bundle passed.
+Unsupported run rejected with exit 2 and no output. Actual headless
+Chrome 158.0.8127.107 at 320 and 1280px: selector, regression/error
+visibility, return navigation, history index, no page overflow and
+no non-file requests passed. First-party acceptance only. Public P1
+is an experimental offline archive, not installed Core or live runner.
+Independent feedback and assistive-technology review remain open.
+Beta HOLD.

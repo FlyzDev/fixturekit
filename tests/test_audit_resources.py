@@ -71,3 +71,46 @@ class AuditResourcesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "text budget"):
                 audit_json([value] * 129)
             scan.assert_not_called()
+
+    def test_streaming_lines_match_splitlines(self):
+        from iot_fixturekit.audit import _lines
+        import random
+        rng = random.Random(154)
+        tokens = ["", "ab", " ", "\r", "\n", "\r\n", "\v", "\f",
+                  "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"]
+        for _ in range(500):
+            value = "".join(rng.choice(tokens) for _ in range(rng.randrange(80)))
+            self.assertEqual(list(_lines(value)),
+                             [(i, line) for i, line in enumerate(value.splitlines(), 1) if line])
+
+    def test_optimized_scan_matches_original_rules(self):
+        from iot_fixturekit.audit import PATTERNS, _safe_match, Finding
+        import random
+        rng = random.Random(154)
+        tokens = ["ordinary", "", " ", "demo@demo.test", "demo@example.invalid",
+                  "02:00:00:00:00:01", "00:00:00:00:00:00",
+                  "eyJabcdefgh.eyJabcdefgh.abcdefghijklmnop",
+                  "-----BEGIN PRIVATE KEY-----",
+                  "HTTPS://demo:synthetic@example.invalid/path",
+                  "tapo://192.0.2.10", ":", "@", "eyJ", "-----BEGIN ",
+                  "\r", "\n", "\r\n", "\v", "\f", "\x1c", "\x1d",
+                  "\x1e", "\x85", "\u2028", "\u2029"]
+        for _ in range(500):
+            text = "".join(rng.choice(tokens) for _ in range(rng.randrange(80)))
+            expected = sorted({Finding(rule, line)
+                               for line, value in enumerate(text.splitlines(), 1)
+                               for rule, pattern in PATTERNS.items()
+                               if any(not _safe_match(rule, m.group())
+                                      for m in pattern.finditer(value))},
+                              key=lambda f: (f.line, f.rule))
+            self.assertEqual(audit_text(text), expected)
+
+    def test_dense_clean_lines_keep_late_finding_ordinal(self):
+        text = "ab\n" * 100000 + "demo@demo.test"
+        result = audit_text(text)
+        self.assertEqual([(f.rule, f.line) for f in result], [("email", 100001)])
+
+    def test_markerless_text_does_not_allocate_line_list_or_scan_regex(self):
+        with patch("iot_fixturekit.audit._lines") as lines:
+            self.assertEqual(audit_text("\n" * 100000 + "ordinary"), [])
+            lines.assert_not_called()

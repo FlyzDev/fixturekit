@@ -107,3 +107,20 @@ c5f1b41; changed source used for after.
 The lexical budget trades CPU overhead for bounded structure before
 the parser builds the tree. File and decoded string allocations
 remain; no complete memory/CPU bound is claimed.
+
+## Streaming lexical audit (checkpoint 154, unreleased)
+
+Single-process observations on macOS ARM64 Python 3.9.6, with the
+same synthetic input and unchanged lexical patterns. Before is
+e58c04a. Times cover audit_text, process peak RSS includes interpreter
+and input allocation.
+
+| Input | Before time / peak RSS | After time / peak RSS |
+| --- | --- | --- |
+| 2,000,000 short clean lines followed by one synthetic email | 4.0842 s / 160.42 MiB | 0.8140 s / 18.25 MiB |
+| 4,000,000 blank lines | 7.6062 s / 49.83 MiB | 0.0060 s / 16.36 MiB |
+| 10,000 temperature lines | 0.0228 s / 14.31 MiB | 0.0003 s / 12.86 MiB |
+| 1,800,000-character markerless line | 0.1665 s / 15.22 MiB | 0.0041 s / 14.22 MiB |
+
+The dense case retained the exact email finding at line 2,000,001.
+These are sampled observations, not worst-case regex or CPU bounds.

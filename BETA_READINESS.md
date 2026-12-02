@@ -400,3 +400,17 @@ input parsing had additional latency. See RESOURCE_MEASUREMENTS.md.
 This is not a full CPU/memory guarantee. No release artifact changed.
 New hosted Core matrix, Pillow and independent acceptance remain open.
 HOLD beta.
+
+## Checkpoint 154: lexical audit resource review
+
+Prior five-job Core matrix passed (46879863128). Unreleased audit
+streams lines rather than allocating the entire splitlines list
+and skips regex work when necessary literal markers are absent.
+Four new tests include 500 seeded line-splitting comparisons and
+500 seeded comparisons against the original regex scan. Core
+193/193 and scratch installed-wheel integration 19/19 passed.
+The dense synthetic input retained its exact finding while sampled
+peak RSS fell from 160.42 to 18.25 MiB. See RESOURCE_MEASUREMENTS.md.
+No detection coverage expansion or worst-case resource guarantee
+claimed. New hosted CI remains pending; Alpha 7 artifacts untouched.
+Pillow and independent acceptance remain open. HOLD beta.

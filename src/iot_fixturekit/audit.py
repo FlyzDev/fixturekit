@@ -74,13 +74,38 @@ def _safe_match(rule, value):
     return False
 
 
+# Each literal is necessary (not sufficient) for its corresponding regex.
+# Keep this mapping in sync with PATTERNS; unknown rules use the full scan.
+_REQUIRED_MARKERS = {"email": "@", "mac": ":", "jwt": "eyJ",
+                     "private-key": "-----BEGIN ", "uri-credentials": "://"}
+_LINE_BREAK = re.compile(r"\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]")
+
+
+def _lines(text):
+    """Yield the same nonempty lines and ordinals as str.splitlines()."""
+    start = number = 0
+    for number, match in enumerate(_LINE_BREAK.finditer(text), 1):
+        if match.start() > start:
+            yield number, text[start:match.start()]
+        start = match.end()
+    if start < len(text):
+        yield number + 1, text[start:]
+
+
 def audit_text(text):
     """Return rule IDs and line numbers, never source fragments."""
     if not isinstance(text, str) or len(text) > MAX_TEXT_CHARS:
         raise ValueError("text audit size limit")
+    active = [(rule, pattern, _REQUIRED_MARKERS.get(rule))
+              for rule, pattern in PATTERNS.items()
+              if rule not in _REQUIRED_MARKERS or _REQUIRED_MARKERS[rule] in text]
+    if not active:
+        return []
     results = set()
-    for line, value in enumerate(text.splitlines(), 1):
-        for rule, pattern in PATTERNS.items():
+    for line, value in _lines(text):
+        for rule, pattern, marker in active:
+            if marker is not None and marker not in value:
+                continue
             if any(not _safe_match(rule, m.group()) for m in pattern.finditer(value)):
                 results.add(Finding(rule, line))
                 if len(results) > MAX_FINDINGS:

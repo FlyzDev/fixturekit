@@ -176,3 +176,9 @@ A sampled macOS Python 3.9.6 run with a roughly 3 MB JSON array of
 array was accepted both before (13.58 MiB, 0.0031 s) and after
 (13.08 MiB, 0.0179 s). These are single-run process peaks/timings,
 not worst-case guarantees; preflight adds CPU overhead.
+
+Unreleased lexical audit now streams nonempty lines with original
+splitlines ordinals and skips regexes only when their necessary
+literal marker is absent. Patterns, exemptions and finding caps
+remain unchanged. The input string and one current line can still
+be resident; this is not a complete CPU or memory guarantee.

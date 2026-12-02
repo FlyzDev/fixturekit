@@ -96,3 +96,17 @@ uv and pip overrides are removed, Python user-site packages and uv
 configuration discovery are disabled. The parent interpreter and host
 PATH, Git, proxy/TLS, compiler and remaining OS configuration must
 still be trusted. This does not isolate credentials or sandbox builds.
+
+## Climate candidate (checkpoint 166)
+
+The historical Pillow 12.3.0 gate was remediated by the official
+pytest-homeassistant 2026.11.3 harness. The new universal
+requirements/candidates/climate.txt is generated from
+examples/scenario/requirements-lab.txt with uv 0.13.12,
+--python-version 3.14.2 --universal --generate-hashes --no-header
+--no-annotate --no-emit-index-url. It shares the two verified source
+builds with the HA/Cosa candidates. The probe writes three scratch
+locks, each with only those source hashes replaced by local wheel
+digests. macOS wheel-only hash installation, 129-package audit
+and both Climate scenarios passed. Linux/macOS hosted candidate
+acceptance is pending; the default Climate runner is unchanged.

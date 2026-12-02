@@ -539,3 +539,16 @@ now uses installed metadata and a bounded advisory request timeout.
 Local exact metadata coverage passed; revised hosted audit pending.
 No full dependency lock or independent certification claimed.
 Beta HOLD for remaining independent review and scope gates.
+
+## Checkpoint 166: Climate lock candidate
+
+Universal hash candidate covers 142 unique package/version pairs.
+PyPI metadata checks found only the two existing source-only
+dependencies, habluetooth and PyRIC. macOS scratch wheel-only
+hash installation of 129 packages, exact clean advisory coverage,
+12/12 Climate and 118/118 Studio regressions passed. A fresh
+source-wheel probe produced byte-identical scratch Climate lock.
+Extended experimental HA CI now builds, installs and audits all
+three candidates and tests Climate. Default Climate execution is
+not yet promoted. Hosted acceptance of the new lock is pending.
+Beta HOLD; no new distribution or source-wheel redistribution.

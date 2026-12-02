@@ -428,3 +428,26 @@ For future runs the audit enumerates actual installed metadata
 via the existing inventory helper, including bootstrap packages.
 A local comparison against the 129-package advisory report passed
 exactly. The revised hosted inventory collection awaits fresh CI.
+
+## Climate hash-lock candidate — checkpoint 166
+
+uv 0.13.12 produced requirements/candidates/climate.txt from the
+official harness requirements, targeting Python 3.14.2 with universal
+resolution and SHA-256 hashes. Public PyPI metadata was checked for
+all 142 distinct pinned name/version pairs; 140 offered wheels and
+two were source-only (habluetooth 7.2.2 and PyRIC 0.1.6.3).
+The existing fixed-source, locally built wheel mechanism applies.
+A scratch lock with exactly those two source digests replaced by
+verified local wheel hashes installed with required hashes and
+wheel-only mode on macOS 3.14.7. Complete 129-package audit found
+zero affected distributions; both structured scenarios passed 12/12
+using a local clone of the pinned upstream revision. A fresh probe
+rebuilding the two wheels produced the identical scratch Climate
+lock bytes. No wheels are redistributed.
+
+The experimental Linux/macOS HA wheel CI now installs, audits and
+exercises the Climate candidate as well, retaining evidence and
+both scenario reports. Default Studio Climate still uses direct
+pins; adoption of the candidate path awaits hosted validation.
+Compiler/SDK reproducibility, tooling locks and independent review
+are not resolved by this candidate.

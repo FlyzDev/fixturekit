@@ -81,7 +81,7 @@ def main():
             raise ValueError("candidate wheel changed")
         shutil.copyfile(wheel, wheels / wheel.name)
         manifests[module.SOURCE_NAME] = data
-    for name in ("ha-network", "cosa"):
+    for name in ("ha-network", "cosa", "climate"):
         raw = (ROOT / "requirements/candidates" / (name + ".txt")).read_text(encoding="utf-8")
         (output / (name + ".txt")).write_text(patch_lock(raw, manifests), encoding="utf-8")
     (output / "wheel-manifests.json").write_text(json.dumps(manifests, indent=2) + "\n", encoding="utf-8")

@@ -11,12 +11,12 @@ class ToolchainEvidenceTests(unittest.TestCase):
     def test_fixed_inputs_and_outputs_are_hashed(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ("ha-network.txt", "cosa.txt", "wheel-manifests.json"):
+            for name in ("ha-network.txt", "cosa.txt", "climate.txt", "wheel-manifests.json"):
                 (root / name).write_bytes(name.encode())
             with patch.object(probe, "tool_version", return_value="test tool"):
                 value = probe.write_evidence(root)
             self.assertEqual(value["status"], "observed-not-attested")
-            self.assertEqual(len(value["input_sha256"]), 8)
+            self.assertEqual(len(value["input_sha256"]), 9)
             self.assertEqual(value["output_sha256"]["cosa.txt"],
                              hashlib.sha256(b"cosa.txt").hexdigest())
             self.assertTrue((root / "toolchain-evidence.json").is_file())

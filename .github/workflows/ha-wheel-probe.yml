@@ -60,13 +60,18 @@ jobs:
           set -euo pipefail
           mkdir evidence
           cp candidate/wheel-manifests.json candidate/toolchain-evidence.json evidence/
-          for name in ha-network cosa; do
+          for name in ha-network cosa climate; do
             uv venv --python "$(command -v python)" "candidate/$name-env"
             uv pip sync --python "candidate/$name-env/bin/python" --require-hashes --only-binary :all: --find-links candidate/wheels "candidate/$name.txt"
             "candidate/$name-env/bin/python" -c 'import importlib.metadata as m; print("\n".join(sorted(d.metadata["Name"]+"=="+d.version for d in m.distributions())))' > "evidence/$name-inventory.txt"
             python -m pip_audit --disable-pip --no-deps -r "evidence/$name-inventory.txt" -f json -o "evidence/$name-audit.json" --timeout 15
             PYTHONPATH=scripts python -c 'import sys,json,pathlib; from audit_dependency_lock import assess; root=pathlib.Path("evidence"); n=sys.argv[1]; result=assess((root/(n+"-inventory.txt")).read_text(),json.loads((root/(n+"-audit.json")).read_text())); assert result["affected"]==0; print(result)' "$name"
           done
+      - name: Test hash-locked Climate scenarios
+        shell: bash
+        run: |
+          candidate/climate-env/bin/python -m examples.studio.run_studio --output-dir climate-reports
+          cp climate-reports/climate-recovery.json climate-reports/climate-frozen.json evidence/
       - name: Build fixed loopback proxy
         shell: bash
         run: |

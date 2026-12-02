@@ -31,6 +31,7 @@ def digest(path):
 def evidence(output):
     inputs = ("requirements/candidates/ha-network.txt",
               "requirements/candidates/cosa.txt",
+              "requirements/candidates/climate.txt",
               "requirements/locks/habluetooth-build.txt",
               "scripts/build_habluetooth_wheel.py",
               "scripts/build_pyric_wheel.py",
@@ -51,7 +52,7 @@ def evidence(output):
         "compiler": compiler,
         "input_sha256": {name: digest(ROOT / name) for name in inputs},
         "output_sha256": {name: digest(output / name) for name in
-                          ("ha-network.txt", "cosa.txt", "wheel-manifests.json")},
+                          ("ha-network.txt", "cosa.txt", "climate.txt", "wheel-manifests.json")},
     }
     if sys.platform == "darwin":
         result["sdk_version"] = tool_version(["xcrun", "--show-sdk-version"])

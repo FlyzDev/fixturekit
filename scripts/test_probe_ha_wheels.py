@@ -13,7 +13,7 @@ class CandidateLockTests(unittest.TestCase):
                                             "wheel": name, "wheel_sha256": "a" * 64}
 
     def test_fixed_candidate_hash_substitution(self):
-        for name in ("ha-network", "cosa"):
+        for name in ("ha-network", "cosa", "climate"):
             raw = (probe.ROOT / "requirements/candidates" / (name + ".txt")).read_text()
             patched = probe.patch_lock(raw, self.data)
             self.assertEqual(patched.count("--hash=sha256:" + "a" * 64), 2)

@@ -33,6 +33,7 @@ HA_CANDIDATE = {
     "ha-network": ("examples/ha-network/run_ha_report.py",),
 }
 HA_INPUTS = ("requirements/candidates/cosa.txt", "requirements/candidates/ha-network.txt",
+             "requirements/candidates/climate.txt",
              "requirements/locks/habluetooth-build.txt", "scripts/probe_ha_wheels.py",
              "scripts/build_habluetooth_wheel.py", "scripts/build_pyric_wheel.py",
              "scripts/ha_probe_evidence.py", "scripts/child_environment.py")

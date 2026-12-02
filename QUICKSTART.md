@@ -12,7 +12,7 @@ a virtual environment:
     python -m venv .venv
     . .venv/bin/activate
 
-On Windows PowerShell, use the Python launcher and the environment's Python
+On Windows PowerShell, use the Python launcher (or `python` if the launcher is unavailable) and the environment's Python
 executable directly (activation is not required):
 
     py -m venv .venv

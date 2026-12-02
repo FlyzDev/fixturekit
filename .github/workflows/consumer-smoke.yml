@@ -59,3 +59,63 @@ jobs:
           test "$code" -eq 1
           grep -q uri-credentials "$RUNNER_TEMP/uri-result.json"
           if grep -q SYNTHETIC_CI_ONLY "$RUNNER_TEMP/uri-result.json"; then exit 1; fi
+  no-checkout-quickstart:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unix published-package quickstart
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          mkdir fixturekit-quickstart
+          cd fixturekit-quickstart
+          python -m venv .venv
+          . .venv/bin/activate
+          printf '%s\n' 'iot-fixturekit==0.1.0a7 --hash=sha256:4b003641f38a2df8052d3d14da8826938e0297ed91b0043669f141f3d4539261' > requirements.txt
+          python -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r requirements.txt
+          python -c 'from importlib.metadata import version; assert version("iot-fixturekit") == "0.1.0a7"'
+          python -c "import json; f=open('fixturekit-demo.json','x',encoding='utf-8'); json.dump({'temperature':21},f); f.close()"
+          iot-fixture-audit fixturekit-demo.json > clean.json
+          python -c "import json; assert json.load(open('clean.json')) == {'file_index':1,'findings':[]}"
+          python -c "import json; f=open('fixturekit-finding.json','x',encoding='utf-8'); json.dump({'password':'SYNTHETIC_ONLY'},f); f.close()"
+          code=0
+          iot-fixture-audit fixturekit-finding.json > finding.json || code=$?
+          test "$code" -eq 1
+          python -c "import json; from pathlib import Path; raw=Path('finding.json').read_text(); assert json.loads(raw)=={'file_index':1,'findings':[{'line':0,'rule':'sensitive-field'}]}; assert 'SYNTHETIC_ONLY' not in raw"
+      - name: PowerShell published-package quickstart
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Set-Location $env:RUNNER_TEMP
+          New-Item -ItemType Directory -Name fixturekit-quickstart | Out-Null
+          Set-Location fixturekit-quickstart
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $py = '.\.venv\Scripts\python.exe'
+          $audit = '.\.venv\Scripts\iot-fixture-audit.exe'
+          'iot-fixturekit==0.1.0a7 --hash=sha256:4b003641f38a2df8052d3d14da8826938e0297ed91b0043669f141f3d4539261' | Set-Content -Encoding ascii requirements.txt
+          & $py -m pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r requirements.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py -c 'from importlib.metadata import version; assert version("iot-fixturekit") == "0.1.0a7"'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py -c "import json; f=open('fixturekit-demo.json','x',encoding='utf-8'); json.dump({'temperature':21},f); f.close()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $clean = & $audit fixturekit-demo.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $result = $clean | ConvertFrom-Json
+          if ($result.file_index -ne 1 -or $result.findings.Count -ne 0) { throw 'Unexpected clean audit result' }
+          & $py -c "import json; f=open('fixturekit-finding.json','x',encoding='utf-8'); json.dump({'password':'SYNTHETIC_ONLY'},f); f.close()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $finding = & $audit fixturekit-finding.json
+          if ($LASTEXITCODE -ne 1) { throw 'Expected finding exit code 1' }
+          $result = $finding | ConvertFrom-Json
+          if ($result.file_index -ne 1 -or $result.findings.Count -ne 1 -or $result.findings[0].rule -ne 'sensitive-field' -or $result.findings[0].line -ne 0 -or $finding -match 'SYNTHETIC_ONLY') { throw 'Unexpected finding result' }
+          exit 0

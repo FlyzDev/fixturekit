@@ -13,6 +13,8 @@ from kasa.transports.xortransport import XorEncryption
 from homeassistant.components import tplink
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import Platform
+from homeassistant.core import callback
+from homeassistant.helpers import entity_registry
 from pytest_homeassistant.common import MockConfigEntry
 
 RELAY_POLICY = {
@@ -114,6 +116,33 @@ async def test_lifecycle(hass, socket_enabled):
             await coordinator.async_refresh()
             assert hass.states.get(entity).state=="on"
             assert_projected_relay(coordinator, 1)
+
+            # Change the synthetic device without calling async_refresh:
+            # require an actual scheduled poll to publish the new state.
+            registry = entity_registry.async_get(hass)
+            registered = registry.async_get(entity)
+            assert registered is not None
+            unique_id = registered.unique_id
+            registry_id = registered.id
+            await hass.async_block_till_done()
+            changed = asyncio.Event()
+            @callback
+            def observe(event):
+                state = event.data.get("new_state")
+                if state is not None and state.entity_id == entity and state.state == "off":
+                    changed.set()
+            unsubscribe = hass.bus.async_listen("state_changed", observe)
+            try:
+                with server.lock:
+                    requests_before = server.requests
+                    server.relay = 0
+                await asyncio.wait_for(changed.wait(), timeout=20)
+                with server.lock:
+                    assert server.requests > requests_before
+                assert_projected_relay(coordinator, 0)
+            finally:
+                unsubscribe()
+
             assert await hass.config_entries.async_unload(entry.entry_id)
             await hass.async_block_till_done()
             assert entry.state is ConfigEntryState.NOT_LOADED
@@ -121,7 +150,29 @@ async def test_lifecycle(hass, socket_enabled):
             assert state.state=="unavailable" and state.attributes["restored"] is True
             with server.lock: requests=server.requests
             await asyncio.sleep(6)
-            with server.lock: assert server.requests==requests
+            with server.lock:
+                assert server.requests == requests
+                server.relay = 1
+
+            # Re-load the same entry and require a new network read, not a
+            # cached state or a duplicate entity registration.
+            assert await hass.config_entries.async_setup(entry.entry_id)
+            await hass.async_block_till_done()
+            assert entry.state is ConfigEntryState.LOADED
+            with server.lock:
+                assert server.requests > requests
+            assert hass.states.get(entity).state == "on"
+            reloaded = entry.runtime_data.parent_coordinator
+            assert reloaded is not coordinator
+            assert_projected_relay(reloaded, 1)
+            registered = registry.async_get(entity)
+            assert registered is not None
+            assert registered.unique_id == unique_id
+            assert registered.id == registry_id
+            assert await hass.config_entries.async_unload(entry.entry_id)
+            await hass.async_block_till_done()
+            assert entry.state is ConfigEntryState.NOT_LOADED
+            assert hass.states.get(entity).state == "unavailable"
     finally:
         if entry.state is ConfigEntryState.LOADED:
             with patch.object(tplink,"PLATFORMS",[Platform.SWITCH]):

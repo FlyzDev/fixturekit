@@ -40,6 +40,7 @@ jobs:
           python -m pip_audit --disable-pip --no-deps -r evidence/inventory.txt -f json -o evidence/advisories.json --timeout 15
           python -c 'from scripts.audit_dependency_lock import assess; import json,pathlib; p=pathlib.Path("evidence"); r=assess((p/"inventory.txt").read_text(),json.loads((p/"advisories.json").read_text())); assert r["affected"]==0; print(r)'
       - name: Execute scoped built-in switch lifecycle
+        timeout-minutes: 3
         shell: bash
         run: |
           code=0

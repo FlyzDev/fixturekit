@@ -833,3 +833,23 @@ Dispatched run 46894627362 at e403ba3 for the new published
 FixtureKit projection checks. Stable HA 2026.12 not published
 at inspection; research beta environment remains separate.
 Independent reviews open; FixtureKit beta HOLD.
+
+## Checkpoint 182: hosted projection acceptance and polling/reload
+
+Manual run 46894627362 at e403ba3 passed both OS jobs with
+published Alpha 8 fixture projection assertions. Downloaded
+lock and build evidence reverified against source, lifecycle
+1/1 on each platform, complete audit coverage Linux 129/macOS
+132 packages, zero known findings. Matching stable HA 2026.12
+still unpublished at inspection; independent review issues
+#1/#2 still have zero comments.
+
+The scoped test adds scheduled device polling, state_changed
+publication, fresh request proof, same-entry reload with a new
+coordinator, stable registry identity and final unload. First
+local attempt stalled and was terminated. After using a HA
+callback for the listener, the externally bounded local locked
+macOS invocation passed 1/1 in 11.17s; root cause of stall not
+independently established. Research test step capped at three
+minutes. New hosted acceptance pending; no default Studio scope
+or dependency change. FixtureKit beta HOLD.

@@ -157,3 +157,23 @@ Second manual run 46894627362 at e403ba3 was dispatched for the
 new FixtureKit projection assertions; results remain pending.
 Stable HA 2026.12 and its official harness remain unpublished
 at inspection. No accepted Studio scope changes.
+
+## Checkpoint 182: polling and reload
+
+Manual run 46894627362 at e403ba3 passed both OS jobs with the
+FixtureKit projection checks. Downloaded evidence verified against
+source, exact scratch hashes and complete advisory coverage:
+Linux 129 packages, macOS 132, zero known findings.
+
+The scoped lifecycle additionally now requires an actual scheduled
+poll after a device-side state change (no explicit refresh), a new
+TCP request, and a state_changed event. After unloading, it verifies
+that requests stop, then sets up the same entry again and checks fresh
+network data, a new coordinator and the same registry identity and
+unique ID. It unloads the entry again. The initial local experiment
+stalled and was terminated; marking the event listener as a HA callback
+and using a bounded external test invocation resulted in a pass
+(11.17s). The precise cause of the initial stall is not independently
+established. The research workflow's test step now has a three-minute
+timeout. New hosted acceptance remains pending. Stable upstream
+release and full integration scope remain outside acceptance.

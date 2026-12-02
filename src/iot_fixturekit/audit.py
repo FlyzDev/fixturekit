@@ -15,6 +15,7 @@ LIMIT = 8 * 1024 * 1024
 MAX_DEPTH = 64
 MAX_NODES = 200_000
 MAX_TEXT_CHARS = LIMIT
+MAX_JSON_TEXT_CHARS = LIMIT
 MAX_FINDINGS = 4096
 PATTERNS = {
     "email": re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
@@ -102,6 +103,18 @@ def audit_json(data, profile="generic", *, policy=None):
     exceptions = compile_policy(policy) if policy is not None else frozenset()
     stack = [((), data, False)]
     visited = 0
+    remaining_text = MAX_JSON_TEXT_CHARS
+
+    def charge_text(value):
+        nonlocal remaining_text
+        if len(value) > MAX_TEXT_CHARS or len(value) > remaining_text:
+            raise ValueError("JSON audit text budget exceeded")
+        remaining_text -= len(value)
+        # Validate before profile-specific processing or lexical checks.
+        value.encode("utf-8")
+
+    if isinstance(data, str):
+        charge_text(data)
     while stack:
         path, node, is_key = stack.pop()
         visited += 1
@@ -112,6 +125,12 @@ def audit_json(data, profile="generic", *, policy=None):
         if isinstance(node, dict):
             if len(node) > (MAX_NODES - visited - len(stack)) // 2:
                 raise ValueError("JSON audit complexity limit")
+            for key, value in node.items():
+                if not isinstance(key, str):
+                    raise ValueError("non-string JSON object key")
+                charge_text(key)
+                if isinstance(value, str):
+                    charge_text(value)
             if profile == "overkiz":
                 state = node.get("name")
                 if isinstance(state, str) and state in OVERKIZ_SENSITIVE_STATES:
@@ -123,8 +142,6 @@ def audit_json(data, profile="generic", *, policy=None):
                     if value is not None and not masked:
                         findings.add(Finding("overkiz-unmasked-state", 0))
             for key, value in node.items():
-                if not isinstance(key, str):
-                    raise ValueError("non-string JSON object key")
                 # PyISYox treats the entire ssl response field as sensitive.
                 # Check its masking convention without inspecting its contents.
                 if profile == "pyisyox" and key == "ssl":
@@ -144,10 +161,11 @@ def audit_json(data, profile="generic", *, policy=None):
         elif isinstance(node, list):
             if len(node) > MAX_NODES - visited - len(stack):
                 raise ValueError("JSON audit complexity limit")
+            for item in node:
+                if isinstance(item, str):
+                    charge_text(item)
             stack.extend((path + (index,), item, False) for index, item in enumerate(node))
         elif isinstance(node, str):
-            # Reject lone surrogates rather than treating an unencodable file as clean.
-            node.encode("utf-8")
             findings.update(
                 Finding(f.rule, 0) for f in audit_text(node)
                 if is_key or (path, f.rule, node) not in exceptions

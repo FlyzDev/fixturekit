@@ -65,3 +65,19 @@ the input filename; projection emits no fixture and Tuya writes no
 candidate. Mixed audit runs retain per-file results and error precedence.
 Invalid placeholder policy stops file processing. These are behavioral
 checks, not measurements of the rejected workload.
+
+## Aggregate audit text budget follow-up
+
+The current source introduces an aggregate 8,388,608-character JSON audit
+budget, counting each key and string value occurrence. Strings are charged
+and checked for valid UTF-8 before profile-specific processing of their
+containing object or lexical scanning. This is not a byte/CPU/memory
+guarantee or a change to the existing 8 MiB CLI input limit.
+
+Repeated representative measurements on the same Mac mini, Python
+3.12.14: at 10,000 JSON records, audit median wall time 199.552 ms,
+CPU time 197.258 ms and peak RSS 29.39 MiB. Earlier baseline was
+200.426 ms, 196.094 ms and 29.41 MiB respectively. No material regression
+is apparent in this sample; this is not a statistical performance claim.
+Five regression tests cover aggregate boundaries, keys, repeated
+references, root strings and rejection before scanning oversized containers.

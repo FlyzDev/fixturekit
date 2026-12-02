@@ -83,3 +83,9 @@ Use matched source-checkout tooling and reports for the current experiments.
 
 See BETA_READINESS.md for the release decision and THREAT_MODEL.md for
 trust and resource boundaries.
+
+The current source adds an aggregate JSON audit text budget of 8,388,608
+characters, counting keys and string value occurrences, including repeated
+references. This is stricter than the published alpha library's per-string
+limit. Exceeding it is an invalid input, not a clean audit. This change
+is not yet included in a published package.

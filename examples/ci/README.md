@@ -171,3 +171,23 @@ release and does not include real device data.
 Alpha 9 starter download: [ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) and [SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip.sha256). CI compares the checked-in archive bytes with a fresh export.
 
 The historical Alpha 8 ZIP and checksum remain unchanged. The exporter defaults to Alpha 8 for the historical CI rehearsal; select --version a9 for the current bundle.
+
+## Separate HAR-only audit (Alpha 10)
+
+For reviewed HTTP archive fixtures, copy `fixture-audit-har.yml` into
+`.github/workflows/`, and copy `audit_har_tree.py` and `audit_tree.py`
+into `scripts/`. Keep the original JSON/XML jobs unchanged. The new job
+uses an exact hash-pinned Alpha 10 wheel and a dedicated reviewed
+`tests/fixtures/har` tree. Locally, using the same installed version:
+
+    python scripts/audit_har_tree.py tests/fixtures/har
+
+The helper selects only .har files, case-insensitively. It uses the
+existing bounded selection and aggregate reporting, fails on empty
+selection or a version mismatch, and preserves exits 0/1/2. Optional
+`--github-summary` and `--junit report.xml` use the existing path-free
+reporting. A version mismatch returns a fixed JSON error without a
+GitHub Markdown summary. Review results locally before sharing.
+This is not a capture or sanitizer; keep existing redaction and manual
+review. See the [synthetic HAR trial](../../QUICKSTART.md#check-an-http-archive-without-a-live-device).
+The version-pinned Alpha 8/9 portable ZIPs are unchanged.

@@ -33,6 +33,23 @@ jobs:
       - run: python -m pytest integration_tests -q
       - run: python examples/ci/test_audit_tree.py
       - run: python examples/ci/test_audit_groups.py
+      - name: Test the version-pinned published HAR consumer
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tempfile
+          with tempfile.TemporaryDirectory() as directory:
+              root = Path(directory)
+              env = root / "venv"
+              subprocess.run([sys.executable, "-m", "venv", str(env)], check=True)
+              python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+              pin = root / "requirements.txt"
+              pin.write_text("iot-fixturekit==0.1.0a10 --hash=sha256:9fd5b812c199084a924003c885a41a7294696a27bb3163d3d0e9f9e7e2edaf8b\n", encoding="ascii")
+              subprocess.run([str(python), "-m", "pip", "--isolated", "install", "--index-url", "https://pypi.org/simple/", "--no-deps", "--only-binary=:all:", "--require-hashes", "-r", str(pin)], check=True)
+              subprocess.run([str(python), "examples/ci/test_audit_har_tree.py"], check=True)
       - name: Check offline research evidence regressions
         run: python scripts/test_verify_tplink_research.py
       - name: Check portable public download bytes

@@ -47,8 +47,10 @@ by its configured patterns; it does not audit every repository file.
 
 ## Experimental Studio source-checkout formats
 
-Studio is not installed by the alpha wheel. The four fixed identities
-are climate-recovery, climate-frozen, cosa and kasa-energy. The Lab v1
+Studio is not installed by the alpha wheel. The four default identities
+are climate-recovery, climate-frozen, cosa and kasa-energy. The optional
+network scope adds a distinct network-chaos v1 report with three fixed
+case IDs and pass/fail/error outcomes; it is not included in all or demo. The Lab v1
 schema has scenario/status/stages; Cosa compatibility v1 has consumer,
 revision, status, summary and cases; Kasa energy v1 uses version instead
 of revision and normalization outcomes instead of parser outcomes.

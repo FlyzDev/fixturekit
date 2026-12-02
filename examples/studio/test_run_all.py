@@ -13,6 +13,7 @@ from examples.studio import run_all
 from test_render_report import report as climate_report
 from test_compatibility_view import report as cosa_report
 from test_kasa_view import report as kasa_report
+from test_chaos_view import report as chaos_report
 
 
 class UnifiedTests(unittest.TestCase):
@@ -23,6 +24,8 @@ class UnifiedTests(unittest.TestCase):
         self.target = self.root / "run"
 
     def report(self, name, scratch):
+        if name == "network-chaos":
+            return chaos_report()
         if name == "cosa":
             return cosa_report()
         if name == "kasa-energy":
@@ -221,3 +224,38 @@ class UnifiedTests(unittest.TestCase):
         self.assertEqual(result["results"][0]["reason"], "child-output-limit")
         self.assertEqual(result["results"][1]["status"], "pass")
         self.assertFalse((self.target / "reports/cosa.json").exists())
+
+
+    def test_network_scope_is_explicit_and_collects_three_cases(self):
+        with patch.object(run_all, "execute", side_effect=self.report) as execute:
+            result = run_all.run("network", self.target)
+        self.assertEqual([call.args[0] for call in execute.call_args_list], ["network-chaos"])
+        self.assertNotIn("network-chaos", run_all.SCOPES["all"])
+        self.assertTrue(result["collection_complete"])
+        manifest = json.loads((self.target / "collection/manifest.json").read_text())
+        self.assertEqual(manifest["totals"]["passed"], 3)
+        self.assertIn("3.12", run_all.invocation("network-chaos"))
+
+    def test_network_preflight_rejects_missing_or_unsupported_binary(self):
+        with patch.object(run_all.shutil, "which", return_value="/synthetic/uv"), \
+                patch.object(run_all, "supports_native_network", return_value=True), \
+                patch.dict(run_all.os.environ, {"FIXTUREKIT_TOXIPROXY": "relative"}):
+            self.assertEqual(run_all.preflight("network")["status"], "error")
+            self.assertEqual(run_all.preflight("all")["status"], "pass" if run_all.supports_native_climate() else "error")
+        with patch.object(run_all.shutil, "which", return_value="/synthetic/uv"), \
+                patch.object(run_all, "supports_native_network", return_value=False), \
+                patch.object(run_all, "network_binary", return_value=self.root), \
+                patch.object(run_all, "run") as run, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(run_all.main(["--scope", "network", "--output-dir", str(self.target)]), 2)
+            self.assertIn("Linux and macOS", err.getvalue())
+            run.assert_not_called()
+        self.assertFalse(self.target.exists())
+
+    def test_network_child_exit_and_report_agree(self):
+        def command(args, cwd, env, stdout, timeout):
+            stdout.write(json.dumps(chaos_report()).encode())
+            return 0
+        with patch.object(run_all, "supports_native_network", return_value=True), \
+                patch.object(run_all, "network_binary", return_value=self.root), \
+                patch.object(run_all, "command", side_effect=command):
+            self.assertEqual(run_all.execute("network-chaos", self.root), chaos_report())

@@ -184,7 +184,9 @@ laboratory dependencies separate.
       recovery tests passed repeatedly on macOS ARM64.
 - [x] Hosted loopback network chaos pilot passed ([run 46848078932](https://github.com/FlyzDev/fixturekit/actions/runs/46848078932)).
 - [x] Optional Studio network report producer and offline viewer: all three real loopback checks passed on macOS with pinned Toxiproxy and Python 3.12; schema and failure regressions passed.
-- [ ] Verify hosted Studio network report artifact.
+- [x] Hosted standalone Studio network report workflow passed (run 46864986044).
+- [x] Explicit network scope in unified runner and collector passed on macOS (3/3; manifest hashes verified).
+- [ ] Verify hosted unified network scope and artifact.
 - [ ] Integrate with actual consumer client error handling and evaluate unified execution.
 - [ ] Manual Studio visual review.
 - [ ] Compare standalone simulator and generalize only proven scenario types.

@@ -53,3 +53,16 @@ jobs:
           name: loopback-studio-report
           path: ${{ runner.temp }}/chaos-report/
           if-no-files-found: error
+
+      - uses: astral-sh/setup-uv@v5
+      - name: Execute explicit unified network scope
+        run: |
+          export FIXTUREKIT_TOXIPROXY="$RUNNER_TEMP/toxiproxy-server"
+          python -m examples.studio.run_all --scope network --check
+          python -m examples.studio.run_all --scope network --output-dir "$RUNNER_TEMP/unified-network"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-network-report
+          path: ${{ runner.temp }}/unified-network/
+          if-no-files-found: error

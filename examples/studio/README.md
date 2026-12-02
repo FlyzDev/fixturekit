@@ -93,8 +93,7 @@ may retain handles or write their own files. Each command has a timeout;
 these are separate dependency environments,
 not OS security sandboxes, complete process-tree or resource isolation,
 or a guarantee of a fully locked transitive dependency graph. Only run
-trusted code and synthetic examples. Network Chaos is not part of this
-catalog yet. A separate manual Unified Studio execution workflow runs the full catalog
+trusted code and synthetic examples. Network Chaos is available only in the explicit network scope. A separate manual Unified Studio execution workflow runs the full catalog
 on Linux/macOS and the explicitly limited consumer catalog on Windows,
 including an early rejection check for unsupported Windows scopes.
 The full native Windows acceptance gate remains open.
@@ -267,6 +266,23 @@ Run viewer regression tests:
 
     python3 -m unittest discover -s examples/studio -v
 
-The optional [loopback network pilot](../network-chaos/README.md) can emit a
-separate three-case JSON report for the offline viewer. It is not included in
-collection scopes, the unified runner, or the recorded 36-check demo.
+## Optional network scope
+
+Build the trusted pinned Toxiproxy binary following the
+[loopback pilot instructions](../network-chaos/README.md). On Linux or macOS:
+
+    export FIXTUREKIT_TOXIPROXY="/absolute/path/to/toxiproxy-server"
+    python3 -m examples.studio.run_all --scope network --check
+    python3 -m examples.studio.run_all --scope network --output-dir studio-network
+
+This scope uses uv with Python 3.12 and released FixtureKit alpha 7.
+It does not download or authenticate the supplied proxy executable; verify
+the upstream source revision yourself. The runner produces three case outcomes,
+a dashboard and manifest. Native Windows is not accepted for this scope.
+It remains separate from the default all scope and recorded demo.
+To collect a previously generated network report without execution:
+
+    python3 -m examples.studio.collect_reports --scope network network-chaos.json --output-dir collected-network
+
+The pilot uses a synthetic HTTP client and loopback only; it is not real
+consumer resilience acceptance.

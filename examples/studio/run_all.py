@@ -29,11 +29,23 @@ def supports_native_climate():
     return sys.platform != "win32"
 
 
+def supports_native_network():
+    return sys.platform in ("linux", "darwin")
+
+
+def network_binary():
+    raw = os.environ.get("FIXTUREKIT_TOXIPROXY", "")
+    path = Path(raw)
+    if not raw or not path.is_absolute() or not path.is_file() or not os.access(path, os.X_OK):
+        return None
+    return path
+
+
 def preflight(scope):
     if scope not in SCOPES:
         raise ValueError("unknown scope")
     checks = []
-    for tool in ("git", "uv"):
+    for tool in (("uv",) if scope == "network" else ("git", "uv")):
         available = shutil.which(tool) is not None
         checks.append({"check": tool, "status": "pass" if available else "missing"})
     required = []
@@ -44,11 +56,19 @@ def preflight(scope):
         required.append("examples/scenario/requirements-lab.txt")
     if scope in ("all", "consumers"):
         required.append("examples/diff/requirements.txt")
+    if scope == "network":
+        checks.append({"check": "native-network-platform",
+                       "status": "pass" if supports_native_network() else "unsupported"})
+        checks.append({"check": "toxiproxy-binary",
+                       "status": "pass" if network_binary() is not None else "missing"})
+        required.append("examples/network-chaos/run_report.py")
     checks.append({"check": "requirements", "status": "pass" if all(
         (ROOT / path).is_file() for path in required) else "missing"})
     note = "Local prerequisites only; Python downloads, dependency resolution and network access are not tested."
     if scope in ("all", "climate") and not native_climate:
         note += " Native Windows cannot run the pinned Home Assistant climate lab. Use --scope consumers on Windows, or run the full catalog on Linux/macOS."
+    if scope == "network":
+        note += " Linux/macOS only. Set FIXTUREKIT_TOXIPROXY to the absolute path of a trusted pinned executable; preflight does not authenticate or execute it."
     return {"scope": scope, "status": "pass" if all(c["status"] == "pass" for c in checks)
             else "error", "checks": checks, "note": note}
 
@@ -126,6 +146,9 @@ def invocation(identity):
     if identity in SCOPES["climate"]:
         return prefix + ["3.14", "--with-requirements", "examples/scenario/requirements-lab.txt",
                          "python", "-m", "examples.scenario.run_lab", "--scenario", identity]
+    if identity == "network-chaos":
+        return prefix + ["3.12", "--with", "iot-fixturekit==0.1.0a7",
+                         "python", "examples/network-chaos/run_report.py"]
     base = prefix + ["3.13", "--with-requirements", "examples/diff/requirements.txt"]
     if identity == "cosa":
         return base + ["--with", "homeassistant==2025.12.5",
@@ -141,6 +164,8 @@ def execute(identity, scratch):
     if identity == "cosa":
         consumer = scratch / "cosa-upstream"
         prepare_cosa(consumer)
+    if identity == "network-chaos" and (not supports_native_network() or network_binary() is None):
+        raise ExecutionError("network-prerequisite-missing")
     path = scratch / "observation.json"
     with path.open("xb") as handle:
         code = command(invocation(identity), ROOT, environment(consumer), handle, 360)
@@ -222,6 +247,9 @@ def main(argv=None):
     if args.output_dir is None:
         parser.error("--output-dir is required for execution")
     if checks["status"] != "pass":
+        if args.scope == "network" and any(c["status"] == "unsupported" for c in checks["checks"]):
+            print("Network scope is currently limited to Linux and macOS.", file=sys.stderr)
+            return 2
         if any(c["status"] == "unsupported" for c in checks["checks"]):
             print("Native Windows cannot run the pinned Home Assistant climate lab. Use --scope consumers on Windows, or run the full catalog on Linux/macOS.", file=sys.stderr)
             return 2

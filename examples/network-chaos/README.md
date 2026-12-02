@@ -53,5 +53,5 @@ From the repository root, with the trusted pinned binary and released package in
 The report contains only three fixed case identifiers and pass/fail/error outcomes;
 no raw payloads, paths, ports, tokens, or tracebacks are serialized. The runner
 returns 0/1/2 for pass/fail/error respectively. The offline viewer can combine
-this report with other reports supplied explicitly. The unified runner, collection
-scopes and 36-check recorded demo do not include this optional pilot.
+this report with other reports supplied explicitly. The unified runner and collector support the explicit network scope; the default
+all scope and 36-check recorded demo remain unchanged. See the [Studio instructions](../studio/README.md).

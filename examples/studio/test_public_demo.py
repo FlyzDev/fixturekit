@@ -100,3 +100,12 @@ class PublicDemoTests(unittest.TestCase):
                 self.assertEqual(collect_reports.main(["--demo", "--output-dir", str(root / "new")]), 2)
             self.assertEqual(stdout.getvalue(), "")
             self.assertFalse((root / "new").exists())
+
+
+    def test_demo_network_scope_is_explicitly_unavailable(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stderr(io.StringIO()):
+            target = Path(tmp) / "network"
+            with self.assertRaises(SystemExit) as caught:
+                collect_reports.main(["--demo", "--scope", "network", "--output-dir", str(target)])
+            self.assertEqual(caught.exception.code, 2)
+            self.assertFalse(target.exists())

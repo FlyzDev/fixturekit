@@ -10,6 +10,7 @@ from .render_report import read_report, render_many, report_counts
 SCOPES = {
     "climate": ("climate-recovery", "climate-frozen"),
     "consumers": ("cosa", "kasa-energy"),
+    "network": ("network-chaos",),
     "all": ("climate-recovery", "climate-frozen", "cosa", "kasa-energy"),
 }
 EXIT = {"pass": 0, "fail": 1, "error": 2}
@@ -86,6 +87,8 @@ def main(argv=None):
     parser.add_argument("--scope", choices=SCOPES, default="all")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.demo and args.scope == "network":
+        parser.error("the recorded demo has no network report")
     if args.demo and args.reports:
         parser.error("--demo cannot be combined with report paths")
     if not args.demo and not args.reports:

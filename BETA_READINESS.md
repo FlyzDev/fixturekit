@@ -2264,3 +2264,19 @@ exact public comparison bytes, offline markup and CLI output.
 Historical recorded collections unchanged. Hosted viewer, public
 deployment and actual browser review of the new comparison pending.
 Beta HOLD.
+
+## Checkpoint 269: hosted comparison and browser acceptance
+
+Confirmed main c5a78c5 and viewer run 46935115544; Pages run
+46935114972 passed, downloaded public comparison HTML byte-matched.
+Unified Studio 46934932079 all three jobs passed, including summary
+steps. Downloaded three actual CI collections, verified all 13 files
+with the current viewer, compared with same-platform CP245/246
+collections from 46932673019. All ten reports identical, no status or
+data transitions, 96/96 recorded checks passed. Comparison JSON and
+HTML retained locally. Chrome 158.0.8127.107 headless at 320, 390,
+1280 CSS pixels: no page overflow, visible authored disclosure,
+three non-comparable stages, keyboard focus to detail and back,
+horizontal table scrolling where needed, no non-file requests.
+First-party browser evidence only, no screen-reader certification.
+No runtime or published Core changes. Beta HOLD.

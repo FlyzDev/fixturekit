@@ -30,10 +30,14 @@ def inspect_report(path, code, expected):
         return {**result, "report": "unreadable"}
     if len(raw) > run_lab.MAX_REPORT:
         return {**result, "report": "oversized"}
-    if b"<!DOCTYPE" in raw.upper():
+    try:
+        text = run_lab.report_text(raw)
+    except run_lab.ReportEncodingError:
+        return {**result, "report": "invalid-encoding"}
+    if "<!DOCTYPE" in text.upper():
         return {**result, "report": "doctype-rejected"}
     try:
-        root = ET.fromstring(raw)
+        root = ET.fromstring(text)
     except ET.ParseError:
         return {**result, "report": "malformed"}
     if root.tag not in ("testsuite", "testsuites"):

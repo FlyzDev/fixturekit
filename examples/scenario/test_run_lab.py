@@ -36,6 +36,18 @@ class ReportTests(unittest.TestCase):
             with self.subTest(xml=xml):
                 self.assertEqual(self.result(xml)["status"], "error")
 
+    def test_non_utf8_reports_rejected_before_xml_parsing(self):
+        for encoding in ("utf-16", "utf-16-le", "utf-16-be", "utf-32"):
+            with self.subTest(encoding=encoding):
+                self.report.write_bytes(
+                    "<!DOCTYPE testsuite><testsuite><testcase/></testsuite>".encode(encoding))
+                self.assertEqual(run_lab.test_result(self.report, 0, 1)["status"], "error")
+
+    def test_utf8_report_with_bom_and_declaration(self):
+        self.report.write_bytes(
+            '<?xml version="1.0" encoding="UTF-8"?><testsuite><testcase/></testsuite>'.encode("utf-8-sig"))
+        self.assertEqual(run_lab.test_result(self.report, 0, 1)["status"], "pass")
+
     def test_nonzero_runner_status_not_success(self):
         xml = "<testsuite><testcase/></testsuite>"
         self.assertEqual(self.result(xml, 1)["status"], "fail")

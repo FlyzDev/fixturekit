@@ -39,6 +39,22 @@ def run_command(args, cwd, timeout, env=None):
     ).returncode
 
 
+class ReportEncodingError(ValueError):
+    """Only UTF-8 JUnit reports are accepted."""
+
+
+def report_text(raw):
+    # pytest emits UTF-8. Inspect decoded text before the XML parser can
+    # auto-detect a different encoding and bypass the DTD guard.
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise ReportEncodingError("invalid-report-encoding") from None
+    if "\x00" in text:
+        raise ReportEncodingError("invalid-report-encoding")
+    return text
+
+
 def test_result(path, returncode, expected):
     """Accept only complete JUnit reports with the exact expected case count."""
     if returncode not in (0, 1):
@@ -46,9 +62,12 @@ def test_result(path, returncode, expected):
     try:
         with path.open("rb") as handle:
             raw = handle.read(MAX_REPORT + 1)
-        if len(raw) > MAX_REPORT or b"<!DOCTYPE" in raw.upper():
+        if len(raw) > MAX_REPORT:
             raise ValueError
-        root = ET.fromstring(raw)
+        text = report_text(raw)
+        if "<!DOCTYPE" in text.upper():
+            raise ValueError
+        root = ET.fromstring(text)
         cases = root.findall(".//testcase")
         if root.tag not in ("testsuite", "testsuites") or len(cases) != expected:
             raise ValueError

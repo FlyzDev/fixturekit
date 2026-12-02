@@ -41,6 +41,8 @@ class DiagnosticTests(unittest.TestCase):
             (b"<broken", "malformed"),
             (b"<!DOCTYPE x><testsuite/>", "doctype-rejected"),
             (b"<unknown/>", "unexpected-root"),
+            ("<!DOCTYPE testsuite><testsuite/>".encode("utf-16"), "invalid-encoding"),
+            ("<testsuite/>".encode("utf-16-le"), "invalid-encoding"),
         ):
             with self.subTest(expected=expected):
                 self.assertEqual(self.inspect(raw)["report"], expected)

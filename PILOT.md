@@ -53,6 +53,8 @@ Run python pilot_xml.py. The synthetic suffix must be rejected, while
 the documented placeholder passes. This is one selected XML field,
 not a complete scanner. Existing device-specific checks still matter.
 
+See [three concrete maintainer evaluations](examples/pilot/MAINTAINER_EVALUATIONS.md) for scoped Overkiz, PyISYox and Tuya examples. These are first-party rehearsals, not endorsements.
+
 ## 3. Compare against your existing workflow
 
 For one synthetic fixture or mock sequence, record the original test outcome,

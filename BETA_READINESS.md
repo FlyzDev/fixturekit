@@ -2561,3 +2561,16 @@ to current workflow and safe feedback. Exact documented XML snippet
 passed outside checkout using the installed published Alpha 9 wheel.
 Linked from README, evaluation guide, Pages and llms.txt. No third-party
 outreach or independent acceptance claimed. Beta HOLD.
+
+## Checkpoint 291: targeted maintainer evaluations
+
+Confirmed main 1a39a49 and pilot issue #1 updated. Inspected active
+Overkiz 05269c8, PyISYox 30b876c and Tuya Device Handlers 72a24cb.
+Three new synthetic Alpha 9 evaluations passed with pinned reviewed
+source files: nested-array Overkiz state, PyISYox SSL container versus
+three lexical patterns, and current Tuya loader null local strategy
+plus JSON datapoint normalization. Tuya SDK import initially required
+cryptography, explicitly pinned by upstream dev configuration; installed
+51.0.0 in disposable environment. Transitive deps not locked/audited.
+No actual fixtures fetched, no upstream modifications or outreach,
+no independent acceptance. Existing native candidate frozen. Beta HOLD.

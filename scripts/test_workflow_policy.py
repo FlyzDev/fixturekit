@@ -76,6 +76,11 @@ class WorkflowPolicyTests(unittest.TestCase):
         for path in ("tests", "tests/fixtures", "tests/fixtures/har"):
             self.assertIn("test ! -L " + path, steps[-1]["run"])
         self.assertIn("iot-fixturekit==0.1.0a10 --hash=sha256:9fd5b812c199084a924003c885a41a7294696a27bb3163d3d0e9f9e7e2edaf8b", steps[-2]["run"])
+        hosted = yaml.safe_load(Path(".github/workflows/har-consumer.yml").read_text())
+        check(hosted, "har-consumer.yml")
+        acceptance = hosted["jobs"]["fixture-audit"]["steps"]
+        self.assertEqual(acceptance[:5], steps[:5])
+        self.assertEqual(acceptance[6], steps[5])
 
     def test_reject_publication_gate_changes(self):
         for change in (

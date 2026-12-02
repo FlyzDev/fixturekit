@@ -1121,3 +1121,20 @@ rehearsal passed 9/9 in 0.05s test execution. Workflow policy
 The rehearsal requires network installation and trusted bootstrap;
 no fresh advisory scan or sandbox claim. Hosted acceptance pending.
 No new dependency pins, catalog changes or publication. Beta HOLD.
+
+## Checkpoint 197: published consumer acceptance and portable export
+
+Published consumer CI 46903656086 at ad887cc passed all seven
+jobs, including the three exact published-wheel switch rehearsals,
+three no-checkout quickstarts and the fixture audit.
+Stable HA and official harness remain 2026.11.3 at inspection;
+independent issues #1/#2 have no comments.
+
+Added a six-file export-only mode with portable installation and
+test instructions, no installation or venv in the export itself.
+The rehearsal reuses the exporter. Actual standalone macOS tests
+9/9 and fresh rehearsal 9/9 passed; exporter boundary tests 3/3,
+workflow policy 15/15. Linux CI exports the portable example as
+a seven-day artifact. New hosted artifact acceptance pending.
+No package or catalog changes, no fresh security audit of portable
+installation. Beta HOLD.

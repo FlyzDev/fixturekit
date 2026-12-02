@@ -47,3 +47,13 @@ a disposable virtual environment which can be removed after use.
 This is not a sandbox, and does not perform a fresh advisory scan.
 The manual published consumer CI workflow runs the same rehearsal
 on Linux, macOS and Windows.
+
+## Portable export
+
+    python scripts/run_published_switch_consumer.py --export-only --output-dir portable-switch-example
+
+This creates a six-file example without installing anything. It can
+be copied to another machine without the source repository. Follow
+its included README to install the hash-locked dependencies and
+run the tests. The manual consumer smoke workflow publishes the
+portable example as a seven-day CI artifact from its Linux job.

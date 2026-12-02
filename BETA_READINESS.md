@@ -2320,3 +2320,13 @@ comparison and return navigation in headless Chrome at 390px.
 Hosted acceptance pending. Static output requires regeneration after
 history changes and may leave an incomplete directory after interrupted
 writing. Beta HOLD.
+
+## Checkpoint 273: unified Studio command
+
+Confirmed main 8ac51e6 and viewer matrix 46935458217. Added a fixed
+nine-command source-checkout entry point with lazy dispatch, separate
+preflight and execution, first-run help and existing tool exit codes.
+Four new regressions including an offline demo/verify/history/compare/
+summary workflow; 164/164 Studio tests passed. Individual module
+commands remain supported. No published wheel, network service or
+runtime dependency change. New hosted acceptance pending. Beta HOLD.

@@ -17,6 +17,27 @@ not a new test execution. Use `--scope consumers` or `--scope climate`
 to collect only those recorded reports. Choose a new output directory.
 On Windows, use the Python launcher or executable available on your PATH.
 
+## One Studio command
+
+From a trusted source checkout, run:
+
+    python -m examples.studio --help
+    python -m examples.studio demo --output-dir studio-demo-01
+    python -m examples.studio verify studio-demo-01
+    python -m examples.studio summary studio-demo-01
+
+Open the generated dashboard.html in the demo directory. To execute
+the supported synthetic consumer catalog rather than view recorded data:
+
+    python -m examples.studio check --scope consumers
+    python -m examples.studio run --scope consumers --output-dir studio-run-01
+
+The same entry point exposes render, compare, history and github-summary.
+Use COMMAND --help to see each tool's options. Existing individual module
+commands remain supported, and underlying exit codes and output rules
+are preserved. Studio remains experimental source-checkout tooling,
+not an installed command in the published Alpha 9 Core wheel.
+
 ## First live run (recommended)
 
 Start with the recorded demo above. For your first actual test run, use

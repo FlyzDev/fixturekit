@@ -14,6 +14,27 @@ ARRAY = {"type": "array", "items": BOOL}
 
 
 class ProjectionResourceTests(unittest.TestCase):
+    def test_large_enum_array_uses_one_compiled_allowlist(self):
+        from iot_fixturekit.core import _validate_rule
+        options = ["state-" + str(i) for i in range(10000)]
+        child = {"type": "enum", "values": options}
+        rule = {"type": "array", "items": child, "max_items": 10000}
+        compiled = _validate_rule(rule)
+        self.assertEqual(compiled, {id(child): frozenset(options)})
+        data = [options[-1]] * 10000
+        self.assertEqual(project(data, rule), data)
+        self.assertEqual(len(options), 10000)
+        with self.assertRaisesRegex(FixtureError, "unexpected enum value"):
+            project(["other"], rule)
+
+    def test_shared_enum_rules_compile_per_call_without_stale_policy(self):
+        child = {"type": "enum", "values": ["on", "on", "off"]}
+        rule = {"type": "object", "fields": {"a": child, "b": child}}
+        self.assertEqual(project({"a": "on", "b": "off"}, rule), {"a": "on", "b": "off"})
+        child["values"][:] = ["off"]
+        with self.assertRaises(FixtureError):
+            project({"a": "on", "b": "off"}, rule)
+
     def test_exact_budget(self):
         with patch("iot_fixturekit.core.MAX_PROJECT_NODES", 4):
             self.assertEqual(project([True, False, True], ARRAY), [True, False, True])

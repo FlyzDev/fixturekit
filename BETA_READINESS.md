@@ -1742,3 +1742,19 @@ range check; its value was changed to isolate unit validation.
 No upstream bug or patch, complete XML schema, device compatibility,
 or independent review is claimed. New hosted acceptance pending.
 No Core version or publication change. Beta HOLD.
+
+## Checkpoint 232: Core enum projection resource improvement
+
+Checkpoint 231 Plugwise comparison job 46930489160 passed; the
+full comparison workflow was still in progress at inspection.
+A bounded synthetic 10,000-choice enum and 10,000-item projection
+took 3.1886 seconds in published Alpha 8 versus 0.0028 seconds
+in candidate source, returning equal values. Enum allowlists now
+compile once per rule identity per call during policy validation.
+Shared rule occurrence limits, empty-array validation and duplicate
+enum acceptance are retained. Two regressions cover large arrays
+and policy mutation between calls. Local Core 199/199 passed.
+Additional membership-set memory is required; no worst-case CPU
+or memory guarantee. New source requires hosted acceptance and
+fresh candidate distribution verification. Published Alpha 8
+is unchanged; independent review remains open. Beta HOLD.

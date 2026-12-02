@@ -189,3 +189,13 @@ all pending paths. It preserves occurrence-based node counts,
 direct-child text preflight, existing depth/text limits and LIFO
 visit order. Already-parsed values and trusted Python runtime
 settings remain part of the API boundary; this is not a sandbox.
+
+## Enum policy preparation (checkpoint 232, unreleased source)
+
+Validated enum rules are compiled into per-call immutable membership
+sets, reused for repeated values and shared rule objects. Existing
+policy depth, rule count and emitted-node limits still apply. This
+removes repeated validation and linear allowlist scans for ordinary
+JSON strings. The sets use additional memory proportional to distinct
+options; no new aggregate policy byte or CPU guarantee is claimed.
+Policies must remain trusted and must not mutate during projection.

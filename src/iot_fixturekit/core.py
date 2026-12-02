@@ -24,6 +24,7 @@ def _validate_rule(rule):
     """Validate the entire declared tree, even branches with no input items."""
     pending = [(rule, 0)]
     visited = 0
+    enums = {}
     while pending:
         current, depth = pending.pop()
         visited += 1
@@ -53,14 +54,17 @@ def _validate_rule(rule):
                 raise FixtureError("invalid array policy")
             pending.append((current["items"], depth + 1))
         elif kind == "enum":
-            options = current.get("values")
-            if not isinstance(options, list) or not options or not all(isinstance(v, str) for v in options):
-                raise FixtureError("invalid enum policy")
+            if id(current) not in enums:
+                options = current.get("values")
+                if not isinstance(options, list) or not options or not all(isinstance(v, str) for v in options):
+                    raise FixtureError("invalid enum policy")
+                enums[id(current)] = frozenset(options)
         elif kind in ("integer", "number"):
             low, high = current.get("min"), current.get("max")
             if any(type(v) not in (int, float) or (type(v) is float and not math.isfinite(v))
                    for v in (low, high)) or low > high:
                 raise FixtureError("numeric bounds required")
+    return enums
 
 
 def project(value, rule):
@@ -71,11 +75,11 @@ def project(value, rule):
     match an explicit enum. Numeric values can still be sensitive; reviewers
     must assess the field semantics before selecting a policy.
     """
-    _validate_rule(rule)
-    return _project(value, rule, [MAX_PROJECT_NODES])
+    enums = _validate_rule(rule)
+    return _project(value, rule, [MAX_PROJECT_NODES], enums)
 
 
-def _project(value, rule, remaining):
+def _project(value, rule, remaining, enums):
     # Count every emitted value, even when the same Python object appears
     # at multiple input positions. Do not return a partially projected tree.
     if remaining[0] <= 0:
@@ -94,8 +98,8 @@ def _project(value, rule, remaining):
         present = {k: child for k, child in optional.items() if k in value}
         if len(fields) + len(present) > remaining[0]:
             raise FixtureError("projection complexity limit")
-        result = {k: _project(value[k], child, remaining) for k, child in fields.items()}
-        result.update((k, _project(value[k], child, remaining)) for k, child in present.items())
+        result = {k: _project(value[k], child, remaining, enums) for k, child in fields.items()}
+        result.update((k, _project(value[k], child, remaining, enums)) for k, child in present.items())
         return result
     if kind == "array":
         limit = rule.get("max_items", 1000)
@@ -105,14 +109,9 @@ def _project(value, rule, remaining):
             raise FixtureError("invalid array")
         if len(value) > remaining[0]:
             raise FixtureError("projection complexity limit")
-        return [_project(item, rule["items"], remaining) for item in value]
+        return [_project(item, rule["items"], remaining, enums) for item in value]
     if kind == "enum":
-        options = rule.get("values")
-        if not isinstance(options, list) or not options or not all(
-            isinstance(item, str) for item in options
-        ):
-            raise FixtureError("invalid enum policy")
-        if not isinstance(value, str) or value not in options:
+        if not isinstance(value, str) or value not in enums[id(rule)]:
             raise FixtureError("unexpected enum value")
         return value
     if kind == "boolean":

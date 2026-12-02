@@ -142,3 +142,13 @@ All four cases retained the same findings. The walker reserves pending
 sibling counts without allocating a path tuple for every sibling.
 The input tree itself is still resident. These are single-run
 observations, not guaranteed resource bounds.
+
+## Checkpoint 232: large enum policy
+
+Single Mac mini Python 3.12.14 in-process synthetic observation:
+10,000 short enum choices and 10,000 repetitions of the final choice.
+Published Alpha 8: 3.1886 seconds; candidate: 0.0028 seconds.
+Both returned identical data. Timing excludes input construction and
+imports; this is not a general speedup, peak memory measurement, or
+worst-case guarantee. Per-call membership sets trade additional memory
+for avoiding repeated scans.

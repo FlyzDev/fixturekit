@@ -29,7 +29,8 @@ No production device or cloud access is needed.
       Cross-entry-point oversized-input rejection and audit error precedence
       passed; actual hook consumer checks passed. Broader mitigation review remains open.
 - [ ] Review distribution integrity, CI permissions and build reproducibility.
-      [Local archive and hook review](DISTRIBUTION_REVIEW.md) passed; reproducible build and hosted candidate checks remain open.
+      [Local archive and hook review](DISTRIBUTION_REVIEW.md) passed; same-environment wheel repeatability passed, source archive timestamp
+      reproducibility and hosted candidate checks remain open.
 - [x] Measure time, CPU and peak RSS on fixed representative synthetic fixtures
       ([measurements](RESOURCE_MEASUREMENTS.md)); worst-case bounds not established.
 

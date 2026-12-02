@@ -42,3 +42,28 @@ permissions and does not publish.
 Member checks and successful installation do not establish byte-for-byte
 build reproducibility or complete supply-chain safety. Independent
 review, reproducibility assessment and remaining beta gates stay open.
+
+## Controlled build repeatability
+
+Two independent clean local checkouts of a89a591 were built on macOS arm64
+with CPython 3.12.14, build 1.6.1, setuptools 84.2.1, wheel 0.48.0,
+packaging 26.4 and pyproject-hooks 1.3.3. Both builds used no build
+isolation in a disposable environment, SOURCE_DATE_EPOCH=1796199766
+(the commit timestamp), PYTHONHASHSEED=0 and TZ=UTC.
+
+The wheel files were byte-identical, SHA-256:
+`5974a54f3734558f87c415ccf0a86888e2a86926e87febe81b802bb37e7e74f8`.
+The source archives had identical member names, file contents and
+non-time member metadata, but differed in 97 member modification
+timestamps and the gzip header timestamp. Source archives were not
+byte-identical. This is local same-environment repeatability evidence,
+not independent or cross-platform reproducibility. Do not publish
+these rehearsal artifacts under the existing alpha version.
+
+The hosted release-check workflow previously failed to parse a quoted
+run scalar followed by unquoted arguments. It now uses a YAML block
+scalar, and ordinary CI checks workflow YAML syntax using PyYAML
+already installed through pre-commit. This is syntax validation, not
+full GitHub Actions semantic validation. The release-check build now
+uses the observed build tool versions and commit-derived epoch; source
+archive timestamp normalization remains an open task.

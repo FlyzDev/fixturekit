@@ -1,4 +1,4 @@
-# FixtureKit — checkpoint 345 product and operational status
+# FixtureKit — checkpoint 349 product and operational status
 
 Assessment on 2026-12-02. Evidence is revision-specific; this is a first-party
 assessment, not independent acceptance or a security certification.
@@ -32,6 +32,18 @@ consumer tests passed with a hash-verified Alpha 9 wheel, and hosted
 CI passed at the exact dependency-only commit. This is an existing
 development-only dependency migration, not independent adoption.
 No live service, production data or published FixtureKit bytes changed.
+
+## Current CI starter onboarding
+
+CP348 corrected both copyable CI workflow templates to the published
+Alpha 9 wheel and exact SHA-256. Local targeted regressions passed 40/40;
+a clean environment installed the pinned public wheel and completed both
+single-profile and mixed-profile audits. Historical Alpha 8 and current
+Alpha 9 starter ZIP bytes remain unchanged. The five-platform Core Tests
+run [46968457764](https://github.com/FlyzDev/fixturekit/actions/runs/46968457764)
+passed at the correction revision `0178e33`; replay, Tuya contributor and
+Pages workflows also passed. This is first-party evidence, not an external
+review. No Core runtime or published package changes were needed.
 
 ## Decision and priority order
 

@@ -1,4 +1,13 @@
-# Alpha 9 candidate — unreleased
+# Alpha 9 candidate acceptance and publication history
+
+**Published on GitHub and PyPI on 2026-12-02.** The original candidate
+assessment below predates publication; its release gates and statements
+about the then-current version are historical. See [release decision](RELEASE_DECISION.md)
+and [current product status](PROJECT_STATUS.md) for the current state.
+The exact public release verification is recorded in checkpoint 241 below.
+Beta remains HOLD pending independent review.
+
+## Original candidate assessment (before publication)
 
 The published package remains 0.1.0a8. The candidate has a new version,
 0.1.0a9, and only one runtime change since the Alpha 8 tag: compile

@@ -220,20 +220,42 @@ def prepare_locked(identity, scratch):
     return python
 
 
-def prepare_ha_candidate(identity, scratch):
-    if identity not in HA_CANDIDATE:
-        raise ValueError("unknown HA candidate identity")
-    lock_name = "climate" if identity in SCOPES["climate"] else identity
+def build_ha_candidate(candidate):
     if not supports_native_network():
         raise ExecutionError("ha-candidate-platform-unsupported")
     if not all((ROOT / path).is_file() for path in HA_INPUTS):
         raise ExecutionError("ha-candidate-input-missing")
-    candidate = scratch / "ha-candidate"
-    env = environment()
     if command(["uv", "run", "--no-project", "--python", "3.14",
                 "python", "scripts/probe_ha_wheels.py", "--output-dir", str(candidate)],
-               ROOT, env, subprocess.DEVNULL, 900):
+               ROOT, environment(), subprocess.DEVNULL, 900):
         raise ExecutionError("ha-candidate-build-failed")
+    return candidate
+
+
+class CandidateBundle:
+    """Reuse a successful build within one run, never a partial build."""
+    def __init__(self, root):
+        self.root = root
+        self.ready = None
+
+    def get(self):
+        if self.ready is None:
+            # A failed probe can leave files. Each attempt gets a new
+            # parent; only a successful probe is eligible for reuse.
+            with tempfile.TemporaryDirectory(prefix="attempt-", dir=self.root) as attempt:
+                candidate = build_ha_candidate(Path(attempt) / "ha-candidate")
+                target = self.root / "verified-candidate"
+                candidate.rename(target)
+                self.ready = target
+        return self.ready
+
+
+def prepare_ha_candidate(identity, scratch, *, bundle=None):
+    if identity not in HA_CANDIDATE:
+        raise ValueError("unknown HA candidate identity")
+    lock_name = "climate" if identity in SCOPES["climate"] else identity
+    candidate = build_ha_candidate(scratch / "ha-candidate") if bundle is None else bundle.get()
+    env = environment()
     directory = scratch / "locked-env"
     python = directory / "bin/python"
     if command(["uv", "venv", "--python", "3.14", str(directory)],
@@ -269,7 +291,7 @@ def invocation(identity, python=None):
     raise ValueError("unknown report identity")
 
 
-def execute(identity, scratch, *, ha_candidate=False):
+def execute(identity, scratch, *, ha_candidate=False, bundle=None):
     consumer = None
     if identity == "cosa":
         consumer = scratch / "cosa-upstream"
@@ -277,7 +299,7 @@ def execute(identity, scratch, *, ha_candidate=False):
     if identity in ("network-chaos", "kasa-network", "ha-network") and (not supports_native_network() or network_binary() is None):
         raise ExecutionError("network-prerequisite-missing")
     if ha_candidate and identity in HA_CANDIDATE:
-        python = prepare_ha_candidate(identity, scratch)
+        python = prepare_ha_candidate(identity, scratch, bundle=bundle) if bundle is not None else prepare_ha_candidate(identity, scratch)
     else:
         python = prepare_locked(identity, scratch) if identity in LOCKED else None
     path = scratch / "observation.json"
@@ -300,6 +322,13 @@ def run(scope, output_dir, *, progress=None, ha_candidate=False):
     create_output_directory(output)
     reports = output / "reports"
     reports.mkdir()
+    if ha_candidate:
+        with tempfile.TemporaryDirectory(prefix="fixturekit-ha-bundle-") as directory:
+            return _run_reports(scope, output, reports, progress, CandidateBundle(Path(directory)))
+    return _run_reports(scope, output, reports, progress, None)
+
+
+def _run_reports(scope, output, reports, progress, bundle):
     results = []
     paths = []
     for index, identity in enumerate(SCOPES[scope], 1):
@@ -308,8 +337,8 @@ def run(scope, output_dir, *, progress=None, ha_candidate=False):
         started = time.monotonic()
         try:
             with tempfile.TemporaryDirectory(prefix="fixturekit-unified-") as directory:
-                if ha_candidate and identity in HA_CANDIDATE:
-                    report = execute(identity, Path(directory), ha_candidate=True)
+                if bundle is not None and identity in HA_CANDIDATE:
+                    report = execute(identity, Path(directory), ha_candidate=True, bundle=bundle)
                 else:
                     report = execute(identity, Path(directory))
             path = reports / (identity + ".json")
@@ -342,7 +371,7 @@ def run(scope, output_dir, *, progress=None, ha_candidate=False):
             status = "error"
     summary = {"schema_version": 1, "scope": scope, "status": status,
                "results": results, "collection_complete": collected}
-    if ha_candidate:
+    if bundle is not None:
         summary["ha_dependency_mode"] = "experimental-candidate"
     with (output / "execution.json").open("x", encoding="utf-8") as handle:
         json.dump(summary, handle, indent=2, sort_keys=True)

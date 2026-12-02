@@ -378,11 +378,14 @@ wheel-only installation. The default invocation remains unchanged.
 
 HA Network additionally needs the trusted proxy binary configured as
 above. The option also works with all and extended. Both Climate scenarios use
-the same candidate lock, with separate disposable environments. Linux
-locked Climate acceptance remains pending; this is an opt-in experiment. Git, uv, a native compiler and the
-candidate source checkout are required. Preflight does not execute
-builds. Each selected HA report has its own temporary build and runtime
-environment, removed after execution. The execution summary identifies
+the same candidate lock, with separate disposable environments. Direct
+and opt-in Climate checks passed hosted Linux/macOS; this remains an
+opt-in experiment. Git, uv, a native compiler and the candidate source
+checkout are required. Preflight does not execute builds. A successful
+source-wheel build is reused only within the current run; each selected
+HA report has its own temporary runtime environment. Failed partial
+builds are removed and not reused. The shared bundle and all runtime
+environments are removed after execution. No cross-run cache is used. The execution summary identifies
 the experimental mode; report and collection schemas remain unchanged.
 A failed build or install cannot fall back to the unlocked path.
 This is not a sandbox, a fresh advisory scan or a signed attestation.

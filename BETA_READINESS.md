@@ -618,3 +618,26 @@ than only the manifest. Local diagnostic regressions 7/7, runner
 17/17 and workflow policy 14/14 passed. Default resolution remains
 unchanged until the repeated candidate acceptance is assessed.
 Beta HOLD; independent review remains open.
+
+## Checkpoint 171: per-run HA candidate build reuse
+
+Repeat hosted candidate run 46887142241 at bd16dde passed both OS
+jobs, including locked direct and opt-in Climate. Newer run
+46887926987 passed both Climate stages; remaining jobs pending at
+inspection. A successful verified source-wheel bundle is now reused
+only within one Studio invocation, while each report retains a
+fresh isolated runtime environment and hash-checked wheel install.
+Partial failed builds are discarded; subsequent reports may try a
+fresh build. There is no persistent cache or unlocked fallback.
+This is not a sandbox; the bundle remains within the trusted
+synthetic execution boundary. Local Studio regressions 123/123
+passed, and real macOS locked Climate passed 12/12 with collection
+integrity 3/3. Two scenario durations totaled 89.2 seconds versus
+104.4 in the earlier single sample; this is not a controlled
+benchmark. Full extended candidate CI now exercises all seven
+reports and retains complete collection and partial failure
+evidence, replacing the narrow HA-network-only opt-in step.
+Default execution remains unchanged: native compiler/build
+prerequisites and Windows compatibility need an explicit
+default-mode decision; extended candidate acceptance pending.
+Independent review and beta HOLD remain.

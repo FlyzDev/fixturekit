@@ -421,8 +421,55 @@ class UnifiedTests(unittest.TestCase):
         with patch.object(run_all, "execute", side_effect=lambda name, scratch, **kw: self.report(name, scratch)) as execute:
             result = run_all.run("consumers", self.target, ha_candidate=True)
         self.assertEqual(result["ha_dependency_mode"], "experimental-candidate")
-        self.assertEqual(execute.call_args_list[0].kwargs, {"ha_candidate": True})
+        self.assertTrue(execute.call_args_list[0].kwargs["ha_candidate"])
+        self.assertIsInstance(execute.call_args_list[0].kwargs["bundle"], run_all.CandidateBundle)
         self.assertEqual(execute.call_args_list[1].kwargs, {})
+
+    def test_bundle_reuses_only_successful_build(self):
+        root = self.root / "bundle"
+        root.mkdir()
+        bundle = run_all.CandidateBundle(root)
+        def build(path):
+            path.mkdir()
+            (path / "marker").write_text("verified")
+            return path
+        with patch.object(run_all, "build_ha_candidate", side_effect=build) as builder:
+            first = bundle.get()
+            self.assertEqual(bundle.get(), first)
+            self.assertEqual(builder.call_count, 1)
+            self.assertEqual((first / "marker").read_text(), "verified")
+            self.assertEqual(list(root.iterdir()), [first])
+
+    def test_bundle_failed_attempt_is_not_reused(self):
+        root = self.root / "bundle"
+        root.mkdir()
+        bundle = run_all.CandidateBundle(root)
+        def build(path):
+            path.mkdir()
+            if bundle.ready is None and not attempts:
+                attempts.append(path)
+                (path / "partial").touch()
+                raise run_all.ExecutionError("ha-candidate-build-failed")
+            attempts.append(path)
+            return path
+        attempts = []
+        with patch.object(run_all, "build_ha_candidate", side_effect=build):
+            with self.assertRaisesRegex(run_all.ExecutionError, "ha-candidate-build-failed"):
+                bundle.get()
+            self.assertIsNone(bundle.ready)
+            self.assertEqual(list(root.iterdir()), [])
+            ready = bundle.get()
+        self.assertNotEqual(attempts[0], attempts[1])
+        self.assertFalse((ready / "partial").exists())
+
+    def test_climate_reports_share_bundle_but_not_runtime_scratch(self):
+        with patch.object(run_all, "execute", side_effect=lambda name, scratch, **kw: self.report(name, scratch)) as execute:
+            result = run_all.run("climate", self.target, ha_candidate=True)
+        first, second = execute.call_args_list
+        self.assertIs(first.kwargs["bundle"], second.kwargs["bundle"])
+        self.assertNotEqual(first.args[1], second.args[1])
+        self.assertFalse(first.kwargs["bundle"].root.exists())
+        self.assertEqual(result["status"], "pass")
 
     @unittest.skipUnless(os.name == "posix", "POSIX process-group cleanup")
     def test_failed_command_stops_descendants(self):

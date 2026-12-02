@@ -72,3 +72,64 @@ class EditorGuiTests(unittest.TestCase):
         self.assertEqual(entries[1].get(), '99')
         click('Run')
         self.assertIn('"status": "fail"', report.get('1.0', 'end'))
+
+    def test_close_protects_applied_unsaved_steps_and_failed_save(self):
+        from pathlib import Path
+        import tempfile
+        import tkinter as tk
+        from tkinter import ttk
+        from unittest.mock import Mock, patch
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'scenario.json'
+            dialogs = Mock()
+            dialogs.asksaveasfilename.return_value = str(path)
+            dialogs.askopenfilename.return_value = str(path)
+            messages = Mock()
+            messages.askyesno.return_value = False
+            root = tk.Tk()
+            root.withdraw()
+            self.addCleanup(root.destroy)
+            model = build_window(root, tk, ttk, dialogs, messages)
+            root.update()
+
+            def descendants(widget):
+                for child in widget.winfo_children():
+                    yield child
+                    yield from descendants(child)
+
+            buttons = {w.cget('text'): w for w in descendants(root) if isinstance(w, ttk.Button)}
+            def click(label):
+                buttons[label].invoke()
+                root.update()
+
+            def attempt_close(expect_destroy):
+                messages.askyesno.reset_mock()
+                with patch.object(root, 'destroy') as destroy:
+                    root.tk.call(root.protocol('WM_DELETE_WINDOW'))
+                    self.assertEqual(destroy.called, expect_destroy)
+                    self.assertEqual(messages.askyesno.called, not expect_destroy)
+
+            attempt_close(True)
+            click('Add')
+            attempt_close(False)
+            self.assertEqual(len(model.steps), 1)
+            click('Save new…')
+            self.assertTrue(path.exists())
+            attempt_close(True)
+            click('Add')
+            click('Save new…')  # existing filename must not mark the document saved
+            messages.showerror.assert_called()
+            attempt_close(False)
+            click('New')
+            self.assertEqual(len(model.steps), 2)
+            click('Open…')
+            self.assertEqual(len(model.steps), 2)
+            messages.askyesno.return_value = True
+            click('Open…')
+            self.assertEqual(len(model.steps), 1)
+            messages.askyesno.return_value = False
+            attempt_close(True)
+            click('Remove')
+            self.assertEqual(len(model.steps), 0)
+            attempt_close(False)

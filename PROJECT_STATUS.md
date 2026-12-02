@@ -1,4 +1,4 @@
-# FixtureKit — checkpoint 342 product and operational status
+# FixtureKit — checkpoint 345 product and operational status
 
 Assessment on 2026-12-02. Evidence is revision-specific; this is a first-party
 assessment, not independent acceptance or a security certification.
@@ -24,6 +24,14 @@ Tuya starter: exact public download and hosted 3/3 platform acceptance
 (run 46945051851). Native Windows EXE remains an unsigned local review
 candidate only. Eight public portable archives include historical
 Alpha 8 downloads; they are not eight independently supported products.
+
+An additional existing first-party report-contract consumer was
+upgraded from Alpha 5 to Alpha 9 in CP343–345. The two existing
+FixtureKit report tests passed unchanged in isolation; all nine
+consumer tests passed with a hash-verified Alpha 9 wheel, and hosted
+CI passed at the exact dependency-only commit. This is an existing
+development-only dependency migration, not independent adoption.
+No live service, production data or published FixtureKit bytes changed.
 
 ## Decision and priority order
 

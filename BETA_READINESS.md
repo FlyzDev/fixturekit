@@ -2931,3 +2931,14 @@ approval, immutable flag and public digest checks, and future version
 update to the paired protected PyPI workflow/rehearsal. Historical
 assets remain unchanged; no publication or new candidate. Future
 immutable publication is unexercised. Beta HOLD.
+
+## Checkpoint 345: existing report-contract consumer migration
+
+A first-party consumer using a development-only Alpha 5 hash pin
+was upgraded to the exact published Alpha 9 wheel. Two existing
+report-contract tests passed unchanged, then all nine local tests
+passed with the hash-verified wheel in a fresh environment. Hosted
+CI passed at the dependency-only commit. Private consumer identifiers
+and run links are retained locally, not disclosed in this public
+repository. No live service, production data or published artifact
+changes. Independent review remains open; Beta HOLD.

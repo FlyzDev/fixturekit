@@ -39,7 +39,7 @@ Choose a workflow rather than installing every optional engine:
 | Prepare a Tuya test fixture | [Tuya contributor guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) |
 | Add fixture checks to CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
 | Replay failure and recovery in my tests | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |
-| Author and run synthetic device scenarios | [Scenario Preview P1 ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip) / [Setup and limitations](examples/scenario/PORTABLE.md) |
+| Author and run synthetic device scenarios | [Scenario Preview P2 ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p2.zip) / [Setup and limitations](examples/scenario/PORTABLE.md) (P2 fixes unsaved-step loss on close; [historical P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip)) |
 | Inspect Studio reports | [Recorded demo](https://flyzdev.github.io/fixturekit/studio-demo/) |
 
 See the [current quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md) for a first audit without Git or uv, then the bundled consumer demo; see [CONTRIBUTING.md](CONTRIBUTING.md) for pilot feedback.

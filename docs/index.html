@@ -42,7 +42,7 @@ pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/ci/README.md#one-file-har-ci-setup-networked-runner"><strong>Audit HAR files in CI</strong><span>One YAML file, pinned Alpha 10, reviewed HTTP archive fixtures. GitHub and PyPI access required.</span></a>
 <a href="downloads/fixturekit-response-replay-a9.zip"><strong>Replay failures offline</strong><span>Test a synthetic failure and recovery sequence (ZIP).</span></a>
 <a href="tuya-contributor/"><strong>Prepare a Tuya fixture</strong><span>Local review candidate with upstream mask checks and a starter ZIP.</span></a>
-<a href="downloads/fixturekit-scenario-preview-p1.zip"><strong>Author device regression scenarios</strong><span>Climate and switch editor, virtual time and synthetic replay (Python 3.12 source ZIP).</span></a>
+<a href="downloads/fixturekit-scenario-preview-p2.zip"><strong>Author device regression scenarios</strong><span>Climate and switch editor, virtual time and synthetic replay (Python 3.12 source ZIP).</span></a>
 <a href="studio-demo/"><strong>Explore Studio reports</strong><span>Inspect a recorded dashboard. No installation.</span></a>
 </div>
 <p>Start with one workflow. Core and the current starter ZIPs require no Home Assistant installation.</p></section>
@@ -63,8 +63,9 @@ pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <p><a href="downloads/fixturekit-studio-desktop-p2.pyz">Download Studio Desktop P2 (Python ZipApp)</a> · <a href="downloads/fixturekit-studio-desktop-p2.pyz.sha256">SHA-256 checksum</a>. Verify the archive, then run with Python 3.9+ and the desktop command (Tk and a graphical session required). Offline CLI is available without Tk.</p>
 <p>Studio remains experimental and separate from the published alpha wheel. Recorded and authored demonstrations are not independent endorsement.</p></section>
 <section><h2>Build synthetic device regression scenarios</h2>
-<p>Scenario Preview P1 combines a structured Tk editor, deterministic virtual time, offline replay and counts-only regression results. Choose climate or switch, define independent responses and expectations, and test without Home Assistant or physical devices.</p>
-<p><a href="downloads/fixturekit-scenario-preview-p1.zip">Download Scenario Preview P1 (ZIP)</a> · <a href="downloads/fixturekit-scenario-preview-p1.zip.sha256">SHA-256 checksum</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/scenario/PORTABLE.md">Setup and limitations</a></p>
+<p>P2 fixes loss of applied unsaved steps on close. <a href="downloads/fixturekit-scenario-preview-p1.zip">Historical P1</a> (<a href="downloads/fixturekit-scenario-preview-p1.zip.sha256">SHA-256</a>) remains available for pinned consumers; save before closing P1.</p>
+<p>Scenario Preview P2 combines a structured Tk editor, deterministic virtual time, offline replay and counts-only regression results. Choose climate or switch, define independent responses and expectations, and test without Home Assistant or physical devices.</p>
+<p><a href="downloads/fixturekit-scenario-preview-p2.zip">Download Scenario Preview P2 (ZIP)</a> · <a href="downloads/fixturekit-scenario-preview-p2.zip.sha256">SHA-256 checksum</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/scenario/PORTABLE.md">Setup and limitations</a></p>
 <p>Python 3.12 and package access for hash-pinned Alpha 10 dependencies are required. Tk is optional. This is an experimental source bundle, not an installer or a new PyPI release. Independent review remains open.</p></section>
 <section><h2>Real integration examples</h2>
 <p><a href="https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests">Cosa V2</a> uses FixtureKit to project synthetic thermostat API responses into regression fixtures.

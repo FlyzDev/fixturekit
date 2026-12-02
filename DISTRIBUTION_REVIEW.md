@@ -108,3 +108,29 @@ provenance verification, a complete source allowlist, or a safe parser
 for untrusted archives. A malicious party could modify both archives.
 The fixed wheel inventory may need an explicit update when packaging
 tools or the package layout change. Published alpha files are unchanged.
+
+## Alpha 9 cross-host reproduction (checkpoint 257)
+
+Rebuilt the exact published revision 33f04e6a0abf74160ca6be573ce46a3d6f4d7ea9
+in a clean detached macOS ARM64 checkout using CPython 3.12.14 and
+the revision's hash-locked release-build environment (26 installed
+packages). Epoch 1796231149, PYTHONHASHSEED=0, TZ=UTC, no build isolation.
+Compared with the exact accepted Linux CI artifacts (46931422432).
+The wheel matched byte-for-byte, SHA256
+f07ea7f6a5cf6985ecb8216639d7ede2c4ba840f50bb7f464ac13e8afc642288.
+All 15 wheel and 116 source file contents matched. The normalized
+sdist differed: 176338 bytes on macOS vs 176337 on Linux. Tar member
+order, modes, timestamps, types and sizes matched; all 137 members
+differed in uid/gid/uname/gname. Gzip headers matched.
+
+Added opt-in --canonical-owner to the trusted-output normalizer.
+It sets uid/gid to zero and owner/group names to empty strings, leaving
+the original timestamp-only behavior as default. Applying it to both
+already-built archives on the same macOS host produced identical
+bytes (SHA256 928c590740cce655f22428154666e120bebe9f48b024a24cbee2dc3bae6e02ca).
+Five normalizer regressions passed, including ownership and idempotence.
+This isolates a specific cross-host metadata difference but does not
+prove independent cross-host canonical compression reproducibility.
+The published Alpha 9 archives, hashes, release tag and publication
+workflow remain unchanged. The canonical copies are local experiments,
+not release candidates or replacement artifacts.

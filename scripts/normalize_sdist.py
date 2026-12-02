@@ -1,4 +1,4 @@
-"""Normalize timestamps in a trusted, locally built FixtureKit source archive.
+"""Normalize timestamps and optionally ownership in trusted FixtureKit build output.
 
 Not a general archive sanitizer or a tool for untrusted downloads.
 Never extracts files or overwrites input/output.
@@ -14,7 +14,7 @@ MAX_BYTES = 16 * 1024 * 1024
 MAX_MEMBERS = 2048
 
 
-def normalize(source, destination, epoch):
+def normalize(source, destination, epoch, *, canonical_owner=False):
     source, destination = Path(source), Path(destination)
     if type(epoch) is not int or not 0 <= epoch <= 0xFFFFFFFF:
         raise ValueError("invalid epoch")
@@ -50,7 +50,7 @@ def normalize(source, destination, epoch):
             members.append(member)
         if not members:
             raise ValueError("empty archive")
-        # Preserve names, content, order and non-time member metadata.
+        # Preserve names, content, order and modes. Ownership is optional.
         # Exclusive output creation; no filesystem extraction.
         created = False
         try:
@@ -64,6 +64,9 @@ def normalize(source, destination, epoch):
                             normalized = copy.copy(member)
                             normalized.mtime = epoch
                             normalized.pax_headers = {}
+                            if canonical_owner:
+                                normalized.uid = normalized.gid = 0
+                                normalized.uname = normalized.gname = ""
                             if member.isfile():
                                 with archive.extractfile(member) as content:
                                     output.addfile(normalized, content)
@@ -80,9 +83,12 @@ def main(argv=None):
     parser.add_argument("source", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--epoch", type=int, required=True)
+    parser.add_argument("--canonical-owner", action="store_true",
+                        help="Normalize archive ownership to numeric zero and empty names.")
     args = parser.parse_args(argv)
     try:
-        normalize(args.source, args.destination, args.epoch)
+        normalize(args.source, args.destination, args.epoch,
+                  canonical_owner=args.canonical_owner)
     except (OSError, ValueError, tarfile.TarError, EOFError):
         print("Source archive normalization failed.", file=sys.stderr)
         return 2

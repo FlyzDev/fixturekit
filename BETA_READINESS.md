@@ -2086,3 +2086,16 @@ adapter milestone complete within the demonstrated synthetic scope.
 No full transport coverage, independent adoption or new release.
 Remaining engineering priorities include reproducibility and actual
 accessibility review. Beta HOLD.
+
+## Checkpoint 257: Alpha 9 cross-host build reproduction
+
+Rebuilt exact published revision in a clean detached macOS ARM64
+worktree with its hash-locked build environment. Twine and distribution
+checks passed. Wheel exact match to accepted Linux artifact; 15/15
+wheel and 116/116 source file contents equal. Source archive differs
+in uid/gid/uname/gname on all 137 members; order and other compared
+metadata equal. Added opt-in canonical ownership normalizer and a
+regression (5/5 total). Both existing archives canonicalized on the
+same host match exactly. Independent cross-host canonical compression
+and Windows reproduction remain open. Published release bytes and
+publication workflow unchanged; no release or beta promotion.

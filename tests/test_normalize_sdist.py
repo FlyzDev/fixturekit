@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from normalize_sdist import normalize
 
 
-def archive(path, mtime, *, extra=None):
+def archive(path, mtime, *, extra=None, uid=12, gid=34, owner=""):
     with gzip.GzipFile(filename=str(path), mode="wb", mtime=int(mtime)) as raw:
         with tarfile.open(fileobj=raw, mode="w", format=tarfile.PAX_FORMAT) as out:
             root = tarfile.TarInfo("demo")
@@ -22,8 +22,9 @@ def archive(path, mtime, *, extra=None):
             file = tarfile.TarInfo("demo/README.md")
             file.mtime = mtime
             file.mode = 0o644
-            file.uid = 12
-            file.gid = 34
+            file.uid = uid
+            file.gid = gid
+            file.uname = file.gname = owner
             file.size = 4
             out.addfile(file, io.BytesIO(b"demo"))
             if extra is not None:
@@ -50,6 +51,24 @@ class NormalizationTests(unittest.TestCase):
         self.assertTrue(a.exists() and b.exists())
         z = self.root / "z.gz"
         normalize(x, z, 1000)
+        self.assertEqual(x.read_bytes(), z.read_bytes())
+
+    def test_optional_canonical_ownership(self):
+        a, b, x, y, z = [self.root / name for name in
+                         ("a.gz", "b.gz", "x.gz", "y.gz", "z.gz")]
+        archive(a, 100, uid=501, gid=20, owner="build-a")
+        archive(b, 200, uid=1001, gid=1001, owner="build-b")
+        normalize(a, x, 1000, canonical_owner=True)
+        normalize(b, y, 1000, canonical_owner=True)
+        self.assertEqual(x.read_bytes(), y.read_bytes())
+        with tarfile.open(x) as t:
+            for member in t:
+                self.assertEqual((member.uid, member.gid, member.uname,
+                                  member.gname), (0, 0, "", ""))
+            file = t.getmember("demo/README.md")
+            self.assertEqual(file.mode, 0o644)
+            self.assertEqual(t.extractfile(file).read(), b"demo")
+        normalize(x, z, 1000, canonical_owner=True)
         self.assertEqual(x.read_bytes(), z.read_bytes())
 
     def test_existing_destination_not_overwritten(self):

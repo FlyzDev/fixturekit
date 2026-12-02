@@ -2612,3 +2612,16 @@ negative media-mask rejection with no output, and 5/5 tests passed.
 Added three-platform hosted workflow and landing links. Hosted and
 public download acceptance pending. Core, P1/P2 and native candidate
 unchanged. No independent adoption. Beta HOLD.
+
+## Checkpoint 295: public Tuya starter acceptance
+
+Confirmed main 93e76be, Pages 46944848905 success. Downloaded public
+ZIP, checksum, index.html and llms.txt; all four exact checkout bytes.
+ZIP 21803 bytes SHA-256
+982e40f2203e492c4414cf55d66db450afdc2670d8f523f2e532ab5cb4e85666.
+Fresh outside-checkout Python 3.12.14 venv, no-cache wheel install
+with exact hashes, only Alpha 9 installed. Positive, negative/no output,
+repeat/no overwrite and 5/5 tests passed. New workflow had no prior run;
+explicitly dispatched three-platform run 46945051851 at 93e76be,
+initially queued. Issues #1 and #2 still zero comments. No independent
+feedback, upstream outreach or Core/native change. Beta HOLD.

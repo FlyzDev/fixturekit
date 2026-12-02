@@ -2637,3 +2637,12 @@ media rejection before write reconfirmed on separate synthetic inputs.
 Aggregate measurements and reusable adapted measurement script retained.
 Machine timing is not human maintenance time or independent acceptance.
 No upstream outreach, Core or native changes. Beta HOLD.
+
+## Checkpoint 297: focused maintainer invitation
+
+Confirmed main 7d5443d. Added a concise voluntary Tuya trial with
+public exact starter, hosted three-platform evidence, measured overhead,
+limitations and a concrete local-script alternative. Decision is gated
+on genuine independent feedback; no upstream PR, issue or comment.
+Both existing FixtureKit review issues still had zero comments.
+No new binary, Core or archive change. Beta HOLD.

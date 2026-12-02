@@ -40,3 +40,5 @@ upstream change, full upstream suite or time-savings claim.
 Public delivery accepted at checkpoint 295: Pages run [46944848905](https://github.com/FlyzDev/fixturekit/actions/runs/46944848905), ZIP/checksum/landing/llms bytes matched the checkout; fresh outside-checkout installation and all five tests passed. Hosted three-platform acceptance is tracked separately in [46945051851](https://github.com/FlyzDev/fixturekit/actions/runs/46945051851).
 
 Hosted acceptance completed 3/3. See [workflow measurements](MEASUREMENTS.md) for the first-party manual extraction comparison and its limitations.
+
+For a short voluntary maintainer evaluation, see [MAINTAINER_TRIAL.md](MAINTAINER_TRIAL.md).

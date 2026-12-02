@@ -57,6 +57,8 @@ See [three concrete maintainer evaluations](examples/pilot/MAINTAINER_EVALUATION
 
 For the prioritized Tuya contributor workflow, download the [portable Tuya starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-tuya-contributor-a9.zip.sha256)), or try the [single-command preparation helper](examples/tuya-contributor/README.md), which keeps the four existing upstream media/alarm mask requirements.
 
+[Tuya maintainer trial](examples/tuya-contributor/MAINTAINER_TRIAL.md): compare the helper with the current manual workflow and tell us whether the dependency is worthwhile.
+
 ## 3. Compare against your existing workflow
 
 For one synthetic fixture or mock sequence, record the original test outcome,

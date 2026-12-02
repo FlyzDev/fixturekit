@@ -269,6 +269,13 @@ these projects are already integrated or endorse FixtureKit.
 
 ## Current priorities
 
+Checkpoint 297: the Tuya contributor starter has passed public and
+three-platform functional acceptance. The [focused maintainer trial](examples/tuya-contributor/MAINTAINER_TRIAL.md)
+is ready for voluntary evaluation. Freeze further Tuya-specific feature
+expansion until a genuine external need is identified; accept a local
+script as a valid competing solution. Do not count first-party work as
+independent adoption.
+
 Checkpoint 290: freeze native Windows prototyping at the local unsigned
 review candidate. Public P2 remains available. Prioritize a maintainer
 using one existing test, actionable independent feedback, and reducing

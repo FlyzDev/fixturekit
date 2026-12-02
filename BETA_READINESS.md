@@ -2837,3 +2837,15 @@ verification remain. Separate read-only manual Linux/macOS workflow;
 no catalog promotion. Preparation/runner/verifier regressions and
 workflow policy checks passed locally. Fresh stable hosted acceptance
 pending. Beta HOLD.
+
+## Checkpoint 314: stable TP-Link hosted acceptance
+
+Confirmed main 288d99f and completed manual run 46953164577 (2/2).
+Downloaded and verified 18/18 evidence files, 38 pilot source hashes
+and 22 toolchain hashes, six recorded source substitutions. Exact
+inventories: Linux 129, macOS 132, complete advisory scans with zero
+known findings. Two passing scoped lifecycle tests, identical seven-
+observation trace bytes on both platforms and historical replay.
+Stable research acceptance achieved; default catalog and public
+artifacts unchanged, no full integration or independent review claim.
+Beta HOLD.

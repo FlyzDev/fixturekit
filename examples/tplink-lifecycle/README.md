@@ -408,3 +408,18 @@ Use the same trusted checkout and locked research tools as before:
 The separate manual read-only stable workflow is restricted to Linux
 and macOS on main. No default Studio catalog or published distribution
 changes. Stable hosted acceptance remains open.
+
+## Checkpoint 314: hosted stable research acceptance
+
+Manual run [46953164577](https://github.com/FlyzDev/fixturekit/actions/runs/46953164577)
+at 288d99f42d8deabfd2a36cc7840768097aa12a3c passed Linux and macOS.
+Both nine-file evidence bundles downloaded and independently
+rechecked by the repository verifier against that revision: 19 pilot
+source hashes and 11 toolchain input hashes per platform, three exact
+source-to-wheel hash substitutions, active inventories and complete
+advisory coverage (129 Linux, 132 macOS; zero known findings). Both
+scoped lifecycle tests passed, seven observations each, trace bytes
+identical to each other and the historical replay trace. Evidence is
+unsigned; this is first-party scoped stable acceptance, not independent
+attestation, physical-device, full integration or Studio catalog acceptance.
+No change to published artifacts or default catalog.

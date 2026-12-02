@@ -67,7 +67,7 @@ of the shared helper from revision 7a48e9b (Cosa c992f93, Tapo eced872).
 Each records the source revision and SHA-256 in REPLAY_CONTRACT.md.
 Both consumers passed hosted acceptance of the helper migration.
 Offline provenance checks now enforce the exact reviewed digest
-(Cosa 85d0bca, Tapo dd85117); their new hosted runs remain pending.
+(Cosa 85d0bca, Tapo dd85117); hosted acceptance passed.
 The copies require deliberate synchronization on updates. The helper
 is experimental example code, not a public Core API or a general replay
 engine. No additional dependencies are needed beyond the example lock.

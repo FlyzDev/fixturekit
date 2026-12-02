@@ -2071,3 +2071,18 @@ Tapo provenance hosted workflows passed 3/3; Cosa ordinary job
 passed, replay job pending at inspection. Pages deployment and
 public download verification remain pending. No real transport,
 independent adoption or new Core release. Beta HOLD.
+
+## Checkpoint 256: public response replay starter acceptance
+
+Cosa provenance run 46933656646 passed both jobs; Tapo previously
+passed all three. FixtureKit 349ceba source replay workflow 46933796506,
+platform matrix 46933796588 (5/5) and Pages 46933794958 passed.
+Downloaded public ZIP, checksum, landing page and llms.txt; all four
+matched checkout bytes. Verified SHA256 and exact five-member archive
+inventory (17524 bytes), extracted outside checkout, installed the
+exact Alpha 9 wheel without cache using hash and binary requirements.
+Standalone replay tests 4/4 passed. Marked the second-consumer shared
+adapter milestone complete within the demonstrated synthetic scope.
+No full transport coverage, independent adoption or new release.
+Remaining engineering priorities include reproducibility and actual
+accessibility review. Beta HOLD.

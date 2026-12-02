@@ -133,7 +133,10 @@ laboratory dependencies separate.
 - [x] Validate through the real Cosa API client: ten synthetic success/error
       replay cases passed locally and consumer hosted CI passed.
       [Cosa replay tests](https://github.com/FlyzDev/cosa-ha/tree/main/replay_tests).
-- [ ] Extend replay to a second consumer and define a reusable adapter contract.
+- [x] Extend replay to a second consumer and define a reusable adapter contract.
+      Cosa and Tapo use the same reviewed test-only helper; hosted acceptance
+      passed. Portable Alpha 9 response replay starter verified from public URL.
+      Independent adoption and full transport coverage remain open.
 - [ ] Evaluate HAR Capture on synthetic HAR inputs before adding an adapter.
 - [x] Evaluate DeepDiff on synthetic fixtures: 11 local tests passed
       ([example](examples/diff/README.md)); hosted verification passed.
@@ -273,9 +276,9 @@ within their tested scopes. Cosa and Tapo first-party regression and
 replay work and the Plugwise helper example demonstrate practical
 consumer workflows. They do not demonstrate external adoption.
 
-Next engineering priorities are a concrete remaining consumer replay
-contract (a second actual consumer, distinct from the Cosa HTTP replay),
-release/distribution reproducibility and real accessibility review.
+Next engineering priorities are release/distribution reproducibility and
+real accessibility review. The second-consumer replay contract was accepted
+within its synthetic test scope at checkpoint 256.
 Keep the pre-release TP-Link research scope separate from stable HA;
 reassess stable upstream support before promotion. The structured HAR
 experiment was blocked at checkpoint 216 and remains unvalidated;

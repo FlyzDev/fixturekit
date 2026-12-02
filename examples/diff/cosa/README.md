@@ -52,3 +52,26 @@ environment with Home Assistant 2026.9.0, DeepDiff 9.2.1 and released
 FixtureKit 0.1.0a6. The hosted workflow targets Python 3.13 and the
 consumer's replay Home Assistant version; hosted verification is separate.
 The consumer source is not vendored. Cosa is Apache-2.0.
+
+## Generate a compatibility report
+
+Using the same pinned clean consumer checkout and optional dependencies:
+
+    PYTHONPATH="$PWD:$PWD/cosa-comparison-upstream" python -m examples.diff.cosa.compatibility > compatibility.json
+
+The version-1 report records the consumer revision, twelve fixed case IDs,
+difference-category counts, observed parser and projection outcomes, and
+whether each case matched the reviewed expectation. A rejected input can
+be an expected successful test. The overall status is about observed versus
+expected behavior, not compatibility of every possible device payload.
+
+Exit codes: 0 all cases matched; 1 observed mismatch (report emitted);
+2 incomplete execution (no JSON emitted, fixed diagnostic on stderr).
+The checkout must be clean and at the pinned revision. No arbitrary
+mutation descriptions, parser plugins or external inputs are accepted.
+The report excludes raw values, input paths, exception text and credentials.
+The clean-checkout guard and report are not source authentication or a
+privacy guarantee. Use a fresh output filename; shell redirection itself
+can overwrite a file.
+
+The existing parser tests remain independent of this report producer.

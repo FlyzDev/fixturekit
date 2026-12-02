@@ -114,8 +114,10 @@ laboratory dependencies separate.
 - [x] Bounded comparison adapter, reused by both climate scenarios; hosted checks passed.
 - [x] Actual Cosa parser comparison: 12 local mutation cases distinguish
       diff, parser and fixture policy outcomes ([example](examples/diff/cosa/README.md)).
-- [ ] Verify hosted consumer comparison; evaluate a reusable compatibility
-      report without conflating shape differences and parser failures.
+- [x] Hosted consumer comparison passed.
+- [x] Fixed Cosa compatibility report: observed diff counts, parser and
+      projection outcomes, reviewed expectation matching and CLI exit status.
+- [ ] Verify hosted report and design a bounded read-only report viewer.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
       ([example](examples/ha-lab/README.md)); hosted verification passed.

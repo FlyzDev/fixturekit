@@ -37,3 +37,11 @@ jobs:
       - run: python -m pip install -r examples/diff/requirements.txt homeassistant==2025.12.5
       - name: Compare actual parser and fixture policy
         run: PYTHONPATH="$PWD:$RUNNER_TEMP/cosa-comparison" python -m unittest discover -s examples/diff/cosa -v
+      - name: Generate observed compatibility matrix
+        run: PYTHONPATH="$PWD:$RUNNER_TEMP/cosa-comparison" python -m examples.diff.cosa.compatibility > "$RUNNER_TEMP/cosa-compatibility.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cosa-compatibility
+          path: ${{ runner.temp }}/cosa-compatibility.json
+          if-no-files-found: error
+          retention-days: 7

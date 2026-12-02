@@ -130,7 +130,8 @@ laboratory dependencies separate.
       aggregate status; local four-report collection verified.
 - [x] Hosted consumer collection and climate artifacts verified.
 - [x] Fixed single-entry execution runner across separate dependency environments.
-- [ ] Verify fresh full runner on CI; improve first-run UX, visual review and beta readiness.
+- [x] Local prerequisite check, progress on stderr and fixed failure diagnostics.
+- [ ] Verify fresh full runner on CI; complete visual review and beta readiness.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
       ([example](examples/ha-lab/README.md)); hosted verification passed.

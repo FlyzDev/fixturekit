@@ -7,7 +7,11 @@ There is no server, JavaScript, remote asset, or connection to Home Assistant.
 ## Run the complete Studio catalog
 
 From a trusted FixtureKit source checkout, with Python 3.9+, Git and uv
-available on PATH:
+available on PATH. Check local prerequisites without running tests:
+
+    python3 -m examples.studio.run_all --check
+
+Then run the catalog:
 
     python3 -m examples.studio.run_all --output-dir studio-full-01
 
@@ -23,13 +27,20 @@ selected report is present and consistent with its process exit code,
 `collection/dashboard.html` and `collection/manifest.json` are generated.
 Open that dashboard locally in a browser. `execution.json` records the
 status of each selected observation and whether collection completed.
+Progress messages and elapsed case times go to stderr; stdout remains
+JSON for scripting. Use `--quiet` to suppress progress. The prerequisite
+check only checks tool availability and local requirement files; it does
+not test internet access or resolve dependencies.
 A missing or invalid report cannot produce an overall pass, and later
 observations still execute after a failed child. Valid test failure/error
 reports are preserved.
 
 The output directory must be new. Exit codes: 0 pass, 1 unexpected test
 behavior, 2 execution/report/collection error. Child stderr is not included
-in output; for diagnosis use the individual example commands below.
+in output. Incomplete observations record fixed reason codes, including
+child-timeout, consumer-setup-failed, consumer-revision-mismatch,
+missing-or-invalid-report, child-result-mismatch and execution-or-output-error.
+For detailed diagnosis use the individual example commands below.
 Each command has a timeout; these are separate dependency environments,
 not OS security sandboxes, complete process-tree or resource isolation,
 or a guarantee of a fully locked transitive dependency graph. Only run

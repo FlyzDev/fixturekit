@@ -1,5 +1,7 @@
 """Orchestration checks without installing dependencies or contacting devices."""
 import json
+import io
+from contextlib import redirect_stdout, redirect_stderr
 from pathlib import Path
 import subprocess
 import tempfile
@@ -46,7 +48,7 @@ class UnifiedTests(unittest.TestCase):
         self.assertFalse(result["collection_complete"])
         self.assertFalse((self.target / "collection").exists())
         self.assertEqual(len(list((self.target / "reports").glob("*.json"))), 3)
-        self.assertEqual(result["results"][2], {"id": "cosa", "status": "error", "report": False})
+        self.assertEqual(result["results"][2], {"id": "cosa", "status": "error", "report": False, "reason": "child-timeout"})
 
     def test_existing_output_prevents_execution(self):
         self.target.mkdir()
@@ -86,3 +88,44 @@ class UnifiedTests(unittest.TestCase):
         self.assertTrue(result["collection_complete"])
         self.assertEqual(result["status"], "fail")
         self.assertEqual(json.loads((self.target / "collection/manifest.json").read_text())["totals"]["failed"], 1)
+
+    def test_check_does_not_execute_or_create_output(self):
+        with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
+                patch.object(run_all, "run") as run, redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(run_all.main(["--check"]), 0)
+        run.assert_not_called()
+        self.assertEqual(json.loads(out.getvalue())["status"], "pass")
+        self.assertFalse(self.target.exists())
+
+    def test_missing_tool_before_execution(self):
+        with patch.object(run_all.shutil, "which", return_value=None), \
+                patch.object(run_all, "run") as run, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(run_all.main(["--output-dir", str(self.target)]), 2)
+        run.assert_not_called()
+        self.assertIn("Missing prerequisites: git, uv", err.getvalue())
+        self.assertFalse(self.target.exists())
+
+    def test_progress_does_not_contaminate_json_stdout(self):
+        with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
+                patch.object(run_all, "execute", side_effect=self.report), \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(run_all.main(["--scope", "consumers", "--output-dir", str(self.target)]), 0)
+        self.assertEqual(json.loads(out.getvalue())["status"], "pass")
+        self.assertIn("[1/2] cosa: starting", err.getvalue())
+        self.assertIn("Collecting validated reports", err.getvalue())
+
+    def test_quiet_suppresses_progress(self):
+        with patch.object(run_all.shutil, "which", return_value="/synthetic/tool"), \
+                patch.object(run_all, "execute", side_effect=self.report), \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(run_all.main(["--quiet", "--scope", "consumers", "--output-dir", str(self.target)]), 0)
+        self.assertEqual(json.loads(out.getvalue())["status"], "pass")
+        self.assertEqual(err.getvalue(), "")
+
+    def test_invalid_child_report_has_fixed_reason(self):
+        def command(args, cwd, env, stdout, timeout):
+            stdout.write(b"not-json")
+            return 2
+        with patch.object(run_all, "command", side_effect=command):
+            with self.assertRaisesRegex(run_all.ExecutionError, "^missing-or-invalid-report$"):
+                run_all.execute("kasa-energy", self.root)

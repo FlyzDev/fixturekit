@@ -15,10 +15,16 @@ class Markup(HTMLParser):
         self.links = []
         self.remote = []
         self.tags = []
+        self.regions = []
+        self.column_headers = 0
 
     def handle_starttag(self, tag, attrs):
         self.tags.append(tag)
         a = dict(attrs)
+        if a.get("role") == "region":
+            self.regions.append(a)
+        if tag == "th" and a.get("scope") == "col":
+            self.column_headers += 1
         if "id" in a:
             self.ids.append(a["id"])
         if tag == "a":
@@ -42,6 +48,22 @@ class DashboardLayoutTests(unittest.TestCase):
         self.assertIn("30</strong><span>Passed", output)
         self.assertEqual(output.count('class="run-card"'), 3)
         self.assertIn("@media print", output)
+
+    def test_keyboard_regions_and_return_navigation(self):
+        output = render_many([climate_report(), climate_report(), cosa_report(), kasa_report()])
+        markup = Markup()
+        markup.feed(output)
+        labels = [region.get("aria-label") for region in markup.regions]
+        self.assertEqual(len(labels), 4)
+        self.assertEqual(len(set(labels)), 4)
+        self.assertTrue(all(region.get("tabindex") == "0" for region in markup.regions))
+        self.assertEqual(markup.column_headers, 16)
+        self.assertEqual(markup.links.count("#top"), 5)
+        self.assertIn(".lab-table:focus-visible", output)
+        self.assertIn(".table-scroll,.lab-table{overflow:visible}", output)
+        single = Markup()
+        single.feed(render_many([climate_report()]))
+        self.assertEqual(single.links.count("#top"), 1)
 
     def test_attention_is_driven_by_status_not_counts(self):
         failure = climate_report()

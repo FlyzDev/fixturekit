@@ -99,5 +99,5 @@ def section(report, index, metric_cards):
 <p>python-kasa {VERSION} · {summary["projection_not_run"]} policy checks not run · {summary["projection_filtered"]} filtered</p>
 <p>Expected invalid values and conversion errors are matched observations, not successful device operations. A mismatch can indicate a normalized-value difference.</p>
 <div class="metrics">{metrics}</div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Energy compatibility matrix"><table><thead><tr><th>Case</th><th>Difference</th><th>Normalization</th><th>Policy</th><th>Expectation</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Run {index} Kasa energy compatibility matrix"><table><thead><tr><th scope="col">Case</th><th scope="col">Difference</th><th scope="col">Normalization</th><th scope="col">Policy</th><th scope="col">Expectation</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>"""

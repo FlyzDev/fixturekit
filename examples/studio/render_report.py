@@ -134,7 +134,7 @@ def report_section(report, index=1):
     return f"""<section id="run-{index}" class="report-section">
 <div class="hero"><h2>Run {index} · {scenario_label}</h2><span class="state {overall}">{overall.upper()}</span></div>
 <div class="metrics">{metric_cards(counts)}</div>
-<div class="lab-table"><table><thead><tr><th>Stage</th><th>Result</th><th>Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="lab-table" tabindex="0" role="region" aria-label="Run {index} execution stages"><table><thead><tr><th scope="col">Stage</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>"""
 
 
@@ -153,6 +153,8 @@ def render_many(reports):
     statuses = [report["status"] for report in reports]
     overall = "error" if "error" in statuses else "fail" if "fail" in statuses else "pass"
     sections = "".join(report_section(report, index) for index, report in enumerate(reports, 1))
+    if len(reports) > 1:
+        sections = sections.replace("</section>", '<a class="back-top" href="#top">Back to overview</a></section>')
     metrics = metric_cards(counts)
     if len(reports) == 1:
         title = report_title(reports[0])
@@ -212,13 +214,13 @@ p{{color:var(--muted);margin:8px 0}}.hero{{display:flex;align-items:center;justi
 table{{width:100%;border-collapse:collapse;text-align:left;background:var(--panel)}}th,td{{padding:13px;border-bottom:1px solid var(--line);vertical-align:top}}
 thead th{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}}tbody th{{font-weight:600}}tbody tr:nth-child(even){{background:#202832}}
 .state{{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.5px;white-space:nowrap}}.pass{{color:var(--ok)}}.fail,.error{{color:var(--bad)}}.not-run{{color:var(--muted)}}
-a{{color:var(--accent);text-underline-offset:3px}}a:focus-visible,.table-scroll:focus-visible{{outline:2px solid var(--accent);outline-offset:3px}}
+a{{color:var(--accent);text-underline-offset:3px}}a:focus-visible,.table-scroll:focus-visible,.lab-table:focus-visible{{outline:2px solid var(--accent);outline-offset:3px}}
 .report-section{{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#151b22;scroll-margin-top:12px;min-width:0}}.report-section h2{{margin:0 0 8px;overflow-wrap:anywhere}}
-.expected{{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:5px;max-width:240px}}.lab-table{{overflow-x:auto}}
+.expected{{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:5px;max-width:240px}}.lab-table{{overflow-x:auto;max-width:100%}}
 .report-section:target{{outline:2px solid var(--accent);outline-offset:3px}}.table-scroll{{overflow-x:auto;max-width:100%}}.table-scroll table{{min-width:570px}}
 footer{{margin-top:28px;color:var(--muted);font-size:13px}}.back-top{{display:inline-block;margin-top:16px}}
 @media(max-width:600px){{main{{padding:22px 12px}}.metrics{{grid-template-columns:repeat(2,minmax(0,1fr))}}.run-grid{{grid-template-columns:1fr}}.report-section{{padding:12px}}th,td{{padding:8px}}}}
-@media print{{:root{{color-scheme:light;--bg:#fff;--panel:#fff;--line:#ccc;--text:#111;--muted:#333;--accent:#064a70;--ok:#12613c;--bad:#9b2418}}body,.report-section,tbody tr:nth-child(even){{background:#fff}}main{{max-width:none;padding:0}}.run-card,.metric{{break-inside:avoid}}.report-section{{break-before:auto}}tr{{break-inside:avoid}}.table-scroll{{overflow:visible}}.table-scroll table{{min-width:0}}.back-top{{display:none}}}}
+@media print{{:root{{color-scheme:light;--bg:#fff;--panel:#fff;--line:#ccc;--text:#111;--muted:#333;--accent:#064a70;--ok:#12613c;--bad:#9b2418}}body,.report-section,tbody tr:nth-child(even){{background:#fff}}main{{max-width:none;padding:0}}.run-card,.metric{{break-inside:avoid}}.report-section{{break-before:auto}}tr{{break-inside:avoid}}.table-scroll,.lab-table{{overflow:visible}}.table-scroll table{{min-width:0}}.back-top{{display:none}}}}
 </style></head><body><main id="top"><header><div class="eyebrow">FixtureKit Studio / local report viewer</div>
 <div class="hero"><h1>{title}</h1><span class="state {overall}">{overall.upper()}</span></div>
 <p>{intro}</p></header>

@@ -185,7 +185,7 @@ Supply two or more existing reports (up to 32, each limited to 64 KiB):
 The dashboard summarizes all supplied runs with overview cards, check counts,
 and links to each detailed report. Non-passing reports are highlighted for
 review, and compatibility mismatches show the expected category and outcomes.
-The layout includes narrow-screen tables and a light print stylesheet.
+Each report has a return-to-overview link in a multi-report dashboard. Table regions are keyboard-focusable and named by run, with explicit row and column headers. The layout includes narrow-screen tables and a light print stylesheet. These structural checks do not replace browser or assistive-technology acceptance.
 An error takes precedence over a failure, and any failure prevents an overall
 PASS. Counts are summed across supplied reports, including repeated runs.
 The order is the supplied file order, not a verified history or timestamp.

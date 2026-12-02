@@ -116,3 +116,15 @@ disposable pinned upstream tests. No forced dependency override.
 Await fresh hosted Climate audit, standalone lab and platform
 acceptance before closing the Pillow gate. Independent review
 remains a real blocker.
+
+## Climate hosted acceptance — checkpoint 165
+
+Historical Climate Pillow gate closed for the tested official
+HA 2026.11.3 harness: local 129-package and hosted Linux
+127-package inventories had zero known findings, Pillow 13.0.0
+confirmed. Shared scenario and standalone lab passed, as did all
+eight workflows at d3ea1f8. Supported unified matrix 46884849584:
+96/96 checks and 13/13 files reverified. New metadata-based audit
+inventory replaces pip freeze to include bootstrap pip in future
+hosted coverage; validation pending. Full native Windows Climate,
+transitive locking and independent review remain open. Beta HOLD.

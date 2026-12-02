@@ -411,3 +411,20 @@ now requires a fresh inventory audit, verifies its coverage and
 retains audit evidence before scenario execution. Hosted acceptance
 is pending; the prior Pillow gate is remediated locally but not
 closed until the new hosted checks pass.
+
+## Official Climate hosted acceptance — checkpoint 165
+
+At d3ea1f8, shared scenario run 46884849518 and standalone lab
+46884849507 passed. Downloaded Linux audit inventory contained 127
+packages, including HA and pytest-homeassistant 2026.11.3, Pillow
+13.0.0 and FixtureKit 0.1.0a8. Exact advisory coverage for that
+inventory: zero affected, no skipped entries. Local macOS 129
+package result remained zero affected. This closes the historical
+Pillow 12.3.0 compatibility/advisory blocker for the tested
+Climate dependency set. It is not a full environment lock.
+
+The hosted audit used pip freeze, which omits bootstrap pip.
+For future runs the audit enumerates actual installed metadata
+via the existing inventory helper, including bootstrap packages.
+A local comparison against the 129-package advisory report passed
+exactly. The revised hosted inventory collection awaits fresh CI.

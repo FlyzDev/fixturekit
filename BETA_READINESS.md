@@ -523,3 +523,19 @@ inventory audit with exact coverage. See SUPPLY_CHAIN_REVIEW.md.
 Local remediation of Pillow established; hosted closure pending.
 Independent review and full native Windows Climate remain open.
 Beta HOLD.
+
+## Checkpoint 165: Climate dependency gate
+
+Historical Pillow advisory blocker is remediated in the tested
+official harness. Hosted Linux shared Climate 46884849518 and HA
+lab 46884849507 passed. Downloaded audit evidence: 127 packages,
+zero known findings, exact coverage of the recorded inventory;
+HA/pytest-homeassistant 2026.11.3, Pillow 13.0.0, Alpha 8 verified.
+Local macOS 129 packages clean. All eight workflows at d3ea1f8
+passed. Unified run 46884849584 collections reverified: Linux and
+macOS 36/36 each; Windows consumers 24/24; 13 files total.
+Prior hosted pip freeze excluded bootstrap pip; subsequent inventory
+now uses installed metadata and a bounded advisory request timeout.
+Local exact metadata coverage passed; revised hosted audit pending.
+No full dependency lock or independent certification claimed.
+Beta HOLD for remaining independent review and scope gates.

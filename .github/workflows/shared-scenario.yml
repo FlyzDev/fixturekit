@@ -35,10 +35,10 @@ jobs:
       - name: Audit complete installed Climate inventory
         run: |
           mkdir "$RUNNER_TEMP/climate-audit"
-          python -m pip freeze > "$RUNNER_TEMP/climate-audit/inventory.txt"
+          python -c 'from scripts.audit_dependency_lock import INVENTORY; exec(INVENTORY)' > "$RUNNER_TEMP/climate-audit/inventory.txt"
           python -m venv "$RUNNER_TEMP/climate-audit-env"
           "$RUNNER_TEMP/climate-audit-env/bin/python" -m pip install pip-audit==2.10.1
-          "$RUNNER_TEMP/climate-audit-env/bin/python" -m pip_audit -r "$RUNNER_TEMP/climate-audit/inventory.txt" --no-deps --disable-pip -f json -o "$RUNNER_TEMP/climate-audit/advisories.json"
+          "$RUNNER_TEMP/climate-audit-env/bin/python" -m pip_audit -r "$RUNNER_TEMP/climate-audit/inventory.txt" --no-deps --disable-pip --timeout 15 -f json -o "$RUNNER_TEMP/climate-audit/advisories.json"
           python -c 'import json,sys,pathlib; from scripts.audit_dependency_lock import assess; p=pathlib.Path(sys.argv[1]); r=assess((p/"inventory.txt").read_text(),json.loads((p/"advisories.json").read_text())); print(r); assert r["affected"]==0' "$RUNNER_TEMP/climate-audit"
       - name: Retain Climate audit evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

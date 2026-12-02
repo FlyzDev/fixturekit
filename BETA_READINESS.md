@@ -1280,3 +1280,23 @@ before subprocess build and direct pin drift. Workflow policy
 files or concurrent mutation. No lock, catalog or published
 package changes; fresh hosted execution of this change pending.
 Beta HOLD.
+
+## Checkpoint 205: wheel metadata consistency
+
+Early inventory gate run 46907689472 at 58b2314 passed both
+platforms. Both downloaded nine-file bundles verified, including
+129/132 active packages, 54 pilot and HA source digests and zero
+known advisory findings. Both traces matched the public sample
+byte-for-byte. At 73d3085 Core, replay and Pages passed; new
+research run 46908179005 pending at inspection. Stable HA/harness
+remain 2026.11.3 and independent issues #1/#2 have no comments.
+
+The offline verifier additionally checks recorded wheel identity,
+candidate status, platform, architecture, Python ABI and patch,
+uv pin, fixed pure-wheel build epochs and the four expected HA
+output digest entries. The output files and wheel binaries are
+not retained, so only metadata consistency is verified. Four
+real hosted bundles (two current and two historical) passed.
+Verifier 14/14, runner 8/8, policy 15/15 passed. Standard CI
+exercises the verifier; no redundant native trial dispatched.
+No runtime lock, catalog or published package changes. Beta HOLD.

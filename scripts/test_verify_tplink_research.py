@@ -23,11 +23,20 @@ class EvidenceTests(unittest.TestCase):
         for i, (name, old) in enumerate(verifier.SOURCES.items()):
             new = str(i + 1) * 64
             scratch = scratch.replace(old.encode(), new.encode())
-            wheels[name] = {"source_sha256": old, "wheel_sha256": new}
+            wheels[name] = {"source_sha256": old, "wheel_sha256": new,
+                            "platform": "linux", "python": "3.14.10", "status": "candidate",
+                            "wheel": ("habluetooth-7.2.2-cp314-cp314-linux_x86_64.whl",
+                                      "pyric-0.1.6.3-py2.py3-none-any.whl",
+                                      "pyturbojpeg-1.8.3-py3-none-any.whl")[i]}
+            if i:
+                wheels[name]["source_date_epoch"] = 1704067200
         (self.root / "tplink.txt").write_bytes(scratch)
-        self.write("build-evidence.json", {"original_lock_sha256": verifier.digest(self.source),
+        self.write("build-evidence.json", {"status": "research-only-observed-not-attested", "original_lock_sha256": verifier.digest(self.source),
                    "scratch_lock_sha256": verifier.digest(scratch), "wheels": wheels})
-        self.write("ha-toolchain-evidence.json", {"revision": self.revision, "platform": "linux",
+        self.write("ha-toolchain-evidence.json", {"revision": self.revision, "platform": "linux", "architecture": "x86_64",
+                   "python": "3.14.10", "python_abi": "cpython-314-x86_64-linux-gnu",
+                   "uv": "uv 0.13.12", "schema_version": 1, "status": "observed-not-attested",
+                   "output_sha256": {n: "0" * 64 for n in ("climate.txt", "cosa.txt", "ha-network.txt", "wheel-manifests.json")},
                    "input_sha256": {name: verifier.digest(name.encode()) for name in verifier.INPUTS}})
         (self.root / "inventory.txt").write_text("example==1.0\n")
         self.write("advisories.json", {"dependencies": [{"name": "example", "version": "1.0", "vulns": []}]})
@@ -128,6 +137,31 @@ class EvidenceTests(unittest.TestCase):
         self.write("advisories.json", {"dependencies": [{"name": "other", "version": "1.0", "vulns": []}]})
         with self.assertRaisesRegex(ValueError, "active lock"):
             self.verify()
+
+    def test_wrong_wheel_metadata_rejected(self):
+        path = self.root / "build-evidence.json"
+        original = path.read_bytes()
+        for key, value in (("wheel", "other-7.2.2-cp314-cp314-linux_x86_64.whl"),
+                           ("platform", "darwin"), ("python", "3.14.9"),
+                           ("status", "published")):
+            data = json.loads(original)
+            data["wheels"]["habluetooth-7.2.2.tar.gz"][key] = value
+            self.write(path.name, data)
+            with self.assertRaisesRegex(ValueError, "wheel identity"):
+                self.verify()
+        path.write_bytes(original)
+
+    def test_wrong_toolchain_metadata_rejected(self):
+        path = self.root / "ha-toolchain-evidence.json"
+        original = path.read_bytes()
+        for key, value in (("python_abi", "cpython-313"), ("uv", "uv 0.1.0"),
+                           ("output_sha256", {})):
+            data = json.loads(original)
+            data[key] = value
+            self.write(path.name, data)
+            with self.assertRaises(ValueError):
+                self.verify()
+        path.write_bytes(original)
 
     def test_corruption(self):
         for name in ("tplink.txt", "lifecycle.json", "advisories.json", "ha-toolchain-evidence.json"):

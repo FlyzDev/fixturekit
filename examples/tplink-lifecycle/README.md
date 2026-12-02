@@ -342,3 +342,15 @@ the active lock for the current platform; this checks names and
 versions, not extras resolution semantics. Unrelated working-tree
 changes are outside this check. Source hashes are still checked again
 after execution. This is not isolation against concurrent mutation.
+
+## Checkpoint 205: recorded wheel metadata consistency
+
+The offline verifier checks the recorded wheel names, candidate status,
+Python minor and patch, platform, architecture, ABI and tool version
+against the fixed research scope. The two pure Python wheel build
+epochs must match the fixed epoch. Four HA probe output digest entries
+must have the expected names and digest format; their output files are
+not retained, so their bytes cannot be independently checked here.
+Native wheel tags are restricted to the documented Linux/macOS
+architecture families. This is metadata consistency, not binary
+verification or provenance attestation.

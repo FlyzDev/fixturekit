@@ -89,6 +89,49 @@ def locked_inventory(raw, platform):
     return expected
 
 
+def check_build_metadata(build, tools):
+    """Check recorded wheel identities against the observed toolchain."""
+    platform = tools["platform"]
+    architecture = tools["architecture"]
+    python = tools["python"]
+    abi = tools["python_abi"]
+    if (type(tools["schema_version"]) is not int or tools["schema_version"] != 1
+            or tools["status"] != "observed-not-attested"
+            or build["status"] != "research-only-observed-not-attested"
+            or not re.fullmatch(r"3\.14\.[0-9]+", python)
+            or int(python.rsplit(".", 1)[1]) < 2
+            or not re.fullmatch(r"uv 0\.13\.12(?: \([^\r\n]+\))?", tools["uv"])):
+        raise ValueError("unexpected research toolchain metadata")
+    if platform == "linux" and architecture in ("x86_64", "aarch64"):
+        native = "linux_" + architecture
+        expected_abi = "cpython-314-" + architecture + "-linux-gnu"
+    elif platform == "darwin" and architecture in ("arm64", "x86_64"):
+        native = r"macosx_[0-9]+_[0-9]+_" + architecture
+        expected_abi = "cpython-314-darwin"
+    else:
+        raise ValueError("unsupported recorded platform or architecture")
+    if abi != expected_abi:
+        raise ValueError("recorded Python ABI mismatch")
+    outputs = tools["output_sha256"]
+    if (set(outputs) != {"climate.txt", "cosa.txt", "ha-network.txt", "wheel-manifests.json"}
+            or any(not re.fullmatch(r"[0-9a-f]{64}", h) for h in outputs.values())):
+        raise ValueError("unexpected toolchain output digest metadata")
+    filenames = {
+        "habluetooth-7.2.2.tar.gz": r"habluetooth-7\.2\.2-cp314-cp314-" + native + r"\.whl",
+        "PyRIC-0.1.6.3.tar.gz": r"pyric-0\.1\.6\.3-py2\.py3-none-any\.whl",
+        "pyturbojpeg-1.8.3.tar.gz": r"pyturbojpeg-1\.8\.3-py3-none-any\.whl",
+    }
+    for name, pattern in filenames.items():
+        wheel = build["wheels"][name]
+        if (wheel["platform"] != platform or wheel["python"] != python
+                or wheel["status"] != "candidate"
+                or not re.fullmatch(pattern, wheel["wheel"])):
+            raise ValueError("recorded wheel identity mismatch")
+        if name != "habluetooth-7.2.2.tar.gz":
+            if type(wheel["source_date_epoch"]) is not int or wheel["source_date_epoch"] != 1704067200:
+                raise ValueError("recorded wheel build epoch mismatch")
+
+
 def verify(directory, revision, *, legacy=False, legacy_eight=False):
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("expected full lowercase Git revision")
@@ -135,6 +178,7 @@ def verify(directory, revision, *, legacy=False, legacy_eight=False):
     for name in INPUTS:
         if tools["input_sha256"][name] != digest(git_bytes(revision, name)):
             raise ValueError("toolchain source digest mismatch")
+    check_build_metadata(build, tools)
     inventory = files["inventory.txt"].decode("utf-8")
     if inventory_entries(inventory) != locked_inventory(scratch, tools["platform"]):
         raise ValueError("installed inventory differs from active lock")
@@ -154,7 +198,7 @@ def verify(directory, revision, *, legacy=False, legacy_eight=False):
     return {"integrity": "pass", "scope": SCOPE, "revision": revision,
             "files_checked": len(expected_files), "legacy": legacy or legacy_eight,
             "pilot_source_digests": 0 if legacy else len(source_files), "source_substitutions": len(SOURCES),
-            "toolchain_input_digests": len(INPUTS), "audit": audit, "active_lock_inventory": "pass",
+            "toolchain_input_digests": len(INPUTS), "audit": audit, "active_lock_inventory": "pass", "wheel_metadata": "pass",
             "lifecycle_tests": 1, "trace_observations": 0 if legacy or legacy_eight else 7, "attestation": False}
 
 

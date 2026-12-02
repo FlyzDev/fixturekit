@@ -1,6 +1,6 @@
 # Beta acceptance worklist — current status and checkpoint 150 baseline
 
-## Current decision — checkpoint 246
+## Current decision — checkpoint 247
 
 **HOLD beta. Published Alpha 9 is available; historical Alpha 8 evidence remains revision-specific.**
 
@@ -9,7 +9,7 @@
 | Published Core | Alpha 9 public bytes and clean installation verified (46931992736); full hook advisory coverage 2/2 |
 | Climate Pillow | Historical blocker remediated; official HA harness, Pillow 13.0.0 |
 | Supported Studio matrix | Alpha 9: 96/96 checks; 13/13 collection files downloaded and reverified, run 46932673019 at 9c24474; audited tool bootstrap |
-| Default Linux/macOS locked extended | Alpha 8 historical 94/94 checks, 16/16 files, run 46889873359; Alpha 9 run 46932673122 pending |
+| Default Linux/macOS locked extended | Alpha 9: 94/94 extended and 24/24 separate Climate checks; 22/22 collection files reverified, run 46932673122 at 9c24474; six HA inventories, 686 package entries, zero known findings |
 | Candidate build evidence | Four run bundles, 44 input and 16 output digest checks passed; unsigned observations |
 | Public pages | Alpha 9 source migration deployed (46932672371); recorded demos remain Alpha 8; prior 18/18 live-file verification; mixed starter ZIP and checksum also verified live (46929052354) |
 | Independent workflow and security review | OPEN; issues #1 and #2 have no comments; portable evaluation route added to #1 |

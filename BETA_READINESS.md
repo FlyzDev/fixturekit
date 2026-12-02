@@ -1938,3 +1938,18 @@ parser. HA wheel probe 46932673122 and network chaos 46932673169
 were still running the extended catalog at inspection. Historical
 Alpha 8 demos and portable bundles remain unchanged. No new release.
 Native Windows Climate and independent review remain open. Beta HOLD.
+
+## Checkpoint 247: Alpha 9 extended Studio acceptance
+
+HA wheel probe 46932673122 at 9c24474 passed both hosted jobs.
+Downloaded both evidence artifacts; independently reverified
+extended collections 94/94 (16 files) and separate Climate
+collections 24/24 (6 files). All six installed HA inventories
+contained Alpha 9; strict advisory reassessment covered 686
+package entries with zero known findings, counting repeated
+distributions across environments. The retained build manifests
+are unsigned and are not independently attested. Network Chaos
+workflow 46932673169 remained running at inspection. Updated
+independent evaluation guide to use current Alpha 9 Core while
+explicitly retaining historical Alpha 8 demos, research pins and
+portable bundles. No independent review is claimed. Beta HOLD.

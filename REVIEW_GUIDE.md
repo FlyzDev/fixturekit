@@ -1,6 +1,6 @@
 # Independent evaluation guide
 
-FixtureKit is experimental. The published Core is 0.1.0a8; the Studio
+FixtureKit is experimental. The published Core is 0.1.0a9; the Studio
 examples are separate source-checkout tooling. The goal is useful,
 reproducible feedback, not endorsements, stars or dependency counts.
 No independent evaluation is claimed by the project yet.
@@ -10,10 +10,10 @@ No independent evaluation is claimed by the project yet.
 ### A. Published Core (approximately five minutes, excluding setup)
 
 Use a new virtual environment and the [current quickstart](QUICKSTART.md).
-Install iot-fixturekit==0.1.0a8. Start with the no-checkout audit and
+Install iot-fixturekit==0.1.0a9. Start with the no-checkout audit and
 intentional synthetic finding. The Quickstart now also includes a
 no-checkout synthetic Tuya conversion; try it before cloning anything.
-For the longer trial, clone v0.1.0a8 for its versioned examples. Audit
+For the longer trial, clone v0.1.0a9 for its versioned examples. Audit
 the bundled synthetic Tuya fixture,
 convert the synthetic diagnostic, then audit the resulting candidate.
 Check that a synthetic sensitive-field finding returns exit 1 and
@@ -26,7 +26,7 @@ steps it replaces, and whether it fits an existing test workflow.
 
 Open the [recorded demo](https://flyzdev.github.io/fixturekit/studio-demo/).
 Inspect the climate and consumer results. Verify that expected
-rejections are distinguishable from failed tests. The snapshot contains
+rejections are distinguishable from failed tests. The historical Alpha 8 snapshot contains
 36 recorded checks from four first-party reports, not a live run.
 If a source checkout and Python 3.9+ are available, run:
 
@@ -79,7 +79,7 @@ For integration authors who want to exercise actual device-library and
 Home Assistant code without a physical device, see the
 [TP-Link research pilot](examples/tplink-lifecycle/README.md).
 It uses a synthetic loopback plug, a separate pinned pre-release HA
-environment, and published FixtureKit Alpha 8. On Linux/macOS, with Git,
+environment, and published FixtureKit Alpha 8 (historical research pin, not the current Core). On Linux/macOS, with Git,
 uv and a native compiler available, run from a current source checkout:
 
     python3.14 scripts/install_audit_tools.py --output-dir tplink-tools
@@ -102,6 +102,7 @@ feedback, not an accepted result.
 
 ### E. Portable offline switch replay (no source checkout)
 
+This preserved historical Alpha 8 bundle is a separate evaluation.
 Download the [portable synthetic example](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip)
 and its [SHA-256 checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip.sha256).
 Review the source and checksum before extracting. Follow the included
@@ -113,6 +114,7 @@ example, not a general device emulator or independent acceptance.
 
 ### F. Portable mixed-profile audit (no source checkout)
 
+This preserved historical Alpha 8 bundle is a separate evaluation.
 Download the [mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip)
 and its [SHA-256 checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip.sha256).
 Verify the checksum and review the scripts before running them in a

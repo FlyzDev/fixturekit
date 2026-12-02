@@ -49,6 +49,17 @@ per-file audit and its existing output are unchanged. The summary
 does not include paths or matched values, but still requires normal
 review before sharing; counts do not certify privacy.
 
+The CI starter uses aggregate mode with --github-summary to append
+a Markdown count table to the runner-provided GITHUB_STEP_SUMMARY.
+It does not require any additional GitHub permissions. JSON still
+appears on stdout; the optional Markdown contains fixed labels and
+counts only. If writing the step summary fails, the command returns
+2 and emits a fixed stderr error, even if the JSON audit status is pass.
+For per-file diagnostics, repeat the audit locally without --summary.
+The --github-summary option requires --summary and an existing
+runner-provided output path; it is not needed for local use.
+
+
 
 
 Generic mode is the default. For Tuya, Overkiz, Kasa/Tapo or PyISYox JSON, choose the corresponding

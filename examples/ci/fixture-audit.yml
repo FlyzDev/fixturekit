@@ -25,4 +25,4 @@ jobs:
           printf '%s\n' 'iot-fixturekit==0.1.0a8 --hash=sha256:34c47a53d4d35b8614db7ab9f4af8c180c9fc3f9f588f2e9c3c30e6f2b2293ab' > "$RUNNER_TEMP/fixturekit-requirements.txt"
           python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
       - name: Audit reviewed JSON fixtures
-        run: python scripts/audit_tree.py tests/fixtures --profile generic
+        run: python scripts/audit_tree.py tests/fixtures --profile generic --summary --github-summary

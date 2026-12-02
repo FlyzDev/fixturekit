@@ -1548,3 +1548,17 @@ three with mac findings, zero invalid), actual exit 1. These are
 synthetic example observations, not a finding on a real device.
 The published smoke now exercises aggregate mode. New hosted
 acceptance pending. No Core or published artifact changes. Beta HOLD.
+
+## Checkpoint 220: GitHub Actions step summary
+
+Checkpoint 219 push verified at 79dc1a9. Hosted source matrix
+46927784322 (5/5) and published consumer smoke 46927784121 (7/7)
+passed. The consumer helper now optionally appends a fixed-label
+Markdown summary to GITHUB_STEP_SUMMARY, while retaining aggregate
+JSON stdout and audit exit precedence. Summary-write failures are
+status 2 with a fixed stderr identifier; audit JSON still describes
+the audit itself. The starter and smoke workflow use the new option.
+Local exact published Alpha 8 acceptance: 16/16 regressions,
+including append preservation, findings and selection errors, and
+missing output target. New hosted acceptance pending; no installed
+Core or published artifact changes. Beta HOLD.

@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import stat
+import sys
 
 from iot_fixturekit.audit import audit_file, main as audit_main
 
@@ -70,6 +71,33 @@ def summarize(files, profile):
     return code, report
 
 
+def emit_summary(report, code, github_summary=False):
+    """Emit aggregate JSON and optionally append a path-free Actions summary."""
+    print(json.dumps(report, sort_keys=True))
+    if github_summary:
+        try:
+            target = os.environ["GITHUB_STEP_SUMMARY"]
+            if not target:
+                raise ValueError("empty summary path")
+            lines = ["## FixtureKit audit", "",
+                     "Profile: " + report["profile"],
+                     "Status: " + report["status"], ""]
+            if "error" in report:
+                lines.append("Fixture selection invalid or empty.")
+            else:
+                lines.extend(["| Result | Files |", "| --- | ---: |",
+                              "| Total | " + str(report["files"]) + " |",
+                              "| Clean | " + str(report["clean"]) + " |",
+                              "| With findings | " + str(report["with_findings"]) + " |",
+                              "| Invalid | " + str(report["invalid"]) + " |"])
+            with open(target, "a", encoding="utf-8") as handle:
+                handle.write("\n".join(lines) + "\n\n")
+        except (OSError, KeyError, ValueError):
+            print('{"error":"github-summary-write-failed"}', file=sys.stderr)
+            return 2
+    return code
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -80,20 +108,24 @@ def main(argv=None):
                         help="print local relative file paths instead of auditing; not for public CI logs")
     mode.add_argument("--summary", action="store_true",
                       help="emit a path-free aggregate JSON report instead of per-file rows")
+    parser.add_argument("--github-summary", action="store_true",
+                        help="append aggregate counts to GITHUB_STEP_SUMMARY (requires --summary)")
     args = parser.parse_args(argv)
+    if args.github_summary and not args.summary:
+        parser.error("--github-summary requires --summary")
     try:
         files = collect(args.root, ".xml" if args.profile == "plugwise" else ".json")
     except (OSError, ValueError):
         if args.summary:
-            print(json.dumps({"schema_version": 1, "profile": args.profile,
-                              "status": "error", "error": "invalid-or-empty-fixture-tree"}, sort_keys=True))
+            return emit_summary({"schema_version": 1, "profile": args.profile,
+                                 "status": "error", "error": "invalid-or-empty-fixture-tree"},
+                                2, args.github_summary)
         else:
             print('{"error":"invalid-or-empty-fixture-tree"}')
         return 2
     if args.summary:
         code, report = summarize(files, args.profile)
-        print(json.dumps(report, sort_keys=True))
-        return code
+        return emit_summary(report, code, args.github_summary)
     if args.list_only:
         for index, path in enumerate(files, 1):
             print(json.dumps({"file_index": index,

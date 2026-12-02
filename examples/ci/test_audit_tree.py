@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -83,6 +84,41 @@ class TreeTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(rows, [{"schema_version": 1, "profile": "generic",
                                  "status": "error", "error": "invalid-or-empty-fixture-tree"}])
+
+    def test_github_summary_preserves_failure_and_existing_text(self):
+        target = self.root / "summary.md"
+        target.write_text("Previous section\n")
+        (self.root / "a.json").write_text("{}")
+        with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(target)}):
+            code, rows = self.run_tree("--profile", "tuya", "--summary", "--github-summary")
+        self.assertEqual(code, 1)
+        self.assertEqual(rows[0]["status"], "fail")
+        text = target.read_text()
+        self.assertTrue(text.startswith("Previous section\n"))
+        self.assertIn("| With findings | 1 |", text)
+        self.assertNotIn("a.json", text)
+
+    def test_github_summary_invalid_selection(self):
+        target = self.root / "summary.md"
+        with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(target)}):
+            code, rows = self.run_tree("--summary", "--github-summary")
+        self.assertEqual(code, 2)
+        self.assertEqual(rows[0]["status"], "error")
+        self.assertIn("Fixture selection invalid or empty.", target.read_text())
+
+    def test_github_summary_write_failure_is_error(self):
+        (self.root / "a.json").write_text("{}")
+        stderr = io.StringIO()
+        with patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}), contextlib.redirect_stderr(stderr):
+            code, rows = self.run_tree("--summary", "--github-summary")
+        self.assertEqual(code, 2)
+        self.assertEqual(rows[0]["status"], "pass")
+        self.assertEqual(json.loads(stderr.getvalue()), {"error": "github-summary-write-failed"})
+
+    def test_github_summary_requires_summary_mode(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+            audit_tree.main([str(self.root), "--github-summary"])
+        self.assertEqual(error.exception.code, 2)
 
     def test_empty_selection(self):
         (self.root / "readme.txt").touch()

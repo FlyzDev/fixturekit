@@ -70,8 +70,25 @@ jobs:
       - name: Test hash-locked Climate scenarios
         shell: bash
         run: |
-          candidate/climate-env/bin/python -m examples.studio.run_studio --output-dir climate-reports
-          cp climate-reports/climate-recovery.json climate-reports/climate-frozen.json evidence/
+          code=0
+          candidate/climate-env/bin/python -m examples.studio.run_studio --output-dir climate-reports || code=$?
+          for name in climate-recovery climate-frozen; do
+            if test -f "climate-reports/$name.json"; then
+              cp "climate-reports/$name.json" evidence/
+              cat "evidence/$name.json"
+            fi
+          done
+          if test "$code" -ne 0; then
+            candidate/climate-env/bin/python -m examples.scenario.diagnose_report > evidence/climate-diagnostic.json || true
+          fi
+          exit "$code"
+      - name: Run opt-in Studio Climate candidate scope
+        shell: bash
+        run: |
+          python -m examples.studio.run_all --scope climate --ha-candidate --output-dir candidate-climate-studio
+          python -m examples.studio.verify_collection candidate-climate-studio/collection
+          cp candidate-climate-studio/execution.json evidence/climate-studio-execution.json
+          cp candidate-climate-studio/collection/manifest.json evidence/climate-studio-manifest.json
       - name: Build fixed loopback proxy
         shell: bash
         run: |

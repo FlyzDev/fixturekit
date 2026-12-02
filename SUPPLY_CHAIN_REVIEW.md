@@ -451,3 +451,24 @@ both scenario reports. Default Studio Climate still uses direct
 pins; adoption of the candidate path awaits hosted validation.
 Compiler/SDK reproducibility, tooling locks and independent review
 are not resolved by this candidate.
+
+## Climate candidate execution — checkpoint 167
+
+At 07675d1, hosted Linux candidate install and complete 127-package
+advisory audit passed (zero known findings), but the subsequent
+structured Climate execution returned error. The macOS Climate
+step passed. The failing workflow did not retain its scenario JSON
+because the copy followed a failing command. The exact failure
+stage is unknown. CI now retains fixed structured reports even
+when the scenario fails and attempts the existing counts-only
+diagnostic, preserving the original nonzero exit. The additional
+opt-in Studio Climate step is required when that prior step passes.
+
+The experimental --ha-candidate flag now accepts both Climate
+identities, maps them to the shared climate.txt candidate lock,
+and executes the prepared interpreter directly. No unlocked fallback
+is allowed. Default execution is unchanged. The local real macOS
+opt-in execution passed both scenarios (12/12), collection integrity
+3/3, and 120 Studio regressions. Both source builds and runtime
+environments were created per report. Hosted acceptance remains
+pending; this does not close the locked Climate gate.

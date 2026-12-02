@@ -31,6 +31,8 @@ LOCKED = {
 HA_CANDIDATE = {
     "cosa": ("-m", "examples.diff.cosa.compatibility"),
     "ha-network": ("examples/ha-network/run_ha_report.py",),
+    **{name: ("-m", "examples.scenario.run_lab", "--scenario", name)
+       for name in SCOPES["climate"]},
 }
 HA_INPUTS = ("requirements/candidates/cosa.txt", "requirements/candidates/ha-network.txt",
              "requirements/candidates/climate.txt",
@@ -219,6 +221,9 @@ def prepare_locked(identity, scratch):
 
 
 def prepare_ha_candidate(identity, scratch):
+    if identity not in HA_CANDIDATE:
+        raise ValueError("unknown HA candidate identity")
+    lock_name = "climate" if identity in SCOPES["climate"] else identity
     if not supports_native_network():
         raise ExecutionError("ha-candidate-platform-unsupported")
     if not all((ROOT / path).is_file() for path in HA_INPUTS):
@@ -236,7 +241,7 @@ def prepare_ha_candidate(identity, scratch):
         raise ExecutionError("locked-environment-failed")
     if command(["uv", "pip", "sync", "--python", str(python), "--require-hashes",
                 "--only-binary", ":all:", "--find-links", str(candidate / "wheels"),
-                str(candidate / (identity + ".txt"))],
+                str(candidate / (lock_name + ".txt"))],
                ROOT, env, subprocess.DEVNULL, 360):
         raise ExecutionError("locked-install-failed")
     return python
@@ -363,7 +368,7 @@ def main(argv=None):
         parser.error("--output-dir is required for execution")
     if checks["status"] != "pass":
         if args.ha_candidate and any(c["check"].startswith("ha-candidate-") and c["status"] != "pass" for c in checks["checks"]):
-            print("HA candidate mode requires Linux/macOS and a scope containing Cosa or HA Network.", file=sys.stderr)
+            print("HA candidate mode requires Linux/macOS and a scope containing Climate, Cosa or HA Network.", file=sys.stderr)
             return 2
         if args.scope in ("network", "kasa-network", "ha-network") and any(c["status"] == "unsupported" for c in checks["checks"]):
             print("Network scope is currently limited to Linux and macOS.", file=sys.stderr)

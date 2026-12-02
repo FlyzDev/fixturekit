@@ -367,15 +367,19 @@ checks run separately in CI; a local test run is not a fresh security audit.
 
 On Linux/macOS only, use the explicit `--ha-candidate` option to build
 the two fixed source-only dependencies locally and install the resulting
-candidate locks for Cosa and HA Network, with required hashes and
+candidate locks for Climate, Cosa and HA Network, with required hashes and
 wheel-only installation. The default invocation remains unchanged.
 
+    python3 -m examples.studio.run_all --scope climate --ha-candidate --check
+    python3 -m examples.studio.run_all --scope climate --ha-candidate --output-dir candidate-climate
     python3 -m examples.studio.run_all --scope consumers --ha-candidate --check
     python3 -m examples.studio.run_all --scope consumers --ha-candidate --output-dir candidate-consumers
     python3 -m examples.studio.run_all --scope ha-network --ha-candidate --output-dir candidate-ha-network
 
 HA Network additionally needs the trusted proxy binary configured as
-above. The option also works with all and extended, but does not lock Climate. Git, uv, a native compiler and the
+above. The option also works with all and extended. Both Climate scenarios use
+the same candidate lock, with separate disposable environments. Linux
+locked Climate acceptance remains pending; this is an opt-in experiment. Git, uv, a native compiler and the
 candidate source checkout are required. Preflight does not execute
 builds. Each selected HA report has its own temporary build and runtime
 environment, removed after execution. The execution summary identifies

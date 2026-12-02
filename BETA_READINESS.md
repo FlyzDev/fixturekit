@@ -552,3 +552,16 @@ Extended experimental HA CI now builds, installs and audits all
 three candidates and tests Climate. Default Climate execution is
 not yet promoted. Hosted acceptance of the new lock is pending.
 Beta HOLD; no new distribution or source-wheel redistribution.
+
+## Checkpoint 167: experimental Climate candidate execution
+
+Local real --scope climate --ha-candidate passed 12/12 and verified
+all three collection files, with 120 Studio regressions passing.
+The existing remote candidate run 46886109718 had a successful
+Linux 127-package locked audit but failed structured Climate
+execution; macOS Climate step passed. Failed scenario JSON was not
+retained. CI now preserves structured failure reports and attempts
+a bounded diagnostic without suppressing the original failure;
+it tests the new opt-in path after direct Climate acceptance.
+Default Climate execution remains unchanged. Linux candidate
+acceptance unresolved. Beta HOLD.

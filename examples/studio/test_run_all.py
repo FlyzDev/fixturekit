@@ -372,7 +372,8 @@ class UnifiedTests(unittest.TestCase):
     def test_ha_candidate_requires_explicit_supported_scope(self):
         with patch.object(run_all.shutil, "which", return_value="tool"), patch.object(run_all, "supports_native_network", return_value=True):
             self.assertEqual(run_all.preflight("consumers", ha_candidate=True)["status"], "pass")
-            self.assertEqual(run_all.preflight("climate", ha_candidate=True)["status"], "error")
+            self.assertEqual(run_all.preflight("climate", ha_candidate=True)["status"], "pass")
+            self.assertEqual(run_all.preflight("network", ha_candidate=True)["status"], "error")
         with patch.object(run_all, "supports_native_network", return_value=False):
             self.assertEqual(run_all.preflight("consumers", ha_candidate=True)["status"], "error")
 
@@ -385,6 +386,23 @@ class UnifiedTests(unittest.TestCase):
             self.assertIn("--only-binary", args[2])
             self.assertEqual(args[2][-1], str(self.root / "ha-candidate/cosa.txt"))
             self.assertEqual(run_all.invocation("cosa", python), [str(python), "-m", "examples.diff.cosa.compatibility"])
+
+    def test_climate_candidates_use_shared_fixed_lock_and_identity(self):
+        for identity in run_all.SCOPES["climate"]:
+            with self.subTest(identity=identity), patch.object(run_all, "supports_native_network", return_value=True), patch.object(run_all, "command", return_value=0) as cmd:
+                python = run_all.prepare_ha_candidate(identity, self.root)
+                self.assertEqual(cmd.call_args_list[2].args[0][-1], str(self.root / "ha-candidate/climate.txt"))
+                self.assertEqual(run_all.invocation(identity, python),
+                                 [str(python), "-m", "examples.scenario.run_lab", "--scenario", identity])
+                self.assertIn("--with-requirements", run_all.invocation(identity))
+
+    def test_climate_candidate_install_failure_no_fallback(self):
+        for identity in run_all.SCOPES["climate"]:
+            with self.subTest(identity=identity), patch.object(run_all, "supports_native_network", return_value=True), patch.object(run_all, "command", side_effect=[0, 0, 1]) as cmd:
+                with self.assertRaisesRegex(run_all.ExecutionError, "locked-install-failed"):
+                    run_all.execute(identity, self.root, ha_candidate=True)
+                self.assertEqual(cmd.call_count, 3)
+                self.assertFalse((self.root / "observation.json").exists())
 
     def test_candidate_build_failure_no_fallback(self):
         with patch.object(run_all, "supports_native_network", return_value=True), patch.object(run_all, "command", return_value=1) as cmd:

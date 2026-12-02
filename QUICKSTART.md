@@ -9,6 +9,7 @@ a local review candidate. No account, cloud service or device access required.
 | Goal | Start here |
 | --- | --- |
 | Check an existing fixture | [First audit](#first-check-without-a-source-checkout) |
+| Check reviewed HTTP archive records | [Synthetic HAR trial](#check-an-http-archive-without-a-live-device) |
 | Turn a response into a small regression fixture | [First projection](#project-a-synthetic-response-without-cloning) |
 | Check several fixture formats in CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
 | Test failure and recovery without a device | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |
@@ -51,6 +52,59 @@ Expected: `sensitive-field`, exit 1. The synthetic value itself is not
 printed. The file-creation commands refuse to replace existing files;
 use a fresh directory on a second attempt. No Git, uv or Home Assistant
 required for this first check.
+
+## Check an HTTP archive without a live device
+
+With published Alpha 10 installed above, save this wholly synthetic
+example as `har_demo.py`. No capture, device, account or HTTP client is used.
+The example writes temporary HAR-shaped records and checks the actual CLI.
+
+```python
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+with tempfile.TemporaryDirectory() as directory:
+    path = Path(directory) / "demo.HAR"
+    for label, value, expected, rules in (
+        ("masked", "<redacted>", 0, []),
+        ("unmasked", "DEMO_VALUE", 1,
+         ["har-sensitive-header", "har-unmasked-cookie"]),
+    ):
+        document = {"log": {"entries": [{
+            "request": {"headers": [{"name": "Authorization", "value": value}]},
+            "response": {"cookies": [{"name": "demo", "value": value}]},
+        }]}}
+        path.write_text(json.dumps(document), encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, "-m", "iot_fixturekit.audit", str(path)],
+            capture_output=True, text=True, check=False,
+        )
+        report = json.loads(result.stdout)
+        assert result.returncode == expected
+        assert sorted(row["rule"] for row in report["findings"]) == rules
+        assert "DEMO_VALUE" not in result.stdout + result.stderr
+        print(label, "matched expected exit", expected)
+    path.write_text('{"log":{"entries":[{"request":null}]}}', encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, "-m", "iot_fixturekit.audit", str(path)],
+        capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 2
+    assert json.loads(result.stdout)["error"] == "unreadable-or-invalid"
+    print("malformed matched expected exit 2")
+```
+
+Run `python har_demo.py` using the same environment (on Windows without
+activation, use `.\.venv\Scripts\python.exe har_demo.py`). Expect three
+matching outcomes: masked passes, unmasked fails with two fixed rule IDs,
+malformed fails as invalid input. The older Alpha 9 generic JSON audit did
+not detect these particular name/value credential records structurally.
+This is a narrow regression check, not HAR sanitization. Keep existing
+redactors and review query parameters, bodies, URLs and arbitrary headers.
+Never use real captures in a shared trial.
 
 ## Project a synthetic response without cloning
 

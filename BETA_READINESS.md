@@ -270,3 +270,24 @@ table, ArrowRight scrolling (40 px), accessible scroll description,
 return-to-overview and next Tab focus. Studio regressions: 113/113.
 This is sampled first-party visual and keyboard inspection, not a
 complete screen-reader, touch-device, print or WCAG evaluation.
+
+## Print and forced-color follow-up (checkpoint 146)
+
+All 17 live original/extended demo files matched the source after the
+previous update; hosted Studio viewer passed (46875923431), and the
+previous HA probe passed (46874932606). Chrome accessibility trees for
+all four pages had no unnamed links, tables or regions. Chrome forced
+colors emulation showed primary landing links losing their button fill;
+the updated links use system colors, visible borders and underlines.
+Focus outlines use the system highlight color in this mode.
+
+Eight tagged Chrome print PDFs (four pages/sites, A4 and US Letter)
+were rendered with Poppler, and page contact sheets and extracted text
+were inspected. Print layout now keeps report sections together where
+possible and uses more compact metrics/table spacing. Original dashboard
+page counts improved from 4/5 (A4/Letter) to 3/3; extended from 6/6 to
+4/5. All revised dashboard report headings occur on pages containing
+their table headers; no blank pages observed in the eight revised PDFs.
+These are first-party sampled print and emulated accessibility checks,
+not PDF/UA certification, real assistive-technology or native Windows
+high-contrast acceptance. Historical report bytes remain unchanged.

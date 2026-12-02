@@ -144,3 +144,9 @@ class PublicDemoTests(unittest.TestCase):
                 self.assertIn(identity + ".json", parser.links)
             self.assertEqual(page.count('class="raw-link"'), len(SCOPES[scope]))
             self.assertIn("white-space:pre-wrap;overflow-wrap:anywhere", page)
+
+    def test_forced_color_primary_link(self):
+        for demo in ("studio-demo", "studio-extended-demo"):
+            page = (ROOT.parent / demo / "index.html").read_text()
+            self.assertIn("@media(forced-colors:active)", page)
+            self.assertIn("border:2px solid LinkText;color:LinkText;background:Canvas;text-decoration:underline", page)

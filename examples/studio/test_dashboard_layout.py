@@ -108,3 +108,10 @@ class DashboardLayoutTests(unittest.TestCase):
             self.assertIn(f'id="scroll-hint-{i}"', output)
             self.assertIn(f'aria-describedby="scroll-hint-{i}"', output)
         self.assertIn('min-height:24px', output)
+
+    def test_print_and_forced_color_rules(self):
+        output = render_many([climate_report(), cosa_report(), kasa_report()])
+        self.assertIn("@media(forced-colors:active)", output)
+        self.assertIn("outline-color:Highlight", output)
+        self.assertIn(".report-section{margin-top:14px;padding:12px;break-inside:avoid}", output)
+        self.assertIn(".report-section .hero,h2,thead{break-after:avoid}", output)

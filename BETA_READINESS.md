@@ -1626,3 +1626,19 @@ The new starter watches its configured example paths and both
 helper scripts. Hosted acceptance of this revision remains pending.
 No independent adoption, Core version change or publication.
 Beta HOLD.
+
+## Checkpoint 225: portable mixed-profile starter
+
+Checkpoint 224 source matrix 46928639635 (5/5) and published
+consumer smoke 46928637929 (7/7) passed. Added a deterministic
+fixed-inventory 12-file mixed-profile ZIP exporter, portable README
+and three regression tests. Two exports matched byte-for-byte;
+existing destinations are preserved and invalid source members
+prevent archive creation. The locally extracted ZIP was rehearsed
+outside the checkout in a fresh Python 3.12 environment using the
+hash-locked published Alpha 8 wheel: four clean groups, exit 0.
+Local ZIP SHA256 0a5a93f6e963413f7d86e002ce88797c4571036b2ebdf958c7e5edfef55ffa99.
+Published smoke now rehearses and retains the archive. Hosted
+acceptance pending; no public Pages download or independent
+consumer adoption yet. No Core version change or publication.
+Beta HOLD.

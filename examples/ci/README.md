@@ -153,3 +153,17 @@ both scripts, uses read-only permissions, pinned action revisions and
 the exact published Alpha 8 wheel hash. It emits the group JSON report
 and fails the job on nonzero exit. Review the configuration before
 using it; this example is not a claim of external integration adoption.
+
+
+## Portable mixed-profile starter
+
+    python scripts/export_group_consumer.py mixed-starter.zip
+
+The exporter creates a new deterministic ZIP with a fixed twelve-file
+inventory, including the synthetic groups, both helpers, installation
+instructions, license, hash-pinned requirements and CI template.
+Extract it outside the source checkout and follow its README.
+The published consumer smoke rehearses the ZIP in a fresh environment
+and retains the ZIP as a seven-day artifact. Only the initial package
+installation needs network access. The archive is not a new PyPI
+release and does not include real device data.

@@ -31,6 +31,24 @@ jobs:
           python examples/ci/audit_tree.py tests/fixtures --profile generic --summary --github-summary --junit "$RUNNER_TEMP/fixture-audit.xml"
           grep -Fq '| Clean | 1 |' "$GITHUB_STEP_SUMMARY"
           python -c 'import sys, xml.etree.ElementTree as E; r=E.parse(sys.argv[1]).getroot(); assert r.attrib["tests"]=="1" and r.attrib["failures"]=="0" and r.attrib["errors"]=="0"' "$RUNNER_TEMP/fixture-audit.xml"
+      - name: Rehearse exported mixed-profile starter
+        shell: bash
+        run: |
+          python scripts/test_export_group_consumer.py
+          python scripts/export_group_consumer.py "$RUNNER_TEMP/fixturekit-mixed-starter.zip"
+          python -m zipfile -e "$RUNNER_TEMP/fixturekit-mixed-starter.zip" "$RUNNER_TEMP/mixed-starter"
+          cd "$RUNNER_TEMP/mixed-starter"
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r requirements.txt
+          .venv/bin/python scripts/audit_groups.py fixturekit.json > "$RUNNER_TEMP/mixed-starter-result.json"
+          .venv/bin/python -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["status"]=="pass" and r["totals"]=={"files":4,"clean":4,"with_findings":0,"invalid":0}' "$RUNNER_TEMP/mixed-starter-result.json"
+      - name: Retain portable mixed-profile starter
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: fixturekit-mixed-starter
+          path: ${{ runner.temp }}/fixturekit-mixed-starter.zip
+          if-no-files-found: error
+          retention-days: 7
       - name: Retain path-free fixture test report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -44,3 +44,5 @@ include REVIEW_GUIDE.md
 include RELEASE_DECISION.md
 
 include BETA_WORKLIST.md ALPHA8_CANDIDATE.md
+
+include examples/ci/PORTABLE.md scripts/export_group_consumer.py scripts/test_export_group_consumer.py

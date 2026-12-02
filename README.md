@@ -35,7 +35,7 @@ Choose a workflow rather than installing every optional engine:
 | --- | --- |
 | Audit or project a small synthetic fixture | [Quickstart](QUICKSTART.md#choose-what-you-want-to-do) |
 | Check reviewed HAR records | [Synthetic HAR trial](QUICKSTART.md#check-an-http-archive-without-a-live-device) |
-| Audit a HAR directory in CI | [HAR-only CI example](examples/ci/README.md#separate-har-only-audit-alpha-10) |
+| Audit a HAR directory in CI | [One-file setup](examples/ci/README.md#one-file-har-ci-setup-networked-runner) or [vendored helpers](examples/ci/README.md#separate-har-only-audit-alpha-10) |
 | Prepare a Tuya test fixture | [Tuya contributor guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) |
 | Add fixture checks to CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
 | Replay failure and recovery in my tests | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |

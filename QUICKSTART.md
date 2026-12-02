@@ -10,7 +10,7 @@ a local review candidate. No account, cloud service or device access required.
 | --- | --- |
 | Check an existing fixture | [First audit](#first-check-without-a-source-checkout) |
 | Check reviewed HTTP archive records | [Synthetic HAR trial](#check-an-http-archive-without-a-live-device) |
-| Check a reviewed HAR directory in CI | [HAR-only CI example](examples/ci/README.md#separate-har-only-audit-alpha-10) |
+| Check a reviewed HAR directory in CI | [One-file setup](examples/ci/README.md#one-file-har-ci-setup-networked-runner) or [vendored helpers](examples/ci/README.md#separate-har-only-audit-alpha-10) |
 | Turn a response into a small regression fixture | [First projection](#project-a-synthetic-response-without-cloning) |
 | Check several fixture formats in CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
 | Test failure and recovery without a device | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |
@@ -107,14 +107,23 @@ This is a narrow regression check, not HAR sanitization. Keep existing
 redactors and review query parameters, bodies, URLs and arbitrary headers.
 Never use real captures in a shared trial.
 
-For a reviewed HAR-only directory in an existing repository, use the
-[separate CI example](examples/ci/README.md#separate-har-only-audit-alpha-10).
-It installs the exact published Alpha 10 wheel with its SHA-256 pin,
-selects .har files case-insensitively and emits aggregate JSON counts,
-with optional GitHub summary and JUnit XML. The three copyable files
-are in the current source repository, not in the immutable Alpha 10
-tag or installed package. Keep JSON/XML jobs and existing redaction
-unchanged; run locally before committing any reviewed fixture.
+For a reviewed HAR-only directory in an existing repository, copy the
+[one-file workflow](examples/ci/fixture-audit-har-single.yml) to
+`.github/workflows/fixture-audit-har.yml` and place only reviewed fixtures
+under `tests/fixtures/har/`. The job runs on matching pull requests or
+can be dispatched manually once available on the default branch. It uses
+separate checkouts, a fixed helper commit and the hash-pinned Alpha 10
+wheel. GitHub and PyPI access are required. See the
+[one-file instructions](examples/ci/README.md#one-file-har-ci-setup-networked-runner).
+
+For local execution or vendored helper code, use the
+[three-file alternative](examples/ci/README.md#separate-har-only-audit-alpha-10).
+Both options select `.har` files case-insensitively and emit aggregate JSON
+counts; the vendored helper also supports optional JUnit XML output.
+These examples are source-repository files added after the immutable
+Alpha 10 tag, not installed Core commands. Choose only one CI variant.
+Keep existing JSON/XML jobs and redaction unchanged; review fixtures locally
+before committing.
 
 ## Project a synthetic response without cloning
 

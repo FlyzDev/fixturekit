@@ -2,6 +2,8 @@
 import argparse
 import html
 import json
+import os
+import stat
 from pathlib import Path
 import sys
 
@@ -111,12 +113,40 @@ def report_counts(report):
             for k in ("tests", "passed", "failed", "skipped")}
 
 
-def read_report(path):
-    with Path(path).open("rb") as handle:
-        raw = handle.read(MAX_BYTES + 1)
+def read_bounded_file(path, limit):
+    """Read only regular files, with a bounded read and no final symlink."""
+    path = Path(path)
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError("expected a regular report file")
+    # POSIX flags also protect against a final-component replacement by a
+    # FIFO or symlink between lstat and open. Windows has no equivalent
+    # portable no-follow guarantee; trusted local directories are required.
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0)
+    flags |= getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(path, flags)
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode):
+            raise ValueError("expected a regular report file")
+        if info.st_size > limit:
+            raise ValueError("report too large")
+        with os.fdopen(fd, "rb", closefd=False) as handle:
+            raw = handle.read(limit + 1)
+        if len(raw) > limit:
+            raise ValueError("report too large")
+        return raw
+    finally:
+        os.close(fd)
+
+
+def parse_report(raw):
     if len(raw) > MAX_BYTES:
         raise ValueError("report too large")
     return validate_any(json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs))
+
+
+def read_report(path):
+    return parse_report(read_bounded_file(path, MAX_BYTES))
 
 
 def report_section(report, index=1):

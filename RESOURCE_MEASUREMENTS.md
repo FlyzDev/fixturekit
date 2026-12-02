@@ -81,3 +81,13 @@ CPU time 197.258 ms and peak RSS 29.39 MiB. Earlier baseline was
 is apparent in this sample; this is not a statistical performance claim.
 Five regression tests cover aggregate boundaries, keys, repeated
 references, root strings and rejection before scanning oversized containers.
+
+## Studio collection verification boundary
+
+Single-process observations on macOS ARM64, system Python 3.9:
+the recorded 47-check collection verified in 5.918 ms with 12.62 MiB peak
+RSS; a 1 GiB logical-size sparse manifest was rejected (exit 2) in
+5.621 ms with 12.52 MiB peak RSS. The size check rejects the file before
+reading its contents. Timings include command function execution and
+not interpreter startup. These are individual observations, not
+statistical benchmarks or worst-case resource guarantees.

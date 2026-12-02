@@ -113,3 +113,10 @@ separates integrity from recorded test status; 98 local viewer tests passed.
 Independent workflow and technical review issues #1 and #2 had no comments
 at this checkpoint. Beta remains HOLD, including manual accessibility review,
 full native Windows climate portability and production integration acceptance.
+
+Studio file-boundary regressions: 103 local tests passed, including
+oversized manifest/report/dashboard, malformed encoding, forged
+metadata, final symlink, POSIX FIFO and exact byte boundary cases.
+The 1 GiB sparse manifest was rejected before reading; representative
+measurements are recorded in RESOURCE_MEASUREMENTS.md. This is not
+a sandbox or independent security assessment.

@@ -332,3 +332,9 @@ and totals separately. Exit 2 means verification failed. Additional
 unrelated files are not checked. Use trusted local directories and the
 matching viewer revision; this is not a signature, provenance check,
 security sandbox or independent validation of execution.
+
+Studio report inputs must be regular local files, not final symlinks,
+directories or FIFOs. Report and manifest reads are capped at 64 KiB;
+verification also checks the canonical dashboard length. The verifier
+uses each report's captured bytes once rather than reading it again.
+Use trusted local directories without concurrent writers.

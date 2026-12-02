@@ -32,7 +32,7 @@ def create_output_directory(path):
         raise OutputDirectoryExists("output-directory-exists") from None
 
 
-def build_collection(paths, scope="all"):
+def build_collection(paths, scope="all", *, reader=read_report):
     if scope not in SCOPES:
         raise ValueError("unsupported collection scope")
     expected = SCOPES[scope]
@@ -41,7 +41,7 @@ def build_collection(paths, scope="all"):
 
     reports = {}
     for path in paths:
-        report = read_report(path)
+        report = reader(path)
         identity = report["consumer"] if "consumer" in report else report["scenario"]
         if identity not in expected or identity in reports:
             raise ValueError("unexpected or repeated report")

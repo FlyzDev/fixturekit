@@ -5,37 +5,32 @@ from pathlib import Path
 import sys
 
 from .collect_reports import SCOPES, build_collection
-from .render_report import MAX_BYTES, unique_pairs
-
-
-def bounded_read(path, limit):
-    if path.is_symlink() or not path.is_file():
-        raise ValueError("expected a regular collection file")
-    with path.open("rb") as handle:
-        data = handle.read(limit + 1)
-    if len(data) > limit:
-        raise ValueError("collection file exceeds bound")
-    return data
+from .render_report import MAX_BYTES, unique_pairs, read_bounded_file, parse_report
 
 
 def verify(directory):
     root = Path(directory)
-    raw = bounded_read(root / "manifest.json", MAX_BYTES)
+    raw = read_bounded_file(root / "manifest.json", MAX_BYTES)
     supplied = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_pairs)
     if type(supplied) is not dict or type(supplied.get("scope")) is not str or supplied["scope"] not in SCOPES:
         raise ValueError("unknown collection scope")
     scope = supplied["scope"]
     # Only catalog-derived filenames are accessed, never manifest paths.
     paths = [root / (identity + ".json") for identity in SCOPES[scope]]
-    for path in paths:
-        if path.is_symlink() or not path.is_file():
-            raise ValueError("expected a regular report file")
-    files, manifest = build_collection(paths, scope)
+    observed = {}
+
+    def reader(path):
+        raw = read_bounded_file(path, MAX_BYTES)
+        observed[path.name] = raw
+        return parse_report(raw)
+
+    files, manifest = build_collection(paths, scope, reader=reader)
     expected = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
     if raw != expected:
         raise ValueError("manifest differs from canonical collection")
     for name, data in files.items():
-        if bounded_read(root / name, len(data)) != data:
+        actual = observed[name] if name in observed else read_bounded_file(root / name, len(data))
+        if actual != data:
             raise ValueError("collection bytes differ")
     return {"integrity": "pass", "scope": scope, "report_status": manifest["status"],
             "totals": manifest["totals"], "files_verified": len(files)}

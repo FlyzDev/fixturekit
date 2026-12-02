@@ -1,0 +1,123 @@
+{
+  "cases": [
+    {
+      "case": "measurement-change",
+      "differences": {
+        "values_changed": 1
+      },
+      "matches_expected": false,
+      "parser": "accept",
+      "projection": "accept"
+    },
+    {
+      "case": "numeric-representation",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "parser": "accept",
+      "projection": "accept"
+    },
+    {
+      "case": "string-temperature",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "parser": "reject",
+      "projection": "reject"
+    },
+    {
+      "case": "boolean-temperature",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "parser": "reject",
+      "projection": "reject"
+    },
+    {
+      "case": "missing-temperature",
+      "differences": {
+        "dictionary_item_removed": 1
+      },
+      "matches_expected": true,
+      "parser": "reject",
+      "projection": "reject"
+    },
+    {
+      "case": "missing-humidity",
+      "differences": {
+        "dictionary_item_removed": 1
+      },
+      "matches_expected": true,
+      "parser": "accept",
+      "projection": "reject"
+    },
+    {
+      "case": "null-humidity",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "parser": "accept",
+      "projection": "reject"
+    },
+    {
+      "case": "unknown-mode",
+      "differences": {
+        "values_changed": 1
+      },
+      "matches_expected": true,
+      "parser": "accept",
+      "projection": "reject"
+    },
+    {
+      "case": "integer-mode",
+      "differences": {
+        "type_changes": 1
+      },
+      "matches_expected": true,
+      "parser": "reject",
+      "projection": "reject"
+    },
+    {
+      "case": "different-identity",
+      "differences": {
+        "values_changed": 1
+      },
+      "matches_expected": true,
+      "parser": "reject",
+      "projection": "reject"
+    },
+    {
+      "case": "out-of-policy-range",
+      "differences": {
+        "values_changed": 1
+      },
+      "matches_expected": true,
+      "parser": "accept",
+      "projection": "reject"
+    },
+    {
+      "case": "extra-field",
+      "differences": {
+        "dictionary_item_added": 1
+      },
+      "matches_expected": true,
+      "parser": "accept",
+      "projection": "filtered"
+    }
+  ],
+  "consumer": "cosa",
+  "revision": "31f009a26f9fb556cd7de8e6a3b1716c8e1334a3",
+  "schema_version": 1,
+  "status": "fail",
+  "summary": {
+    "cases": 12,
+    "matched": 11,
+    "parser_rejected": 5,
+    "projection_filtered": 1,
+    "projection_rejected": 9
+  }
+}

@@ -433,3 +433,17 @@ a runner failure despite passing recorded checks from ordinary failed
 test counts. Matched expected rejections are not listed. These are
 summaries of validated report observations, not diagnoses of real devices.
 Recorded all-pass dashboard bytes are unchanged.
+
+### Compare passing and non-passing views
+
+The [authored failure demonstration](https://flyzdev.github.io/fixturekit/studio-attention-demo/)
+contrasts the historical passing collection with intentionally modified
+synthetic inputs: one climate setup error and one Cosa expectation mismatch.
+It is not a newly executed test run. The two other reports are unchanged.
+Recreate the authored collection in a new directory with:
+
+    python -m examples.studio.attention_demo --output-dir studio-attention-local
+    python -m examples.studio.verify_collection studio-attention-local
+
+Integrity passes even though the authored report status is error.
+The generic dashboard itself renders supplied data, not provenance.

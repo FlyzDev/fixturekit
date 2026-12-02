@@ -1,0 +1,12 @@
+{
+  "scenario": "climate-recovery",
+  "schema_version": 1,
+  "stages": [
+    {
+      "name": "environment",
+      "reason": "stage-execution-failed",
+      "status": "error"
+    }
+  ],
+  "status": "error"
+}

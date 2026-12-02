@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FixtureKit Studio | Authored failure demonstration</title>
+<style>
+:root{color-scheme:dark;--bg:#101419;--panel:#191f27;--line:#394452;--text:#eef2f7;--muted:#aebaca;--accent:#92d9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:32px 24px}a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1{font-size:clamp(30px,5vw,44px);line-height:1.2}h2{font-size:22px}p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.panel{border:1px solid var(--line);background:var(--panel);padding:20px;border-radius:12px}.label{font-size:13px;letter-spacing:1px;text-transform:uppercase}.primary{display:inline-block;padding:8px 0;min-height:24px;font-weight:700}li{margin:8px 0}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:14px;color:var(--muted)}@media(max-width:480px){main{padding:20px 14px}}@media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#999;--text:#111;--muted:#333;--accent:#064a70}.panel{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<a href="../">FixtureKit home</a>
+<p class="label">Studio / authored demonstration</p>
+<h1>See what happens when a test fails.</h1>
+<p>Compare a recorded passing dashboard with an intentionally modified synthetic collection. The failure and error below are authored examples, not newly executed tests, device incidents or evidence of a regression.</p>
+<div class="grid">
+<section class="panel"><h2>Recorded passing run</h2><p>36 of 36 checks passed in the historical first-party Linux run.</p><a class="primary" href="../studio-demo/">Open recorded passing demo</a></section>
+<section class="panel"><h2>Authored error and mismatch</h2><p>30 recorded checks: 29 passed, 1 failed. A separate setup error prevents six climate checks from running.</p><a class="primary" href="dashboard.html">Open authored failure dashboard</a></section>
+</div>
+<section><h2>What to look for</h2>
+<ul><li><a href="dashboard.html#run-1">Climate recovery</a>: setup error before test execution.</li><li><a href="dashboard.html#run-3">Cosa compatibility</a>: one expectation mismatch; expected rejections still match.</li><li><a href="dashboard.html#run-2">Frozen sensor recovery</a> and <a href="dashboard.html#run-4">Kasa energy compatibility</a>: unchanged passing observations.</li></ul>
+<p>The attention panel prioritizes the execution error, then the mismatch. It does not treat unexecuted checks as passed.</p>
+<p>Inspect the authored input: <a href="climate-recovery.json">climate recovery JSON</a> · <a href="climate-frozen.json">frozen sensor JSON</a> · <a href="cosa.json">Cosa JSON</a> · <a href="kasa-energy.json">Kasa JSON</a> · <a href="manifest.json">collection manifest</a>.</p></section>
+<footer>Demonstration only. Collection integrity is not execution provenance or independent acceptance. No JavaScript, live devices or remote assets.</footer>
+</main></body></html>

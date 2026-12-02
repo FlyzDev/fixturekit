@@ -2160,3 +2160,18 @@ passed, including exact historical demo byte reproduction. No report
 schema, runtime dependency or published Core change. Actual browser
 and assistive-technology review of new failure panel remains pending.
 Beta HOLD.
+
+## Checkpoint 262: authored Studio failure demonstration
+
+Previous Studio viewer CI 46934461072 and published consumer smoke
+46934406278 passed. Added a separate clearly labeled public comparison
+page and deterministic authored collection: climate setup error,
+one Cosa mismatch, unchanged frozen sensor and Kasa reports.
+Totals 29/30 recorded checks passed, one failed, with six climate
+checks unexecuted. Collection integrity verifies five files and
+report status error. Two new Studio regressions, 132/132 total.
+Historical passing collections unchanged. The generic dashboard
+renders supplied observations, not provenance; the comparison landing
+page explicitly distinguishes authored input from execution evidence.
+Pages deployment and real browser/assistive-technology review pending.
+Beta HOLD.

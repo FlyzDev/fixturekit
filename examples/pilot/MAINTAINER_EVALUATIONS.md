@@ -81,3 +81,25 @@ maintainer interest before any upstream proposal. Overkiz AGENTS.md
 and Tuya contribution guide were inspected; no upstream files modified.
 
 See [comparison with local alternatives](TRADEOFFS.md) for the subsequent 29-case evaluation and Tuya priority decision.
+
+## Issue-inspired ENUM trial (checkpoints 339–340)
+
+[Tuya issue 838](https://github.com/home-assistant-libs/tuya-device-handlers/issues/838)
+reports a vacuum status absent from its declared ENUM range. A
+collaborator explicitly requires actual device diagnostics and observed
+values for a quirk contribution. We used only an authored synthetic
+DemoVacuum01 diagnostic, with the reported status chargecompleted and
+declared range standby/sleep/charging. Published Alpha 9 and the
+contributor helper preserved the mismatch without correcting it.
+The pinned upstream create_device loader accepted the candidate.
+README-equivalent manual extraction produced byte-identical output
+(SHA-256 80c2eb5f7364c4bd35cb46a81d200c13b600dbbe1e9ef12872c34ea06b0065f1).
+Thus the helper does not provide additional ENUM repair or a measurable
+workflow advantage for this clean example. Its separate audit/masking
+and exclusive-write checks remain the previously documented benefits.
+
+No actual diagnostics, confirmed datapoint ID, complete real device
+range, quirk implementation, device validation or independent review.
+Do not submit this synthetic fixture as device evidence. No upstream
+contact or PR. Further issue-inspired trials require a distinct
+workflow question rather than repeating this equivalence check.

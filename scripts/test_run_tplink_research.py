@@ -32,7 +32,7 @@ class RunnerTests(unittest.TestCase):
     def test_build_failure_records_only_stage_and_cleans_scratch(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "evidence"
-            with patch.object(runner, "preflight"), patch.object(
+            with patch.object(runner, "preflight"), patch.object(runner, "snapshot", return_value={}), patch.object(
                 runner.subprocess, "run",
                 side_effect=subprocess.CalledProcessError(9, ["private-argument"]),
             ) as child:

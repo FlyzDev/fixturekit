@@ -1021,3 +1021,25 @@ substitutions); four corrupted real bundle cases rejected. Five
 synthetic regressions passed. This checks recorded consistency,
 not signed provenance or wheel bytes. No new test engine, dependency
 or catalog changes. Beta HOLD.
+
+## Checkpoint 192: unified platform acceptance and source-bound pilot evidence
+
+Unified Studio 46900048265 at 022321e passed all three OS jobs.
+Downloaded collections verified: Linux 36, macOS 36, Windows
+consumers 24, total 96/96 checks and 13/13 collection files.
+All three exact audit-tool inventories (29 each) had complete
+coverage and zero known findings. Dependency modes remain unchanged.
+Stable HA 2026.12 and matching harness unpublished at inspection.
+
+New TP-Link successful research runs retain an eighth evidence file
+with 15 pilot source hashes and seven retained-file hashes. Source
+snapshots before/after execution must match. Offline verification
+requires the manifest by default, exact Git source and the original
+HA toolchain checks; historical seven-file artifacts require explicit
+legacy mode. Both real previous hosted artifacts passed legacy mode.
+Verifier/writer regressions 9/9, runner 4/4, policy 15/15 passed.
+The first runner regression attempt failed due to mock interaction
+with the new source snapshot; corrected and reran successfully.
+Fresh hosted manifest acceptance pending. Unsigned consistency
+evidence, not independent attestation. No runtime/catalog changes.
+Beta HOLD.

@@ -36,8 +36,11 @@ jobs:
         run: python scripts/test_prepare_tplink_candidate.py
       - name: Verify research runner regressions
         run: python scripts/test_run_tplink_research.py
+      - run: python scripts/test_verify_tplink_research.py
       - name: Run disposable locked lifecycle research
         run: python scripts/run_tplink_research.py --output-dir evidence
+      - name: Verify recorded pilot source and evidence
+        run: python scripts/verify_tplink_research.py evidence --revision "$GITHUB_SHA"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

@@ -245,7 +245,7 @@ GitHub Actions run. In a repository checkout containing that exact
 commit, verify the retained evidence without starting HA or installing
 dependencies:
 
-    python scripts/verify_tplink_research.py /path/to/tplink-research-evidence-ubuntu-24.04 --revision 19127c21b44b7316a6765471c71bc780fb017b72
+    python scripts/verify_tplink_research.py /path/to/tplink-research-evidence-ubuntu-24.04 --revision 19127c21b44b7316a6765471c71bc780fb017b72 --legacy-seven
 
 The example revision corresponds to run 46897968659. The verifier
 requires the exact seven filenames, bounded regular files, unique
@@ -257,3 +257,18 @@ trusted Git checkout. This is offline consistency verification,
 not a signature, independent execution attestation or validation
 of wheel bytes (not retained). The current evidence does not hash
 every TP-Link source file or establish a chain of custody.
+
+## Checkpoint 192: source-bound research manifest
+
+Successful new research runs retain an eighth file,
+research-manifest.json, with the observed Git revision, 15 fixed pilot
+source hashes and hashes of all seven other retained evidence files.
+The runner compares its source snapshot before and after execution.
+The verifier requires the new manifest by default and compares source
+hashes with the selected exact Git revision. A local dirty checkout
+can produce a result that fails this revision check. The explicit
+--legacy-seven option is reserved for historical seven-file bundles;
+it does not claim the new source coverage. The manual research workflow
+now runs the offline verifier before accepting a successful run.
+The manifest is unsigned and cannot establish execution authenticity,
+complete dependency provenance or independent acceptance.

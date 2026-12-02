@@ -11,6 +11,7 @@ import tempfile
 from audit_dependency_lock import INVENTORY, assess
 from child_environment import child_environment
 from summarize_tplink_trial import summarize
+from tplink_research_manifest import snapshot, write_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 PILOT = ROOT / "examples/tplink-lifecycle"
@@ -46,6 +47,9 @@ def lifecycle_command(python, junit):
 def run(output):
     preflight()
     output = Path(output).resolve()
+    if output.exists():
+        raise FileExistsError("output directory already exists")
+    initial = snapshot()
     output.mkdir(exist_ok=False)
     env = {k: v for k, v in child_environment().items()
            if not k.upper().startswith("PYTEST_")}
@@ -108,7 +112,16 @@ def run(output):
         return 2
     finally:
         result["stage"] = stage
-        (output / "execution.json").write_text(json.dumps(result, indent=2) + "\n")
+        execution = output / "execution.json"
+        execution.write_text(json.dumps(result, indent=2) + "\n")
+        if result["status"] == "pass":
+            try:
+                write_manifest(output, initial)
+            except (OSError, ValueError, subprocess.SubprocessError):
+                result["status"] = "error"
+                result["stage"] = "manifest"
+                execution.write_text(json.dumps(result, indent=2) + "\n")
+                raise ValueError("research manifest creation failed") from None
         print(json.dumps(result))
 
 

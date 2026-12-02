@@ -12,6 +12,7 @@ import subprocess
 
 from audit_dependency_lock import assess
 from child_environment import child_environment
+from tplink_research_manifest import FILES, NAME, SOURCE_FILES
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = "examples/tplink-lifecycle/requirements-beta.txt"
@@ -28,8 +29,6 @@ SOURCES = {
     "PyRIC-0.1.6.3.tar.gz": "b539b01cafebd2406c00097f94525ea0f8ecd1dd92f7731f43eac0ef16c2ccc9",
     "pyturbojpeg-1.8.3.tar.gz": "c131591a3990cc57f45a8b2705d6261c25df913a19b1fe88de5e911dbe04a1d4",
 }
-FILES = {"execution.json", "lifecycle.json", "inventory.txt", "advisories.json",
-         "build-evidence.json", "ha-toolchain-evidence.json", "tplink.txt"}
 MAX_BYTES = 512 * 1024
 SCOPE = "research-only-tplink-switch"
 
@@ -62,16 +61,27 @@ def git_bytes(revision, name):
                                    env=child_environment(), timeout=15)
 
 
-def verify(directory, revision):
+def verify(directory, revision, *, legacy=False):
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("expected full lowercase Git revision")
     directory = Path(directory)
-    if directory.is_symlink() or not directory.is_dir() or {p.name for p in directory.iterdir()} != FILES:
+    expected_files = FILES if legacy else FILES | {NAME}
+    if directory.is_symlink() or not directory.is_dir() or {p.name for p in directory.iterdir()} != expected_files:
         raise ValueError("unexpected evidence directory inventory")
-    files = {name: read(directory / name) for name in FILES}
+    files = {name: read(directory / name) for name in expected_files}
     def data(name):
         return json.loads(files[name], object_pairs_hook=unique_pairs)
 
+    if not legacy:
+        manifest = data(NAME)
+        if (manifest["schema_version"] != 1 or manifest["status"] != "observed-not-attested"
+                or manifest["revision"] != revision
+                or set(manifest["source_sha256"]) != set(SOURCE_FILES)
+                or manifest["evidence_sha256"] != {name: digest(files[name]) for name in FILES}):
+            raise ValueError("research manifest mismatch")
+        for name in SOURCE_FILES:
+            if manifest["source_sha256"][name] != digest(git_bytes(revision, name)):
+                raise ValueError("pilot source digest mismatch")
     source = git_bytes(revision, LOCK)
     scratch = files["tplink.txt"]
     build = data("build-evidence.json")
@@ -107,7 +117,8 @@ def verify(directory, revision):
     if execution != {"status": "pass", "scope": SCOPE, "stage": "lifecycle", "audit": audit}:
         raise ValueError("execution result mismatch")
     return {"integrity": "pass", "scope": SCOPE, "revision": revision,
-            "files_checked": len(FILES), "source_substitutions": len(SOURCES),
+            "files_checked": len(expected_files), "legacy": legacy,
+            "pilot_source_digests": 0 if legacy else len(SOURCE_FILES), "source_substitutions": len(SOURCES),
             "toolchain_input_digests": len(INPUTS), "audit": audit,
             "lifecycle_tests": 1, "attestation": False}
 
@@ -116,9 +127,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--legacy-seven", action="store_true", help="explicit historical seven-file mode")
     args = parser.parse_args()
     try:
-        print(json.dumps(verify(args.directory, args.revision), indent=2))
+        print(json.dumps(verify(args.directory, args.revision, legacy=args.legacy_seven), indent=2))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         parser.exit(2, "TP-Link research evidence verification failed.\n")
 

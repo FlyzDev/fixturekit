@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import verify_tplink_research as verifier
+import tplink_research_manifest as manifest
 
 
 class EvidenceTests(unittest.TestCase):
@@ -38,14 +39,55 @@ class EvidenceTests(unittest.TestCase):
     def write(self, name, value):
         (self.root / name).write_text(json.dumps(value))
 
-    def verify(self):
+    def verify(self, *, legacy=True):
         with patch.object(verifier, "git_bytes", side_effect=lambda rev, name:
                           self.source if name == verifier.LOCK else name.encode()):
-            return verifier.verify(self.root, self.revision)
+            return verifier.verify(self.root, self.revision, legacy=legacy)
 
     def test_complete(self):
         self.assertEqual(self.verify()["files_checked"], 7)
         self.assertFalse(self.verify()["attestation"])
+
+    def manifest(self):
+        self.write(verifier.NAME, {"schema_version": 1, "status": "observed-not-attested",
+                   "revision": self.revision,
+                   "source_sha256": {name: verifier.digest(self.source if name == verifier.LOCK else name.encode())
+                                     for name in verifier.SOURCE_FILES},
+                   "evidence_sha256": {name: verifier.digest((self.root / name).read_bytes())
+                                       for name in verifier.FILES}})
+
+    def test_manifest_required_and_valid(self):
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            self.verify(legacy=False)
+        self.manifest()
+        self.assertEqual(self.verify(legacy=False)["files_checked"], 8)
+
+    def test_manifest_source_and_evidence_tampering(self):
+        self.manifest()
+        p = self.root / verifier.NAME
+        m = json.loads(p.read_text())
+        m["source_sha256"][verifier.SOURCE_FILES[0]] = "0" * 64
+        self.write(verifier.NAME, m)
+        with self.assertRaisesRegex(ValueError, "pilot source"):
+            self.verify(legacy=False)
+        self.manifest()
+        (self.root / "execution.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "manifest"):
+            self.verify(legacy=False)
+
+    def test_manifest_writer_rejects_changed_snapshot(self):
+        with patch.object(manifest, "snapshot", return_value={"revision": "changed"}):
+            with self.assertRaisesRegex(ValueError, "changed"):
+                manifest.write_manifest(self.root, {"revision": self.revision})
+        self.assertFalse((self.root / verifier.NAME).exists())
+
+    def test_manifest_writer_and_verifier(self):
+        initial = {"revision": self.revision,
+                   "source_sha256": {name: verifier.digest(self.source if name == verifier.LOCK else name.encode())
+                                     for name in verifier.SOURCE_FILES}}
+        with patch.object(manifest, "snapshot", return_value=initial):
+            manifest.write_manifest(self.root, initial)
+        self.assertEqual(self.verify(legacy=False)["pilot_source_digests"], len(verifier.SOURCE_FILES))
 
     def test_corruption(self):
         for name in ("tplink.txt", "lifecycle.json", "advisories.json", "ha-toolchain-evidence.json"):

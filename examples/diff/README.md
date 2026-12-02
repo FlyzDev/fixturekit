@@ -9,13 +9,22 @@ Python 3.11+ is required by DeepDiff; tested on Python 3.13.
     python -m pip install -r examples/diff/requirements.txt
     python -m unittest discover -s examples/diff -v
 
-The example returns aggregate category counts, not paths or values.
+The reusable example adapter in `compare.py` returns aggregate counts for
+six known difference categories, not paths or values.
 It detects same-type measurement changes as well as type changes, additions,
 removals and ordered-array differences. Integer/float differences count as
 type changes. A comparison hitting the engine's diff/pass limits is rejected,
-not treated as a complete result. The limits are not memory or time isolation.
+not treated as a complete result. Before invoking DeepDiff, the adapter validates both in-memory snapshots:
+exact JSON types only, string keys, finite floats, integers of at most 64
+bits in magnitude, maximum depth 32, at most 10,000 nodes (including keys),
+16,384 characters per string and 256 KiB aggregate UTF-8 string/key bytes
+per snapshot. Cycles fail the depth bound; unknown result categories fail
+closed. The difference budget must be an integer between 1 and 10,000.
+These are input and result guards, not memory or time isolation.
 Do not use this example on arbitrary or private captures: upstream diagnostic
-behavior and resource limits need further review. Shape-only comparisons,
+behavior and resource limits need further review. Validation applies to
+already-parsed objects; no untrusted JSON file loader or concurrent mutation
+support is provided. Shape-only comparisons,
 semantic changes and actual parser compatibility are distinct questions.
 
 DeepDiff 9.2.1, cachebox 6.2.11 and orderly-set 5.5.0 are installed packages,

@@ -3,21 +3,8 @@ from copy import deepcopy
 import json
 import unittest
 
-from deepdiff import DeepDiff
+from compare import compare_synthetic
 from iot_fixturekit import build_fixture
-
-
-def compare_synthetic(before, after, max_diffs=10000):
-    """Return counts only for small, already-reviewed synthetic examples."""
-    result = DeepDiff(
-        before, after, verbose_level=1, zip_ordered_iterables=True,
-        threshold_to_diff_deeper=0, max_diffs=max_diffs,
-        max_passes=1000, multiprocessing=False,
-    )
-    stats = result.get_stats()
-    if stats["MAX DIFF LIMIT REACHED"] or stats["MAX PASS LIMIT REACHED"]:
-        raise ValueError("comparison incomplete")
-    return {key: len(items) for key, items in sorted(result.items())}
 
 
 class ComparisonTests(unittest.TestCase):

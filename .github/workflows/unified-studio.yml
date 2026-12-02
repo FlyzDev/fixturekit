@@ -8,7 +8,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest, windows-latest]
+        include:
+          - os: ubuntu-24.04
+            scope: all
+          - os: macos-latest
+            scope: all
+          - os: windows-latest
+            scope: consumers
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -20,12 +26,34 @@ jobs:
           python-version: '3.13'
       - name: Install runner dependency
         run: python -m pip install uv==0.12.17
-      - name: Execute complete fixed catalog
-        run: python -m examples.studio.run_all --output-dir "${{ runner.temp }}/unified-studio"
+      - name: Verify native Windows scope restriction
+        if: runner.os == 'Windows'
+        shell: python
+        run: |
+          import json
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+          base = [sys.executable, "-m", "examples.studio.run_all"]
+          with tempfile.TemporaryDirectory() as tmp:
+              for scope in ("all", "climate"):
+                  check = subprocess.run(base + ["--scope", scope, "--check"], capture_output=True, text=True)
+                  assert check.returncode == 2
+                  data = json.loads(check.stdout)
+                  assert {"check": "native-climate-platform", "status": "unsupported"} in data["checks"]
+                  target = Path(tmp) / scope
+                  actual = subprocess.run(base + ["--scope", scope, "--output-dir", str(target)], capture_output=True, text=True)
+                  assert actual.returncode == 2 and "--scope consumers" in actual.stderr
+                  assert not target.exists()
+          print("Unsupported native Windows climate execution rejected before output creation")
+      - name: Execute explicitly selected supported catalog
+        run: python -m examples.studio.run_all --scope ${{ matrix.scope }} --output-dir "${{ runner.temp }}/unified-studio"
       - name: Verify complete report collection
         shell: python
         env:
           STUDIO_OUTPUT: ${{ runner.temp }}/unified-studio
+          STUDIO_SCOPE: ${{ matrix.scope }}
         run: |
           import hashlib
           import json
@@ -33,22 +61,27 @@ jobs:
           from pathlib import Path
           root = Path(os.environ["STUDIO_OUTPUT"])
           summary = json.loads((root / "execution.json").read_text(encoding="utf-8"))
+          scope = os.environ["STUDIO_SCOPE"]
+          assert scope in ("all", "consumers")
+          ids = ["climate-recovery", "climate-frozen", "cosa", "kasa-energy"] if scope == "all" else ["cosa", "kasa-energy"]
+          count = 36 if scope == "all" else 24
           assert summary["status"] == "pass" and summary["collection_complete"] is True
-          assert [r["id"] for r in summary["results"]] == ["climate-recovery", "climate-frozen", "cosa", "kasa-energy"]
+          assert summary["scope"] == scope
+          assert [r["id"] for r in summary["results"]] == ids
           assert all(r["status"] == "pass" and r["report"] is True for r in summary["results"])
           collection = root / "collection"
           manifest = json.loads((collection / "manifest.json").read_text(encoding="utf-8"))
-          assert manifest["status"] == "pass" and manifest["scope"] == "all"
-          assert manifest["totals"] == {"tests": 36, "passed": 36, "failed": 0, "skipped": 0}
-          assert set(manifest["files"]) == {"dashboard.html", "climate-recovery.json", "climate-frozen.json", "cosa.json", "kasa-energy.json"}
+          assert manifest["status"] == "pass" and manifest["scope"] == scope
+          assert manifest["totals"] == {"tests": count, "passed": count, "failed": 0, "skipped": 0}
+          assert set(manifest["files"]) == {"dashboard.html", *(name + ".json" for name in ids)}
           for name, meta in manifest["files"].items():
               raw = (collection / name).read_bytes()
               assert len(raw) == meta["bytes"] and hashlib.sha256(raw).hexdigest() == meta["sha256"]
-          print("36/36 checks and five collection file hashes verified")
+          print(f"{scope}: {count}/{count} checks and {len(ids)+1} collection file hashes verified")
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: unified-studio-${{ matrix.os }}
+          name: unified-studio-${{ matrix.os }}-${{ matrix.scope }}
           path: ${{ runner.temp }}/unified-studio/
           if-no-files-found: warn
           retention-days: 7

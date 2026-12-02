@@ -94,8 +94,10 @@ these are separate dependency environments,
 not OS security sandboxes, complete process-tree or resource isolation,
 or a guarantee of a fully locked transitive dependency graph. Only run
 trusted code and synthetic examples. Network Chaos is not part of this
-catalog yet. A separate manual Unified Studio execution workflow can run
-the full catalog on GitHub; regular CI keeps its existing independent jobs.
+catalog yet. A separate manual Unified Studio execution workflow runs the full catalog
+on Linux/macOS and the explicitly limited consumer catalog on Windows,
+including an early rejection check for unsupported Windows scopes.
+The full native Windows acceptance gate remains open.
 
 ## Recover from an incomplete Studio run
 

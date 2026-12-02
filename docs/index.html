@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="IoT FixtureKit is an open-source Python CLI for Home Assistant and IoT integration test fixtures: allowlist JSON projection, sensitive-data linting, Tuya diagnostics conversion, pytest and pre-commit.">
+<meta name="description" content="IoT FixtureKit is an open-source Python CLI for Home Assistant and IoT integration test fixtures: allowlist JSON projection, heuristic fixture auditing, scoped HAR checks, Tuya diagnostics conversion and CI integration.">
 <title>IoT FixtureKit | Home Assistant and IoT fixture testing</title>
 <link rel="canonical" href="https://flyzdev.github.io/fixturekit/">
 <link rel="describedby" href="llms.txt" type="text/plain">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IoT FixtureKit | Home Assistant and IoT fixture testing">
-<meta property="og:description" content="Local Python CLI for synthetic diagnostics fixtures, explicit JSON projection, sensitive-data linting and regression tests.">
+<meta property="og:description" content="Local Python CLI for synthetic diagnostics fixtures, explicit JSON projection, HAR checks and regression tests.">
 <meta property="og:url" content="https://flyzdev.github.io/fixturekit/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IoT FixtureKit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.1.0a10", "url": "https://flyzdev.github.io/fixturekit/", "downloadUrl": "https://pypi.org/project/iot-fixturekit/0.1.0a10/", "license": "https://www.apache.org/licenses/LICENSE-2.0", "description": "Local-first Python CLI for explicit fixture projection and heuristic IoT fixture audits."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IoT FixtureKit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.1.0a10", "url": "https://flyzdev.github.io/fixturekit/", "downloadUrl": "https://pypi.org/project/iot-fixturekit/0.1.0a10/", "license": "https://www.apache.org/licenses/LICENSE-2.0", "description": "Local-first Python CLI for explicit fixture projection, scoped HAR checks and heuristic IoT fixture audits."}</script>
 <style>
 :root{color-scheme:light dark;--accent:#16756b;--muted:#64748b;--line:#b8c4c4;--panel:#eef5f4}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#172c2c;background:#fafcfb}
@@ -32,13 +32,14 @@ pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <header>
 <div class="kicker">Open source · Apache 2.0 · Experimental alpha</div>
 <h1>Make IoT fixtures easier to review.</h1>
-<p>IoT FixtureKit helps integration developers turn Tuya diagnostics into local fixture candidates and add heuristic checks to existing test workflows. It runs locally, without device credentials, a cloud account or telemetry.</p>
-<div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a10">Download alpha 10</a><a href="https://pypi.org/project/iot-fixturekit/0.1.0a10/">PyPI package</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/blob/main/PILOT.md">Try a maintainer pilot</a></div>
+<p>IoT FixtureKit helps integration developers turn Tuya diagnostics into local fixture candidates and add heuristic fixture and HTTP archive checks to existing test workflows. Core runs locally, without device credentials, a cloud account or telemetry.</p>
+<div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md">Start with a five-minute trial</a><a href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a10">Download alpha 10</a><a href="https://pypi.org/project/iot-fixturekit/0.1.0a10/">PyPI package</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/blob/main/PILOT.md">Try a maintainer pilot</a></div>
 </header>
 <section aria-labelledby="choose-workflow"><h2 id="choose-workflow">Choose your first workflow</h2>
 <div class="workflow-grid">
 <a href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md#project-a-synthetic-response-without-cloning"><strong>Build a fixture</strong><span>Project a synthetic response into a small regression fixture.</span></a>
-<a href="downloads/fixturekit-mixed-starter-a9.zip"><strong>Audit fixtures in CI</strong><span>Four fixture groups and an adaptable CI workflow (ZIP).</span></a>
+<a href="downloads/fixturekit-mixed-starter-a9.zip"><strong>Audit mixed fixtures in CI</strong><span>Four fixture groups and an adaptable CI workflow (Alpha 9 ZIP).</span></a>
+<a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/ci/README.md#one-file-har-ci-setup-networked-runner"><strong>Audit HAR files in CI</strong><span>One YAML file, pinned Alpha 10, reviewed HTTP archive fixtures. GitHub and PyPI access required.</span></a>
 <a href="downloads/fixturekit-response-replay-a9.zip"><strong>Replay failures offline</strong><span>Test a synthetic failure and recovery sequence (ZIP).</span></a>
 <a href="tuya-contributor/"><strong>Prepare a Tuya fixture</strong><span>Local review candidate with upstream mask checks and a starter ZIP.</span></a>
 <a href="studio-demo/"><strong>Explore Studio reports</strong><span>Inspect a recorded dashboard. No installation.</span></a>
@@ -51,6 +52,7 @@ pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <section><h2>Use in a test workflow</h2>
 <pre tabindex="0" role="region" aria-label="Fixture audit command">iot-fixture-audit --profile tuya tests/fixtures/device.json</pre>
 <p>Use generic checks, a Tuya profile, or opt-in Overkiz, Kasa/Tapo, PyISYox and Plugwise profiles. Add <a href="https://github.com/FlyzDev/fixturekit#pytest-integration">pytest</a> or <a href="https://github.com/FlyzDev/fixturekit#pre-commit-integration">pre-commit</a> to check reviewed local files.</p>
+<p>For HTTP archives, try the <a href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md#check-an-http-archive-without-a-live-device">synthetic HAR trial</a>. Alpha 10 checks selected credential headers and cookie values, not all possible secrets. Keep existing redaction and manual review.</p>
 <p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a9/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a9/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input, not upstream adoption.</p></section>
 <section><h2>Inspect Studio without installing anything</h2>
 <p>Explore four recorded synthetic reports from a completed first-party GitHub Actions run. The static dashboard shows 36 expected checks, with detailed climate recovery and consumer compatibility observations.</p>

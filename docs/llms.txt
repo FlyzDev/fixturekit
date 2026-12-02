@@ -14,6 +14,8 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Versioned release](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a10)
 - [Mixed-event projection](https://github.com/FlyzDev/fixturekit/blob/main/examples/pilot/MIXED_EVENTS.md)
 - [Consumer CI template](https://github.com/FlyzDev/fixturekit/tree/main/examples/ci)
+- [Synthetic HAR trial](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md#check-an-http-archive-without-a-live-device) (Alpha 10, scoped checks, no live capture)
+- [One-file HAR CI setup](https://github.com/FlyzDev/fixturekit/blob/main/examples/ci/README.md#one-file-har-ci-setup-networked-runner) (pinned source and wheel, networked runner; vendored alternative available)
 - [Cosa first-party example](https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests)
 - [Tapo first-party example](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant#fixturekit-powered-event-regression-tests)
 - [Security reporting](https://github.com/FlyzDev/fixturekit/security/advisories/new)

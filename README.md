@@ -27,6 +27,8 @@ Both distribution hashes match the published GitHub release.
 
 ## Start here
 
+See [current product status](PROJECT_STATUS.md) for tested capabilities, limitations and next priorities.
+
 Choose a workflow rather than installing every optional engine:
 
 | I want to... | Start here |

@@ -269,6 +269,11 @@ these projects are already integrated or endorse FixtureKit.
 
 ## Current priorities
 
+Checkpoint 300: [product and operational status](PROJECT_STATUS.md) is
+the current priority ordering. Freeze speculative feature growth;
+prioritize independent evaluation, demonstrated defects and measured
+operational overhead. Published artifacts remain immutable.
+
 Checkpoint 297: the Tuya contributor starter has passed public and
 three-platform functional acceptance. The [focused maintainer trial](examples/tuya-contributor/MAINTAINER_TRIAL.md)
 is ready for voluntary evaluation. Freeze further Tuya-specific feature

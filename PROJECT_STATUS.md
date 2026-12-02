@@ -1,0 +1,65 @@
+# FixtureKit — checkpoint 300 product and operational status
+
+Assessment on 2026-12-02. Evidence is revision-specific; this is a first-party
+assessment, not independent acceptance or a security certification.
+Published Core remains experimental 0.1.0a9. Beta HOLD.
+
+## What is usable now
+
+| Workflow | Entry point | Scope |
+| --- | --- | --- |
+| Core projection and audit | [PyPI Alpha 9](https://pypi.org/project/iot-fixturekit/0.1.0a9/) / [Quickstart](QUICKSTART.md) | Python 3.9+, local, no mandatory dependencies |
+| Mixed fixture CI | [Starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) | Four synthetic groups, published A9 |
+| Response replay | [Starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) | Synthetic offline test boundary |
+| Tuya contributors | [Guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) | Optional contributor helper, preserves four upstream mask requirements |
+| Studio reports | [Recorded demo](https://flyzdev.github.io/fixturekit/studio-demo/) | Historical first-party CI observations, not live results |
+| Offline Studio desktop | [P2 guide](examples/studio/DESKTOP_PORTABLE.md) | Python ZipApp, optional Tk, local verified reports and history |
+
+Alpha 9 artifacts verified publicly. Supported Studio matrix: 96/96
+observations and 13/13 collection files, hosted run 46934932079.
+Extended Linux/macOS: 94/94 plus 24/24 separate climate observations,
+run 46932673122. Cosa and Tapo first-party regression/replay consumers
+and the Plugwise pilot are evidence of technical utility, not adoption.
+Tuya starter: exact public download and hosted 3/3 platform acceptance
+(run 46945051851). Native Windows EXE remains an unsigned local review
+candidate only. Eight public portable archives include historical
+Alpha 8 downloads; they are not eight independently supported products.
+
+## Decision and priority order
+
+| Priority | Work | Completion condition |
+| --- | --- | --- |
+| P0 | Independent workflow evaluation | Concrete feedback on an existing maintainer test, positive or negative |
+| P0 | Independent security review | Review exact published release and documented boundaries; triage actual findings |
+| P1 | Product onboarding | Fix reproducible setup or usability friction identified by a user or a fresh task-specific review |
+| P1 | Reduce operational overhead | Measure CI activity and remove redundant work only where coverage remains intact |
+| P2 | Distribution reproducibility | Address Windows generated metadata differences in a future candidate; keep A9 immutable |
+| P2 | Studio accessibility and stable HA scope | Actual assistive-technology review and supported upstream lifecycle evidence |
+| Deferred | Native Windows release | Clean host, native advisory coverage, redistribution clearance and signing |
+| Deferred | More engines and profiles | Resume only for a demonstrated integration need |
+
+Do not expand Tuya-specific features absent a concrete need. Do not
+repeat accepted tests merely to accumulate checkpoints. Security fixes
+take precedence over the feature freeze when supported by evidence.
+Do not publish beta or change historical artifacts to claim progress.
+
+## Adoption and operational handoff
+
+The first alpha release was published 2026-12-01; Alpha 9 was published
+2026-12-02. The observation window is too short to judge organic demand.
+At this checkpoint, both public evaluation issues have zero comments;
+no independent adoption is established. Owner-visible traffic baseline
+is kept locally, not in the public repository. Clone counts may include
+our own automation and CI.
+
+Use the existing [pilot](PILOT.md), [Tuya maintainer trial](examples/tuya-contributor/MAINTAINER_TRIAL.md),
+[workflow feedback issue](https://github.com/FlyzDev/fixturekit/issues/1)
+and [technical review issue](https://github.com/FlyzDev/fixturekit/issues/2).
+No unsolicited upstream PR, issue or comment. No engagement inflation.
+If independent feedback does not arrive, do not turn that into a new
+feature backlog. Preserve the accepted artifacts and work only on
+demonstrated defects, material friction or an authorized review path.
+
+Next actionable internal task: inspect actual workflow trigger/run costs
+and identify avoidable duplicate CI executions without weakening gates.
+See [current beta gates](BETA_WORKLIST.md) and [roadmap](ROADMAP.md).

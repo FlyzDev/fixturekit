@@ -15,3 +15,6 @@ LICENSE text eol=lf
 requirements/locks/release-test.txt text eol=lf
 docs/downloads/*.zip binary
 docs/downloads/*.sha256 text eol=lf
+
+# Mixed-profile starter archive reproducibility.
+examples/ci/mixed-fixtures/**/*.xml text eol=lf

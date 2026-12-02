@@ -20,3 +20,5 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 
 - [Portable switch replay example](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip) (Python 3.12; nine local synthetic consumer checks, no Home Assistant)
 - [Independent evaluation guide](https://github.com/FlyzDev/fixturekit/blob/main/REVIEW_GUIDE.md) (independent feedback pending; beta HOLD)
+
+- [Portable mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip.sha256); four synthetic groups, Python 3.12, hash-pinned published Alpha 8)

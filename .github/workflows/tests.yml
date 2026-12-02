@@ -36,7 +36,9 @@ jobs:
       - name: Check offline research evidence regressions
         run: python scripts/test_verify_tplink_research.py
       - name: Check portable public download bytes
-        run: python scripts/check_portable_switch_download.py
+        run: |
+          python scripts/check_portable_switch_download.py
+          python scripts/check_portable_group_download.py
       - name: Exercise recorded switch consumer replay
         run: python -m pytest examples/tplink-replay/test_switch_replay.py -q
       - run: pre-commit validate-manifest .pre-commit-hooks.yaml

@@ -167,3 +167,5 @@ The published consumer smoke rehearses the ZIP in a fresh environment
 and retains the ZIP as a seven-day artifact. Only the initial package
 installation needs network access. The archive is not a new PyPI
 release and does not include real device data.
+
+Public starter download: [ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip) and [SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip.sha256). CI compares the checked-in archive bytes with a fresh export.

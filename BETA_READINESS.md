@@ -1642,3 +1642,16 @@ Published smoke now rehearses and retains the archive. Hosted
 acceptance pending; no public Pages download or independent
 consumer adoption yet. No Core version change or publication.
 Beta HOLD.
+
+## Checkpoint 226: public mixed-profile download
+
+Checkpoint 225 source matrix 46928870102 (5/5) and published
+consumer smoke 46928870055 (7/7) passed. Downloaded hosted starter
+artifact 15631689224 and compared its ZIP bytes with the local
+public download: identical. Added the ZIP and SHA256 to Pages,
+landing-page and documentation links, and a fresh-export comparison
+in the five-platform source matrix. Both existing switch and new
+mixed-profile local download checks passed. Mixed ZIP digest remains
+0a5a93f6e963413f7d86e002ce88797c4571036b2ebdf958c7e5edfef55ffa99.
+Actual live deployment and new matrix acceptance pending. This is
+a synthetic consumer starter, not a new PyPI release. Beta HOLD.

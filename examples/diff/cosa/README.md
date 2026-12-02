@@ -98,3 +98,14 @@ Cosa's actual transport, coordinator cache or received_at clock. The real
 parser's wall-clock timestamp is not asserted. No hardware, HTTP or credentials
 are used. The existing comparison job discovers these tests automatically.
 The released Scenario Preview P1 archive is unchanged.
+
+The coordinator scenario additionally invokes the actual `CosaCoordinator`
+with an in-memory API boundary. Successful responses are projected and parsed,
+then the snapshot's `received_at` is set from the replay clock. Failed responses
+raise `CosaTransientError`. The real coordinator determines availability and
+retains the last accepted snapshot until its default 120-second freshness
+boundary. Six observations test initial failure, first success, freshness at
+119999 ms, expiry at 120000 ms, prolonged outage and recovery. The test also
+checks failure counters and that failed polls never advance last success.
+Incorrect expiry expectations are a regression failure. No real HTTP, polling
+scheduler, HA entity lifecycle or wall-clock simulation is involved.

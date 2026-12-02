@@ -421,3 +421,15 @@ standalone commands and CI shell steps do not apply it automatically.
 Current execution pins use published Alpha 9; fresh hosted acceptance is pending. Recorded demo collections now contain verified Alpha 8 hosted Linux
 reports from runs 46889873850 (all) and 46889147216 (extended). Earlier
 Alpha 7 snapshots remain in repository history.
+
+### Review non-passing reports
+
+The current viewer lists non-passing reports in the Needs attention
+panel, including single-report views. Execution errors precede failed
+expectations, while full report navigation retains input order.
+The panel identifies the failed climate stage, mismatched compatibility
+case or non-passing network check and links to its report. It distinguishes
+a runner failure despite passing recorded checks from ordinary failed
+test counts. Matched expected rejections are not listed. These are
+summaries of validated report observations, not diagnoses of real devices.
+Recorded all-pass dashboard bytes are unchanged.

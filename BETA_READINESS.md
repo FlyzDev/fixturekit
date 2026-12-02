@@ -2146,3 +2146,17 @@ and two invalid values passed. Added regression to manual published
 consumer smoke and front-door link assertions. No runtime/API or
 published package change. Public deployment, hosted regression and
 independent newcomer feedback remain open. Beta HOLD.
+
+## Checkpoint 261: actionable Studio attention panel
+
+Verified checkpoint 260 Pages deployment 46934332805 and live landing
+page bytes at d298eac. Dispatched published consumer smoke 46934406278.
+Current Studio viewer prioritizes errors ahead of failures and shows
+fixed stage or case details for climate, compatibility and network
+reports, including single reports. Explicitly distinguishes runner
+failure with all recorded checks passing; matched expected rejections
+are excluded. Three new structural regressions; 130/130 Studio tests
+passed, including exact historical demo byte reproduction. No report
+schema, runtime dependency or published Core change. Actual browser
+and assistive-technology review of new failure panel remains pending.
+Beta HOLD.

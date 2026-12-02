@@ -186,6 +186,44 @@ def metric_cards(counts):
                    for label, value in counts.items())
 
 
+def attention_details(report):
+    """Fixed vocabulary only; callers have validated the report."""
+    if is_chaos(report):
+        catalog = chaos_view.CATALOGS[report["scenario"]]
+        return [f'{catalog[c["id"]]}: {c["status"].upper()}'
+                for c in report["cases"] if c["status"] != "pass"]
+    if "consumer" in report:
+        return [f'{c["case"].replace("-", " ")}: expectation mismatch'
+                for c in report["cases"] if not c["matches_expected"]]
+    stage = report["stages"][-1]
+    label = LABELS[stage["name"]]
+    if stage["status"] == "error":
+        return [f'{label}: {stage["reason"].replace("-", " ")}']
+    if stage["failed"] or stage["skipped"]:
+        return [f'{label}: {stage["failed"]} failed, {stage["skipped"]} skipped']
+    return [f'{label}: runner failed despite passing recorded checks']
+
+
+def attention_panel(reports):
+    failing = [(i, r) for i, r in enumerate(reports, 1) if r["status"] != "pass"]
+    if not failing:
+        return ""
+    # Errors first, preserving relative input order within each status.
+    failing.sort(key=lambda item: item[1]["status"] != "error")
+    items = []
+    for index, report in failing:
+        details = "".join(f"<li>{html.escape(detail)}</li>"
+                          for detail in attention_details(report))
+        items.append(f'<li><a href="#run-{index}">Run {index} · {report_title(report)}</a> '
+                     f'<span class="state {report["status"]}">{report["status"].upper()}</span>'
+                     f'<ul>{details}</ul></li>')
+    return ('<aside class="attention" aria-labelledby="attention-title">'
+            '<h2 id="attention-title">Needs attention</h2>'
+            '<p>Review execution errors first, then failed expectations. '
+            'Expected rejections that matched their contract are not listed.</p>'
+            '<ul>' + "".join(items) + '</ul></aside>')
+
+
 def render_many(reports):
     if type(reports) is not list or not 1 <= len(reports) <= MAX_REPORTS:
         raise ValueError("invalid report collection size")
@@ -202,7 +240,7 @@ def render_many(reports):
     if len(reports) == 1:
         title = report_title(reports[0])
         intro = "Report schema v1 · synthetic observations · no live devices" if "consumer" in reports[0] else "Report schema v1 · synthetic scenario · no live devices"
-        navigation = ""
+        navigation = attention_panel(reports)
         sections = sections.replace(f"Run 1 · {title}", "Fault checks" if is_chaos(reports[0]) else "Compatibility matrix" if "consumer" in reports[0] else "Execution stages", 1)
         # Single-report metrics appear only once.
         sections = sections.replace(f'<div class="metrics">{metrics}</div>', "", 1)
@@ -220,12 +258,7 @@ def render_many(reports):
                 f'<div class="run-bottom"><span>{stats["passed"]}/{stats["tests"]} checks passed</span>'
                 f'<span class="state {status}">{status.upper()}</span></div></li>'
             )
-        attention = [index for index, report in enumerate(reports, 1) if report["status"] != "pass"]
-        warning = ""
-        if attention:
-            warning = '<aside class="attention"><h2>Needs attention</h2><p>Review non-passing reports before relying on these results.</p><ul>' + "".join(
-                f'<li><a href="#run-{i}">Run {i} · {report_title(reports[i-1])}</a></li>' for i in attention
-            ) + '</ul></aside>'
+        warning = attention_panel(reports)
         navigation = warning + '<nav aria-label="Report navigation"><h2>Runs</h2><ol class="run-grid">' + "".join(cards) + '</ol><p class="muted">Runs follow input order, not verified chronological order. Repeated reports count separately.</p></nav>'
     if overall == "pass":
         verdict = "All supplied reports passed their checks."

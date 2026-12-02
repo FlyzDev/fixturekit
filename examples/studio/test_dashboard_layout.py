@@ -115,3 +115,40 @@ class DashboardLayoutTests(unittest.TestCase):
         self.assertIn("outline-color:Highlight", output)
         self.assertIn(".report-section{margin-top:14px;padding:12px;break-inside:avoid}", output)
         self.assertIn(".report-section .hero,h2,thead{break-after:avoid}", output)
+
+    def test_attention_lists_errors_first_and_explains_runner_failure(self):
+        failed = climate_report()
+        failed["status"] = failed["stages"][-1]["status"] = "fail"
+        error = climate_report()
+        error.update(status="error", stages=[
+            {"name": "environment", "status": "error",
+             "reason": "stage-execution-failed"}])
+        output = render_many([failed, error])
+        panel = output.split('<aside class="attention"', 1)[1].split("</aside>", 1)[0]
+        self.assertLess(panel.index('href="#run-2"'), panel.index('href="#run-1"'))
+        self.assertIn("Environment: stage execution failed", panel)
+        self.assertIn("runner failed despite passing recorded checks", panel)
+        self.assertIn("Expected rejections that matched", panel)
+
+    def test_single_consumer_mismatch_has_actionable_attention(self):
+        report = cosa_report()
+        report["cases"][0]["matches_expected"] = False
+        report["summary"]["matched"] = 11
+        report["status"] = "fail"
+        output = render_many([report])
+        panel = output.split('<aside class="attention"', 1)[1].split("</aside>", 1)[0]
+        self.assertIn("measurement change: expectation mismatch", panel)
+        self.assertNotIn("string temperature: expectation mismatch", panel)
+        self.assertIn('href="#run-1"', panel)
+
+    def test_network_attention_labels_only_failed_checks(self):
+        report = {"schema_version": 1, "scenario": "network-chaos",
+                  "status": "error", "cases": [
+                      {"id": "latency", "status": "pass"},
+                      {"id": "read-timeout", "status": "fail"},
+                      {"id": "disconnect", "status": "error"}]}
+        output = render_many([report])
+        panel = output.split('<aside class="attention"', 1)[1].split("</aside>", 1)[0]
+        self.assertIn("Read timeout and recovery: FAIL", panel)
+        self.assertIn("Disconnect and recovery: ERROR", panel)
+        self.assertNotIn("Latency and recovery", panel)

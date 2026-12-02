@@ -59,6 +59,22 @@ For per-file diagnostics, repeat the audit locally without --summary.
 The --github-summary option requires --summary and an existing
 runner-provided output path; it is not needed for local use.
 
+To export a JUnit-style XML report for CI test-report tools:
+
+    python scripts/audit_tree.py tests/fixtures --summary --junit report.xml
+
+Each selected file is represented by a numbered test case, with
+findings as failures and invalid inputs as errors. Selection failure
+creates one synthetic error case, not a successful empty test suite.
+Only fixed rule IDs and ordinals are included; no fixture names or
+matched values. The output must be a new file. Write failures return
+2; do not treat a partially written report as valid. JSON stdout and
+audit status are unchanged. Use a separate output directory outside
+the audited tree, and review reports before sharing. The option can
+be combined with --github-summary. The published smoke workflow
+retains its synthetic JUnit report for seven days.
+
+
 
 
 

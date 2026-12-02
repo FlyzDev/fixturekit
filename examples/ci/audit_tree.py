@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import stat
 import sys
+import xml.etree.ElementTree as ET
 
 from iot_fixturekit.audit import audit_file, main as audit_main
 
@@ -47,7 +48,7 @@ def collect(root, suffix):
     return sorted(files, key=lambda p: p.relative_to(root).as_posix())
 
 
-def summarize(files, profile):
+def summarize(files, profile, outcomes=None):
     """Count outcomes without retaining input contents or per-file findings."""
     counts = {"clean": 0, "with_findings": 0, "invalid": 0}
     rules = Counter()
@@ -56,13 +57,20 @@ def summarize(files, profile):
             findings = audit_file(path, profile)
         except (OSError, ValueError, TypeError, RecursionError):
             counts["invalid"] += 1
+            if outcomes is not None:
+                outcomes.append(("error", ()))
             continue
         if findings:
             counts["with_findings"] += 1
             # One contribution per rule per file, not per matching line.
-            rules.update({finding.rule for finding in findings})
+            file_rules = tuple(sorted({finding.rule for finding in findings}))
+            rules.update(file_rules)
+            if outcomes is not None:
+                outcomes.append(("failure", file_rules))
         else:
             counts["clean"] += 1
+            if outcomes is not None:
+                outcomes.append(("pass", ()))
     code = 2 if counts["invalid"] else 1 if counts["with_findings"] else 0
     report = {"schema_version": 1, "profile": profile,
               "status": ("pass", "fail", "error")[code],
@@ -71,9 +79,33 @@ def summarize(files, profile):
     return code, report
 
 
-def emit_summary(report, code, github_summary=False):
+def write_junit(path, profile, outcomes):
+    """Use only fixture ordinals and fixed audit rule IDs in test cases."""
+    suite = ET.Element("testsuite", name="fixturekit-" + profile,
+                       tests=str(len(outcomes)),
+                       failures=str(sum(status == "failure" for status, _ in outcomes)),
+                       errors=str(sum(status == "error" for status, _ in outcomes)),
+                       skipped="0")
+    for index, (status, rules) in enumerate(outcomes, 1):
+        case = ET.SubElement(suite, "testcase", classname="fixturekit." + profile,
+                             name="fixture-" + str(index))
+        if status == "failure":
+            ET.SubElement(case, "failure", message="audit-findings").text = ", ".join(rules)
+        elif status == "error":
+            ET.SubElement(case, "error", message="invalid-or-unreadable-fixture")
+    with path.open("xb") as handle:
+        ET.ElementTree(suite).write(handle, encoding="utf-8", xml_declaration=True)
+
+
+def emit_summary(report, code, github_summary=False, junit=None, outcomes=None):
     """Emit aggregate JSON and optionally append a path-free Actions summary."""
     print(json.dumps(report, sort_keys=True))
+    if junit is not None:
+        try:
+            write_junit(junit, report["profile"], outcomes)
+        except (OSError, ValueError):
+            print('{"error":"junit-write-failed"}', file=sys.stderr)
+            return 2
     if github_summary:
         try:
             target = os.environ["GITHUB_STEP_SUMMARY"]
@@ -110,7 +142,11 @@ def main(argv=None):
                       help="emit a path-free aggregate JSON report instead of per-file rows")
     parser.add_argument("--github-summary", action="store_true",
                         help="append aggregate counts to GITHUB_STEP_SUMMARY (requires --summary)")
+    parser.add_argument("--junit", type=Path,
+                        help="write new path-free JUnit XML file (requires --summary)")
     args = parser.parse_args(argv)
+    if args.junit is not None and not args.summary:
+        parser.error("--junit requires --summary")
     if args.github_summary and not args.summary:
         parser.error("--github-summary requires --summary")
     try:
@@ -119,13 +155,14 @@ def main(argv=None):
         if args.summary:
             return emit_summary({"schema_version": 1, "profile": args.profile,
                                  "status": "error", "error": "invalid-or-empty-fixture-tree"},
-                                2, args.github_summary)
+                                2, args.github_summary, args.junit, [("error", ())])
         else:
             print('{"error":"invalid-or-empty-fixture-tree"}')
         return 2
     if args.summary:
-        code, report = summarize(files, args.profile)
-        return emit_summary(report, code, args.github_summary)
+        outcomes = [] if args.junit is not None else None
+        code, report = summarize(files, args.profile, outcomes)
+        return emit_summary(report, code, args.github_summary, args.junit, outcomes)
     if args.list_only:
         for index, path in enumerate(files, 1):
             print(json.dumps({"file_index": index,

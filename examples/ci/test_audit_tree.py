@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 import audit_tree
@@ -118,6 +119,46 @@ class TreeTests(unittest.TestCase):
     def test_github_summary_requires_summary_mode(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
             audit_tree.main([str(self.root), "--github-summary"])
+        self.assertEqual(error.exception.code, 2)
+
+    def test_junit_mixed_results(self):
+        (self.root / "a.json").write_text("{")
+        (self.root / "b.json").write_text('{"category":"cz","product_id":"Demo","status":{}}')
+        (self.root / "c.json").write_text("{}")
+        target = self.root / "report.xml"
+        code, rows = self.run_tree("--profile", "tuya", "--summary", "--junit", str(target))
+        self.assertEqual(code, 2)
+        suite = ET.parse(target).getroot()
+        self.assertEqual((suite.get("tests"), suite.get("failures"), suite.get("errors")), ("3", "1", "1"))
+        cases = suite.findall("testcase")
+        self.assertEqual([case.get("name") for case in cases], ["fixture-1", "fixture-2", "fixture-3"])
+        self.assertIsNotNone(cases[0].find("error"))
+        self.assertEqual(len(cases[1]), 0)
+        self.assertEqual(cases[2].find("failure").text, "tuya-shape")
+        self.assertNotIn("a.json", target.read_text())
+        self.assertNotIn(str(self.root), target.read_text())
+
+    def test_junit_selection_failure_has_error_case(self):
+        target = self.root / "report.xml"
+        code, rows = self.run_tree("--summary", "--junit", str(target))
+        self.assertEqual(code, 2)
+        suite = ET.parse(target).getroot()
+        self.assertEqual((suite.get("tests"), suite.get("errors")), ("1", "1"))
+
+    def test_junit_never_overwrites(self):
+        (self.root / "a.json").write_text("{}")
+        target = self.root / "report.xml"
+        target.write_text("preserve")
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            code, rows = self.run_tree("--summary", "--junit", str(target))
+        self.assertEqual(code, 2)
+        self.assertEqual(target.read_text(), "preserve")
+        self.assertEqual(json.loads(stderr.getvalue()), {"error": "junit-write-failed"})
+
+    def test_junit_requires_summary(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+            audit_tree.main([str(self.root), "--junit", str(self.root / "report.xml")])
         self.assertEqual(error.exception.code, 2)
 
     def test_empty_selection(self):

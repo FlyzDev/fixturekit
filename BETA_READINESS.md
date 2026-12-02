@@ -1562,3 +1562,18 @@ Local exact published Alpha 8 acceptance: 16/16 regressions,
 including append preservation, findings and selection errors, and
 missing output target. New hosted acceptance pending; no installed
 Core or published artifact changes. Beta HOLD.
+
+## Checkpoint 221: JUnit consumer reports
+
+Checkpoint 220 source matrix 46927876374 (5/5) and published
+consumer smoke 46927876215 (7/7) passed. Added optional --junit to
+the consumer tree helper, using standard-library XML output and
+exclusive new-file creation. Per-file numbered cases retain pass,
+finding/failure, and invalid/error outcomes; selection failures
+produce a synthetic error case. Reports contain no fixture paths
+or matched values. Local exact published Alpha 8 acceptance:
+20/20 regressions, plus eight synthetic pilot cases with five
+passing, three mac findings, zero invalid, and exit 1. Published
+smoke now validates and retains a synthetic XML artifact for
+seven days. New hosted acceptance pending; the helper is not an
+installed Core command. No new package release. Beta HOLD.

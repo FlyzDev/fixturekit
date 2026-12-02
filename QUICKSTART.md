@@ -292,21 +292,22 @@ repos:
       - id: iot-fixture-audit
         alias: fixture-generic
         name: Generic fixtures
-        files: '^tests/fixtures/general/.*\.json$'
+        files: '^tests/fixtures/general/.*\.(?i:json)$'
       - id: iot-fixture-audit
         alias: fixture-tuya
         name: Tuya fixtures
-        files: '^tests/fixtures/tuya/.*\.json$'
+        files: '^tests/fixtures/tuya/.*\.(?i:json)$'
         args: [--profile, tuya]
       - id: iot-fixture-audit
         alias: fixture-plugwise
         name: Plugwise fixtures
-        files: '^tests/fixtures/plugwise/.*\.xml$'
+        files: '^tests/fixtures/plugwise/.*\.(?i:xml)$'
         args: [--profile, plugwise]
 ```
 
 Adapt these paths to your reviewed fixtures. Explicit patterns replace
-the default selection for these hooks. Other directories are not covered
+the default selection for these hooks. Extension matching is case-insensitive;
+directory matching remains case-sensitive. Other directories are not covered
 by this example; do not assume an unlisted file was audited.
 
     pre-commit run --all-files

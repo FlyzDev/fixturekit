@@ -157,7 +157,7 @@ repos:
         entry: iot-fixture-audit
         language: system
         types: [text]
-        files: '(^|/)(fixtures|golden)/.*\.(json|har|xml|jsonl|log|txt)$'
+        files: '(^|/)(fixtures|golden)/.*\.(?i:json|har|xml|jsonl|log|txt)$'
 ```
 
 Consumers can also use the public hook pinned to the alpha release:
@@ -168,7 +168,10 @@ repos:
     rev: v0.1.0a9
     hooks:
       - id: iot-fixture-audit
+        files: '(^|/)(fixtures|golden)/.*\.(?i:json|har|xml|jsonl|log|txt)$'
 ```
+
+The explicit override includes mixed-case extensions with the published Alpha 9 hook.
 
 See the [pre-commit quickstart](QUICKSTART.md#check-fixtures-before-committing)
 for installation, targeted execution and expected results. Restrict the file
@@ -257,7 +260,7 @@ repos:
         entry: iot-fixture-audit
         language: system
         args: [--policy, examples/pilot/shelly-style-policy.json]
-        files: '^tests/fixtures/.*\.json$'
+        files: '^tests/fixtures/.*\.(?i:json)$'
 ```
 
 Use the matching policy in pytest via policy_path. Keep policies under human

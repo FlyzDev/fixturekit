@@ -344,3 +344,11 @@ wheel digests were checked. Prior network/HA probe and latest viewer
 CI results were successful (46876782267, 46876782107, 46877121955).
 New hosted validation is pending. No package or wheel was published.
 Beta HOLD remains.
+
+## Checkpoint 150 decision
+
+See [Beta acceptance worklist](BETA_WORKLIST.md) for the consolidated
+priorities and current CI evidence. Fifty commits after the release tag
+left src/ and tests/ unchanged. Both independent review issues remain
+open without comments. Fresh supported matrix 46877983597 dispatched;
+no result claimed. No existing release criteria waived. HOLD beta.

@@ -159,7 +159,8 @@ laboratory dependencies separate.
 - [x] Recorded public Studio demo verified over HTTP; dependency-free local
       demo collection from a source checkout; offline viewer matrix passed
       on Linux, Windows and macOS.
-- [ ] Complete browser visual review of the redesigned dashboard and beta readiness.
+- [x] First-party browser visual, keyboard and print review completed.
+- [ ] Independent assistive-technology and beta acceptance review.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
       ([example](examples/ha-lab/README.md)); hosted verification passed.
@@ -200,7 +201,7 @@ laboratory dependencies separate.
 - [x] Hosted extended catalog passed (run 46867175185); all seven reports and eight collection file hashes independently recomputed locally.
 - [x] Offline collection integrity verifier; tampering, missing files and failed-test status separation checked.
 - [ ] Actual bundled integration lifecycle acceptance.
-- [ ] Manual Studio visual review.
+- [x] Sampled first-party Studio visual review (screen and print); independent accessibility acceptance remains open.
 - [ ] Compare standalone simulator and generalize only proven scenario types.
 - [ ] Compare external HTTP mock engines and network-fault tools; choose
       only what improves a demonstrated workflow.
@@ -217,23 +218,25 @@ these projects are already integrated or endorse FixtureKit.
 - [x] Scan climate, replay, Kasa-only and tooling Python inventories; identify climate and uv findings; update CI uv pin.
 - [x] Verify hosted HA-network/Cosa upgrade; upgrade shared climate harness and reduce advisory findings to one dependency (Pillow).
 - [x] Standalone HA lab shared requirements upgrade (48 local tests); scan and rebuild Go proxy with 1.27.4, no known binary findings.
-- [ ] Resolve remaining Pillow constraint and verify hosted climate/lab/proxy upgrades.
+- [x] Hosted climate/lab/proxy upgrades verified.
+- [ ] Resolve remaining Pillow constraint.
 - [x] Three hash-locked wheel-only Python environments, local clean scans and test acceptance; automated six-job audit matrix configured.
 - [x] Hosted six-job lock matrix passed; unified Kasa Energy and Kasa Network hash-locked execution implemented.
 - [x] Verified habluetooth source and hash-locked build tooling; local candidate wheel generated.
-- [ ] Inventory further source-only dependencies (PyRIC), establish build provenance, lock remaining Studio scopes and review independent security feedback.
+- [x] Inventory both HA source-only dependencies and build local candidates.
+- [ ] Establish full build provenance, lock remaining Studio scopes and review independent security feedback.
 
 - [x] Inventory 124 HA candidate package/version pairs; build both
       source-only dependencies and validate both scratch locked installs.
 - [x] PyRIC fixed-timestamp same-host wheel repeatability.
-- [ ] Validate exact final wheel bytes in runtime locks, establish
-      platform-specific build provenance and hosted acceptance.
+- [x] Validate final wheel bytes in scratch runtime environments.
+- [ ] Establish cross-host native build provenance.
 
 - [x] Validate final timestamp-normalized PyRIC wheel in both local
       hash-checked HA candidate environments; configure Linux/macOS
       candidate build/audit/test workflow without binary uploads.
-- [ ] Confirm hosted candidate workflow and platform provenance,
-      then decide whether to accept default runtime locks.
+- [x] Hosted Linux/macOS candidate workflow passed.
+- [ ] Decide default runtime lock promotion after remaining provenance review.
 
 - [x] Record candidate toolchain version/ABI/SDK and fixed input/output
       digests in unsigned evidence; inspect source license notices.
@@ -244,10 +247,15 @@ these projects are already integrated or endorse FixtureKit.
       recheck downloaded audit/compatibility evidence.
 - [x] Implement explicit experimental Studio HA candidate mode,
       without changing default execution.
-- [ ] Validate hosted opt-in Studio execution and newer toolchain evidence;
-      resolve remaining Pillow and independent acceptance gates.
+- [x] Hosted opt-in Studio execution and toolchain evidence passed.
+- [ ] Resolve remaining Pillow and independent acceptance gates.
 
 - [x] Hash-lock the one-package HTTP Network scope and add Linux/macOS
       advisory jobs; real local report and integrity checks passed.
-- [ ] Verify hosted opt-in and HTTP lock evidence; address the remaining
-      Climate advisory and independent acceptance gates before beta.
+- [x] Hosted opt-in and HTTP lock audit evidence passed.
+- [ ] Address Climate advisory and independent acceptance gates before beta.
+
+## Current priorities
+
+See [Beta acceptance worklist](BETA_WORKLIST.md) for the checkpoint 150
+consolidated priorities, exact evidence and remaining release blockers.

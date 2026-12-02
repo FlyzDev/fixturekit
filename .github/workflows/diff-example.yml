@@ -18,3 +18,22 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r examples/diff/requirements.txt
       - run: python -m unittest discover -s examples/diff -v
+
+  cosa-parser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch pinned public consumer
+        run: |
+          git clone https://github.com/FlyzDev/cosa-ha.git "$RUNNER_TEMP/cosa-comparison"
+          git -C "$RUNNER_TEMP/cosa-comparison" checkout --detach 31f009a26f9fb556cd7de8e6a3b1716c8e1334a3
+          test "$(git -C "$RUNNER_TEMP/cosa-comparison" rev-parse HEAD)" = 31f009a26f9fb556cd7de8e6a3b1716c8e1334a3
+      - run: python -m pip install -r examples/diff/requirements.txt homeassistant==2025.12.5
+      - name: Compare actual parser and fixture policy
+        run: PYTHONPATH="$PWD:$RUNNER_TEMP/cosa-comparison" python -m unittest discover -s examples/diff/cosa -v

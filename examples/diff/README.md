@@ -31,3 +31,7 @@ DeepDiff 9.2.1, cachebox 6.2.11 and orderly-set 5.5.0 are installed packages,
 not vendored code. MIT license files were inspected; cachebox also ships
 third-party license notices. A redistribution audit remains necessary before
 bundling. The FixtureKit core retains its existing zero runtime dependencies.
+
+See the [Cosa parser comparison pilot](cosa/README.md) for twelve actual
+consumer cases distinguishing structural drift, parser acceptance and
+projection-policy acceptance.

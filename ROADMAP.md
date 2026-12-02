@@ -111,7 +111,11 @@ laboratory dependencies separate.
 - [ ] Evaluate HAR Capture on synthetic HAR inputs before adding an adapter.
 - [x] Evaluate DeepDiff on synthetic fixtures: 11 local tests passed
       ([example](examples/diff/README.md)); hosted verification passed.
-- [ ] Decide bounded comparison adapter and validate actual consumer value.
+- [x] Bounded comparison adapter, reused by both climate scenarios; hosted checks passed.
+- [x] Actual Cosa parser comparison: 12 local mutation cases distinguish
+      diff, parser and fixture policy outcomes ([example](examples/diff/cosa/README.md)).
+- [ ] Verify hosted consumer comparison; evaluate a reusable compatibility
+      report without conflating shape differences and parser failures.
 - [x] Evaluate HASS Test Data Creator v1.2.1: 46 selected upstream tests
       and two FixtureKit bridge tests passed locally in a disposable HA fixture
       ([example](examples/ha-lab/README.md)); hosted verification passed.

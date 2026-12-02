@@ -1968,3 +1968,17 @@ Updated public index, review guide and download links; deployment
 and hosted acceptance remain pending. Historical switch replay and
 recorded demos unchanged. Network Chaos 46932673169 passed.
 No independent acceptance claimed. Beta HOLD.
+
+## Checkpoint 249: live Alpha 9 evaluation starter acceptance
+
+Pages deployment 46933102070 and five source matrix jobs
+46933102810 passed at eb1ba7c. Downloaded the public Alpha 9
+mixed starter ZIP, SHA256 file, landing page and llms.txt; all
+four matched checkout bytes. Verified the ZIP digest, extracted
+outside the checkout and installed the exact published Alpha 9
+wheel in a fresh Python 3.12.14 environment without cache,
+requiring hashes and binary wheels. Positive audit returned
+four clean groups, exit 0. Removing the Shelly policy returned
+one MAC finding, three clean groups and exit 1; restored config.
+This is a first-party public-path rehearsal, not independent
+adoption. No new package release. Beta HOLD.

@@ -1689,3 +1689,22 @@ functions with a mocked HA event bus, not full HA or physical devices.
 No consumer release or new FixtureKit PyPI publication. This is
 first-party evidence of useful regression testing, not independent
 adoption. Beta HOLD.
+
+## Checkpoint 229: real Cosa consumer regression
+
+Tapo consumer e1e7a7b hosted CI 46929477782, FixtureKit regression
+46929477774 and validation 46929477801 all passed. In a fresh Cosa
+consumer clone at 40c8735, FixtureKit-generated synthetic snapshots
+with controlled received_at values reproduced a coordinator ordering
+bug: accepted 23 C at 200, then incorrectly returned a rejected
+19 C snapshot at 199 to the caller. Fixed the coordinator to return
+only accepted state, retain the freshness timestamp, accept a later
+24 C recovery at 201 and reject completion after shutdown.
+Local Python 3.13.15 / HA 2025.12.5: 97 ordinary tests and 10 offline
+replay tests passed. Existing HA deprecation warning remained.
+Cosa development pin, uv lock and hosted version pin upgraded to
+published Alpha 8; the lock change was restricted to FixtureKit.
+Consumer commit e1069dce9f53a4e508c921f65415aee439984876 pushed
+to FlyzDev/cosa-ha main. Hosted run 46929897215 pending.
+No physical device test, independent acceptance or new release.
+Beta HOLD.

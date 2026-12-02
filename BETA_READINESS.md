@@ -2483,3 +2483,16 @@ PE subsystem 2 and product/file versions verified; self-test and
 actual Tk GUI smoke both passed. No public native distribution,
 clean-host or independent GUI review, code signing or complete license
 inventory. P1/P2 archives and published Core unchanged. Beta HOLD.
+
+## Checkpoint 285: native runtime inventory and advisory boundary
+
+Confirmed main 4877ebf. Exact CP284 EXE read-only inventory: 964
+CArchive entries, 133 PYZ modules, 155 base library entries, 14 DLL/PYD
+files with hashes, PE versions and imports. JSON digest
+3eea6e211314567274446688cb20dca7711edfe654966457f0cb5fab052e7197.
+Seven locked packaging wheels strictly matched advisory report, zero
+known affected packages. Native components are outside that scan.
+Python 3.12.10 and OpenSSL 3.0.16 identified as outdated; only two
+outer archive notice candidates. Runtime upgrade and complete license
+review required before native release. Read-only inventory script and
+review notes retained. No binary or public archive changed. Beta HOLD.

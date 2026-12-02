@@ -6,8 +6,8 @@ import tempfile
 import json
 import unittest
 
-from examples.scenario.offline_regression import (KINDS, REQUEST, OrderedReplay,
-                                                   load_manifest, main, read_state, run_case, run_manifest)
+from examples.scenario.offline_regression import (KINDS, REQUEST, SWITCH_REQUEST, OrderedReplay,
+                                                   load_manifest, main, read_state, read_switch, run_case, run_manifest)
 from examples.replay.replay_contract import fault_frame
 from iot_fixturekit import FixtureError
 
@@ -106,6 +106,37 @@ class OfflineRegressionTests(unittest.TestCase):
             with redirect_stdout(output):
                 self.assertEqual(main(["--manifest", str(path)]), 2)
             self.assertNotIn("private-name", output.getvalue())
+
+    def test_switch_manifest_and_cached_on_regression(self):
+        path = Path(__file__).with_name("switch-custom.json")
+        self.assertEqual(run_manifest(path), {"kind": "custom-switch", "status": "pass",
+                                             "observations": 4, "differences": {}})
+        def stale(session):
+            state = read_switch(session)
+            return {"status": "on"} if state["status"] == "unavailable" else state
+        self.assertEqual(run_manifest(path, stale)["status"], "fail")
+
+    def test_switch_protocol_rejects_invalid_payloads(self):
+        for response, expected in [
+            ({"status": 200, "relay_state": True}, {"status": "on"}),
+            ({"status": 200, "relay_state": 1.0}, {"status": "on"}),
+            ({"status": 200, "relay_state": 2}, {"status": "on"}),
+            ({"status": 200, "temperature": 20}, {"status": "on"}),
+            ({"status": 503, "relay_state": 1}, {"status": "unavailable"}),
+            ({"status": 503}, {"status": "available", "temperature": 20}),
+        ]:
+            with self.assertRaises(FixtureError):
+                load_manifest({"schema_version": 1, "device": "switch", "steps": [
+                    {"response": response, "expected": expected}]})
+        with self.assertRaises(FixtureError):
+            load_manifest({"schema_version": 1, "device": "arbitrary", "steps": []})
+
+    def test_switch_request_is_not_climate_request(self):
+        session = OrderedReplay([fault_frame("unavailable")], SWITCH_REQUEST)
+        with self.assertRaises(FixtureError):
+            session.request(REQUEST)
+        self.assertEqual(read_switch(session), {"status": "unavailable"})
+        self.assertFalse(session.frames)
 
     def test_cli_json(self):
         output = io.StringIO()

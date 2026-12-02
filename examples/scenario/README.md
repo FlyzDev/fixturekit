@@ -40,7 +40,7 @@ stays frozen after recovery. Exit 0 means passed, 1 comparison failure, 2
 execution or contract error. Installation requires package access; execution
 requires no device, network service or Home Assistant installation.
 
-### Define a reviewed synthetic climate sequence
+### Define a reviewed synthetic device sequence
 
     python -m examples.scenario.offline_regression --manifest examples/scenario/climate-custom.json
 
@@ -50,11 +50,19 @@ independent `response` and `expected` object. Responses are either status
 no other fields. Expected states are `available` with temperature, or
 `unavailable` without temperature. Unknown fields, versions and invalid
 values are rejected. Responses and expectations need not agree: a mismatch
-is a regression failure, not an invalid manifest. All requests still use the
-same fixed synthetic climate identity. No commands, URLs, imports, captures,
+is a regression failure, not an invalid manifest. Climate requests use a fixed synthetic climate identity. No commands, URLs, imports, captures,
 credentials or network calls can be specified by the manifest. Use only
 reviewed synthetic files. Reports contain no input paths or values.
 The bundled scenarios and their earlier manifest format are unchanged.
+
+For a synthetic relay, set `"device": "switch"` at the manifest root
+(climate remains the default). Status 200 requires integer `relay_state`
+0 or 1, and status 503 must contain no payload fields. Expected states
+are `off`, `on` or `unavailable`, without extra fields. The fixed switch
+request identity differs from the climate identity. No write commands or
+actual smart plug protocol are implemented.
+
+    python -m examples.scenario.offline_regression --manifest examples/scenario/switch-custom.json
 
 This is a sequential regression example, not a time simulation, actual device
 parser acceptance, or a released Core command. The fixed manifest duration is

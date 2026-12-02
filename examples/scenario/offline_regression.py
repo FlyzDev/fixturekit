@@ -12,17 +12,19 @@ from examples.scenario.scenario_contract import load_scenario
 
 KINDS = ("climate-recovery", "climate-frozen")
 REQUEST = ("GET", "/synthetic/climate")
+SWITCH_REQUEST = ("GET", "/synthetic/switch")
 POLICY = {"type": "object", "fields": {
     "temperature": {"type": "number", "min": 18, "max": 26},
 }}
 
 
 class OrderedReplay:
-    def __init__(self, frames):
+    def __init__(self, frames, identity=REQUEST):
         self.frames = deque(frames)
+        self.identity = identity
 
     def request(self, identity):
-        if identity != REQUEST or not self.frames:
+        if identity != self.identity or not self.frames:
             raise FixtureError("unexpected replay request")
         return self.frames.popleft()
 
@@ -86,17 +88,43 @@ def temperature(value):
     return value
 
 
-def load_manifest(document):
-    """Validate a fixed climate protocol; inputs and expected states are independent."""
-    if (type(document) is not dict or set(document) != {"schema_version", "steps"}
+def relay_state(value):
+    if type(value) is not int or value not in (0, 1):
+        raise FixtureError("invalid synthetic relay state")
+    return value
+
+
+def read_switch(session):
+    frame = session.request(SWITCH_REQUEST)
+    if frame.status == 503:
+        return {"status": "unavailable"}
+    if frame.status != 200:
+        raise FixtureError("unexpected response status")
+    return {"status": "on" if relay_state(json.loads(frame.body)["relay_state"]) else "off"}
+
+
+def manifest_device(document):
+    if (type(document) is not dict or set(document) not in (
+            {"schema_version", "steps"}, {"schema_version", "steps", "device"})
             or type(document["schema_version"]) is not int or document["schema_version"] != 1):
         raise FixtureError("invalid offline manifest")
+    device = document.get("device", "climate")
+    if type(device) is not str or device not in ("climate", "switch"):
+        raise FixtureError("unsupported device")
+    return device
+
+
+def load_manifest(document):
+    """Validate fixed device protocols with independent responses and expectations."""
+    device = manifest_device(document)
     steps = document["steps"]
     if type(steps) is not list or not 1 <= len(steps) <= MAX_STEPS:
         raise FixtureError("invalid step count")
     frames, expected = [], []
+    field, validator, bounds = (("temperature", temperature, (-50, 100)) if device == "climate"
+                                else ("relay_state", relay_state, (0, 1)))
     policy = {"type": "object", "fields": {
-        "temperature": {"type": "number", "min": -50, "max": 100},
+        field: {"type": "number", "min": bounds[0], "max": bounds[1]},
     }}
     for step in steps:
         if type(step) is not dict or set(step) != {"response", "expected"}:
@@ -104,16 +132,18 @@ def load_manifest(document):
         response, state = step["response"], step["expected"]
         if type(response) is not dict or type(response.get("status")) is not int:
             raise FixtureError("invalid response")
-        if response["status"] == 200 and set(response) == {"status", "temperature"}:
-            frame = reviewed_json_frame({"temperature": temperature(response["temperature"])},
-                                        policy, profile="offline-climate")
+        if response["status"] == 200 and set(response) == {"status", field}:
+            frame = reviewed_json_frame({field: validator(response[field])},
+                                        policy, profile="offline-" + device)
         elif response["status"] == 503 and set(response) == {"status"}:
             frame = fault_frame("unavailable")
         else:
             raise FixtureError("unsupported response")
         if type(state) is not dict:
             raise FixtureError("invalid expected state")
-        if state.get("status") == "available" and set(state) == {"status", "temperature"}:
+        if device == "switch" and set(state) == {"status"} and state.get("status") in ("on", "off"):
+            state = {"status": state["status"]}
+        elif device == "climate" and state.get("status") == "available" and set(state) == {"status", "temperature"}:
             state = {"status": "available", "temperature": temperature(state["temperature"])}
         elif state.get("status") == "unavailable" and set(state) == {"status"}:
             state = {"status": "unavailable"}
@@ -124,31 +154,37 @@ def load_manifest(document):
     return frames, expected
 
 
-def run_manifest(path, reader=read_state):
+def run_manifest(path, reader=None):
     stage = "manifest"
+    kind = "custom-climate"
     try:
-        frames, expected = load_manifest(read_json(path))
+        document = read_json(path)
+        device = manifest_device(document)
+        kind = "custom-" + device
+        frames, expected = load_manifest(document)
         stage = "replay"
-        session = OrderedReplay(frames)
+        identity, default_reader = (REQUEST, read_state) if device == "climate" else (SWITCH_REQUEST, read_switch)
+        session = OrderedReplay(frames, identity)
+        reader = default_reader if reader is None else reader
         observed = [reader(session) for _ in expected]
         if session.frames:
             raise FixtureError("incomplete replay")
         stage = "comparison"
         differences = compare_synthetic(expected, observed)
         if differences:
-            return {"kind": "custom-climate", "status": "fail", "stage": stage,
+            return {"kind": kind, "status": "fail", "stage": stage,
                     "differences": differences}
-        return {"kind": "custom-climate", "status": "pass", "observations": len(observed),
+        return {"kind": kind, "status": "pass", "observations": len(observed),
                 "differences": {}}
     except (FixtureError, ValueError, OSError, TypeError, KeyError, RecursionError):
-        return {"kind": "custom-climate", "status": "error", "stage": stage}
+        return {"kind": kind, "status": "error", "stage": stage}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--scenario", choices=(*KINDS, "all"), default="all")
-    choice.add_argument("--manifest", type=Path, help="reviewed synthetic climate JSON")
+    choice.add_argument("--manifest", type=Path, help="reviewed synthetic device JSON")
     args = parser.parse_args(argv)
     results = ([run_manifest(args.manifest)] if args.manifest is not None else
                [run_case(kind) for kind in (KINDS if args.scenario == "all" else (args.scenario,))])

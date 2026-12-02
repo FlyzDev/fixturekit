@@ -4,6 +4,8 @@ The first Studio component renders the bundled Lab v1 JSON report as a
 standalone HTML dashboard. It requires Python's standard library only.
 There is no server, JavaScript, remote asset, or connection to Home Assistant.
 
+Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run, not live results.
+
 ## Run the complete Studio catalog
 
 From a trusted FixtureKit source checkout, with Python 3.9+, Git and uv

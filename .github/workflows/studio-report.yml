@@ -3,12 +3,16 @@ on:
   push:
     paths:
       - 'examples/studio/**'
+      - 'docs/studio-demo/**'
+      - 'docs/index.html'
       - 'examples/scenario/run_lab.py'
       - 'examples/scenario/catalog.py'
       - '.github/workflows/studio-report.yml'
   pull_request:
     paths:
       - 'examples/studio/**'
+      - 'docs/studio-demo/**'
+      - 'docs/index.html'
       - 'examples/scenario/run_lab.py'
       - 'examples/scenario/catalog.py'
       - '.github/workflows/studio-report.yml'

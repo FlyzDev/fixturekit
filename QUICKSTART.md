@@ -94,6 +94,8 @@ false positives, missed checks, and whether the existing tests still pass.
 
 ## Optional Studio trial (source checkout only)
 
+Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run, not live results.
+
 The published alpha wheel installs the core CLI and optional pytest
 integration, not Studio. For the current experimental Studio runner,
 clone the trusted main-branch source separately from the release-tag

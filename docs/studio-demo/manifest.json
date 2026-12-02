@@ -1,0 +1,55 @@
+{
+  "files": {
+    "climate-frozen.json": {
+      "bytes": 502,
+      "sha256": "2cf4ec8d0fb5b751aab49548576f9745f8477a9e7e31eeb9910be37d28e5c8cb"
+    },
+    "climate-recovery.json": {
+      "bytes": 504,
+      "sha256": "ee7beee8be81dc0cf882b6c00a0e5fd187727cae31a65e1f4447c58c9542d17a"
+    },
+    "cosa.json": {
+      "bytes": 2634,
+      "sha256": "c95c433187e09157d6c0bb9b800d3c61d106a985fa94923ce73d653140628337"
+    },
+    "dashboard.html": {
+      "bytes": 13515,
+      "sha256": "32564cdfb82506b45a340fbc1baed42fb26410bb65d437cf4ee2e62e0c4d03e5"
+    },
+    "kasa-energy.json": {
+      "bytes": 2827,
+      "sha256": "d3233476030cf1332dce50325992ab7be98775b82fdd93c3e202e40a4b6056e8"
+    }
+  },
+  "reports": [
+    {
+      "file": "climate-recovery.json",
+      "id": "climate-recovery",
+      "status": "pass"
+    },
+    {
+      "file": "climate-frozen.json",
+      "id": "climate-frozen",
+      "status": "pass"
+    },
+    {
+      "file": "cosa.json",
+      "id": "cosa",
+      "status": "pass"
+    },
+    {
+      "file": "kasa-energy.json",
+      "id": "kasa-energy",
+      "status": "pass"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "all",
+  "status": "pass",
+  "totals": {
+    "failed": 0,
+    "passed": 36,
+    "skipped": 0,
+    "tests": 36
+  }
+}

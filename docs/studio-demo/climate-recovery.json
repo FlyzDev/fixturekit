@@ -1,0 +1,31 @@
+{
+  "scenario": "climate-recovery",
+  "schema_version": 1,
+  "stages": [
+    {
+      "name": "environment",
+      "status": "pass"
+    },
+    {
+      "failed": 0,
+      "name": "contract",
+      "passed": 5,
+      "skipped": 0,
+      "status": "pass",
+      "tests": 5
+    },
+    {
+      "name": "upstream",
+      "status": "pass"
+    },
+    {
+      "failed": 0,
+      "name": "integration",
+      "passed": 1,
+      "skipped": 0,
+      "status": "pass",
+      "tests": 1
+    }
+  ],
+  "status": "pass"
+}

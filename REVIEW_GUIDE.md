@@ -126,6 +126,16 @@ Report whether the explicit groups and policy make a mixed integration
 fixture repository easier to maintain. Note setup friction, false
 positives and any missing CI behavior. No real diagnostics are needed.
 
+### G. Portable synthetic response replay (no source checkout)
+
+Download the [response replay starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip)
+and [SHA-256 checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip.sha256).
+Review the archive and follow its README in a disposable Python 3.12
+environment. Four tests demonstrate failure recovery, wrong-request
+rejection, projection and helper integrity. The session is a test
+double, not real HTTP. Report whether adapting this to an existing
+consumer would reduce manual fixture maintenance.
+
 ## Report useful evidence
 
 For ordinary workflow feedback, use [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1).
@@ -136,7 +146,7 @@ identifiers, device diagnostics or private file paths.
 
 A minimal report can contain:
 
-- Evaluation A, B, C, D, E or F; exact version or source revision.
+- Evaluation A, B, C, D, E, F or G; exact version or source revision.
 - OS, Python version and browser if relevant.
 - Setup time, manual steps avoided, expected and observed behavior.
 - Reproduction command and reviewed synthetic sample, if needed.

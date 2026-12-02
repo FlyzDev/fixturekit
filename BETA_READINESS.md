@@ -2058,3 +2058,16 @@ No runtime change, dependency, network check or automatic update.
 New hosted provenance acceptance pending. The digest is a local
 drift guard, not a signature or independent security attestation.
 Beta HOLD.
+
+## Checkpoint 255: portable response replay starter
+
+Added deterministic five-file response replay starter with exact
+Alpha 9 wheel pin, shared helper, license, README and four standalone
+tests. SHA256 22defef2f86038142081b32371a4318c2f19c650635490fc9fe31a4dccf316e9.
+All eleven source replay tests passed; fresh no-cache hash-checked
+wheel-only installation outside checkout passed four standalone
+tests. Added CI archive byte verification and reviewer entry G.
+Tapo provenance hosted workflows passed 3/3; Cosa ordinary job
+passed, replay job pending at inspection. Pages deployment and
+public download verification remain pending. No real transport,
+independent adoption or new Core release. Beta HOLD.

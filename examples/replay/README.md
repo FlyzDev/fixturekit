@@ -71,3 +71,5 @@ Offline provenance checks now enforce the exact reviewed digest
 The copies require deliberate synchronization on updates. The helper
 is experimental example code, not a public Core API or a general replay
 engine. No additional dependencies are needed beyond the example lock.
+
+The [portable response replay starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) and [checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip.sha256) contain four standalone tests using only the exact published Alpha 9 wheel. The VCR.py example remains separate. Recreate or verify the ZIP with scripts/export_replay_starter.py; use --write only for an intentional update.

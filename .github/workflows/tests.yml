@@ -39,6 +39,7 @@ jobs:
         run: |
           python scripts/check_portable_switch_download.py
           python scripts/check_portable_group_download.py
+          python scripts/export_replay_starter.py
       - name: Exercise recorded switch consumer replay
         run: python -m pytest examples/tplink-replay/test_switch_replay.py -q
       - run: pre-commit validate-manifest .pre-commit-hooks.yaml

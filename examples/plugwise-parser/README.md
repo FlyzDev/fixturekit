@@ -14,6 +14,14 @@ the XML audit. Missing, out-of-policy and nonfinite normalized measurements
 are rejected by the synthetic fixture policy, not necessarily by Plugwise.
 The numeric bounds are test conventions, not device specifications.
 
+The synthetic measurement adapter checks the expected type/unit pairs
+before invoking the upstream formatter. Duplicate or unknown measurement
+types, incompatible units, nested content and missing or nonfinite numeric
+text are rejected. Conversion failures become fixed FixtureError messages
+without copying raw measurement text. This is adapter-specific validation,
+not a change to Plugwise or a general XML schema validator.
+
+
 Run in an isolated Python 3.13 environment from the repository root:
 
     python -m pip install --require-hashes --only-binary=:all: -r examples/plugwise-parser/requirements.txt

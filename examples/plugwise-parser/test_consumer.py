@@ -1,9 +1,10 @@
 """Offline synthetic XML audit and actual Plugwise utility contracts."""
 from importlib.metadata import version
+import math
 from pathlib import Path
 import tempfile
 import unittest
-from xml.etree.ElementTree import ElementTree as Tree
+from xml.etree.ElementTree import ElementTree as Tree, SubElement
 
 from defusedxml import ElementTree
 from plugwise.util import check_heater_central, format_measure
@@ -20,8 +21,20 @@ POLICY = {"type": "object", "fields": {
 
 
 def project_measurements(root):
-    values = {node.get("type"): format_measure(node.text, node.get("unit"))
-              for node in root.findall("./measurements/measurement")}
+    expected_units = {"energy": "kWh", "battery": "%", "voltage": "V"}
+    values = {}
+    for node in root.findall("./measurements/measurement"):
+        kind, unit = node.get("type"), node.get("unit")
+        if kind not in expected_units or kind in values or unit != expected_units[kind]:
+            raise FixtureError("invalid measurement schema")
+        if len(node) or node.text is None:
+            raise FixtureError("invalid measurement value")
+        try:
+            if not math.isfinite(float(node.text)):
+                raise ValueError("nonfinite")
+            values[kind] = format_measure(node.text, unit)
+        except (ValueError, TypeError, OverflowError):
+            raise FixtureError("invalid measurement value") from None
     fixture = build_fixture(values, POLICY, profile="plugwise-measurements")
     if audit_json(fixture):
         raise ValueError("normalized fixture findings")
@@ -60,6 +73,41 @@ class PlugwiseConsumerTests(unittest.TestCase):
             self.assertTrue(audit_file(path, "plugwise"))
         self.assertEqual(check_heater_central(self.root), "synthetic-heater-b")
         self.assertEqual(project_measurements(self.root)["energy"], 1.25)
+
+    def test_duplicate_measurements_are_rejected_in_both_orders(self):
+        parent = self.root.find("measurements")
+        original = parent.find("measurement[@type='energy']")
+        other = SubElement(parent, "measurement", {"type": "energy", "unit": "kWh"})
+        other.text = "2500"
+        for reverse in (False, True):
+            with self.subTest(reverse=reverse):
+                if reverse:
+                    parent.remove(original)
+                    parent.append(original)
+                with self.assertRaises(FixtureError):
+                    project_measurements(self.root)
+
+    def test_incompatible_unit_rejected(self):
+        node = self.root.find("./measurements/measurement[@type='energy']")
+        node.text = "125"
+        node.set("unit", "V")
+        with self.assertRaises(FixtureError):
+            project_measurements(self.root)
+
+    def test_unknown_measurement_is_not_silently_projected(self):
+        other = SubElement(self.root.find("measurements"), "measurement",
+                           {"type": "unknown", "unit": "V"})
+        other.text = "1"
+        with self.assertRaises(FixtureError):
+            project_measurements(self.root)
+
+    def test_empty_and_nonnumeric_measurements_are_rejected(self):
+        node = self.root.find("./measurements/measurement[@type='battery']")
+        for value in (None, "", "not-a-number", "Infinity"):
+            with self.subTest(value=value):
+                node.text = value
+                with self.assertRaises(FixtureError):
+                    project_measurements(self.root)
 
     def test_missing_measurement_is_not_synthesized(self):
         parent = self.root.find("measurements")

@@ -1725,3 +1725,20 @@ acceptance pending. No upstream bug or patch is claimed, and no full
 Plugwise integration, physical-device, dependency security or
 independent acceptance is established. No Core version or release
 change. Beta HOLD.
+
+## Checkpoint 231: Plugwise measurement adapter ambiguity
+
+Checkpoint 230 push verified at 54acba5. Source matrix 46930323278
+passed all five jobs; Plugwise job in 46930323222 passed, with
+other comparison work still in progress at inspection.
+New local regressions reproduced silent duplicate overwrite and
+unknown measurement removal in the synthetic adapter, and inconsistent
+exceptions on malformed values. The adapter now rejects duplicates,
+unknown types, wrong units, nested content and nonfinite values before
+projection, and normalizes conversion failures to fixed messages.
+All eleven tests passed using the same pinned published packages.
+The original wrong-unit test initially passed due to the numeric
+range check; its value was changed to isolate unit validation.
+No upstream bug or patch, complete XML schema, device compatibility,
+or independent review is claimed. New hosted acceptance pending.
+No Core version or publication change. Beta HOLD.

@@ -2373,3 +2373,17 @@ rejection. Published P1 ZIP digest unchanged. Authored-demo exit 2
 is intentional and retains a complete collection. Public distribution
 links and CI checks added. Hosted acceptance and public download
 verification pending. Beta HOLD.
+
+## Checkpoint 277: public single-file Studio acceptance
+
+Confirmed main 58f76d9 and Pages 46936095589. Local Studio 166/166
+and workflow policies 17/17 passed. Downloaded ZipApp, checksum, landing
+page and llms.txt; all four matched source bytes. ZipApp SHA-256
+d0777aa3bdfa7af1d38430edd810224fbbdcf17aec1b07e1c5e78c576ee10e0e,
+143349 bytes. Clean Python 3.9.6 venv without pip, no third-party
+distributions, isolated execution outside checkout: help, both demos,
+verification, Markdown summary, HTML comparison, named history and
+browse passed. All 12 generated demo files match source exactly.
+Unsupported live execution rejected with exit 2 and no output. Viewer
+46936225603 was still running at inspection. No new independent review
+or assistive-technology evidence. Published Core unchanged. Beta HOLD.

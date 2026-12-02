@@ -1,0 +1,21 @@
+{
+  "python": "3.12.14",
+  "trials_per_mode": 30,
+  "venv_seconds": 1.887,
+  "install_seconds": 0.997,
+  "conversion_ms": {
+    "manual": {
+      "median": 20.855,
+      "min": 19.931,
+      "max": 25.327
+    },
+    "helper": {
+      "median": 33.644,
+      "min": 32.398,
+      "max": 47.435
+    }
+  },
+  "clean_outputs_equal": 30,
+  "device_info_normalization": true,
+  "media_reject_before_write": true
+}

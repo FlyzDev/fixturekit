@@ -2625,3 +2625,15 @@ repeat/no overwrite and 5/5 tests passed. New workflow had no prior run;
 explicitly dispatched three-platform run 46945051851 at 93e76be,
 initially queued. Issues #1 and #2 still zero comments. No independent
 feedback, upstream outreach or Core/native change. Beta HOLD.
+
+## Checkpoint 296: Tuya workflow cost observations
+
+Confirmed main 783970b and hosted run 46945051851 all three jobs
+passed. Exact public starter, fresh venv 1.887 s and no-cache hash
+checked wheel install 0.997 s. Thirty paired fresh-process timings
+on macOS Python 3.12.14: manual median 20.855 ms, helper 33.644 ms;
+30/30 clean candidate semantics equal. Device-info normalization and
+media rejection before write reconfirmed on separate synthetic inputs.
+Aggregate measurements and reusable adapted measurement script retained.
+Machine timing is not human maintenance time or independent acceptance.
+No upstream outreach, Core or native changes. Beta HOLD.

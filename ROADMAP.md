@@ -68,6 +68,8 @@ to increase usage metrics.
 ## 5. Beta readiness
 
 - [ ] Validate newcomer setup using the public documentation and released wheels.
+      First-party released-wheel quickstart passed; independent newcomer feedback pending.
+      See [beta readiness](BETA_READINESS.md) for evidence and open gates.
 - [ ] Document schema compatibility, error codes and migration policy.
 - [ ] Test published examples across supported CI environments.
 - [ ] Improve actionable errors without disclosing input contents.

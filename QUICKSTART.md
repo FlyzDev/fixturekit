@@ -91,3 +91,22 @@ security issue, follow SECURITY.md rather than a public issue.
 
 Useful pilot feedback: setup time, number of manual operations avoided,
 false positives, missed checks, and whether the existing tests still pass.
+
+## Optional Studio trial (source checkout only)
+
+The published alpha wheel installs the core CLI and optional pytest
+integration, not Studio. For the current experimental Studio runner,
+clone the trusted main-branch source separately from the release-tag
+checkout above. With Git and uv installed, run from that checkout:
+
+    python3 -m examples.studio.run_all --check
+    python3 -m examples.studio.run_all --scope consumers --output-dir studio-first-run
+
+Open `studio-first-run/collection/dashboard.html` after a successful run.
+The consumer scope performs 24 fixed synthetic observations; omit
+`--scope consumers` to run the full four-report catalog (36 checks).
+Setup downloads public dependencies and pinned source; no real devices
+are required. Use a new output directory. See
+[Studio's instructions](examples/studio/README.md) for errors and limitations.
+These are source-checkout experiments, not features promised by the alpha wheel.
+See [beta readiness](BETA_READINESS.md) for outstanding release gates.

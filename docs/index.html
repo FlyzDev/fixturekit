@@ -11,7 +11,7 @@
 <meta property="og:title" content="IoT FixtureKit | Home Assistant and IoT fixture testing">
 <meta property="og:description" content="Local Python CLI for synthetic diagnostics fixtures, explicit JSON projection, sensitive-data linting and regression tests.">
 <meta property="og:url" content="https://flyzdev.github.io/fixturekit/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IoT FixtureKit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.1.0a6", "url": "https://flyzdev.github.io/fixturekit/", "downloadUrl": "https://pypi.org/project/iot-fixturekit/0.1.0a6/", "license": "https://www.apache.org/licenses/LICENSE-2.0", "description": "Local-first Python CLI for explicit fixture projection and heuristic IoT fixture audits."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "IoT FixtureKit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "softwareVersion": "0.1.0a7", "url": "https://flyzdev.github.io/fixturekit/", "downloadUrl": "https://pypi.org/project/iot-fixturekit/0.1.0a7/", "license": "https://www.apache.org/licenses/LICENSE-2.0", "description": "Local-first Python CLI for explicit fixture projection and heuristic IoT fixture audits."}</script>
 <style>
 :root{color-scheme:light dark;--accent:#16756b;--muted:#64748b;--line:#b8c4c4;--panel:#eef5f4}
 *{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#172c2c;background:#fafcfb}
@@ -31,16 +31,16 @@ footer{color:var(--muted);border-top:1px solid var(--line);font-size:14px}
 <div class="kicker">Open source · Apache 2.0 · Experimental alpha</div>
 <h1>Make IoT fixtures easier to review.</h1>
 <p>IoT FixtureKit helps integration developers turn Tuya diagnostics into local fixture candidates and add heuristic checks to existing test workflows. It runs locally, without device credentials, a cloud account or telemetry.</p>
-<div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a6">Download alpha 6</a><a href="https://pypi.org/project/iot-fixturekit/0.1.0a6/">PyPI package</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/issues/1">Volunteer for a pilot</a></div>
+<div class="links"><a class="primary" href="https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a7">Download alpha 7</a><a href="https://pypi.org/project/iot-fixturekit/0.1.0a7/">PyPI package</a><a href="https://github.com/FlyzDev/fixturekit">Source code</a><a href="https://github.com/FlyzDev/fixturekit/issues/1">Volunteer for a pilot</a></div>
 </header>
 <section><h2>Install the published package</h2>
 <p>Python 3.9+. Use a virtual environment. Available on PyPI.</p>
-<pre>python -m pip install iot-fixturekit==0.1.0a6</pre>
+<pre>python -m pip install iot-fixturekit==0.1.0a7</pre>
 <p><a href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md">Five-minute quickstart and synthetic examples</a></p></section>
 <section><h2>Use in a test workflow</h2>
 <pre>iot-fixture-audit --profile tuya tests/fixtures/device.json</pre>
 <p>Use generic checks, a Tuya profile, or opt-in Overkiz, Kasa/Tapo, PyISYox and Plugwise profiles. Add <a href="https://github.com/FlyzDev/fixturekit#pytest-integration">pytest</a> or <a href="https://github.com/FlyzDev/fixturekit#pre-commit-integration">pre-commit</a> to check reviewed local files.</p>
-<p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a6/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a6/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input, not upstream adoption.</p></section>
+<p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a7/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a7/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input, not upstream adoption.</p></section>
 <section><h2>Inspect Studio without installing anything</h2>
 <p>Explore four recorded synthetic reports from a completed first-party GitHub Actions run. The static dashboard shows 36 expected checks, with detailed climate recovery and consumer compatibility observations.</p>
 <p><a class="primary" href="studio-demo/">Open the recorded Studio demo</a></p>

@@ -16,7 +16,7 @@ jobs:
           python-version: '3.12'
       - name: Install pinned alpha
         run: |
-          printf '%s\n' 'iot-fixturekit==0.1.0a6 --hash=sha256:023b04dd4d43969011e48129bc7fc74983a7919d1027d93a9ffca4b6992e69ce' > "$RUNNER_TEMP/fixturekit-requirements.txt"
+          printf '%s\n' 'iot-fixturekit==0.1.0a7 --hash=sha256:4b003641f38a2df8052d3d14da8826938e0297ed91b0043669f141f3d4539261' > "$RUNNER_TEMP/fixturekit-requirements.txt"
           python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/fixturekit-requirements.txt"
       - name: Audit reviewed JSON fixtures
         shell: bash
@@ -41,7 +41,7 @@ jobs:
           iot-fixture-audit --profile kasa examples/pilot/kasa-style-fixture.json
           iot-fixture-audit --profile pyisyox examples/pilot/pyisyox-style-response.json
           iot-fixture-audit --profile plugwise examples/pilot/plugwise-style-domain.xml
-      - name: Verify alpha 6 mixed-event projection
+      - name: Verify mixed-event projection
         run: |
           iot-fixturekit examples/pilot/mixed-events.json --policy examples/pilot/mixed-events-policy.json --profile events > "$RUNNER_TEMP/events.json"
           iot-fixture-audit "$RUNNER_TEMP/events.json"

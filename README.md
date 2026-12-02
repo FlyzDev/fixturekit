@@ -8,21 +8,21 @@ write regression tests. Different projects maintain their own diagnostic-to-fixt
 workflows. This experiment tests whether an explicit projection engine can reduce
 that maintenance without replacing their existing protocol libraries or tests.
 
-**Alpha preview (0.1.0a6).** Independent security review is pending.
+**Alpha preview (0.1.0a7).** Independent security review is pending.
 No privacy certification or upstream endorsement is claimed.
 
 ## Install the published alpha
 
 In a virtual environment (Python 3.9+):
 
-    python -m pip install iot-fixturekit==0.1.0a6
+    python -m pip install iot-fixturekit==0.1.0a7
 
 For optional pytest integration:
 
-    python -m pip install "iot-fixturekit[pytest]==0.1.0a6"
+    python -m pip install "iot-fixturekit[pytest]==0.1.0a7"
 
-[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a6/) ·
-[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a6).
+[PyPI](https://pypi.org/project/iot-fixturekit/0.1.0a7/) ·
+[GitHub release files and SHA256 checksums](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a7).
 Both distribution hashes match the published GitHub release.
 
 ## Start here
@@ -150,7 +150,7 @@ Consumers can also use the public hook pinned to the alpha release:
 ```yaml
 repos:
   - repo: https://github.com/FlyzDev/fixturekit
-    rev: v0.1.0a6
+    rev: v0.1.0a7
     hooks:
       - id: iot-fixture-audit
 ``` Restrict the file

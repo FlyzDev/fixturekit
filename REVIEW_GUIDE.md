@@ -1,6 +1,6 @@
 # Independent evaluation guide
 
-FixtureKit is experimental. The published Core is 0.1.0a6; the Studio
+FixtureKit is experimental. The published Core is 0.1.0a7; the Studio
 examples are separate source-checkout tooling. The goal is useful,
 reproducible feedback, not endorsements, stars or dependency counts.
 No independent evaluation is claimed by the project yet.
@@ -9,8 +9,8 @@ No independent evaluation is claimed by the project yet.
 
 ### A. Published Core (approximately five minutes, excluding setup)
 
-Use a new virtual environment and the [released quickstart](https://github.com/FlyzDev/fixturekit/blob/v0.1.0a6/QUICKSTART.md).
-Install iot-fixturekit==0.1.0a6. Audit the bundled synthetic Tuya fixture,
+Use a new virtual environment and the [released quickstart](https://github.com/FlyzDev/fixturekit/blob/v0.1.0a7/QUICKSTART.md).
+Install iot-fixturekit==0.1.0a7. Audit the bundled synthetic Tuya fixture,
 convert the synthetic diagnostic, then audit the resulting candidate.
 Check that a synthetic sensitive-field finding returns exit 1 and
 invalid JSON returns exit 2. Never use actual device diagnostics.

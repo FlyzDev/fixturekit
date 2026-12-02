@@ -5,12 +5,14 @@ Assistant integration developers. Progress is evidence-driven, not tied to
 arbitrary release dates. FixtureKit is experimental; it is not a comprehensive
 secret scanner, an anonymizer, or a privacy guarantee.
 
-## 1. Alpha 6 and consumer baseline
+## 1. Published alpha and consumer baseline
 
 - [x] Verify source, installed-package and hosted release tests.
 - [x] Publish the verified Alpha 6 GitHub prerelease and artifact checksums.
 - [x] Complete the PyPI publication workflow.
 - [x] Verify public PyPI artifacts, clean installation and current documentation.
+- [x] Publish Alpha 7 resource-hardening changes and verify exact published
+      bytes and fresh installation.
 - [ ] Upgrade existing first-party consumer tests and evaluate another
       meaningful offline configuration-testing workflow.
 

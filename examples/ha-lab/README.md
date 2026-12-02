@@ -18,7 +18,7 @@ From the FixtureKit repository root, in a new Python 3.14 virtual environment:
 Verify that the printed revision is
 `a1576e495be9c84446c1b5864ce95d893f897c9e` before continuing.
 
-    python -m pip install -r ha-lab-upstream/requirements_test.txt iot-fixturekit==0.1.0a6
+    python -m pip install -r ha-lab-upstream/requirements_test.txt iot-fixturekit==0.1.0a7
     cp examples/ha-lab/test_fixturekit_lab.py ha-lab-upstream/tests/
     cd ha-lab-upstream
     python -m pytest tests/engine/test_signals.py tests/devices/test_lifecycle.py tests/faults/test_faults.py tests/test_fixturekit_lab.py -q

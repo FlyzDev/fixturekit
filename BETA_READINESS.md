@@ -1,7 +1,7 @@
 # Beta readiness — current alpha baseline
 
 This is a release gate, not a beta release announcement. FixtureKit remains
-at published alpha 0.1.0a6. Evidence recorded on 2026-12-02 is from
+at published alpha 0.1.0a7. Evidence recorded on 2026-12-02 is from
 first-party testing, not independent certification.
 
 ## Candidate scope
@@ -23,6 +23,9 @@ The proposed scope does not change the existing roadmap exit criteria.
 Do not label this baseline beta or stable until those gates are met.
 
 ## Evidence and remaining gates
+
+Alpha 7 publication and fresh hash-pinned install verified; see
+[release decision](RELEASE_DECISION.md).
 
 | Gate | State | Evidence or next action |
 | --- | --- | --- |

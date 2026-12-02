@@ -57,7 +57,7 @@ Use Python 3.14.2+ and a disposable checkout, following the
 
 From the FixtureKit repository root, with that virtual environment active:
 
-    python -m pip install -r ha-lab-upstream/requirements_test.txt iot-fixturekit==0.1.0a6 vcrpy==9.4.2 deepdiff==9.2.1 cachebox==6.2.11 orderly-set==5.5.0
+    python -m pip install -r ha-lab-upstream/requirements_test.txt iot-fixturekit==0.1.0a7 vcrpy==9.4.2 deepdiff==9.2.1 cachebox==6.2.11 orderly-set==5.5.0
     python -m unittest discover -s examples/scenario -p 'test_*contract.py' -v
     mkdir -p ha-lab-upstream/tests/fixturekit_scenario
     touch ha-lab-upstream/tests/fixturekit_scenario/__init__.py

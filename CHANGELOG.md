@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0a7 (candidate; not published)
+## 0.1.0a7 (2026-12-02)
 
 Core changes since the released Alpha 6:
 
@@ -23,7 +23,7 @@ Experimental source-checkout examples (not part of the installed wheel):
   portability and independent evaluation remain open.
 
 See [compatibility](COMPATIBILITY.md) and [beta readiness](BETA_READINESS.md).
-Candidate version assigned for verification only. Publication not approved.
+Published on GitHub and PyPI; downloaded artifact hashes verified.
 
 ## 0.1.0a6 (2026-12-01)
 

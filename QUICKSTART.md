@@ -8,11 +8,11 @@ a local review candidate. No account, cloud service or device access required.
 
 In a virtual environment:
 
-    python -m pip install iot-fixturekit==0.1.0a6
+    python -m pip install iot-fixturekit==0.1.0a7
 
 To follow the synthetic examples, clone the public source at the release tag:
 
-    git clone --branch v0.1.0a6 https://github.com/FlyzDev/fixturekit.git
+    git clone --branch v0.1.0a7 https://github.com/FlyzDev/fixturekit.git
     cd fixturekit
 
 The release page includes SHA256 checksums. The alpha is now available on PyPI.
@@ -63,6 +63,19 @@ existing redactors, not replace them. Plugwise is XML-only.
 
 Review every field before sharing any real diagnostic. Never commit raw inputs.
 The converter refuses to overwrite existing files.
+
+## Recover from common errors
+
+| Result | Check and recover locally |
+| --- | --- |
+| Audit exit 1, findings | Review rule IDs and the 1-based file_index. Line 0 denotes a structural finding. Correct the synthetic fixture and re-run. |
+| Audit exit 2, unreadable-or-invalid | Check file existence, permissions, supported format/profile, UTF-8, JSON syntax, duplicate keys and documented limits. |
+| Tuya exit 2, invalid-or-unwritable | Check input shape, writable existing output directory, bounds and filename collision. Use a new review directory for each attempt. |
+| Tuya exit 0, candidate-written | Inspect every field and re-audit. Manual review is still required. |
+
+The fixed statuses intentionally omit private filenames and input values.
+These are possible causes, not precise diagnoses. Do not post real
+diagnostics or private paths.
 
 ## Add a check to your own tests
 

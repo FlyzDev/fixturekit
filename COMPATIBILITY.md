@@ -5,7 +5,7 @@ and intended change discipline, not a stable 1.0 compatibility promise.
 
 ## Core package
 
-The published package is `iot-fixturekit==0.1.0a6` (Python 3.9+).
+The published package is `iot-fixturekit==0.1.0a7` (Python 3.9+).
 Core public entry points are `FixtureError`, `project(value, rule)` and
 `build_fixture(value, policy, profile=...)` from `iot_fixturekit`.
 The last returns the v1 envelope with exactly `schema_version`, `profile`
@@ -84,16 +84,15 @@ Use matched source-checkout tooling and reports for the current experiments.
 See BETA_READINESS.md for the release decision and THREAT_MODEL.md for
 trust and resource boundaries.
 
-The current source adds an aggregate JSON audit text budget of 8,388,608
+Alpha 7 adds an aggregate JSON audit text budget of 8,388,608
 characters, counting keys and string value occurrences, including repeated
-references. This is stricter than the published alpha library's per-string
-limit. Exceeding it is an invalid input, not a clean audit. This change
-is not yet included in a published package.
+references. This is stricter than the Alpha 6 library's per-string
+limit. Exceeding it is an invalid input, not a clean audit. This change is included in Alpha 7.
 
-The current source also bounds Tuya candidate UTF-8 serialization to 8 MiB
+Alpha 7 also bounds Tuya candidate UTF-8 serialization to 8 MiB
 including the final newline, for API and CLI callers. Over-limit candidates
 are rejected before file creation; CLI exit 2. Valid candidate formatting
 and independent API output are preserved. The Unified Runner bounds captured
 child stdout to 64 KiB; over-limit results record child-output-limit and
 read failures record child-output-read-failed. Neither produces a valid
-report or overall pass. These changes remain unpublished.
+report or overall pass. The runner remains source-checkout tooling.

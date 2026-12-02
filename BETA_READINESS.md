@@ -135,3 +135,10 @@ for HA-network and Cosa returned no known advisories in pip-audit
 coordinator and consumer tests passed. This is partial dependency
 acceptance, not beta approval. Other environments and hosted upgrade
 validation remain open; see SUPPLY_CHAIN_REVIEW.md.
+
+Remaining optional Python scans: Replay (15), Kasa Energy (21) and
+Kasa Network (18) distributions returned no known advisories.
+Climate (145) returned advisory findings in five packages; build/test
+tools (41) returned two IDs for uv 0.12.17. uv 0.13.12 individually
+scanned clean and replaces both CI runner pins. Climate remediation,
+Go advisory scanning, full locks and hosted validation remain open.

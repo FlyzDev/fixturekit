@@ -101,3 +101,36 @@ The complete upgraded extended catalog passed 47/47 in one local execution
 (48.81 seconds including command setup); all eight collection files
 verified with the offline integrity command. Hosted upgrade acceptance
 remains open.
+
+## Remaining Python inventories
+
+On 2026-12-02, pip-audit 2.10.1 scanned the following resolved macOS
+ARM64 environments, using exact installed versions and --no-deps:
+
+| Environment | Distributions | Packages with advisories | Distinct package/ID pairs |
+| --- | ---: | ---: | ---: |
+| Replay (Python 3.12) | 15 | 0 | 0 |
+| Kasa Energy (Python 3.13) | 21 | 0 | 0 |
+| Kasa Network (Python 3.12) | 18 | 0 | 0 |
+| Build/test tools with uv 0.12.17 (Python 3.12) | 41 | 1 | 2 |
+| Climate (Python 3.14) | 145 | 5 | 78 |
+
+Climate initially failed inventory ingestion because two pip versions
+were visible (26.3 and interpreter-base 26.2.1). The retry retained
+the active importlib.metadata version, 26.3. The five flagged packages
+were PyJWT 2.13.0, aiohttp 3.14.3, cryptography 48.0.1, Pillow 12.3.0
+and uv 0.12.5. The climate harness pins Home Assistant 2026.9.0 via
+pytest-homeassistant-custom-component 0.13.363. PyPI's newer
+0.13.375 harness pins Home Assistant 2026.10.4; compatibility and
+advisories require separate validation before switching.
+
+The build/test tools scan reported two advisory IDs for uv 0.12.17.
+The isolated candidate uv 0.13.12 returned no known advisories; both
+CI runner pins were updated. The host's existing uv was not replaced.
+This does not update the independent uv dependency inside Home Assistant.
+
+The Go proxy binary inventory was inspected with go version -m
+(Go 1.27.1, pinned Toxiproxy source ff428b0e2c46af894c55711c2a3e427fce6b1ef2,
+15 module dependencies). Go advisory scanning remains open.
+Python scans are point-in-time observations, not complete lockfile
+or exploitability assessment. The climate dependency gate remains OPEN.

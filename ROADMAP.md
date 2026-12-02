@@ -214,5 +214,6 @@ these projects are already integrated or endorse FixtureKit.
 - [x] Pin direct GitHub Actions references and enforce repository permission
       and publication policy checks.
 - [x] Upgrade HA-network and Cosa to Home Assistant 2026.11.3 / Python 3.14; local compatibility tests and two point-in-time advisory scans passed.
-- [ ] Verify hosted upgrade and audit remaining climate, replay, Kasa-only and tooling environments.
+- [x] Scan climate, replay, Kasa-only and tooling Python inventories; identify climate and uv findings; update CI uv pin.
+- [ ] Verify hosted upgrades, remediate climate dependencies and scan Go proxy.
 - [ ] Review transitive locks, package hashes and independent security feedback.

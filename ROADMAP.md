@@ -219,4 +219,5 @@ these projects are already integrated or endorse FixtureKit.
 - [x] Standalone HA lab shared requirements upgrade (48 local tests); scan and rebuild Go proxy with 1.27.4, no known binary findings.
 - [ ] Resolve remaining Pillow constraint and verify hosted climate/lab/proxy upgrades.
 - [x] Three hash-locked wheel-only Python environments, local clean scans and test acceptance; automated six-job audit matrix configured.
-- [ ] Verify hosted lock matrix, resolve HA wheel/build provenance, lock unified Studio execution and review independent security feedback.
+- [x] Hosted six-job lock matrix passed; unified Kasa Energy and Kasa Network hash-locked execution implemented.
+- [ ] Resolve HA wheel/build provenance, lock remaining Studio scopes and review independent security feedback.

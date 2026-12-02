@@ -99,7 +99,7 @@ class UnifiedTests(unittest.TestCase):
         self.assertIn("homeassistant==2026.11.3", run_all.invocation("cosa"))
         self.assertIn("3.14", run_all.invocation("cosa"))
         self.assertIn("3.14", run_all.invocation("ha-network"))
-        self.assertIn("python-kasa==0.13.0", run_all.invocation("kasa-energy"))
+        self.assertEqual(run_all.invocation("kasa-energy", "locked-python"), ["locked-python", "-m", "examples.diff.kasa.compatibility"])
         with self.assertRaises(ValueError):
             run_all.invocation("unknown")
 
@@ -188,7 +188,7 @@ class UnifiedTests(unittest.TestCase):
         def command(args, cwd, env, stdout, timeout):
             stdout.write(b"not-json")
             return 2
-        with patch.object(run_all, "command", side_effect=command):
+        with patch.object(run_all, "prepare_locked", return_value="locked-python"), patch.object(run_all, "command", side_effect=command):
             with self.assertRaisesRegex(run_all.ExecutionError, "^missing-or-invalid-report$"):
                 run_all.execute("kasa-energy", self.root)
 
@@ -277,7 +277,7 @@ class UnifiedTests(unittest.TestCase):
         self.assertTrue(result["collection_complete"])
         self.assertEqual(json.loads((self.target / "collection/manifest.json").read_text())["totals"]["passed"], 5)
         self.assertNotIn("kasa-network", run_all.SCOPES["all"])
-        self.assertIn("python-kasa==0.13.0", run_all.invocation("kasa-network"))
+        self.assertEqual(run_all.invocation("kasa-network", "locked-python"), ["locked-python", "examples/network-chaos/run_kasa_report.py"])
 
     def test_ha_network_scope_collection(self):
         from examples.studio.chaos_view import HA_CASES
@@ -330,3 +330,38 @@ class UnifiedTests(unittest.TestCase):
         self.assertFalse(result["collection_complete"])
         self.assertEqual(len(list((self.target / "reports").glob("*.json"))), 6)
         self.assertFalse((self.target / "collection").exists())
+
+    def test_locked_setup_requires_hashes_and_binary_wheels(self):
+        for name in ("kasa-energy", "kasa-network"):
+            with self.subTest(name=name), patch.object(run_all, "command", return_value=0) as cmd:
+                python = run_all.prepare_locked(name, self.root)
+                first, second = [c.args for c in cmd.call_args_list]
+                self.assertEqual(first[0][:3], ["uv", "venv", "--python"])
+                self.assertEqual(second[0][:3], ["uv", "pip", "sync"])
+                self.assertIn("--require-hashes", second[0])
+                self.assertIn("--only-binary", second[0])
+                self.assertIn(":all:", second[0])
+                self.assertEqual(second[0][-1], str(run_all.ROOT / "requirements" / "locks" / (name + ".txt")))
+                self.assertEqual(second[0][4], str(python))
+
+    def test_locked_install_failure_does_not_launch_report(self):
+        for codes, reason in (([1], "locked-environment-failed"),
+                              ([0, 1], "locked-install-failed")):
+            with self.subTest(reason=reason), patch.object(run_all, "command", side_effect=codes) as cmd:
+                with self.assertRaisesRegex(run_all.ExecutionError, "^" + reason + "$"):
+                    run_all.execute("kasa-energy", self.root)
+                self.assertEqual(cmd.call_count, len(codes))
+                self.assertFalse((self.root / "observation.json").exists())
+
+    def test_locked_invocation_requires_prepared_interpreter(self):
+        for name in run_all.LOCKED:
+            with self.assertRaises(ValueError):
+                run_all.invocation(name)
+
+    def test_missing_lock_preflight(self):
+        with patch.object(run_all, "ROOT", self.root), patch.object(run_all.shutil, "which", return_value="uv"):
+            (self.root / "examples/diff").mkdir(parents=True)
+            (self.root / "examples/diff/requirements.txt").touch()
+            result = run_all.preflight("consumers")
+            self.assertEqual(result["status"], "error")
+            self.assertIn({"check": "requirements", "status": "missing"}, result["checks"])

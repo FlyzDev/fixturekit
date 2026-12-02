@@ -39,10 +39,11 @@ accepting new bytes. Recompilation against the live index may select
 new versions; installation from an accepted lock fixes versions/hashes,
 not the availability of those files or safety of their code.
 
-Local macOS ARM64 hash-checked installs and audits passed. Hosted Linux,
-Windows and macOS checks are configured but not yet accepted. The standalone
+Local macOS ARM64 hash-checked installs and audits passed. Hosted Linux, Windows and macOS checks passed all six jobs
+(run 46871647919). The standalone
 Replay, Kasa Energy and initial Network Chaos CI installs use these locks.
-The unified Studio uv runner is not yet hash-locked. HA Network and Cosa
+The unified Studio runner uses the Kasa Energy and Kasa Network locks; other
+report scopes are not yet hash-locked. HA Network and Cosa
 candidate locks failed the macOS wheel-only install for habluetooth 7.2.2;
 they are not included. Climate has an unresolved Pillow advisory gate.
 The audit tooling's own transitive dependencies are not locked here.

@@ -211,3 +211,18 @@ Pillow finding, HA wheel/source-build provenance, audit tooling transitive
 locks, unified Studio locked execution and hosted lock acceptance remain
 open. The locked audit requires the advisory service; failure is not a
 clean result.
+
+## Unified locked Kasa execution
+
+All six hosted dependency-lock audit jobs passed (46871647919).
+The unified runner now creates a disposable uv venv for Kasa Energy
+and Kasa Network, synchronizes the respective lock with required hashes
+and wheel-only installation, and executes the resulting interpreter.
+A missing lock fails preflight; an environment or installation failure
+is a fixed incomplete-report reason, never an unlocked fallback.
+Four new orchestration regressions cover these boundaries (107 local
+Studio tests passed). Other report scopes remain outside the locked
+execution path. No change to the published Core or recorded demos.
+
+Direct execution through the new locked setup passed Kasa Energy 12/12
+and Kasa Network 5/5 locally with uv 0.13.12 and rebuilt Go proxy.

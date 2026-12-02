@@ -84,7 +84,8 @@ behavior, 2 execution/report/collection error. Child stderr is not included
 in output. Incomplete observations record fixed reason codes, including
 child-timeout, child-output-limit, child-output-read-failed,
 consumer-setup-failed, consumer-revision-mismatch,
-missing-or-invalid-report, child-result-mismatch and execution-or-output-error.
+missing-or-invalid-report, child-result-mismatch, locked-requirements-missing,
+locked-environment-failed, locked-install-failed and execution-or-output-error.
 For detailed diagnosis use the individual example commands below.
 Captured child stdout is limited to 64 KiB before writing any report.
 Oversized or timed-out children produce no validated report. Stderr is
@@ -110,6 +111,7 @@ an incomplete collection as a passing run.
 | --- | --- |
 | Missing prerequisites | Run `--check --scope consumers` (or your chosen scope); make Git and uv available on PATH and verify the checkout contains the requirements files. |
 | Output directory already exists | Choose a new --output-dir. Keep the old directory for comparison. |
+| locked-environment-failed / locked-install-failed / locked-requirements-missing | Verify the checkout lock files, supported Python minor, uv and public wheel availability. Do not bypass hash verification. |
 | child-timeout | Verify the pinned Python environment and public dependency downloads; try the smaller scope or the individual example below. |
 | consumer-setup-failed / consumer-revision-mismatch | Check access to the public Cosa repository and the pinned revision. Do not substitute a different revision just to get a pass. |
 | missing-or-invalid-report | Check whether the individual example can run with its documented dependencies. This code can also mean the child never produced a valid report. |
@@ -348,3 +350,14 @@ scans. Other dependency environments remain under review; see [supply-chain revi
 Use disposable synthetic loopback environments without real credentials
 or untrusted network exposure. Offline report inspection requires no
 optional dependencies.
+
+### Locked Kasa execution
+
+The unified runner creates a fresh temporary uv environment for Kasa
+Energy (Python 3.13) and Kasa Network (Python 3.12), installs the matching
+[hash-locked wheel requirements](../../requirements/locks/README.md) with
+`--require-hashes --only-binary :all:`, then runs the prepared interpreter
+directly. No unlocked fallback is allowed. Preflight checks the lock file
+exists but does not verify downloads. Climate, Cosa, HTTP network and
+HA-network still use their original dependency resolution. Advisory
+checks run separately in CI; a local test run is not a fresh security audit.

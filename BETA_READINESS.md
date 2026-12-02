@@ -164,3 +164,9 @@ hash-verified wheel-only installation, clean advisory coverage and
 HA Network and Cosa wheel-only candidates remain blocked by habluetooth;
 no forced source build or claim of universal lock acceptance. Climate
 Pillow and independent security review remain open.
+
+Hosted lock audit matrix: six jobs passed on Linux, Windows and
+macOS (46871647919). Unified Kasa Energy and Kasa Network now execute
+with hash-locked wheel-only installs and no fallback; 107 local
+Studio tests passed. Remaining scopes, Pillow and independent review
+keep the dependency gate open.

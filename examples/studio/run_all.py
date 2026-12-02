@@ -18,6 +18,10 @@ from .render_report import MAX_BYTES, read_report
 ROOT = Path(__file__).resolve().parents[2]
 COSA_URL = "https://github.com/FlyzDev/cosa-ha.git"
 COSA_REVISION = "31f009a26f9fb556cd7de8e6a3b1716c8e1334a3"
+LOCKED = {
+    "kasa-energy": ("3.13", "kasa-energy.txt", ("-m", "examples.diff.kasa.compatibility")),
+    "kasa-network": ("3.12", "kasa-network.txt", ("examples/network-chaos/run_kasa_report.py",)),
+}
 
 
 class ExecutionError(ValueError):
@@ -49,6 +53,8 @@ def preflight(scope):
         available = shutil.which(tool) is not None
         checks.append({"check": tool, "status": "pass" if available else "missing"})
     required = []
+    required.extend("requirements/locks/" + LOCKED[name][1]
+                    for name in SCOPES[scope] if name in LOCKED)
     native_climate = supports_native_climate()
     if scope in ("all", "climate", "extended"):
         checks.append({"check": "native-climate-platform",
@@ -145,7 +151,29 @@ def prepare_cosa(directory):
         raise ExecutionError("consumer-revision-mismatch")
 
 
-def invocation(identity):
+def prepare_locked(identity, scratch):
+    version, filename, _ = LOCKED[identity]
+    lock = ROOT / "requirements" / "locks" / filename
+    if not lock.is_file():
+        raise ExecutionError("locked-requirements-missing")
+    directory = scratch / "locked-env"
+    python = directory / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+    env = environment()
+    if command(["uv", "venv", "--python", version, str(directory)],
+               ROOT, env, subprocess.DEVNULL, 120):
+        raise ExecutionError("locked-environment-failed")
+    if command(["uv", "pip", "sync", "--python", str(python), "--require-hashes",
+                "--only-binary", ":all:", str(lock)],
+               ROOT, env, subprocess.DEVNULL, 360):
+        raise ExecutionError("locked-install-failed")
+    return python
+
+
+def invocation(identity, python=None):
+    if identity in LOCKED:
+        if python is None:
+            raise ValueError("locked interpreter required")
+        return [str(python), *LOCKED[identity][2]]
     prefix = ["uv", "run", "--no-project", "--python"]
     if identity in SCOPES["climate"]:
         return prefix + ["3.14", "--with-requirements", "examples/scenario/requirements-lab.txt",
@@ -153,22 +181,14 @@ def invocation(identity):
     if identity == "network-chaos":
         return prefix + ["3.12", "--with", "iot-fixturekit==0.1.0a7",
                          "python", "examples/network-chaos/run_report.py"]
-    if identity == "kasa-network":
-        return prefix + ["3.12", "--with", "iot-fixturekit==0.1.0a7",
-                         "--with", "python-kasa==0.13.0",
-                         "python", "examples/network-chaos/run_kasa_report.py"]
     if identity == "ha-network":
         return prefix + ["3.14", "--with", "iot-fixturekit==0.1.0a7",
                          "--with", "python-kasa==0.13.0", "--with", "homeassistant==2026.11.3",
                          "python", "examples/ha-network/run_ha_report.py"]
-    base = prefix + ["3.13", "--with-requirements", "examples/diff/requirements.txt"]
     if identity == "cosa":
         return prefix + ["3.14", "--with-requirements", "examples/diff/requirements.txt",
                          "--with", "homeassistant==2026.11.3",
                        "python", "-m", "examples.diff.cosa.compatibility"]
-    if identity == "kasa-energy":
-        return base + ["--with", "python-kasa==0.13.0",
-                       "python", "-m", "examples.diff.kasa.compatibility"]
     raise ValueError("unknown report identity")
 
 
@@ -179,9 +199,10 @@ def execute(identity, scratch):
         prepare_cosa(consumer)
     if identity in ("network-chaos", "kasa-network", "ha-network") and (not supports_native_network() or network_binary() is None):
         raise ExecutionError("network-prerequisite-missing")
+    python = prepare_locked(identity, scratch) if identity in LOCKED else None
     path = scratch / "observation.json"
     with path.open("xb") as handle:
-        code = command(invocation(identity), ROOT, environment(consumer), handle, 360)
+        code = command(invocation(identity, python), ROOT, environment(consumer), handle, 360)
     try:
         report = read_report(path)
     except (OSError, ValueError, TypeError, KeyError, RecursionError):

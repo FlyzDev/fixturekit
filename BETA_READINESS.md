@@ -1655,3 +1655,17 @@ mixed-profile local download checks passed. Mixed ZIP digest remains
 0a5a93f6e963413f7d86e002ce88797c4571036b2ebdf958c7e5edfef55ffa99.
 Actual live deployment and new matrix acceptance pending. This is
 a synthetic consumer starter, not a new PyPI release. Beta HOLD.
+
+## Checkpoint 227: live mixed-profile starter acceptance
+
+Pages deployment 46929052354 and all five source matrix jobs
+46929053674 passed at e6b2a54. Downloaded the live ZIP and checksum
+on Mac mini, verified both byte-for-byte against source, checked
+both landing-page links and validated the ZIP SHA256
+0a5a93f6e963413f7d86e002ce88797c4571036b2ebdf958c7e5edfef55ffa99.
+Extracted the 30078-byte ZIP outside the checkout and installed the
+hash-pinned published Alpha 8 wheel with uv in a fresh Python 3.12.14
+environment. All four groups passed; exit 0. The installed wheel
+may have been served from the local uv cache. This is first-party
+acceptance, not independent review. Added evaluation route F for
+external reviewers. No Core change or new PyPI release. Beta HOLD.

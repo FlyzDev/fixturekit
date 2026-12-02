@@ -111,6 +111,20 @@ Report setup time, whether the availability/cached-value distinction is
 useful, and whether it fits an existing pytest workflow. This is an
 example, not a general device emulator or independent acceptance.
 
+### F. Portable mixed-profile audit (no source checkout)
+
+Download the [mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip)
+and its [SHA-256 checksum](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a8.zip.sha256).
+Verify the checksum and review the scripts before running them in a
+new Python 3.12 virtual environment, following the included README.
+Installation needs network access; the audit needs only synthetic files.
+Expect four clean groups. In a disposable copy, remove the Shelly
+group's policy field from fixturekit.json and rerun: expect exit 1,
+three clean files and one MAC finding. Restore the original configuration.
+Report whether the explicit groups and policy make a mixed integration
+fixture repository easier to maintain. Note setup friction, false
+positives and any missing CI behavior. No real diagnostics are needed.
+
 ## Report useful evidence
 
 For ordinary workflow feedback, use [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1).
@@ -121,7 +135,7 @@ identifiers, device diagnostics or private file paths.
 
 A minimal report can contain:
 
-- Evaluation A, B, C, D or E; exact version or source revision.
+- Evaluation A, B, C, D, E or F; exact version or source revision.
 - OS, Python version and browser if relevant.
 - Setup time, manual steps avoided, expected and observed behavior.
 - Reproduction command and reviewed synthetic sample, if needed.

@@ -55,7 +55,9 @@ In unreleased development source, recognized HAR request/response headers
 and cookies receive an additional bounded structural pass after ordinary
 JSON validation and auditing. Only five fixed credential-header names and
 cookie values are checked against existing exact string masks. Malformed
-recognized lists or records fail closed. Unrecognized HAR shapes, arbitrary
+recognized entries, message containers, lists or record names fail closed.
+Files without a recognized log.entries path retain ordinary JSON auditing.
+Unrecognized HAR shapes, arbitrary
 headers, query parameters, bodies and cookie names are not comprehensively
 checked; no capture or sanitization capability is implied. The existing
 JSON file and traversal limits remain in force. Alpha 9 is unchanged.

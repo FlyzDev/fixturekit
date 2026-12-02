@@ -385,3 +385,18 @@ hosted Core acceptance remain pending. Prior Climate/comparison CI
 passed (46878700280, 46878700550). No artifact published, version
 changed or release tag moved. Beta HOLD; Pillow and independent
 acceptance remain open.
+
+## Checkpoint 153: JSON pre-parse limits
+
+Previous Core matrix passed five jobs (46879229215). Unreleased source
+now checks nesting and structural separators before json.loads,
+caps numeric token lengths and retains UTF-8/16/32 input support.
+189 Core tests passed, including exact limits, escaped delimiters,
+encoding variants, max-depth policy compatibility and CLI rejection
+of ignored deep branches. Scratch wheel 19/19 integration tests and
+installed projection/audit rejection checks passed. Sampled wide
+array peak RSS fell from 88.30 to 16.22 MiB with rejection; ordinary
+input parsing had additional latency. See RESOURCE_MEASUREMENTS.md.
+This is not a full CPU/memory guarantee. No release artifact changed.
+New hosted Core matrix, Pillow and independent acceptance remain open.
+HOLD beta.

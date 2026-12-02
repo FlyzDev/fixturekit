@@ -91,3 +91,19 @@ RSS; a 1 GiB logical-size sparse manifest was rejected (exit 2) in
 reading its contents. Timings include command function execution and
 not interpreter startup. These are individual observations, not
 statistical benchmarks or worst-case resource guarantees.
+
+## JSON parsing preflight (unreleased source, checkpoint 153)
+
+Single process per observation, macOS ARM64 system Python 3.9.6;
+monotonic read/parse elapsed and process peak RSS, not a benchmark
+distribution or worst-case guarantee. Previous code loaded from
+c5f1b41; changed source used for after.
+
+| Synthetic JSON | Before | After |
+| --- | --- | --- |
+| 1,000,001 empty objects in array (~3 MB) | accepted, 0.1028 s, 88.30 MiB | rejected, 0.3961 s, 16.22 MiB |
+| 10,000 objects with boolean field | accepted, 0.0031 s, 13.58 MiB | accepted, 0.0179 s, 13.08 MiB |
+
+The lexical budget trades CPU overhead for bounded structure before
+the parser builds the tree. File and decoded string allocations
+remain; no complete memory/CPU bound is claimed.

@@ -154,3 +154,25 @@ The installed-wheel pytest adapter also rejected JSON, text, XML
 and policy FIFOs. All 182 Core tests and 19 installed-wheel integration
 tests passed locally. The wheel was built in a scratch directory only;
 the existing published Alpha 7 artifacts and tag remain unchanged.
+
+## JSON parser budget (checkpoint 153, unreleased source)
+
+A lexical preflight on decoded JSON caps simultaneously open containers
+at 160 and commas/colons outside strings at 400,000 before allocating
+the parsed tree. It is not a syntax validator; the standard JSON
+decoder still handles syntax, duplicate keys and nonfinite values.
+The 160-container ceiling accommodates the existing 64-level
+projection policy with wrapper objects. Integer conversion is bounded
+to 4,300 decimal digits excluding sign; float conversion to 4,300
+token characters. Python may enforce a stricter integer limit.
+UTF-8/16/32 input support is retained. Existing 8 MiB file, audit and
+projection-specific limits remain. The full decoded text and permitted
+tree still consume memory; this is not a CPU or memory sandbox.
+Already-parsed Python API inputs are not subject to lexical limits.
+
+A sampled macOS Python 3.9.6 run with a roughly 3 MB JSON array of
+1,000,001 empty objects was accepted before (88.30 MiB peak RSS,
+0.1028 s) and rejected after (16.22 MiB, 0.3961 s). A valid 10,000-item
+array was accepted both before (13.58 MiB, 0.0031 s) and after
+(13.08 MiB, 0.0179 s). These are single-run process peaks/timings,
+not worst-case guarantees; preflight adds CPU overhead.

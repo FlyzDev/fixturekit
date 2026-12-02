@@ -117,3 +117,13 @@ The 8 MiB input limit is unchanged. This is a deliberate tightening
 of the file contract in unreleased source, not behavior guaranteed
 by the published 0.1.0a7 wheel. Parent-path isolation and complete
 race resistance are not promised.
+
+Unreleased JSON file input additionally limits container nesting to
+160, structural comma/colon occurrences outside strings to 400,000,
+integers to 4,300 digits excluding sign and floating-point tokens
+to 4,300 characters. More restrictive runtime integer settings may
+still reject shorter tokens. These parsing limits also cover ignored
+input branches and policies; stricter existing audit and projection
+limits remain. UTF-8/16/32 and ordinary valid input formatting are
+unchanged. These limits do not apply retroactively to already-parsed
+Python API values or the published Alpha 7 release.

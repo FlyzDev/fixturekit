@@ -1,0 +1,127 @@
+"""Verify retained TP-Link research evidence against a trusted Git revision.
+
+This checks recorded evidence, not execution authenticity or wheel bytes.
+Use downloaded artifacts in a trusted, non-concurrently-modified directory.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from audit_dependency_lock import assess
+from child_environment import child_environment
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCK = "examples/tplink-lifecycle/requirements-beta.txt"
+INPUTS = (
+    "examples/scenario/requirements-lab.txt", "examples/diff/requirements.txt",
+    "requirements/candidates/ha-network.txt", "requirements/candidates/cosa.txt",
+    "requirements/candidates/climate.txt", "requirements/locks/habluetooth-build.txt",
+    "scripts/build_habluetooth_wheel.py", "scripts/build_pyric_wheel.py",
+    "scripts/probe_ha_wheels.py", "scripts/ha_probe_evidence.py",
+    "scripts/child_environment.py",
+)
+SOURCES = {
+    "habluetooth-7.2.2.tar.gz": "0ac541654962044c0d2ebb7a97c14675eb50db8a0c0cf9f8e253e9cd36bebb52",
+    "PyRIC-0.1.6.3.tar.gz": "b539b01cafebd2406c00097f94525ea0f8ecd1dd92f7731f43eac0ef16c2ccc9",
+    "pyturbojpeg-1.8.3.tar.gz": "c131591a3990cc57f45a8b2705d6261c25df913a19b1fe88de5e911dbe04a1d4",
+}
+FILES = {"execution.json", "lifecycle.json", "inventory.txt", "advisories.json",
+         "build-evidence.json", "ha-toolchain-evidence.json", "tplink.txt"}
+MAX_BYTES = 512 * 1024
+SCOPE = "research-only-tplink-switch"
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def read(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("expected regular evidence file")
+    with path.open("rb") as handle:
+        raw = handle.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES:
+        raise ValueError("evidence exceeds size limit")
+    return raw
+
+
+def unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def git_bytes(revision, name):
+    return subprocess.check_output(["git", "-C", str(ROOT), "show", revision + ":" + name],
+                                   env=child_environment(), timeout=15)
+
+
+def verify(directory, revision):
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("expected full lowercase Git revision")
+    directory = Path(directory)
+    if directory.is_symlink() or not directory.is_dir() or {p.name for p in directory.iterdir()} != FILES:
+        raise ValueError("unexpected evidence directory inventory")
+    files = {name: read(directory / name) for name in FILES}
+    def data(name):
+        return json.loads(files[name], object_pairs_hook=unique_pairs)
+
+    source = git_bytes(revision, LOCK)
+    scratch = files["tplink.txt"]
+    build = data("build-evidence.json")
+    if (build["original_lock_sha256"] != digest(source)
+            or build["scratch_lock_sha256"] != digest(scratch)
+            or set(build["wheels"]) != set(SOURCES)):
+        raise ValueError("lock evidence mismatch")
+    for name, old_hash in SOURCES.items():
+        wheel = build["wheels"][name]
+        new_hash = wheel["wheel_sha256"]
+        old = ("--hash=sha256:" + old_hash).encode()
+        if (wheel["source_sha256"] != old_hash or not re.fullmatch(r"[0-9a-f]{64}", new_hash)
+                or new_hash == old_hash or source.count(old) != 1):
+            raise ValueError("unexpected source substitution")
+        source = source.replace(old, ("--hash=sha256:" + new_hash).encode())
+    if source != scratch:
+        raise ValueError("scratch lock differs beyond recorded substitutions")
+    tools = data("ha-toolchain-evidence.json")
+    if tools["revision"] != revision or set(tools["input_sha256"]) != set(INPUTS):
+        raise ValueError("toolchain source inventory mismatch")
+    for name in INPUTS:
+        if tools["input_sha256"][name] != digest(git_bytes(revision, name)):
+            raise ValueError("toolchain source digest mismatch")
+    audit = assess(files["inventory.txt"].decode("utf-8"), data("advisories.json"))
+    if audit["affected"] != 0:
+        raise ValueError("known dependency findings")
+    life = data("lifecycle.json")
+    expected = {"schema_version": 1, "scope": SCOPE, "status": "pass", "exit_code": 0,
+                "valid_counts": True, "tests": 1, "failures": 0, "errors": 0, "skipped": 0}
+    if life != expected or any(type(life[k]) is not type(v) for k, v in expected.items()):
+        raise ValueError("lifecycle result mismatch")
+    execution = data("execution.json")
+    if execution != {"status": "pass", "scope": SCOPE, "stage": "lifecycle", "audit": audit}:
+        raise ValueError("execution result mismatch")
+    return {"integrity": "pass", "scope": SCOPE, "revision": revision,
+            "files_checked": len(FILES), "source_substitutions": len(SOURCES),
+            "toolchain_input_digests": len(INPUTS), "audit": audit,
+            "lifecycle_tests": 1, "attestation": False}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--revision", required=True)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(verify(args.directory, args.revision), indent=2))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        parser.exit(2, "TP-Link research evidence verification failed.\n")
+
+
+if __name__ == "__main__":
+    main()

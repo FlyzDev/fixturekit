@@ -237,3 +237,23 @@ for this tested revision. The main README and independent
 evaluation guide now link to this optional advanced research
 pilot. The matching stable HA 2026.12 release was not yet
 published at inspection; no Studio catalog promotion.
+
+## Offline verification of retained CI evidence (checkpoint 191)
+
+Download the seven-file TP-Link research artifact from a trusted
+GitHub Actions run. In a repository checkout containing that exact
+commit, verify the retained evidence without starting HA or installing
+dependencies:
+
+    python scripts/verify_tplink_research.py /path/to/tplink-research-evidence-ubuntu-24.04 --revision 19127c21b44b7316a6765471c71bc780fb017b72
+
+The example revision corresponds to run 46897968659. The verifier
+requires the exact seven filenames, bounded regular files, unique
+JSON keys, original and scratch lock hashes, three fixed source
+substitutions, eleven HA toolchain source digests, exact advisory
+inventory coverage and passing execution/lifecycle summaries.
+Use a trusted, non-concurrently-modified artifact directory and
+trusted Git checkout. This is offline consistency verification,
+not a signature, independent execution attestation or validation
+of wheel bytes (not retained). The current evidence does not hash
+every TP-Link source file or establish a chain of custody.

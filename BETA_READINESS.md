@@ -1001,3 +1001,23 @@ audited Python 3.13 tool environment. This is preflight only,
 not a new full local catalog execution. No runtime lock, supported
 scope, Windows restriction or published package changed.
 Hosted matrix acceptance pending; beta HOLD.
+
+## Checkpoint 191: hosted Climate acceptance and offline TP-Link verification
+
+Shared Climate 46899695915 at 192befa passed; downloaded exact
+tool/runtime inventories (29/128), zero known findings.
+HA wheel probe 46899231804 at 6a45d34 passed both OS jobs:
+24 Climate and 94 extended checks, 22 collection files and
+60 recorded input/output digests verified. Its eight inventories
+also had complete advisory coverage and zero known findings.
+Unified Studio 46900048265 Linux passed; remaining jobs pending
+at inspection. Stable HA 2026.12 and matching harness unpublished;
+independent issues #1/#2 still zero comments.
+
+Added a dependency-free offline verifier for the retained seven-file
+TP-Link research evidence. Real downloaded run 46897968659 bundles
+passed (Linux/macOS, 14 files, 22 source input digests, six source
+substitutions); four corrupted real bundle cases rejected. Five
+synthetic regressions passed. This checks recorded consistency,
+not signed provenance or wheel bytes. No new test engine, dependency
+or catalog changes. Beta HOLD.

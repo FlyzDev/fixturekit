@@ -2922,3 +2922,12 @@ enabled and verified via API. Future releases require complete assets
 before publishing; existing nine alphas are not retroactively immutable.
 A9 asset digest metadata matches recorded values. No tag, asset,
 dependency or release changes; no new publication rehearsal. Beta HOLD.
+
+## Checkpoint 334: future immutable publication procedure
+
+Confirmed main 7c30ffa and both active rulesets, immutable releases
+enabled. Documented draft-first asset verification, explicit release
+approval, immutable flag and public digest checks, and future version
+update to the paired protected PyPI workflow/rehearsal. Historical
+assets remain unchanged; no publication or new candidate. Future
+immutable publication is unexercised. Beta HOLD.

@@ -19,6 +19,36 @@ dependency or fixture schema change. Existing Alpha 8 artifacts
 remain immutable. Historical consumer locks and portable ZIPs remain
 Alpha 8 until deliberately migrated. Beta HOLD; independent review open.
 
+## Future publication procedure (checkpoint 334)
+
+The historical Alpha 1–9 assets are preserved by policy, not by
+GitHub immutable-release enforcement. Active ruleset 28600832 now
+protects version tags, and immutable releases are enabled for future
+publications. Do not move existing tags or replace published files.
+
+For the next genuinely approved candidate:
+
+1. Record the exact new version, reviewed source revision, required
+   acceptance results and artifact hashes. Do not reuse Alpha 9.
+2. Create the new version tag at that reviewed revision and prepare
+   a draft GitHub prerelease. Attach the accepted wheel, source
+   archive, SHA256SUMS and SOURCE_REVISION before publication.
+3. Download the draft assets using authorized access and verify their
+   exact bytes, expected inventory and source revision. Stop on any
+   mismatch; do not publish incomplete drafts.
+4. Publish the verified draft only after the release decision.
+   Verify the resulting immutable flag, tag target and public asset
+   hashes. A correction after publication requires a new version.
+5. Update the protected PyPI workflow to the new candidate version,
+   exact hashes and matching read-only rehearsal. Preserve the
+   environment approval and trusted-publishing boundaries; obtain
+   approval before publication. Verify the public PyPI bytes afterward.
+
+This procedure is not yet exercised on a future immutable release.
+The current publication workflow is pinned to already-published
+Alpha 9; do not dispatch it again. No new release is authorized by
+this document. Beta remains HOLD.
+
 ## Historical Alpha 8 decision
 
 Alpha 8 is published on [GitHub](https://github.com/FlyzDev/fixturekit/releases/tag/v0.1.0a8)
